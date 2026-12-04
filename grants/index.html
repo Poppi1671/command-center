@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grant Finder Directory</title>
+<title>Grant Machine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a trusted operator's desk. Calm, exact, built for daily use.
-   IDEA: a funder ledger. Each grant is a ruled entry with its deadline in the margin.
-   PICTURE: the working list itself, with big deadline dates hanging on the left.
-   COLOUR and TYPE: GGFG brand. Navy ground band, cream paper, gold for every button. Archivo + Inter.
-   LAYOUT: navy band with title, 4 live counts and tabs; filters; ledger list paged 40 at a time. */
+/* VOICE: a trusted operator's desk. Calm, exact, built for daily client work.
+   IDEA: a funder ledger. Each grant is a ruled entry with its deadline in the margin; the report is a bound client brief.
+   PICTURE: the working list and the printed report themselves.
+   COLOUR and TYPE: GGFG brand. Navy band, cream paper, gold for every button (green is for buy buttons only). Archivo + Inter.
+   LAYOUT: navy band with title, live counts and tabs; then the active tool. */
 :root{color-scheme:light dark;--bg:light-dark(#F9F5EF,#0D1F2D);--card:light-dark(#fff,#132a3d);--ink:light-dark(#0D1F2D,#F3EEE4);--mute:light-dark(#5b6670,#a9b4bd);--line:light-dark(#e3dccf,#24405a);--navy:#1A3A5C;--gold:#D4AF37;--goldink:#1b1607;--red:light-dark(#b3261e,#ff8a80);--amber:light-dark(#8a5a00,#ffcf66);--ok:light-dark(#2E7D5E,#7fd1ad)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,9 +25,10 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px}
 .filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;align-items:end}
 label{font-size:13px;color:var(--mute);display:block}
-input,select{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-.btn{background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 8px;color:var(--mute);font-size:14px}.bar .sp{flex:1}
 .ent{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px}
@@ -37,8 +38,9 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 .meta{font-size:14px;color:var(--mute);margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
-.chip.fit-high{border-color:var(--ok);color:var(--ok);font-weight:600}.chip.fit-good{border-color:var(--gold)}
+.chip.hi{border-color:var(--ok);color:var(--ok);font-weight:600}.chip.md{border-color:var(--gold)}
 .chip.warn{border-color:var(--amber);color:var(--amber)}
+.why{font-size:14px;margin-top:6px}
 .amt{text-align:right;font-weight:600;white-space:nowrap}.amt small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 details.more{margin-top:8px;font-size:14px}details.more p{margin:6px 0}
@@ -50,18 +52,43 @@ table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-alig
 .pc{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;font-size:14px}.pc select{min-height:36px;padding:4px;font-size:14px;margin-top:6px}
 .note{font-size:13px;color:var(--mute)}
 .scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.clist button{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.clist button[aria-current=true]{border:2px solid var(--gold)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid3 .w{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0}legend{font-size:13px;color:var(--mute);margin-bottom:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}.checks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.checks input{width:auto;min-height:0}
+.sec{font:600 14px Inter,sans-serif;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.rep{background:#fff;color:#0D1F2D;border-radius:10px;border:1px solid var(--line);max-width:900px;margin:0 auto}
+.rep .hd{background:var(--navy);color:#F9F5EF;padding:28px 32px;border-radius:10px 10px 0 0}
+.rep .hd h2{font-size:clamp(26px,3.4vw,38px)}.rep .hd p{margin:6px 0 0;color:#cfd8e0}
+.rep .bd{padding:24px 32px}
+.rep .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.rep .sum div{border-top:2px solid var(--gold);padding-top:6px}.rep .sum b{display:block;font:800 26px/1 Archivo,sans-serif}.rep .sum span{font-size:13px;color:#5b6670}
+.rit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #e3dccf;break-inside:avoid}
+.score{font:800 30px/1 Archivo,sans-serif;color:var(--navy)}.score small{display:block;font:500 12px Inter,sans-serif;color:#5b6670}
+.rit h3{font:600 17px/1.3 Inter,sans-serif}.rit .meta{color:#5b6670}
+.rit ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.rit .drop{float:right;font-size:13px;color:#5b6670;display:flex;gap:4px;align-items:center}
+.rit .drop input{width:auto;min-height:0}
+.rep .ft{font-size:13px;color:#5b6670;padding:0 32px 24px}
 [hidden]{display:none!important}
-@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}.amt{text-align:left}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}.amt{text-align:left}.grid3{grid-template-columns:minmax(0,1fr)}.rep .hd,.rep .bd{padding:20px}.rep .sum{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media print{.top,.noprint,#v-dir,#v-clients,#v-pipe,#v-portals,#v-tools{display:none!important}body{background:#fff}.wrap{padding:0}.rep{border:0}.rit .drop{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top">
- <h1>Grant Finder Directory</h1>
- <p id="sub">Every open and upcoming federal grant on Grants.gov, matched to our three organizations. Loading the list…</p>
+ <h1>Grant Machine</h1>
+ <p id="sub">Every open and upcoming federal grant, scored for each client. Loading the list…</p>
  <div class="kpis" id="kpis"></div>
  <nav class="tabs" role="tablist">
   <button role="tab" data-v="dir" aria-selected="true">Directory</button>
-  <button role="tab" data-v="pipe" aria-selected="false">My pipeline</button>
-  <button role="tab" data-v="portals" aria-selected="false">State and other portals</button>
+  <button role="tab" data-v="clients" aria-selected="false">Clients</button>
+  <button role="tab" data-v="report" aria-selected="false">Match Report</button>
+  <button role="tab" data-v="pipe" aria-selected="false">Pipeline</button>
+  <button role="tab" data-v="portals" aria-selected="false">State portals</button>
   <button role="tab" data-v="tools" aria-selected="false">Tools we copy</button>
  </nav>
 </header>
@@ -70,33 +97,72 @@ table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-alig
 <section id="v-dir">
  <div class="filters">
   <div class="q"><label for="q">Search title, agency, number or summary</label><input id="q" type="search" placeholder="Try: food, youth, opioid, small business"></div>
-  <div><label for="org">Fit for</label><select id="org"><option value="">Any organization</option><option value="grbh">Graham's Rainbows (MI)</option><option value="sntd">Saying No to Drugs (FL)</option><option value="dv">DigiVault (for-profit)</option></select></div>
+  <div><label for="org">Score for client</label><select id="org" class="clientsel"></select></div>
   <div><label for="el">Who can apply</label><select id="el"><option value="">Anyone</option><option value="np">501(c)(3) nonprofits</option><option value="fp">For-profit or small business</option><option value="ind">Individuals</option><option value="gov">Governments and schools</option></select></div>
   <div><label for="cat">Category</label><select id="cat"><option value="">All categories</option></select></div>
   <div><label for="win">Deadline</label><select id="win"><option value="">Any time</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option><option value="open">Open now, firm date</option><option value="rolling">Rolling or no date</option><option value="fc">Forecast (coming soon)</option></select></div>
-  <div><label for="sort">Sort</label><select id="sort"><option value="dl">Deadline, soonest</option><option value="fit">Best fit first</option><option value="amt">Biggest award</option><option value="new">Newest posted</option></select></div>
+  <div><label for="sort">Sort</label><select id="sort"><option value="dl">Deadline, soonest</option><option value="fit">Best score first</option><option value="amt">Biggest award</option><option value="new">Newest posted</option></select></div>
  </div>
  <div class="bar"><span id="cnt"></span><span class="sp"></span><label style="display:flex;gap:6px;align-items:center;color:inherit"><input id="stale" type="checkbox" style="width:auto;min-height:0"> Show old forecasts</label><button class="btn ghost" id="reset">Clear filters</button><button class="btn" id="copy">Copy list (CSV)</button></div>
  <div id="list"></div>
  <div class="pager"><button class="btn ghost" id="prev">Previous</button><span id="pg" class="note" style="align-self:center"></span><button class="btn ghost" id="next">Next</button></div>
- <p class="note">Fit is a starting guess from eligibility, category and keywords. Always read the full notice. Deadlines come from Grants.gov. Confirm every date on the funder page before you plan work.</p>
+ <p class="note">Score is 0 to 100 from the client profile: who can apply, cause, keywords, award size, time left and match money. It is a lead, not a promise. Confirm every date on the funder page.</p>
+</section>
+
+<section id="v-clients" hidden>
+ <div class="two">
+  <div><h2 style="font-size:28px;margin-bottom:10px">Clients</h2><div class="clist" id="clist"></div>
+   <button class="btn" id="cnew" style="width:100%">Add a client</button>
+   <p class="note">Profiles save on this device. Use Copy profile to keep a backup in the client folder.</p></div>
+  <form class="form" id="cform" autocomplete="off">
+   <div class="grid3">
+    <div class="w"><label for="f_name">Organization name (as on IRS letter)</label><input id="f_name" required></div>
+    <div><label for="f_type">Organization type</label><select id="f_type">
+     <option value="np3">501(c)(3) nonprofit</option><option value="np">Nonprofit, no 501(c)(3)</option><option value="sb">Small business</option><option value="fp">For-profit, not small</option><option value="ind">Individual</option><option value="city">City or county government</option><option value="state">State government</option><option value="sd">School district</option><option value="ihe">College or university</option><option value="tribe">Tribe or tribal group</option></select></div>
+    <div><label for="f_state">State</label><input id="f_state" placeholder="MI"></div>
+    <div><label for="f_area">Cities or counties served</label><input id="f_area" placeholder="Wayne, Oakland, Macomb"></div>
+    <div class="w"><label for="f_mission">Mission in one sentence</label><input id="f_mission" placeholder="Leave blank until the client confirms"></div>
+    <div class="w"><fieldset><legend>Causes (pick all that fit)</legend><div class="checks" id="f_causes"></div></fieldset></div>
+    <div class="w"><label for="f_kw">Extra keywords, comma separated</label><input id="f_kw" placeholder="mentoring, after-school, food pantry"></div>
+    <div class="w"><label for="f_no">Never match grants that mention</label><input id="f_no" placeholder="clinical trial, laboratory"></div>
+    <div><label for="f_budget">Annual budget ($)</label><input id="f_budget" inputmode="numeric" placeholder="Unknown"></div>
+    <div><label for="f_min">Smallest award worth it ($)</label><input id="f_min" inputmode="numeric" placeholder="10000"></div>
+    <div><label for="f_max">Largest award they can manage ($)</label><input id="f_max" inputmode="numeric" placeholder="500000"></div>
+    <div><label for="f_match">Can they put up match money?</label><select id="f_match"><option value="u">Unknown</option><option value="y">Yes</option><option value="n">No</option></select></div>
+    <div><label for="f_sam">SAM.gov active with UEI?</label><select id="f_sam"><option value="u">Unknown</option><option value="y">Yes</option><option value="n">No</option></select></div>
+    <div><label for="f_ggov">Grants.gov account ready?</label><select id="f_ggov"><option value="u">Unknown</option><option value="y">Yes</option><option value="n">No</option></select></div>
+    <div><label for="f_research">Do they do formal research?</label><select id="f_research"><option value="n">No</option><option value="y">Yes</option></select></div>
+    <div class="w"><label for="f_programs">Programs (one per line)</label><textarea id="f_programs" placeholder="Program name: what it does, who it serves"></textarea></div>
+    <div class="w"><label for="f_notes">Notes and unknowns</label><textarea id="f_notes"></textarea></div>
+   </div>
+   <div class="acts"><button class="btn" type="submit">Save profile</button><button class="btn ghost" type="button" id="cscore">See this client's matches</button><button class="btn ghost" type="button" id="ccopy">Copy profile</button><button class="btn ghost" type="button" id="cimp">Paste a profile</button><button class="btn ghost" type="button" id="cdel">Remove client</button></div>
+   <div id="impbox" hidden><label for="impta">Paste profile text here, then press Load</label><textarea id="impta"></textarea><div class="acts"><button class="btn" type="button" id="impgo">Load</button></div></div>
+   <p class="note" id="cmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section id="v-report" hidden>
+ <div class="bar noprint"><label for="rclient" style="color:inherit">Client</label><select id="rclient" class="clientsel" style="max-width:320px"></select><label for="rby" style="color:inherit">Prepared by</label><input id="rby" style="max-width:260px" value="Grant Machine Pro"><span class="sp"></span><button class="btn ghost" id="rprint">Print or save PDF</button><button class="btn" id="rcopy">Copy report text</button></div>
+ <p class="note noprint">Top 10 by score. Grants closing in under 14 days are left out. Tick "Drop" to swap one out for the next best.</p>
+ <div id="rep"></div>
 </section>
 
 <section id="v-pipe" hidden>
- <h2 style="font-size:32px;margin-bottom:6px">My pipeline</h2>
- <p class="note">Grants you save land here. Move them across stages. Saved on this device only, for now. The Command Center version will keep it for the whole team.</p>
+ <h2 style="font-size:32px;margin-bottom:6px">Pipeline</h2>
+ <p class="note">Grants you save land here. Move them across stages. Saved on this device for now.</p>
  <div class="scroll"><div class="cols" id="cols"></div></div>
 </section>
 
 <section id="v-portals" hidden>
  <h2 style="font-size:32px;margin-bottom:6px">State and other portals</h2>
- <p class="note">These sites have no open data feed we can pull yet. Check them weekly. Status: link checked 12/4/2026 unless marked.</p>
+ <p class="note">These sites have no open data feed we can pull yet. Check them weekly. Links checked 12/4/2026 unless marked.</p>
  <table class="stack" id="ptab"><thead><tr><th>Where</th><th>Portal</th><th>Best for</th><th>How to use it</th></tr></thead><tbody></tbody></table>
 </section>
 
 <section id="v-tools" hidden>
  <h2 style="font-size:32px;margin-bottom:6px">Grant tools, and what we copy from each</h2>
- <p class="note">The paid tools all do the same five jobs: find, match, research the funder, write, and track. Here is what each one does and where that feature lives in our machine.</p>
+ <p class="note">The paid tools do five jobs: find, match, research the funder, write, and track. Here is where each feature lives in our machine.</p>
  <table class="stack" id="ttab"><thead><tr><th>Tool</th><th>What it does</th><th>Feature we copy</th><th>In our machine</th></tr></thead><tbody></tbody></table>
 </section>
 </main>
@@ -106,83 +172,129 @@ table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-alig
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'':n>=1e6?'$'+(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+n;
-const ORG={grbh:"Graham's Rainbows",sntd:'Saying No to Drugs',dv:'DigiVault'};
+const toNum=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?n:null};
 const GROUP={np:['12','13','99'],fp:['22','23','99'],ind:['21','99'],gov:['00','01','02','04','05','06','07','08','20','99']};
-const FITLV=s=>s>=6?'high':s>=4?'good':s>0?'low':'';
+const TYPECODES={np3:['12','99'],np:['13','99'],sb:['23','99'],fp:['22','99'],ind:['21','99'],city:['01','02','99'],state:['00','99'],sd:['05','99'],ihe:['06','20','99'],tribe:['07','11','99']};
+const CAUSES={
+ food:['Food and hunger',['FN'],'food|hunger|nutrition|meal|pantry|feeding'],
+ youth:['Youth and drug prevention',['ED','LJL'],'youth|teen|adolescen|substance|drug|opioid|prevention|mentor|after.school|juvenile'],
+ community:['Community development',['CD','RD'],'community|neighborhood|revitaliz'],
+ housing:['Housing and homelessness',['HO'],'housing|homeless'],
+ health:['Health',['HL'],'health|wellness|behavioral'],
+ edu:['Education',['ED'],'education|school|literacy|student'],
+ social:['Families and social services',['ISS'],'low-income|poverty|families|senior|caregiver'],
+ work:['Jobs and workforce',['ELT'],'workforce|job training|employment|apprentice'],
+ arts:['Arts and culture',['AR','HU'],'arts|culture|museum|humanities'],
+ biz:['Small business and tech',['BC','ST'],'small business|sbir|sttr|innovation|technolog|digital|commerciali|entrepreneur'],
+ env:['Environment',['ENV','NR'],'environment|conservation|climate|water'],
+ ag:['Agriculture',['AG'],'agricultur|farm|rural'],
+ justice:['Justice and reentry',['LJL'],'justice|reentry|violence|crime'],
+ disaster:['Disaster relief',['DPR'],'disaster|emergency|resilien']
+};
+const SEED=[
+ {id:'grbh',name:"Graham's Rainbows (Blessing Hands)",type:'np3',state:'MI',area:'Wayne, Oakland, Macomb',mission:'',causes:['food','social','community'],kw:'faith-based, food pantry',no:'',budget:'',min:'',max:'',match:'u',sam:'u',ggov:'u',research:'n',programs:'',notes:'Seeded from project notes. Mission, EIN, budget and programs still needed.'},
+ {id:'sntd',name:'Saying No to Drugs Is Cool',type:'np3',state:'FL',area:'Orlando',mission:'',causes:['youth','edu','health'],kw:'drug-free, mentoring',no:'',budget:'',min:'',max:'',match:'u',sam:'u',ggov:'u',research:'n',programs:'',notes:'Seeded from project notes. Mission, EIN, budget and programs still needed.'},
+ {id:'dv',name:'DigiVault',type:'sb',state:'',area:'',mission:'',causes:['biz'],kw:'digital products',no:'',budget:'',min:'',max:'',match:'u',sam:'u',ggov:'u',research:'n',programs:'',notes:'For-profit grants only. Product and customers still needed.'}
+];
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=iso=>{if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);return Math.round((new Date(y,m-1,d)-today)/864e5)};
-const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+y};
+const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ALL=[],META={},view=[],page=0;const PER=40;
 let pipe=store.get('gf_pipe',{});
-const STAGES=['Saved','Researching','Writing','Submitted','Awarded or declined'];
+let clients=store.get('gm_clients',null)||SEED.map(c=>({...c}));
+let cur=clients[0]?.id||'';
+let drops=store.get('gm_drops',{});
+const STAGES=['Found','Qualified','Writing','Submitted','Won or lost'];
+const saveClients=()=>store.set('gm_clients',clients);
 
-const PORTALS=[
-['Federal','Grants.gov','https://www.grants.gov/search-grants','All federal grants. This directory pulls from it.','Register the org once (Login.gov + SAM UEI). Use this directory to find, Grants.gov to apply.'],
-['Federal','Simpler.Grants.gov','https://simpler.grants.gov','New, easier federal search being built by Grants.gov.','Same data. Good for reading a notice in plain view.'],
-['Federal','SAM.gov','https://sam.gov','Required UEI number and registration for any federal award.','Check each org is active. Renew every 12 months.'],
-['Federal','SBIR.gov topics','https://www.sbir.gov/topics','Small business research money (DigiVault).','SBIR and STTR were reauthorized in April 2026. Check topics by agency.'],
-['Federal','USAspending.gov','https://www.usaspending.gov/search','Who won a grant before, and how much.','Search the Assistance Listing number shown on each grant here.'],
-['Michigan','MI Funding Hub','https://mifundinghub.org/','State and federal funding help for Michigan communities.','Free help and grant lists from LEO. Best for local partners.'],
-['Michigan','LEO Workforce funding','https://www.michigan.gov/leo/bureaus-agencies/wd/funding-opportunities','Job training and workforce grants.','Check monthly.'],
-['Michigan','Michigan Community Service Commission','https://www.michigan.gov/leo/boards-comms-councils/mcsc/nfr/funding','AmeriCorps and volunteer grants. Strong fit for GRBH.','Pairs with the federal AmeriCorps grant in the directory.'],
-['Michigan','MDHHS housing and homeless funding','https://www.michigan.gov/mdhhs/assistance-programs/housing-and-homeless-services/funding/funding-opportunities','Housing and homeless service grants.','Showed no open calls when checked. Recheck monthly.'],
-['Michigan','MDE grants','https://www.michigan.gov/mde/services/financial-management/grants','Education and child nutrition grants.','Good for meal programs with schools.'],
-['Michigan','Rural Development Fund','https://www.michigan.gov/leo/boards-comms-councils/rural-development-fund-board/rural-development-fund-grants','Rural Michigan projects.','Only if work reaches rural counties.'],
-['Florida','Catalog of State Financial Assistance','https://espanol.myfloridacfo.com/sdapps/dfldfs/fsaa/catalog.aspx','Every Florida state grant program, by agency.','Find the program, then go to that agency for open calls.'],
-['Florida','Vendor Bid System','https://www.myflorida.com/apps/vbs/vbs_www.main_menu','State notices, including some grant calls.','Search ad type "Grant". Link not tested from here.'],
-['Florida','FLDOE grants','https://www.fldoe.org/finance/contracts-grants-procurement/grants-management','School and youth grants. Fit for Saying No to Drugs.','Look for prevention and after-school programs.'],
-['Florida','FDEP funding','https://floridadep.gov/Funding','Environment grants.','Low fit for our orgs.'],
-['Florida','OFR state and federal grant resources','https://flofr.gov/education/entrepreneurial-and-investor-resources/entrepreneurial-resources/idea-phase/state-and-federal-grant-resources','Business grant links for Florida founders.','For-profit leads.'],
-['Free research','ProPublica Nonprofit Explorer','https://projects.propublica.org/nonprofits/','Free 990 tax forms. See who a foundation funds.','Use before every foundation ask.'],
-['Listings (paid or mixed)','GrantWatch, FundsforNGOs, GrantExec, OpenGrants','https://michigan.grantwatch.com/','Private, state and local grants in one feed.','Scan weekly. Confirm each grant on the funder site.']
-];
-const TOOLS=[
-['Instrumentl','Matches grants to your profile, tracks deadlines, shows funder 990 data.','Fit score for each org, saved pipeline, deadline flags.','Built: fit score and pipeline. Next: funder 990 lookup.'],
-['Candid (Foundation Directory, GuideStar)','Biggest private funder database and past-grant search.','Funder research before every ask.','Next: free ProPublica 990 lookup inside the machine.'],
-['GrantStation, GrantWatch, FundsforNGOs','Curated lists of private, state and local grants.','Weekly scan list of sources.','Built: state and portal list on this page.'],
-['Grants.gov and Simpler.Grants.gov','The federal source. Free API.','Live data pull and refresh.','Built: 1,351 grants plus refresh script.'],
-['USAspending.gov','Past federal awards and winners.','"Who won before" research.','Built: link plus Assistance Listing number on each grant.'],
-['Grantable, Grant Assistant, Granted AI','AI drafting with a reusable content library.','Draft from saved boilerplate.','Built: master prompt (DRAFT, LOI, BUDGET). Next: boilerplate library per org.'],
-['GrantHub, Instrumentl tracker','Tasks, reminders and reports per grant.','Stages, owners, reminders.','Built: pipeline. Next: Google Calendar reminders.'],
-['Submittable, Fluxx, Foundant','Tools for funders to take applications.','Nothing. We are on the applicant side.','Skip.']
-];
+/* ---------- Fit score 0 to 100 ---------- */
+function score(r,c){
+ const why=[],warn=[];
+ const codes=TYPECODES[c.type]||[];
+ const elig=r.at.some(a=>codes.includes(a));
+ const other=!elig&&r.at.includes('25');
+ if(!elig&&!other)return {s:0,why:['Not eligible for this type of group'],warn};
+ const txt=(r.t+' '+r.ds).toLowerCase();
+ const no=(c.no||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+ const hitNo=no.find(w=>txt.includes(w));
+ if(hitNo)return {s:0,why:[`Mentions "${hitNo}", which this client skips`],warn};
+ let s=elig?20:8;
+ if(elig)why.push('Eligible: '+(r.at.includes('99')?'open to any group':'this group type is listed'));
+ else warn.push('Only "other" groups listed. Read the eligibility text');
+ const cats=new Set(),words=new Map(),tl=r.t.toLowerCase();
+ const add=(w,base)=>{const v=(GENERIC.has(w)?3:base)*(tl.includes(w)?2:1);words.set(w,Math.max(words.get(w)||0,v))};
+ (c.causes||[]).forEach(k=>{const cz=CAUSES[k];if(!cz)return;if(cz[1].some(x=>r.fc.includes(x)))cats.add(cz[0]);(txt.match(new RegExp(cz[2],'g'))||[]).forEach(w=>add(w,6))});
+ (c.kw||'').split(',').map(x=>x.trim().toLowerCase()).filter(x=>x.length>2).forEach(w=>{if(txt.includes(w))add(w,12)});
+ if(words.size){const top=[...words].sort((a,b)=>b[1]-a[1]);s+=Math.min(30,top.reduce((a,x)=>a+x[1],0));why.push('Mentions '+top.slice(0,3).map(w=>'"'+w[0]+'"').join(', '))}
+ if(cats.size){s+=words.size?Math.min(15,10+5*(cats.size-1)):6;why.push('Cause match: '+[...cats].slice(0,2).join(', '))}
+ if(/continuation|change of recipient|\byear [2-9]\b|renewal/i.test(r.t)){s-=25;warn.push('Only for groups that already hold this grant')}
+ if(['sb','fp'].includes(c.type)&&r.at.some(a=>a==='22'||a==='23')){s+=5;why.push('Names for-profits or small businesses')}
+ const mn=toNum(c.min),mx=toNum(c.max),bud=toNum(c.budget),hi=r.hi||r.tot;
+ if(hi==null){s+=7}
+ else if((mn==null||hi>=mn)&&(mx==null||(r.lo||hi)<=mx)){s+=15;why.push('Award size fits ('+amtText(r)+')')}
+ else if(mx!=null&&(r.lo||hi)>mx){warn.push('Award may be too big to manage')}
+ else warn.push('Award may be too small to be worth it');
+ if(bud&&r.lo&&r.lo>bud*2){s-=10;warn.push('Smallest award is over twice their budget')}
+ const d=days(r.dl);
+ if(r.k==='close'){if(d>=30)s+=15;else if(d>=14)s+=8;else warn.push('Under 14 days left')}
+ else if(r.k==='rolling')s+=12;else s+=6;
+ if(r.s==='forecasted')warn.push('Forecast. The final notice may change');
+ if(r.cs){if(c.match==='n'){s-=15;warn.push('Needs match money they do not have')}else warn.push('Match money required')}
+ const cs=(c.state||'').trim().toUpperCase();const named=Object.entries(STATES).find(([k,v])=>new RegExp('\\b'+v+'\\b').test(r.t)&&!(v==='Washington'&&/D\.?C\.?/.test(r.t)));
+ if(named&&named[0]!==cs&&named[1].toUpperCase()!==cs){s-=30;warn.push('Seems limited to '+named[1])}
+ else if(named)why.push('Names '+named[1]);
+ const abroad=/^(DOS|USAID|USTDA|USDA-FAS|MCC)/.test(r.ac)||/\b(international|overseas|embassy)\b/i.test(r.t);
+ if(abroad&&!/international|overseas|global/i.test((c.kw||'')+' '+(c.programs||''))){s=Math.min(s,20);warn.push('Overseas or State Dept project')}
+ if(/\brural\b/i.test(r.t)&&!(c.causes||[]).includes('ag')&&!/rural/i.test((c.kw||'')+' '+(c.area||''))){s-=12;warn.push('For rural areas. Check the service area qualifies')}
+ if((r.rs||/^(NSF|NASA|DOD)/.test(r.ac)||/surveillance|laborator|clinical|antimicrobial|antibiotic/i.test(r.t))&&c.research!=='y'&&!['ihe'].includes(c.type)){s=Math.min(s,25);warn.push('Research grant. Hard for a non-research group')}
+ return {s:Math.max(0,Math.min(100,Math.round(s))),why,warn};
+}
+const STATES=Object.fromEntries('AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming,PR:Puerto Rico,GU:Guam'.split(',').map(x=>x.split(':')));
+const GENERIC=new Set(['health','education','community','school','student','families','technolog','digital','water','culture','emergency']);
+const level=s=>s>=70?['hi','Strong']:s>=50?['md','Good']:s>0?['','Low']:['','No'];
+const client=id=>clients.find(c=>c.id===id);
 
-function fill(){
+/* ---------- Directory ---------- */
+function fillStatic(){
  const c=$('#cat');Object.entries(META.FC||{}).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([k,v])=>{const n=ALL.filter(r=>r.fc.includes(k)).length;if(n)c.insertAdjacentHTML('beforeend',`<option value="${esc(k)}">${esc(v.split(' (')[0])} (${n})</option>`)});
  const open=ALL.filter(r=>r.k!=='stale');
- const in30=open.filter(r=>{const d=days(r.dl);return r.s==='posted'&&d!=null&&d<=30}).length;
+ const in30=open.filter(r=>{const d=days(r.dl);return r.k==='close'&&d<=30}).length;
  const np=open.filter(r=>r.at.some(a=>GROUP.np.includes(a))).length;
  const fp=open.filter(r=>r.at.some(a=>GROUP.fp.includes(a))).length;
  $('#kpis').innerHTML=[[open.length,'open or coming soon'],[in30,'close in the next 30 days'],[np,'open to nonprofits'],[fp,'open to for-profits']].map(([n,l])=>`<div class="kpi"><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
- $('#sub').textContent=`Every open and upcoming federal grant on Grants.gov, matched to our three organizations. Pulled ${fmt(META.pulled)}.`;
+ $('#sub').textContent=`Every open and upcoming federal grant on Grants.gov, scored for each client. Pulled ${fmt(META.pulled)}.`;
  $('#ptab tbody').innerHTML=PORTALS.map(p=>`<tr><td>${esc(p[0])}</td><td><a href="${esc(p[2])}" target="_blank" rel="noopener">${esc(p[1])}</a></td><td>${esc(p[3])}</td><td>${esc(p[4])}</td></tr>`).join('');
  $('#ttab tbody').innerHTML=TOOLS.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${esc(t[3])}</td></tr>`).join('');
+ $('#f_causes').innerHTML=Object.entries(CAUSES).map(([k,v])=>`<label><input type="checkbox" value="${k}"> ${esc(v[0])}</label>`).join('');
 }
-
+function fillClientSelects(){
+ document.querySelectorAll('.clientsel').forEach(sel=>{const v=sel.value;sel.innerHTML=(sel.id==='org'?'<option value="">No client (plain list)</option>':'')+clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if([...sel.options].some(o=>o.value===v))sel.value=v;else if(sel.id!=='org')sel.value=cur});
+}
 function filt(){
  const q=$('#q').value.trim().toLowerCase(),org=$('#org').value,el=$('#el').value,cat=$('#cat').value,win=$('#win').value,sort=$('#sort').value,st=$('#stale').checked;
  store.set('gf_f',{q:$('#q').value,org,el,cat,win,sort,st});
+ const c=client(org);
  view=ALL.filter(r=>{
   if(!st&&r.k==='stale')return false;
-  if(org&&!r.fit[org])return false;
   if(el&&!r.at.some(a=>GROUP[el].includes(a)))return false;
   if(cat&&!r.fc.includes(cat))return false;
   const d=days(r.dl);
   if(win==='open'&&r.k!=='close')return false;
   if(win==='rolling'&&!(r.k==='rolling'||r.k==='tbd'))return false;
   if(win==='fc'&&r.s!=='forecasted')return false;
-  if(/^\d+$/.test(win)&&!(r.k==='close'&&d!=null&&d<=+win))return false;
+  if(/^\d+$/.test(win)&&!(r.k==='close'&&d<=+win))return false;
   if(q&&!(r.t+' '+r.a+' '+r.n+' '+r.ac+' '+r.ds).toLowerCase().includes(q))return false;
   return true});
- const fitOf=r=>org?r.fit[org]:Math.max(r.fit.grbh,r.fit.sntd,r.fit.dv);
- if(sort==='fit')view.sort((a,b)=>fitOf(b)-fitOf(a)||(a.dl||'9').localeCompare(b.dl||'9'));
+ view.forEach(r=>r._f=c?score(r,c):null);
+ if(c)view=view.filter(r=>r._f.s>0);
+ if(sort==='fit'&&c)view.sort((a,b)=>b._f.s-a._f.s||(a.dl||'9').localeCompare(b.dl||'9'));
  else if(sort==='amt')view.sort((a,b)=>(b.hi||b.tot||0)-(a.hi||a.tot||0));
  else if(sort==='new')view.sort((a,b)=>(+b.id)-(+a.id));
  else view.sort((a,b)=>(a.dl||'9').localeCompare(b.dl||'9'));
  page=0;draw();
 }
-
 function dlCell(r){
  const d=days(r.dl);
  if(r.k==='rolling')return `<div class="dl"><b>Rolling</b><small>No close date listed</small></div>`;
@@ -191,60 +303,150 @@ function dlCell(r){
  const lab=r.k==='close'?(d===0?'Closes today':d+' days left'):r.k==='est'?'Estimated date':'Old forecast date';
  return `<div class="dl ${cls}"><b>${fmt(r.dl)}</b><small>${lab}</small></div>`;
 }
-
+const amtText=r=>r.hi?(r.lo&&r.lo!==r.hi?money(r.lo)+' to '+money(r.hi):r.lo===r.hi?money(r.hi)+' each':'Up to '+money(r.hi)):r.tot?money(r.tot)+' total':'Amount not listed';
+const link=r=>'https://www.grants.gov/search-results-detail/'+encodeURIComponent(r.id);
 function draw(){
- const org=$('#org').value;
  $('#cnt').textContent=`${view.length.toLocaleString()} grants match`;
  const rows=view.slice(page*PER,(page+1)*PER);
  $('#list').innerHTML=rows.length?rows.map(r=>{
-  const fits=Object.keys(ORG).filter(o=>(!org||o===org)&&FITLV(r.fit[o])&&FITLV(r.fit[o])!=='low').map(o=>`<span class="chip fit-${FITLV(r.fit[o])}">${FITLV(r.fit[o])==='high'?'Strong':'Good'} fit: ${ORG[o]}</span>`).join('');
+  const f=r._f;const lv=f?level(f.s):null;
   const who=[['np','Nonprofits'],['fp','For-profit'],['ind','Individuals'],['gov','Government']].filter(([g])=>r.at.some(a=>GROUP[g].includes(a))).map(([,l])=>`<span class="chip">${l}</span>`).join('');
-  const amt=r.hi?(r.lo?money(r.lo)+' to '+money(r.hi):'Up to '+money(r.hi)):r.tot?money(r.tot)+' total':'Amount not listed';
   const saved=pipe[r.id];
   return `<article class="ent">${dlCell(r)}<div><h3>${esc(r.t)}</h3>
    <div class="meta">${esc(r.a)} · ${esc(r.n)}${r.s==='forecasted'?' · Forecast':''}${r.cf?' · Listing '+esc(r.cf.split(' ')[0]):''}</div>
-   <div class="chips">${fits}${who}${r.cs?'<span class="chip warn">Match money required</span>':''}${r.k==='stale'?'<span class="chip warn">Forecast date passed. Check status</span>':''}</div>
+   <div class="chips">${f?`<span class="chip ${lv[0]}">Score ${f.s}: ${lv[1]} fit</span>`:''}${who}${r.cs?'<span class="chip warn">Match money required</span>':''}${r.k==='stale'?'<span class="chip warn">Forecast date passed. Check status</span>':''}</div>
+   ${f?`<div class="why"><b>Why:</b> ${esc(f.why.join('. '))}${f.warn.length?`. <span style="color:var(--amber)">Watch: ${esc(f.warn.join('. '))}</span>`:''}</div>`:''}
    <details class="more"><summary>Summary and eligibility</summary><p>${esc(r.ds||'No summary on file.')}</p>${r.ed?`<p><b>Eligibility note:</b> ${esc(r.ed)}</p>`:''}</details>
-   <div class="acts"><a class="btn" href="https://www.grants.gov/search-results-detail/${esc(r.id)}" target="_blank" rel="noopener">Open on Grants.gov</a><button class="btn ghost" data-save="${esc(r.id)}">${saved?'In pipeline: '+esc(saved.st):'Save to pipeline'}</button></div>
-  </div><div class="amt">${amt}${r.na?`<small>${r.na} award${r.na>1?'s':''}</small>`:''}</div></article>`}).join(''):'<div class="empty">No grants match. Clear a filter or widen the deadline.</div>';
+   <div class="acts"><a class="btn" href="${link(r)}" target="_blank" rel="noopener">Open on Grants.gov</a><button class="btn ghost" data-save="${esc(r.id)}">${saved?'In pipeline: '+esc(saved.st):'Save to pipeline'}</button></div>
+  </div><div class="amt">${amtText(r)}${r.na?`<small>${r.na} award${r.na>1?'s':''}</small>`:''}</div></article>`}).join(''):'<div class="empty">No grants match. Clear a filter or widen the deadline.</div>';
  const pages=Math.max(1,Math.ceil(view.length/PER));
  $('#pg').textContent=`Page ${page+1} of ${pages}`;$('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
 }
 
+/* ---------- Clients ---------- */
+const F=['name','type','state','area','mission','kw','no','budget','min','max','match','sam','ggov','research','programs','notes'];
+function drawClients(){
+ $('#clist').innerHTML=clients.map(c=>`<button type="button" data-cid="${esc(c.id)}" aria-current="${c.id===cur}">${esc(c.name)}</button>`).join('');
+ const c=client(cur);if(!c)return;
+ F.forEach(k=>$('#f_'+k).value=c[k]??'');
+ document.querySelectorAll('#f_causes input').forEach(i=>i.checked=(c.causes||[]).includes(i.value));
+ $('#cmsg').textContent='';$('#impbox').hidden=true;
+}
+function readForm(){const c=client(cur);F.forEach(k=>c[k]=$('#f_'+k).value.trim());c.causes=[...document.querySelectorAll('#f_causes input:checked')].map(i=>i.value);c.updated=new Date().toLocaleDateString('en-US')}
+
+/* ---------- Report ---------- */
+function topFor(c){
+ const list=ALL.filter(r=>r.k!=='stale'&&!(r.k==='close'&&days(r.dl)<14)).map(r=>({r,f:score(r,c)})).filter(x=>x.f.s>0).sort((a,b)=>b.f.s-a.f.s||(a.r.dl||'9').localeCompare(b.r.dl||'9'));
+ const dr=drops[c.id]||[];return list.filter(x=>!dr.includes(x.r.id)).slice(0,10);
+}
+function nextStep(r){
+ if(r.k==='close'){const d=days(r.dl);return d>=35?`Decide go or no-go by ${addDays(r.dl,-28)}. Start the draft by ${addDays(r.dl,-21)}.`:`Decide go or no-go this week. Submit 3 days early, by ${addDays(r.dl,-3)}.`}
+ if(r.k==='rolling')return 'Read the full notice and contact the program officer this week.';
+ return 'Watch for the final notice. Get registrations and documents ready now.';
+}
+function drawReport(){
+ const c=client($('#rclient').value||cur);if(!c){$('#rep').innerHTML='<div class="empty">Add a client first.</div>';return}
+ const top=topFor(c);
+ const soon=top.filter(x=>x.r.k==='close'&&days(x.r.dl)<=45).length;
+ const ready=[['SAM.gov registration and UEI',c.sam],['Grants.gov account with submit role',c.ggov]].filter(x=>x[1]!=='y').map(x=>`<li>${esc(x[0])}: ${x[1]==='n'?'<b>not ready. Fix first. Federal grants need it.</b>':'not confirmed yet. Check this week.'}</li>`).join('');
+ $('#rep').innerHTML=`<article class="rep"><div class="hd"><h2>Grant Match Report</h2><p>${esc(c.name)}${c.state?' · '+esc(c.state):''} · ${now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · Prepared by ${esc($('#rby').value)}</p></div>
+ <div class="bd"><div class="sum"><div><b>${top.length}</b><span>best federal matches</span></div><div><b>${top.length?Math.round(top.reduce((a,x)=>a+x.f.s,0)/top.length):0}</b><span>average fit score (of 100)</span></div><div><b>${soon}</b><span>close in the next 45 days</span></div></div>
+ <p style="margin:0 0 6px">We checked ${ALL.length.toLocaleString()} open and upcoming federal grants against this profile. These are the 10 with the best score.</p>
+ ${ready?`<div style="border-left:3px solid var(--gold);padding:6px 12px;margin:12px 0"><b>Before you apply</b><ul style="margin:6px 0">${ready}</ul></div>`:''}
+ ${top.length?top.map((x,i)=>`<div class="rit"><div class="score">${x.f.s}<small>of 100</small></div><div><label class="drop"><input type="checkbox" data-drop="${esc(x.r.id)}"> Drop</label><h3>${i+1}. ${esc(x.r.t)}</h3>
+  <div class="meta">${esc(x.r.a)} · ${esc(x.r.n)} · ${x.r.dl?(x.r.k==='close'?'Due ':'Est. ')+fmt(x.r.dl):x.r.k==='rolling'?'Rolling':'Date TBD'} · ${amtText(x.r)}</div>
+  <ul><li><b>Why it fits:</b> ${esc(x.f.why.join('. '))}.</li>${x.f.warn.length?`<li><b>Watch out:</b> ${esc(x.f.warn.join('. '))}.</li>`:''}<li><b>Next step:</b> ${esc(nextStep(x.r))}</li><li>Link: <a href="${link(x.r)}" target="_blank" rel="noopener">${esc(link(x.r))}</a></li></ul></div></div>`).join(''):'<div class="empty">No matches yet. Add causes and keywords to the profile.</div>'}
+ </div><p class="ft">Scores come from the profile on file and Grants.gov data pulled ${fmt(META.pulled)}. A score is a lead, not a promise of funding. Confirm every deadline and rule on the funder's own page before you start.</p></article>`;
+}
+function reportText(){
+ const c=client($('#rclient').value||cur);const top=topFor(c);
+ return [`GRANT MATCH REPORT: ${c.name}`,`Date: ${now.toLocaleDateString('en-US')} | Prepared by ${$('#rby').value}`,`Checked ${ALL.length} federal grants. Top ${top.length} below.`,'']
+ .concat(top.map((x,i)=>`${i+1}. ${x.r.t} (score ${x.f.s}/100)\n   ${x.r.a} | ${x.r.n} | ${x.r.dl?(x.r.k==='close'?'Due ':'Est. ')+fmt(x.r.dl):'No date'} | ${amtText(x.r)}\n   Why: ${x.f.why.join('. ')}.\n${x.f.warn.length?'   Watch: '+x.f.warn.join('. ')+'.\n':''}   Next: ${nextStep(x.r)}\n   ${link(x.r)}\n`))
+ .concat(['Confirm every deadline on the funder page. A score is a lead, not a promise of funding.']).join('\n');
+}
+
+/* ---------- Pipeline ---------- */
 function drawPipe(){
  const byId=Object.fromEntries(ALL.map(r=>[r.id,r]));
- $('#cols').innerHTML=STAGES.map(s=>{const items=Object.entries(pipe).filter(([,v])=>v.st===s);
+ $('#cols').innerHTML=STAGES.map(s=>{const items=Object.entries(pipe).filter(([,v])=>(STAGES.includes(v.st)?v.st:'Found')===s);
   return `<div class="col"><h3>${s} (${items.length})</h3>${items.map(([id,v])=>{const r=byId[id]||{t:v.t,dl:''};
    return `<div class="pc"><b>${esc(r.t)}</b><div class="note">${r.dl?'Due '+fmt(r.dl):'No date'}</div>
    <select data-mv="${esc(id)}" aria-label="Move stage">${STAGES.map(x=>`<option${x===s?' selected':''}>${x}</option>`).join('')}<option value="__del">Remove</option></select></div>`}).join('')||'<p class="note">Nothing here yet.</p>'}</div>`}).join('');
 }
-
 function csv(){
- const h=['Title','Agency','Number','Status','Deadline','Deadline type','Award floor','Award ceiling','Total funding','Fit GRBH','Fit SNTD','Fit DigiVault','Link'];
+ const h=['Title','Agency','Number','Status','Deadline','Deadline type','Award floor','Award ceiling','Total funding','Score','Why','Link'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- return [h.join(',')].concat(view.map(r=>[r.t,r.a,r.n,r.s,r.dl,r.k,r.lo,r.hi,r.tot,r.fit.grbh,r.fit.sntd,r.fit.dv,'https://www.grants.gov/search-results-detail/'+r.id].map(q).join(','))).join('\n');
+ return [h.join(',')].concat(view.map(r=>[r.t,r.a,r.n,r.s,r.dl,r.k,r.lo,r.hi,r.tot,r._f?r._f.s:'',r._f?r._f.why.join('. '):'',link(r)].map(q).join(','))).join('\n');
 }
+async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Copy blocked by browser'}setTimeout(()=>btn.textContent=label,2500)}
 
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
- ['dir','pipe','portals','tools'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);
- if(b.dataset.v==='pipe')drawPipe();
-}));
+/* ---------- Events ---------- */
+function show(v){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));
+ ['dir','clients','report','pipe','portals','tools'].forEach(x=>$('#v-'+x).hidden=x!==v);
+ if(v==='pipe')drawPipe();if(v==='clients')drawClients();if(v==='report'){fillClientSelects();drawReport()}}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 ['#org','#el','#cat','#win','#sort','#stale'].forEach(s=>$(s).addEventListener('change',filt));
 let t;$('#q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(filt,200)});
 $('#reset').addEventListener('click',()=>{['#q','#org','#el','#cat','#win'].forEach(s=>$(s).value='');$('#sort').value='dl';$('#stale').checked=false;filt()});
 $('#prev').addEventListener('click',()=>{page--;draw();scrollTo(0,$('#list').offsetTop-80)});
 $('#next').addEventListener('click',()=>{page++;draw();scrollTo(0,$('#list').offsetTop-80)});
 $('#list').addEventListener('click',e=>{const id=e.target.dataset.save;if(!id)return;
- if(pipe[id])delete pipe[id];else{const r=ALL.find(x=>x.id===id);pipe[id]={st:'Saved',t:r.t}}store.set('gf_pipe',pipe);draw()});
+ if(pipe[id])delete pipe[id];else{const r=ALL.find(x=>x.id===id);pipe[id]={st:'Found',t:r.t}}store.set('gf_pipe',pipe);draw()});
 $('#cols').addEventListener('change',e=>{const id=e.target.dataset.mv;if(!id)return;
  if(e.target.value==='__del')delete pipe[id];else pipe[id].st=e.target.value;store.set('gf_pipe',pipe);drawPipe()});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());$('#copy').textContent='Copied '+view.length+' rows'}catch(e){$('#copy').textContent='Copy blocked by browser'}setTimeout(()=>$('#copy').textContent='Copy list (CSV)',2500)});
+$('#copy').addEventListener('click',()=>copy($('#copy'),csv(),'Copy list (CSV)'));
+$('#clist').addEventListener('click',e=>{const id=e.target.dataset.cid;if(id){cur=id;drawClients()}});
+$('#cnew').addEventListener('click',()=>{const id='c'+Date.now().toString(36);clients.push({id,name:'New client',type:'np3',causes:[],match:'u',sam:'u',ggov:'u',research:'n'});cur=id;saveClients();drawClients();fillClientSelects();$('#f_name').select()});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();readForm();saveClients();drawClients();fillClientSelects();$('#cmsg').textContent='Saved.'});
+$('#cscore').addEventListener('click',()=>{readForm();saveClients();fillClientSelects();$('#org').value=cur;$('#sort').value='fit';show('dir');filt()});
+$('#ccopy').addEventListener('click',()=>{readForm();saveClients();copy($('#ccopy'),JSON.stringify(client(cur),null,1),'Copy profile')});
+$('#cimp').addEventListener('click',()=>{$('#impbox').hidden=!$('#impbox').hidden});
+$('#impgo').addEventListener('click',()=>{try{const o=JSON.parse($('#impta').value);if(!o||!o.name)throw 0;o.id=o.id&&!client(o.id)?o.id:'c'+Date.now().toString(36);clients.push(o);cur=o.id;saveClients();drawClients();fillClientSelects();$('#cmsg').textContent='Loaded '+o.name+'.'}catch(err){$('#cmsg').textContent='That text is not a saved profile. Copy it again and paste the whole thing.'}});
+$('#cdel').addEventListener('click',()=>{if($('#cdel').dataset.sure!=='1'){$('#cdel').dataset.sure='1';$('#cdel').textContent='Press again to remove';setTimeout(()=>{$('#cdel').dataset.sure='';$('#cdel').textContent='Remove client'},3000);return}
+ clients=clients.filter(c=>c.id!==cur);cur=clients[0]?.id||'';saveClients();drawClients();fillClientSelects();$('#cdel').dataset.sure='';$('#cdel').textContent='Remove client'});
+$('#rclient').addEventListener('change',()=>{cur=$('#rclient').value;drawReport()});
+$('#rby').addEventListener('input',()=>{store.set('gm_by',$('#rby').value);drawReport()});
+$('#rep').addEventListener('change',e=>{const id=e.target.dataset.drop;if(!id)return;const c=$('#rclient').value;drops[c]=(drops[c]||[]).concat(id);store.set('gm_drops',drops);drawReport()});
+$('#rcopy').addEventListener('click',()=>copy($('#rcopy'),reportText(),'Copy report text'));
+$('#rprint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+const PORTALS=[
+['Federal','Grants.gov','https://www.grants.gov/search-grants','All federal grants. This machine pulls from it.','Register the org once (Login.gov + SAM UEI). Find here, apply on Grants.gov.'],
+['Federal','Simpler.Grants.gov','https://simpler.grants.gov','New, easier federal search from Grants.gov.','Same data. Good for reading a notice in plain view.'],
+['Federal','SAM.gov','https://sam.gov','Required UEI number and registration for any federal award.','Check each client is active. Renew every 12 months.'],
+['Federal','SBIR.gov topics','https://www.sbir.gov/topics','Small business research money.','SBIR and STTR were reauthorized in April 2026. Check topics by agency.'],
+['Federal','USAspending.gov','https://www.usaspending.gov/search','Who won a grant before, and how much.','Search the Listing number shown on each grant.'],
+['Michigan','MI Funding Hub','https://mifundinghub.org/','State and federal funding help for Michigan communities.','Free help and grant lists from LEO.'],
+['Michigan','LEO Workforce funding','https://www.michigan.gov/leo/bureaus-agencies/wd/funding-opportunities','Job training and workforce grants.','Check monthly.'],
+['Michigan','Michigan Community Service Commission','https://www.michigan.gov/leo/boards-comms-councils/mcsc/nfr/funding','AmeriCorps and volunteer grants.','Pairs with the federal AmeriCorps grant.'],
+['Michigan','MDHHS housing and homeless funding','https://www.michigan.gov/mdhhs/assistance-programs/housing-and-homeless-services/funding/funding-opportunities','Housing and homeless service grants.','No open calls when checked. Recheck monthly.'],
+['Michigan','MDE grants','https://www.michigan.gov/mde/services/financial-management/grants','Education and child nutrition grants.','Good for meal programs with schools.'],
+['Michigan','Rural Development Fund','https://www.michigan.gov/leo/boards-comms-councils/rural-development-fund-board/rural-development-fund-grants','Rural Michigan projects.','Only if work reaches rural counties.'],
+['Florida','Catalog of State Financial Assistance','https://espanol.myfloridacfo.com/sdapps/dfldfs/fsaa/catalog.aspx','Every Florida state grant program, by agency.','Find the program, then go to that agency for open calls.'],
+['Florida','Vendor Bid System','https://www.myflorida.com/apps/vbs/vbs_www.main_menu','State notices, including some grant calls.','Search ad type "Grant". Link not tested.'],
+['Florida','FLDOE grants','https://www.fldoe.org/finance/contracts-grants-procurement/grants-management','School and youth grants.','Look for prevention and after-school programs.'],
+['Florida','FDEP funding','https://floridadep.gov/Funding','Environment grants.','Low fit for most clients.'],
+['Florida','OFR state and federal grant resources','https://flofr.gov/education/entrepreneurial-and-investor-resources/entrepreneurial-resources/idea-phase/state-and-federal-grant-resources','Business grant links for Florida founders.','For-profit leads.'],
+['Free research','ProPublica Nonprofit Explorer','https://projects.propublica.org/nonprofits/','Free 990 tax forms. See who a foundation funds.','Use before every foundation ask.'],
+['Listings','GrantWatch, FundsforNGOs, GrantExec, OpenGrants','https://michigan.grantwatch.com/','Private, state and local grants in one feed.','Scan weekly. Confirm each grant on the funder site.']
+];
+const TOOLS=[
+['Instrumentl','Matches grants to a profile, tracks deadlines, shows funder 990 data.','Client profile, 0 to 100 fit score, pipeline.','Built: Clients tab, score with reasons, pipeline.'],
+['Instrumentl, Granted AI','Match reports for a client.','Top 10 report with why, watch-outs and next step.','Built: Match Report tab ($97 offer).'],
+['Candid (Foundation Directory, GuideStar)','Private funder database and past grants.','Funder research before every ask.','Next: foundation finder from free 990 data.'],
+['GrantStation, GrantWatch, FundsforNGOs','Curated private, state and local grants.','Weekly scan list.','Built: State portals tab.'],
+['Grants.gov and Simpler.Grants.gov','The federal source. Free API.','Live data pull and refresh.','Built: 1,351 grants plus refresh script.'],
+['USAspending.gov','Past federal awards and winners.','"Who won before" research.','Built: Listing number on each grant. Next: in-app lookup.'],
+['Grantable, Grant Assistant','AI drafting from a content library.','Draft from saved answers.','Built: master prompt. Next: content vault per client.'],
+['Fluxx Grantseeker, GrantHub','Tracker with reminders.','Stages and alerts.','Built: pipeline. Next: deadline reminders.'],
+['Submittable, Fluxx, Foundant','Tools for funders to take applications.','Nothing. We work on the applicant side.','Skip.']
+];
 
 Promise.all([fetch('grants.json').then(r=>r.json()),fetch('meta.json').then(r=>r.json())]).then(([g,m])=>{
- ALL=g;META=m;fill();
+ ALL=g.filter(r=>!(r.k==='close'&&days(r.dl)<0));META=m;fillStatic();fillClientSelects();
+ $('#rby').value=store.get('gm_by','Grant Machine Pro');
  const f=store.get('gf_f',null);
- if(f){$('#q').value=f.q||'';$('#org').value=f.org||'';$('#el').value=f.el||'';$('#cat').value=f.cat||'';$('#win').value=f.win||'';$('#sort').value=f.sort||'dl';$('#stale').checked=!!f.st}
+ if(f){$('#q').value=f.q||'';$('#org').value=client(f.org)?f.org:'';$('#el').value=f.el||'';$('#cat').value=f.cat||'';$('#win').value=f.win||'';$('#sort').value=f.sort||'dl';$('#stale').checked=!!f.st}
  filt();
 }).catch(e=>{$('#list').innerHTML='<div class="empty">The grant list did not load. Refresh the page.</div>'});
 }

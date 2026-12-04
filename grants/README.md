@@ -1,4 +1,4 @@
-# Grant Finder Directory
+# Grant Machine (directory, clients, fit score, Match Report)
 
 Preview only. Not linked into the live desk yet.
 

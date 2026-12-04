@@ -1,6 +1,6 @@
 """Turn grants_raw.json (from refresh_grants.py or the browser pull) into site/grants.json.
 One record per line. Adds deadline, amounts, eligibility groups and fit guesses for our 3 orgs."""
-import json, re, sys, datetime as dt
+import json, re, sys, html, datetime as dt
 src = sys.argv[1] if len(sys.argv) > 1 else 'grants_raw.json'
 out = sys.argv[2] if len(sys.argv) > 2 else 'site/grants.json'
 d = json.load(open(src))
@@ -9,7 +9,7 @@ today = dt.date.today()
 def num(v):
     v = (v or '').replace(',', '').replace('$', '').strip()
     try:
-        n = float(v); return int(n) if n > 0 else None
+        n = float(v); return int(n) if n >= 100 else None
     except ValueError: return None
 
 def mdY(s):
@@ -42,6 +42,7 @@ for r in d['rows']:
     (oid, number, title, acode, agency, status, opend, closed, fl, ce, ef, na, cs,
      at, fc, fi, ed, ds, rdd, erd, cfda) = r
     at, fc = at.split(), fc.split()
+    title, ds, ed, agency = (html.unescape(x or '') for x in (title, ds, ed, agency))
     close = mdY(closed); e = est(erd)
     if status == 'posted':
         dl, kind = (close, 'close') if close else (None, 'rolling')
@@ -55,7 +56,7 @@ for r in d['rows']:
         dl=dl.isoformat() if dl else '', k=kind, op=opend,
         lo=num(fl), hi=num(ce), tot=num(ef), na=num(na), cs=cs,
         at=at, fc=fc, fi=fi.split(), ed=ed, ds=ds, cf=cfda,
-        fit={o: fit(o, at, fc, text, research) for o in FIT}))
+        fit={o: fit(o, at, fc, text, research) for o in FIT}, rs=1 if research else 0))
 recs.sort(key=lambda x: (x['dl'] == '', x['dl']))
 with open(out, 'w') as f:
     f.write('[\n' + ',\n'.join(json.dumps(x, separators=(',', ':')) for x in recs) + '\n]\n')
