@@ -1,0 +1,21 @@
+{
+  "store": "Gifts4us",
+  "product": "Batana Hair Oil (Batana Glow campaign)",
+  "page": "https://gifts4us.site/products/batana-hair-oil-conditioning-shine-oil-for-wigs-natural-hair",
+  "photo": "https://cdn.shopify.com/s/files/1/0775/7237/4680/files/Se6f1a56772334c00b77a68672cc5b872G.webp?v=1795611950&width=1080&format=png",
+  "facts": ["Adds shine and softness to natural hair and human-hair wigs", "Use on dry ends or as a pre-wash treatment", "A little goes a long way", "1 bottle $19.99, 2 for $29.99, 3 for $39.99", "Tracked US delivery, 30-day returns", "External use only, patch test first"],
+  "angles": {
+    "A-gift": {"t1":[["Treat her crown.",80],["Batana glow, bottled.",44]],
+               "t2":[["A little goes a long way",64],["Dry ends or pre-wash",44]],
+               "t3":[["Shine & softness",72],["Natural hair & human-hair wigs",40]],
+               "t4":[["Batana Hair Oil  $19.99",68],["2 for $29.99  ·  3 for $39.99",44],["GIFTS4US.SITE",44]],"cta":"SHOP NOW"},
+    "B-howto": {"t1":[["Dry, dull ends?",80],["Meet batana oil.",44]],
+               "t2":[["A few drops on dry ends",64],["or before you wash",44]],
+               "t3":[["Wigs shine again",72],["Works on human-hair wigs",40]],
+               "t4":[["Batana Hair Oil  $19.99",68],["2 for $29.99  ·  3 for $39.99",44],["GIFTS4US.SITE",44]],"cta":"SHOP NOW"},
+    "C-value": {"t1":[["3 bottles. $39.99.",80],["Stock up on shine.",44]],
+               "t2":[["A little goes a long way",64],["Share one, keep two",44]],
+               "t3":[["Hair & wig care",72],["Shine and softness",40]],
+               "t4":[["3 for $39.99",72],["Save $19.98  ·  1 for $19.99",44],["GIFTS4US.SITE",44]],"cta":"SHOP NOW"}
+  }
+}

@@ -11,3 +11,8 @@ Upload these to the live desk folder (public_html/desk/). Nothing else changes.
 | brand/bg-scepter.jpg | desk/brand/bg-scepter.jpg (new) |
 
 After upload, do a hard refresh (Ctrl+Shift+R) so the new brandbar.js loads.
+
+## Ad Studio (new tool)
+| ad-studio.html | desk/ad-studio.html (new) |
+
+Opens at /desk/ad-studio.html. Add a menu link under Make > Video & Voice: "Ad Studio".
