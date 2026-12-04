@@ -11,3 +11,10 @@ Upload these to the live desk folder (public_html/desk/). Nothing else changes.
 | brand/bg-scepter.jpg | desk/brand/bg-scepter.jpg (new) |
 
 After upload, do a hard refresh (Ctrl+Shift+R) so the new brandbar.js loads.
+
+## Grant Machine Pro (12/4/2026)
+| File here | On the desk |
+|---|---|
+| ../grant-machine/* | desk/grant-machine/ (new folder) |
+| cc-config.js | desk/cc-config.js (replace; adds "Grant Machine Pro" under GGFG Fundraising) |
+| cc-config.backup-2026-12-04.js | desk/_backups/ (copy of the old cc-config.js) |

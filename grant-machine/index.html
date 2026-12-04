@@ -93,6 +93,8 @@ details.grp>div{padding:0 16px 16px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top">
  <h1>Grant Machine Pro</h1>
+ <a id="ccBack" href="../" hidden style="display:inline-block;margin:0 0 8px;padding:8px 14px;border:2px solid #D4AF37;border-radius:999px;color:#D4AF37;font-weight:800;text-decoration:none">&larr; Command Center</a>
+ <script>if(/\/desk\//.test(location.pathname))document.getElementById("ccBack").hidden=false</script>
  <div class="acl"><span>ACTIVE CLIENT:</span><select id="active" aria-label="Active client"></select><span>GRANT: <b id="activeGrant">none</b></span><span id="aiState"></span></div>
  <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-v="dash">Dashboard</button>
