@@ -120,3 +120,45 @@ Use for the scene around the product only. Then place the **real bottle photo** 
 | "100% pure Honduran miracle oil" | **Skip.** Our bottle says 98% natural; we don't claim the origin. |
 
 **Test plan at $10/day:** run Ad 2 vs Ad 3 for 4 days ($40), keep the winner, then add the static as a second ad.
+
+---
+
+## Swipe file: Meta Ad Library, pulled Dec 4, 2026 (US, active, "batana oil" / "batana hair" / "raw batana")
+All **Verified**: seen live in Ad Library on Dec 4, 2026. About 2,800 active ads match "batana oil".
+
+| # | Advertiser | Days running | Versions | Hook / pattern | Offer | Our version |
+|---|---|---|---|---|---|---|
+| 1 | Tree Bottle | 183 | 1 | Question: "Struggling with thinning hair?" | — | **Ad 4** "Struggling with dry, brittle ends?" |
+| 2 | Vanity Hair / Jenna's Hair Growth Journey / Botanic Hair | 89–93 | 3 each, same ad on 3 pages | "Unveil your hair's true potential", split ends + shine, short video | — | **Ad 5** "Unlock your hair's natural shine" |
+| 3 | Azure Boutique (+ reposted by Black Hair Growth Tips) | 56 | 2 | 5-star quote + checkmark list | BOGO | **Static checklist** (no fake reviews) |
+| 4 | Azure Boutique | 56 | 1 | "Biggest sale ever" urgency | BOGO | **Static hero** "3 for $39.99" |
+| 5 | Kurinukahair | 43 | 1 | Money-back guarantee + BOGO | BOGO, 60-day refund | **Ad 6** "Try it risk-free" (our real 30-day returns) |
+| 6 | Kurinukahair | 43 | 2 | Benefits list, 14-sec video | — | **Ad 1** problem → fix |
+| 7 | Kurinukahair | 38 | 1 | Origin story (hand-pressed in Honduras) | BOGO | **Ad 7** "What is batana oil?" (no origin claim we can't prove) |
+| 8 | Kurinukahair / Black Hair Growth Hacks | 22–37 | 2 | "Say hello to hair transformation" + customer count | Sale ends midnight | **Ad 8** "Say hello to softer, shinier ends" |
+| — | TikTok creators (pattern only) | — | — | "Don't say I didn't put you on" | — | **Ad 2** |
+| — | Skeptic videos (pattern only) | — | — | Myth vs. reality | — | **Ad 3** |
+
+**What we did NOT copy:** hair-growth / "edges fill back in" / "visible growth in 60 days" claims, made-up customer counts (50,000+ / 100,000+), fake 5-star quotes, fake midnight deadlines, Honduras origin claims.
+
+**What they all share:** BOGO-style deals, short video, split ends + shine language. Our bundle (3 for $39.99) is our BOGO.
+
+## The 10 ads
+| # | File | Pattern | Platform |
+|---|---|---|---|
+| 1 | batana-glow-ad1-draft.mp4 | Problem → fix | FB/IG Reels |
+| 2 | batana-glow-ad2-put-you-on.mp4 | "Put you on" | FB/IG Reels |
+| 3 | batana-glow-ad3-myth-truth.mp4 | Myth vs. truth | FB/IG Reels |
+| 4 | batana-glow-ad4-question.mp4 | Question hook (183-day winner) | FB/IG Reels |
+| 5 | batana-glow-ad5-unlock.mp4 | "Unlock potential" (93-day winner) | FB/IG Reels |
+| 6 | batana-glow-ad6-risk-free.mp4 | Guarantee | FB/IG Reels |
+| 7 | batana-glow-ad7-what-is.mp4 | Education / origin | FB/IG Reels |
+| 8 | batana-glow-ad8-say-hello.mp4 | "Say hello to" | FB/IG Reels |
+| 9 | batana-glow-static-checklist.png | Checklist (56-day winner) | FB/IG feed 4:5 |
+| 10 | batana-glow-static-hero.png | Product hero + deal | FB/IG feed 1:1 |
+
+## Test plan ($10/day, Meta)
+- **Campaign:** Sales, Advantage+. **One ad set**, US, women 25–54 as a suggestion. **$10/day.**
+- **Wave 1 (days 1–4, $40):** Ads 4, 5, 8, 9, 3. Meta spreads spend toward the best one.
+- **Day 4 check:** turn off any ad with **no add-to-cart after $8 spent** and swap in Ads 1, 2, 6, 7, 10.
+- **Keep rule:** under $20 spent per sale → raise to $20/day. **Stop-loss:** $50 spent, no sale → pause and rethink the offer.
