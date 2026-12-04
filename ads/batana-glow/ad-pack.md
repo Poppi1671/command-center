@@ -106,3 +106,17 @@ Use for the scene around the product only. Then place the **real bottle photo** 
 1. **Only 1 store photo,** and it's the supplier's graphic with the YOUNGCOME label. We need 3–4 clean supplier photos. AliExpress blocks this cloud session, so this step runs in Dr. Graham's Chrome.
 2. **Price fix:** the 1-bottle option shows a fake $39.98 "was" price. Remove it before Google or Facebook review the ad.
 3. **Old Black Friday banner** with a countdown is still on the site.
+
+---
+
+## Trend research (Dec 2026) and how we copy it safely
+| What's working for competitors | Our version |
+|---|---|
+| "Don't say I didn't put you on" TikTok Shop hook | **Ad 2** `batana-glow-ad2-put-you-on.mp4` ("Don't say we didn't put you on…") |
+| Skeptic / "myth vs. reality" videos | **Ad 3** `batana-glow-ad3-myth-truth.mp4` (honest, builds trust, no growth claim) |
+| Minimal product-hero stills (bottle, pour, dark premium background) | **Static** `batana-glow-static-hero.png` (1:1, Facebook feed) |
+| "Regrow edges / thicker hair" + before/after | **Skip.** The FDA treats hair-growth claims as drug claims. Ad accounts get flagged. |
+| "Tested it for 2 months" creator testimonial | Only with a real customer. Never fake. |
+| "100% pure Honduran miracle oil" | **Skip.** Our bottle says 98% natural; we don't claim the origin. |
+
+**Test plan at $10/day:** run Ad 2 vs Ad 3 for 4 days ($40), keep the winner, then add the static as a second ad.
