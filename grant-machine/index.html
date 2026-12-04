@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grant Machine Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trusted operator's desk. Calm, exact, built for daily client work.
+   IDEA: a grant office ledger. Clients, grants and drafts as ruled entries; the report as a bound brief.
+   PICTURE: the working tools themselves, deadlines hanging large in the margin.
+   COLOUR and TYPE: GGFG brand. Navy band, cream paper, gold for every button (green is for buy buttons only). Archivo + Inter.
+   LAYOUT: navy band with title, active client bar and tabs; then the active tool. */
+:root{color-scheme:light dark;--bg:light-dark(#F9F5EF,#0D1F2D);--card:light-dark(#fff,#132a3d);--ink:light-dark(#0D1F2D,#F3EEE4);--mute:light-dark(#5b6670,#a9b4bd);--line:light-dark(#e3dccf,#24405a);--navy:#1A3A5C;--gold:#D4AF37;--goldink:#1b1607;--red:light-dark(#b3261e,#ff8a80);--amber:light-dark(#8a5a00,#ffcf66);--ok:light-dark(#2E7D5E,#7fd1ad);--tint:light-dark(#fbf3d9,#22384c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}h3{font-size:18px}
+a{color:inherit}
+.top{background:var(--navy);color:#F9F5EF;padding:clamp(18px,3vw,36px) max(5vw,16px) 0}
+.top h1{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+.acl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:#cfd8e0}
+.acl select{width:auto;max-width:320px;min-height:40px;padding:6px 10px;background:#0D1F2D;color:#F9F5EF;border-color:#3a5a7a}
+.acl b{color:#fff}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:14px;scrollbar-width:thin}
+.tabs button{flex:none;background:transparent;color:#F9F5EF;border:0;border-bottom:3px solid transparent;padding:12px 12px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+.kpi{border-top:2px solid var(--gold);padding-top:8px}.kpi b{display:block;font:800 clamp(24px,3vw,34px)/1 Archivo,sans-serif}.kpi span{font-size:13px;color:var(--mute)}
+label{font-size:13px;color:var(--mute);display:block}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.bar .sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .w{grid-column:1/-1}.grid .w2{grid-column:span 2}
+.two{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.note{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip.hi,.ok{border-color:var(--ok);color:var(--ok)}.chip.md{border-color:var(--gold)}
+.chip.warn,.warn{border-color:var(--amber);color:var(--amber)}.chip.bad,.bad{border-color:var(--red);color:var(--red)}
+.chip.hi,.chip.bad{font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+td input,td select,td textarea{min-height:38px;padding:6px 8px;font-size:15px}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.list button.item{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.list button.item[aria-current=true]{border:2px solid var(--gold)}
+.list button.item small{display:block;color:var(--mute);font-size:13px}
+.sec{font:600 15px Inter,sans-serif;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+details.grp{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:10px}
+details.grp>summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+details.grp>div{padding:0 16px 16px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}.checks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.checks input{width:auto;min-height:0}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.subtabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.subtabs button[aria-selected=true]{background:var(--navy);color:#F9F5EF;border-color:var(--navy)}
+.ent{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px}
+.dl b{display:block;font:800 22px/1.05 Archivo,sans-serif;white-space:nowrap}.dl small{font-size:13px;color:var(--mute)}
+.dl.hot b{color:var(--red)}.dl.soon b{color:var(--amber)}
+.ent h3{font:600 17px/1.3 Inter,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin-top:4px}
+.why{font-size:14px;margin-top:6px}
+.amt{text-align:right;font-weight:600;white-space:nowrap}.amt small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.pager{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.empty{padding:32px;text-align:center;color:var(--mute)}
+.big{font:800 40px/1 Archivo,sans-serif}
+.verdict{display:inline-block;font:800 22px/1 Archivo,sans-serif;padding:8px 14px;border-radius:8px;border:2px solid}
+.out{white-space:pre-wrap;background:var(--tint);border-radius:8px;padding:14px;font-size:15px;max-height:520px;overflow:auto}
+.count{font-size:13px;color:var(--mute);text-align:right}.count.over{color:var(--red);font-weight:600}
+.tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.tl b{font:800 17px Archivo,sans-serif;white-space:nowrap}
+.rep{background:#fff;color:#0D1F2D;border-radius:10px;border:1px solid var(--line);max-width:900px;margin:0 auto}
+.rep .hd{background:var(--navy);color:#F9F5EF;padding:28px 32px;border-radius:10px 10px 0 0}.rep .hd h2{font-size:clamp(26px,3.4vw,38px)}.rep .hd p{margin:6px 0 0;color:#cfd8e0}
+.rep .bd{padding:24px 32px}.rep .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.rep .sum div{border-top:2px solid var(--gold);padding-top:6px}.rep .sum b{display:block;font:800 26px/1 Archivo,sans-serif}.rep .sum span{font-size:13px;color:#5b6670}
+.rit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #e3dccf;break-inside:avoid}
+.score{font:800 30px/1 Archivo,sans-serif;color:var(--navy)}.score small{display:block;font:500 12px Inter,sans-serif;color:#5b6670}
+.rit h3{font:600 17px/1.3 Inter,sans-serif}.rit .meta{color:#5b6670}.rit ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.rit .drop{float:right;font-size:13px;color:#5b6670;display:flex;gap:4px;align-items:center}.rit .drop input{width:auto;min-height:0}
+.rep .ft{font-size:13px;color:#5b6670;padding:0 32px 24px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;z-index:9;box-shadow:0 6px 20px #0004}
+[hidden]{display:none!important}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}.amt{text-align:left}.grid{grid-template-columns:minmax(0,1fr)}.grid .w2{grid-column:auto}.rep .hd,.rep .bd{padding:20px}.rep .sum{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media print{.top,.noprint,.toast{display:none!important}body{background:#fff}.wrap{padding:0}section:not(.printme){display:none!important}.rep{border:0}.rit .drop{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="top">
+ <h1>Grant Machine Pro</h1>
+ <div class="acl"><span>ACTIVE CLIENT:</span><select id="active" aria-label="Active client"></select><span>GRANT: <b id="activeGrant">none</b></span><span id="aiState"></span></div>
+ <nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-v="dash">Dashboard</button>
+  <button role="tab" data-v="find">Find grants</button>
+  <button role="tab" data-v="clients">Clients</button>
+  <button role="tab" data-v="report">Match Report</button>
+  <button role="tab" data-v="work">Grant workspace</button>
+  <button role="tab" data-v="pipe">Pipeline</button>
+  <button role="tab" data-v="lib">Library</button>
+  <button role="tab" data-v="cmd">Commands</button>
+  <button role="tab" data-v="src">Sources</button>
+ </nav>
+</header>
+<main class="wrap">
+ <section id="v-dash"></section>
+ <section id="v-find" hidden>
+  <div class="filters">
+   <div class="q"><label for="q">Search title, agency, number or summary</label><input id="q" type="search" placeholder="Try: food, youth, opioid, small business"></div>
+   <div><label for="fclient">Score for client</label><select id="fclient" class="clientsel" data-blank="No client (plain list)"></select></div>
+   <div><label for="el">Who can apply</label><select id="el"><option value="">Anyone</option><option value="np">501(c)(3) nonprofits</option><option value="fp">For-profit or small business</option><option value="ind">Individuals</option><option value="gov">Governments and schools</option></select></div>
+   <div><label for="cat">Category</label><select id="cat"><option value="">All categories</option></select></div>
+   <div><label for="win">Deadline</label><select id="win"><option value="">Any time</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option><option value="open">Open now, firm date</option><option value="rolling">Rolling or no date</option><option value="fc">Forecast (coming soon)</option><option value="qw">Quick wins (under $10K or rolling)</option></select></div>
+   <div><label for="sort">Sort</label><select id="sort"><option value="dl">Deadline, soonest</option><option value="fit">Best score first</option><option value="amt">Biggest award</option><option value="new">Newest posted</option></select></div>
+  </div>
+  <div class="bar"><span id="cnt" class="note"></span><span class="sp"></span><label style="display:flex;gap:6px;align-items:center;color:inherit"><input id="stale" type="checkbox" style="width:auto;min-height:0"> Show old forecasts</label><button class="btn ghost" id="reset">Clear filters</button><button class="btn" id="copycsv">Copy list (CSV)</button></div>
+  <div id="list"></div>
+  <div class="pager"><button class="btn ghost" id="prev">Previous</button><span id="pg" class="note" style="align-self:center"></span><button class="btn ghost" id="next">Next</button></div>
+  <p class="note">Score is 0 to 100 from the client profile. It is a lead, not a promise. Confirm every date on the funder page.</p>
+ </section>
+ <section id="v-clients" hidden></section>
+ <section id="v-report" hidden class="printme"></section>
+ <section id="v-work" hidden class="printme"></section>
+ <section id="v-pipe" hidden></section>
+ <section id="v-lib" hidden></section>
+ <section id="v-cmd" hidden></section>
+ <section id="v-src" hidden></section>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="app.js"></script>
+</body></html>
