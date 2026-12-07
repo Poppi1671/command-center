@@ -22,7 +22,7 @@ window.ccSubs = {
   make:  { 'studio': '🎨 Design', 'video': '🎬 Video & Voice', 'lib': '🗂 Files' },
   grow:  { 'social': '📣 Marketing', 'a:ccHuntBtn': '🎯 Sales Pipeline' },
   money: { 'home': '💰 Money', 'a:ccTeamBtn': '⚙️ Settings' },
-  biz: { 'a:ccFactoryBtn': "💻 3G's Web Solutions", 'outreach': '🎉 GGFG Fundraising', 'a:xRides': '🚗 GPTS & Rides', 'ac': '🎓 Blueprint Academy' } };
+  biz: { 'a:ccFactoryBtn': "💻 3G's Web Solutions", 'outreach': '🎉 GGFG Fundraising', 'a:xGrant': '🤲 GRBH Nonprofit', 'a:xRides': '🚗 GPTS & Rides', 'ac': '🎓 Blueprint Academy' } };
 // one icon on every tab so the list scans evenly (added in front of the name, counts are kept)
 var ICONS = { dash:'📊', cal:'📅', inbox:'📥', q4:'🎯', orders:'🧾', prod:'🖨', stock:'📦', ship:'🚚', gang:'🧩', inv:'💵', grp:'👥', reviews:'⭐', subs:'📧', sites:'🌐', build:'🏗',
   lib:'📁', vault:'🗄', mkt:'📈', crm:'📇', clients:'🤝', outreach:'📞', leads:'📋', home:'💰', costs:'⚙️', stats:'📉', auto:'🤖', tools:'🧰', play:'📘',
@@ -47,7 +47,9 @@ function boot(){
   var sb = nav.querySelector('button[data-t="studio"]'); if (sb) sb.textContent = '👑 Crown Studio';
   var known = {}; G.forEach(function(g){ g[2].forEach(function(t){ known[t] = g[0]; }); });
   // hidden on purpose (11/21/2026): 'mkt' opened the same screen as CRM
-  var HIDE = []; HIDE.forEach(function(t){ known[t] = '_hidden'; });
+  // 12/07/2026 audit: hide duplicates (still on the page, just not listed; remove a code here to show it again):
+  // mkt = same screen as CRM · a:ccSocialBtn = second Social link · a:ccHunt2Btn = second Lead Hunter · vault and gang open Crown Studio
+  var HIDE = ['mkt', 'a:ccSocialBtn', 'a:ccHunt2Btn', 'vault', 'gang']; HIDE.forEach(function(t){ known[t] = '_hidden'; });
   var hcss = document.createElement('style'); hcss.textContent = HIDE.map(function(t){ return 'html body #ccSide nav#tabs > button[data-t="' + t + '"],html body #tabs button[data-t="' + t + '"]'; }).join(',') + '{display:none!important}'; document.head.appendChild(hcss);
   var extra = [].map.call(nav.querySelectorAll('button[data-t]'), function(b){ return b.dataset.t; }).filter(function(t){ return !known[t]; });
   var groups = G.slice(); if (extra.length) { groups.push(['more','➕ More', extra]); extra.forEach(function(t){ known[t] = 'more'; }); }

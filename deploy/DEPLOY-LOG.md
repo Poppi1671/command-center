@@ -120,3 +120,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Desk only: X-Frame-Options SAMEORIGIN and CSP `frame-ancestors 'self'`, so the desk can't be framed by another site.
 - **Tested:** the desk, the Studio, the home page and /custom/ all load (browser check, no frame errors). The Academy API answers 200. The home page is CDN-cached and will show the new headers when the cache refreshes.
 - **Undo:** restore `.htaccess.bak-20261207-cs2` and `desk/.htaccess.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #10: menus organized (front-end audit)
+- **Cause of the leak:** cc-config.js rebuilds the Businesses menu, but its list left out Motion Card Builder, Card Scans & Leads and Grace. Links not on any list show in every menu.
+- **What:**
+  - Those three are now in 💻 3G's Web Solutions.
+  - Grant Machine Pro has its own 🤲 GRBH Nonprofit section.
+  - Hidden duplicates (still on the page, one code each to bring back in navgroups.js `HIDE`): Marketing (same screen as CRM), the second Social link, the second Lead Hunter, Art Vault and Gang sheet (both opened Crown Studio).
+- **Tested:** browser at 1440 and 390 wide, all 6 menus. No leaks, no page errors. Screenshot: docs/menu-businesses-20261207.png.
+- **Undo:** restore `desk/navgroups.js.bak-20261207-cs2` and `desk/cc-config.js.bak-20261207-cs`.
