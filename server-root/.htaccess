@@ -23,7 +23,7 @@ Header set Cache-Control "public, max-age=60, s-maxage=300, stale-while-revalida
 # Security (2026-12-07, Creative Studio audit): one-time deploy/patch scripts in the site root rewrite live pages
 # when anyone opens them. Block them from the web (files are kept, not deleted). Undo: delete this block
 # (backup: .htaccess.bak-20261207-cs).
-<FilesMatch "^(deploy-.+|patch-.+|fixpatch-.+|checkout-delivery-test|setup-check)\.php$">
+<FilesMatch "^(deploy-.+|patch-.+|fixpatch-.+|checkout-delivery-test|setup-check|mailtest)\.php$">
   Require all denied
 </FilesMatch>
 # Also never serve other backup/temp copies or database dumps.

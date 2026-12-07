@@ -176,3 +176,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **What:** new reviews are saved as `pending` (before, they went live at once unless they contained a link). The owner email already says "needs your OK", and the existing Approve button in the desk publishes them. The store already shows "Your review will appear after a quick check." Approved reviews already on the site are untouched.
 - **Live check:** sha1 matches, and the public review list still loads.
 - **Undo:** restore `api/reviews.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #18: mail-test page closed to the public (root .htaccess)
+- **What:** `mailtest.php` joined the denied list (with setup-check, deploy-*, patch-*). It showed setup status to anyone and offered an unlimited desk-password guess form. Connectors now covers those checks.
+- **Live check:** mailtest 403. The Academy API, reviews and desk respond as before.
+- **Undo:** restore `.htaccess.bak-20261207-cs3`.
+- **Reviewed, left as is (noted for later):**
+  - The Dec 11 goal in Companion and Site Factory is the live sprint goal. Set the next one after Dec 11.
+  - `clients.php` accepts `?k=`. It may be used from another site, so it was not changed blindly.
+  - `seen.php` trusts X-Forwarded-For. It only affects preview view counts.
