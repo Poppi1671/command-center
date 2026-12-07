@@ -212,3 +212,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested live (demo mode), 1366 and 390 wide:** Today shows 10 tabs on load, after 1 click and after 2 clicks. Sell shows 16. 0 page errors.
 - **Undo:** restore `desk/sidebar-v2.js.bak-20261207-cs`, `desk/navgroups.js.bak-20261207-cs2`, `desk/index.html.bak-20261207-cs`.
 - **Parked (Later):** "Remember me" keeps the desk key in the browser for 30 days (approved 11/29). A safe fix needs a server-issued device token across every API. Not rushed, to avoid locking the owner out.
+
+## 12/07/2026 — Fix #22: "Ship by" reminders now clear (api/calendar.php)
+- **Found:** the calendar read only the raw order files. The desk saves "shipped / archived" in `order_status.json`, so marking an order shipped never removed its "Ship by" reminder, in the desk calendar or the Google/phone feed.
+- **What:** the calendar now reads `order_status.json` too and skips shipped, delivered, archived, refunded and canceled orders. Fully refunded orders (from the refund files) drop off as well.
+- **Tested locally:** 4 orders: open, shipped, archived, fully refunded. Only the open order shows "Ship by".
+- **Live check:** sha1 matches. No password: 403 (locked, as before). Bad feed link: 404.
+- **Undo:** restore `api/calendar.php.bak-20261207-cs`.
