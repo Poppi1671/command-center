@@ -69,3 +69,14 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** unit run. 3 opted-out fixtures were blocked, a clean address passed, and both email bodies were printed with the footer.
 - **Live check:** live sha1 matches the build (53ef1947…). The page still answers 403 without the desk password.
 - **Undo:** copy `api/auto.php.bak-20261207-cs` back over `api/auto.php`.
+
+## 12/07/2026 — Fix #5: customer emails show the right brand as the sender
+- **What:** both mailers take an optional sender name: `_lib.php tt_mail($to,$s,$b,$name='Urban Canvas')` and `svc_lib.php tt_mail($to,$s,$b,$replyTo='',$fromName='')`, where blank means "Threaded Truths". Every old call is unchanged (all 3- and 4-value calls on the server were checked). New brand senders:
+  - Digital downloads (webhook and thank-you page): **Dr. Robert D. Graham** (they were "Urban Canvas").
+  - Academy sign-in and welcome emails: the Academy brand setting (they were "Urban Canvas").
+  - Order confirmation: the store brand.
+  - Review and come-back emails: the store brand (they were "Threaded Truths").
+- **Not done:** a real Reply-To header. The Hostinger Mail API payload has no known reply-to field, and guessing one could stop all mail. The reply address stays in the email body.
+- **Tested:** local stub mailer. Old calls kept "Urban Canvas" / "Threaded Truths", new calls carried the brand, and line breaks in a name were stripped.
+- **Live check:** all 6 live sha1s match the builds. Webhook 400 on a bad signature, desk pages 401/403, Academy info 200, digital shop 200.
+- **Undo:** restore from `api/_lib.php.bak-20261207-cs`, `api/svc_lib.php.bak-20261207-cs`, `api/stripe-webhook.php.bak-20261207-cs2`, `api/auto.php.bak-20261207-cs2`, `api/digital.php.bak-20261207-cs`, `api/academy.php.bak-20261207-cs`.

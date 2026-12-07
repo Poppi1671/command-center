@@ -81,7 +81,7 @@ function tta_review_email($o) {
     . "Leave a review: $url\n\n"
     . "If anything is not right with your order, just reply to this email and we will make it right.\n\n"
     . "Thank you for wearing the truth.\n\n$brand\nsupport@threadedtruthsapparelco.com\n" . tta_footer((string)($o['email'] ?? ''), $brand);
-  return ['subject' => 'How is your ' . $brand . ' order?', 'body' => $body];
+  return ['subject' => 'How is your ' . $brand . ' order?', 'body' => $body, 'brand' => $brand];
 }
 function tta_review(&$d, $orders, $dry = false) {
   $ship = tt_read('shipments.json'); $days = max(1, (int)$d['review_days']);
@@ -98,7 +98,7 @@ function tta_review(&$d, $orders, $dry = false) {
     $due[] = $o['name'] ?: $o['email'];
     if ($dry || $sent >= 20) continue;
     $e = tta_review_email($o);
-    if (tt_mail($o['email'], $e['subject'], $e['body'], 'support@threadedtruthsapparelco.com')) { $d['reviewed'][$id] = time(); $sent++; }
+    if (tt_mail($o['email'], $e['subject'], $e['body'], 'support@threadedtruthsapparelco.com', $e['brand'] ?? '')) { $d['reviewed'][$id] = time(); $sent++; }
   }
   return $dry ? $due : $sent;
 }
@@ -122,7 +122,7 @@ function tta_comeback_email($a, $code, $offer) {
     . "Every piece is pressed by hand in Davenport, Florida and ships with tracking.\n\n"
     . "Questions? Just reply to this email.\n\n$brand\nsupport@threadedtruthsapparelco.com\n\n"
     . "You are getting this one email because you started a checkout with us. We will not email you about this cart again.\n" . tta_footer((string)($a['email'] ?? ''), $brand);
-  return ['subject' => 'You left something in your cart' . ($code !== '' ? " ($offer inside)" : ''), 'body' => $body];
+  return ['subject' => 'You left something in your cart' . ($code !== '' ? " ($offer inside)" : ''), 'body' => $body, 'brand' => $brand];
 }
 function tta_comeback(&$d, $orders, $dry = false) {
   $code = trim((string)$d['comeback_code']); $offer = trim((string)$d['comeback_offer']) ?: '10% off';
@@ -138,7 +138,7 @@ function tta_comeback(&$d, $orders, $dry = false) {
     $due[] = $a['name'] ?: $email;
     if ($dry || $sent >= 20) continue;
     $e = tta_comeback_email($a, $code, $offer);
-    if (tt_mail($email, $e['subject'], $e['body'], 'support@threadedtruthsapparelco.com')) { $d['comeback'][$id] = ['at' => time(), 'email' => $email]; $sent++; }
+    if (tt_mail($email, $e['subject'], $e['body'], 'support@threadedtruthsapparelco.com', $e['brand'] ?? '')) { $d['comeback'][$id] = ['at' => time(), 'email' => $email]; $sent++; }
   }
   return $dry ? $due : $sent;
 }

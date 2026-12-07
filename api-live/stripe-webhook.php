@@ -42,10 +42,10 @@ function tt_digital_fulfill(array $s, string $owner): void {
   $base = 'https://threadedtruthsapparelco.com/api/digital.php';
   if ($email !== '') {
     if (count($fresh) === 1) {
-      tt_mail($email, 'Your download: ' . $fresh[0][0]['title'], "Thank you!\n\nHere is your download for \"" . $fresh[0][0]['title'] . "\":\n" . $base . '?a=dl&t=' . $fresh[0][1] . "\n\nThe link works for 14 days (up to 10 downloads). Save the file to your device.\n\nQuestions? Just reply to this email.\n\nDr. Robert D. Graham\nExcellence Is A Habit");
+      tt_mail($email, 'Your download: ' . $fresh[0][0]['title'], "Thank you!\n\nHere is your download for \"" . $fresh[0][0]['title'] . "\":\n" . $base . '?a=dl&t=' . $fresh[0][1] . "\n\nThe link works for 14 days (up to 10 downloads). Save the file to your device.\n\nQuestions? Just reply to this email.\n\nDr. Robert D. Graham\nExcellence Is A Habit", 'Dr. Robert D. Graham');
     } else {
       $lines = ''; foreach ($fresh as $g) $lines .= '- ' . $g[0]['title'] . ":\n" . $base . '?a=dl&t=' . $g[1] . "\n\n";
-      tt_mail($email, 'Your downloads (' . count($fresh) . ' programs)', "Thank you!\n\nHere are your downloads:\n\n" . $lines . "Each link works for 14 days (up to 10 downloads). Save the files to your device.\n\nQuestions? Just reply to this email.\n\nDr. Robert D. Graham\nExcellence Is A Habit");
+      tt_mail($email, 'Your downloads (' . count($fresh) . ' programs)', "Thank you!\n\nHere are your downloads:\n\n" . $lines . "Each link works for 14 days (up to 10 downloads). Save the files to your device.\n\nQuestions? Just reply to this email.\n\nDr. Robert D. Graham\nExcellence Is A Habit", 'Dr. Robert D. Graham');
     }
   }
   $store = (string)($s['metadata']['store'] ?? '') ?: 'DigiVault Creatives';
@@ -124,7 +124,7 @@ if ($type === 'checkout.session.completed' || $type === 'checkout.session.async_
         // 12/07/2026 audit fix: confirm the order to the customer (once).
         $ce = $order['customer']['email']; $brand = ($order['store'] === 'Threaded Truths' || $order['store'] === '') ? 'Urban Canvas Co.' : $order['store'];
         if ($ce && filter_var($ce, FILTER_VALIDATE_EMAIL) && !$order['test']) {
-            tt_mail($ce, 'Order confirmed - ' . $brand . ' ($' . number_format($order['total'], 2) . ')', "Thank you for your order" . ($order['customer']['name'] ? ', ' . $order['customer']['name'] : '') . "!\n\nWe received your payment of $" . number_format($order['total'], 2) . " and your order is in line for production.\n\n" . implode("\n", $lines) . "\n\nOrder number: " . substr($sid, -10) . "\nWe will email you the tracking number as soon as it ships.\n\nQuestions? Just reply to this email.\n\n" . $brand . "\nExcellence Is A Habit");
+            tt_mail($ce, 'Order confirmed - ' . $brand . ' ($' . number_format($order['total'], 2) . ')', "Thank you for your order" . ($order['customer']['name'] ? ', ' . $order['customer']['name'] : '') . "!\n\nWe received your payment of $" . number_format($order['total'], 2) . " and your order is in line for production.\n\n" . implode("\n", $lines) . "\n\nOrder number: " . substr($sid, -10) . "\nWe will email you the tracking number as soon as it ships.\n\nQuestions? Just reply to this email.\n\n" . $brand . "\nExcellence Is A Habit", $brand);
         }
     }
     tt_json(['ok' => true]);
