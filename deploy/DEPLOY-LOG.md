@@ -42,3 +42,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - The server also sees a different REMOTE_ADDR on most requests from the same client (probe), so per-IP lockout is unreliable here.
 - Probe `api/zz-probe-20261207.php` replaced with a 404 stub.
 - Real protection now: a long random desk password (20+ characters). Next step if wanted: add a failure delay + global alert inside `svc_lib.php` `tt_is_owner()` (needs a careful edit of the shared auth file).
+
+## 12/07/2026 — Fix #1: Stripe webhook routing + digital delivery (live)
+`api/stripe-webhook.php` (repo copy: `api-live/stripe-webhook.php`; backup on server: `api/stripe-webhook.php.bak-20261207-cs`, web 403)
+- 3GS checkout sales (`metadata.sell=1`) no longer become empty "apparel" print orders; sell.php / growth_cron record them.
+- Digital sales (`metadata.kind=digital`) are fulfilled from the webhook: download token + sale record + buyer email + owner "New digital sale" email.
+  Same files, lock and link rule as `digital.php ?a=thanks`, so no duplicate links/emails (tested with retries and multi-item carts).
+- Dispute records now store `payment_intent`, so the Money Hub "disputed" flag can match.
+- Apparel orders: unchanged. Signature check: unchanged (unsigned POST → 400 verified live).
+- Local test: apparel → order; sell → no order; digital → 1 token/1 sale/1 email; retry → no duplicate; 2-item cart → 2 tokens, 1 email.
