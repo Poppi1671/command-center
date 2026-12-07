@@ -129,3 +129,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Hidden duplicates (still on the page, one code each to bring back in navgroups.js `HIDE`): Marketing (same screen as CRM), the second Social link, the second Lead Hunter, Art Vault and Gang sheet (both opened Crown Studio).
 - **Tested:** browser at 1440 and 390 wide, all 6 menus. No leaks, no page errors. Screenshot: docs/menu-businesses-20261207.png.
 - **Undo:** restore `desk/navgroups.js.bak-20261207-cs2` and `desk/cc-config.js.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #11: Data Center no longer freezes on "Loading your numbers…"
+- **What:** datacenter.js and analytics-plus.js now check the data when it arrives. If the numbers are missing (demo mode, or a server hiccup), they show a plain message with ↻ instead of crashing. Real responses from analytics.php and analytics2.php always carry the checked fields (verified in their code), so signed-in reports are unchanged.
+- **Tested:** browser in demo mode at 1440 and 390 wide. Data Center and Analytics both render, with 0 page errors (it was 2 errors and a stuck screen).
+- **Undo:** restore `desk/datacenter.js.bak-20261207-cs` and `desk/analytics-plus.js.bak-20261207-cs`.
