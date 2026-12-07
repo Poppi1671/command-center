@@ -203,3 +203,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **digivault-creatives.com:** it 302-forwards to `/digivault/`, so it carries the same fix. Nothing to upload there.
 - **Tested live:** 1366 and 390 wide on all 6 pages. 0 page errors, 0 404s, 0 broken images, no sideways scroll, colors as above. sha1 of every live file matches the build.
 - **Undo:** restore `<page>.bak-20261207-cs` for each page.
+
+## 12/07/2026 — Fix #21: desk menu (desk/sidebar-v2.js, desk/navgroups.js, desk/index.html)
+- **Found:** clicking "Today" (or any open menu) folded it shut, so the menu looked empty. A second click opened it again.
+- **What:** clicking an open menu now keeps it open. Only one menu shows at a time, so the fold-up added nothing.
+- **Also:** the hide list for duplicate link buttons (`ccHunt2Btn`, `ccSocialBtn`) lost to a stronger sidebar rule, so a second "Lead Hunter" showed under Today. Its rule now wins. Lead Hunter and Social are still under Grow.
+- **Cache:** sidebar-v2 `?v=5`, navgroups `?v=37`.
+- **Tested live (demo mode), 1366 and 390 wide:** Today shows 10 tabs on load, after 1 click and after 2 clicks. Sell shows 16. 0 page errors.
+- **Undo:** restore `desk/sidebar-v2.js.bak-20261207-cs`, `desk/navgroups.js.bak-20261207-cs2`, `desk/index.html.bak-20261207-cs`.
+- **Parked (Later):** "Remember me" keeps the desk key in the browser for 30 days (approved 11/29). A safe fix needs a server-issued device token across every API. Not rushed, to avoid locking the owner out.

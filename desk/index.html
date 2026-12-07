@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script>
+<meta charset="utf-8"><script>/*remember-me 30 days*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>3G's Command Center</title>
+<link rel="manifest" href="/desk/manifest.webmanifest"><meta name="theme-color" content="#0D0B08"><link rel="apple-touch-icon" href="/desk/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="3G Command">
+
+<style>
+:root{--bg:#FBF6EE;--card:#fff;--ink:#1B1714;--mute:#6B6158;--line:#E7DDCF;--gold:#C9A24E;--mark:#A8812F;--green:#15803D;--red:#B91C1C;--amber:#B45309}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#F5EBDA;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:6}
+header .brand{flex:1;min-width:0}header b{letter-spacing:.06em;font-size:.95rem}header small{display:block;color:var(--gold);font-size:.75rem}
+details.stl{position:relative}details.stl summary{list-style:none;cursor:pointer}details.stl summary::-webkit-details-marker{display:none}
+.stlm{position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:230px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
+.stlm a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.stlm a:hover{background:#F3EADB}
+.dgrid{display:grid;gap:10px}@media(min-width:720px){.dgrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.dgrid{grid-template-columns:repeat(3,1fr)}}
+header select{font:600 13px system-ui;border-radius:999px;padding:6px 10px;border:1px solid #5b5149;background:#2a241f;color:#F5EBDA;max-width:150px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#F3EADB;border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:5;scrollbar-width:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:600 14px system-ui;color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--ink)}
+.n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;text-align:center}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 70px}
+h2{font-size:1.05rem;margin:18px 2px 8px}h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:0 0 10px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.tile .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.tile .v{font-size:1.45rem;font-weight:800;margin:2px 0}.tile .s{font-size:12.5px;color:var(--mute)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.mute{color:var(--mute);font-size:13px}.big{font-size:1.08rem;font-weight:700}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#F7F1E6}
+.st-new{background:#FEF3C7}.st-approved{background:#DBEAFE}.st-printed{background:#EDE9FE}.st-shipped{background:#DCFCE7}.st-archived{background:#eee}
+.btn{border:2px solid var(--ink);background:var(--gold);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 13.5px system-ui;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff}.btn.red{background:#fff;color:var(--red);border-color:var(--red)}.btn.sm{padding:4px 10px;font-size:12.5px}
+.side{display:inline-block;background:#D61F26;color:#fff;font-weight:800;font-size:11px;padding:1px 7px;border-radius:6px;margin-left:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top;text-align:left}th{font-size:12px;color:var(--mute);font-weight:600;border-top:0}
+td.r,th.r{text-align:right;white-space:nowrap}
+input,select.f,textarea{font:15px system-ui;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input.num{width:90px;text-align:right}
+.goal{height:16px;background:#EFE6D6;border-radius:999px;overflow:hidden;margin:8px 0 4px}.goal i{display:block;height:100%;background:var(--mark);border-radius:999px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px}.chip b{color:var(--red)}
+.alert{border-left:4px solid var(--amber)}.alert.red{border-left-color:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px;position:relative}
+.bars div{flex:1;background:var(--mark);border-radius:4px 4px 0 0;min-height:1px;position:relative;cursor:default}
+.bars div:hover{outline:2px solid var(--ink)}
+.tip{position:fixed;background:var(--ink);color:#fff;padding:5px 8px;border-radius:8px;font-size:12.5px;pointer-events:none;z-index:50}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.hbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}.hbar span:first-child{width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .t{flex:1;height:10px;background:#EFE6D6;border-radius:999px}.hbar .t i{display:block;height:100%;background:var(--mark);border-radius:999px}.hbar b{width:52px;text-align:right}
+.bub{padding:7px 11px;border-radius:12px;margin:5px 0;max-width:85%}.bc{background:#F3EADB}.bo{background:#DCFCE7;margin-left:auto}
+.empty{text-align:center;color:var(--mute);padding:26px 10px}
+.libpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 14px}.libpics figure{margin:0}.libpics button{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#EFE6D2 repeating-conic-gradient(#e7dcc6 0 25%,#f4ecdc 0 50%) 50%/20px 20px;border:1px solid var(--line,#E6DCC8)}.libpics img{width:100%;height:100%;object-fit:contain}.libpics figcaption{font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lib a{color:var(--ink)}.lib td{vertical-align:middle}.ico{width:26px;font-size:18px}
+#login{max-width:380px;margin:60px auto;padding:0 16px}
+.err{color:var(--red);font-weight:600}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13px}.toggle input{width:auto}
+@media print{header,nav,.noprint{display:none!important}main{padding:0}.card{border:0}}
+@media (hover:none){.bars div:hover{outline:0}}
+</style>
+<style>.brand{display:flex;align-items:center;gap:10px}.brand span{display:flex;flex-direction:column;line-height:1.1}.g3-logo{width:40px;height:40px;border-radius:10px;border:1px solid #C9A24E;box-shadow:0 2px 8px rgba(42,17,64,.25)}</style>
+<script>window.TT_SEP_TABS = true;</script><style id="ttSepTabs">nav#tabs button.tt-artbtn[data-t="art"]{display:inline-flex!important}.tt-artsw{display:none!important}</style>
+<script>window.TTPFSW = function(v){ try { localStorage.setItem('ttPfVer', v); } catch(e){} var f = document.querySelector('iframe[data-stu="pf"]'); if (f) f.src = (v === 'b' ? 'word-quote-files.html?v=3' : 'print-files.html?v=21') + (f.getAttribute('data-q') || ''); document.querySelectorAll('.pf-sw button[data-pv]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pv') === v ? 'true' : 'false'); }); };</script><style>.pf-sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 auto 12px;max-width:1240px}.pf-sw b{font-size:1.1rem;margin-right:6px}.pf-sw button{font:inherit;font-weight:800;padding:.55rem 1.1rem;border-radius:999px;border:2px solid #1B1714;background:#FFFDF8;color:#1B1714;cursor:pointer}.pf-sw button[aria-pressed="true"]{background:#1B1714;color:#E0BE6A}.pf-sw span{color:#6B6156;font-size:.9rem;flex-basis:100%;text-align:center}</style>
+<style>.card .msgbody{color:#000!important}.card .mute{color:#3b342c}</style>
+</head>
+<body>
+<div id="login">
+  <h2 style="font-size:1.4rem">3G's Command Center</h2>
+  <p><img src="brand/3gs-mark.webp" alt="3G's" width="72" height="72" style="border-radius:16px;border:1px solid #C9A24E"></p><p class="mute">Graham's Global Group</p>
+  <form id="lf"><input id="lk" type="password" placeholder="Desk password" autocomplete="current-password" required>
+  <button class="btn" style="width:100%;margin-top:10px">Open the Command Center</button></form>
+  <p id="le" class="err" hidden></p>
+</div>
+<div id="app" hidden>
+<header><div class="brand"><img class="g3-logo" src="brand/3gs-mark.webp" alt="3G's"><span><b>3G'S COMMAND CENTER</b><small>Graham's Global Group</small></span></div>
+  <select id="store" aria-label="Show numbers for" title="Show numbers for one store or all"><option value="">Numbers: All stores</option></select>
+  <details class="stl"><summary class="btn ghost sm" style="margin:0">Visit sites ▾</summary><div class="stlm" id="stlm"></div></details>
+  <button class="btn ghost sm" id="out" style="margin:0">Lock</button></header>
+<style id="tt-navfix">nav#tabs{flex-wrap:wrap;overflow:visible;row-gap:6px;justify-content:flex-start}nav#tabs button{padding:6px 11px;font-size:13px}@media (max-width:720px){nav#tabs{position:static}nav#tabs button{padding:6px 10px;font-size:12.5px}}.pst{display:inline-block;background:#1C1815;color:#E8C473;font-weight:800;font-size:11px;padding:1px 7px;border-radius:6px;margin-left:5px}</style>
+<style id="tt-studio-css">nav#tabs button.tt-studio{background:#1C1815;color:#E8C473;border-color:#C9A24E;font-weight:800}nav#tabs button.tt-studio[aria-pressed=true]{background:#C9A24E;color:#1C1815;border-color:#1C1815}.stu-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:1240px;margin:0 auto 10px}.stu-nav b{font-size:20px;margin-right:8px}.stu-nav button{border:1px solid #E4DACB;background:#fff;border-radius:999px;padding:7px 14px;font:700 14px system-ui;cursor:pointer}.stu-nav button[aria-pressed=true]{background:#1C1815;color:#E8C473;border-color:#1C1815}.stu-nav span{font-size:12.5px;color:#7A6E60;margin-left:auto}</style>
+<nav id="tabs">
+  <button data-t="start" aria-pressed="false">★ Start here</button>
+  <button data-t="dash" aria-pressed="true">Dashboard</button>
+  <button data-t="studio" class="tt-studio">🎨 Design Studio</button>
+  <button data-t="video" aria-pressed="false">🎬 Video Studio</button>
+  <button data-t="oe" aria-pressed="false">👑 Outreach Engine</button>
+  <button data-t="pub" aria-pressed="false">📚 Crown Publish</button>
+  <button data-t="ac" aria-pressed="false">🎓 Blueprint Academy</button>
+  <button data-t="crm" aria-pressed="false">CRM</button>
+  <button data-t="clients" aria-pressed="false">Clients</button>
+  <button data-t="cal" aria-pressed="false">Calendar</button>
+  <button data-t="home" aria-pressed="false">Money Hub</button>
+  <button data-t="sites" aria-pressed="false">All sites</button>
+  <button data-t="outreach" aria-pressed="false">Outreach (GGFG)</button>
+  <button data-t="fund" aria-pressed="false">🎉 Fundraisers</button>
+  <button data-t="amb" aria-pressed="false">🤝 Ambassadors</button>
+  <button data-t="research" aria-pressed="false">🔎 Research</button>
+  <button data-t="data" aria-pressed="false">📊 Data Center</button>
+  <button data-t="orders">Orders<span class="n" id="n-orders" hidden></span></button>
+  <button data-t="prod">Print queue<span class="n" id="n-prod" hidden></span></button>
+  <button data-t="stock">Blank stock<span class="n" id="n-stock" hidden></span></button>
+  <button data-t="ship">Ship<span class="n" id="n-ship" hidden></span></button>
+  <button data-t="leads">Group leads<span class="n" id="n-leads" hidden></span></button>
+  <button data-t="tools">Tools</button>
+  <button data-t="auto">Automations</button>
+  <button data-t="play">Playbook</button>
+  <button data-t="art" class="tt-artbtn">🖌 Art Studio</button>
+  <button data-t="pf" class="tt-pfbtn">🗂 Print Files</button>
+  <button data-t="gang" hidden>Gang sheet</button>
+  <button data-t="vault" hidden>Art Vault</button>
+  <button data-t="build">Store Builder</button>
+  <button data-t="stats">Analytics</button>
+  <button data-t="lib">Library</button>
+  <button data-t="costs">Costs & settings</button>
+  <button data-t="inbox">Inbox<span class="n" id="n-inbox" hidden></span></button>
+  <button data-t="reviews">Reviews<span class="n" id="n-reviews" hidden></span></button>
+  <button data-t="subs">Subscribers</button>
+</nav>
+<main id="main"><div class="empty">Loading…</div></main>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script>window.TTSIDEL = window.TTSIDEL || function(s){ return ({chest:'LEFT CHEST', chestback:'LEFT CHEST + BACK'})[s] || String(s).toUpperCase(); };
+
+(function(){
+var K = '', TAB = 'dash', D = {}, OF = 'open', TEST = false, DAYS = 30, LIBDIR = '', LIBQ = '';
+var PRINT_MAKER = 'https://claude.ai/artifact/MnGZisp2UpxgASdzKmERVn';
+try { K = sessionStorage.getItem('ttDesk') || ''; TEST = sessionStorage.getItem('ttTest') === '1'; } catch(e){}
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function m(c){ c = Number(c || 0) / 100; var s = c < 0 ? '-' : ''; c = Math.abs(c); return s + '$' + c.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function m0(c){ c = Number(c || 0) / 100; return (c < 0 ? '-$' : '$') + Math.abs(Math.round(c)).toLocaleString('en-US'); }
+function when(t){ return t ? new Date(t * 1000).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : ''; }
+function day(t){ return new Date(t * 1000).toLocaleDateString('en-US', {month:'short', day:'numeric'}); }
+function size(b){ return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : b > 1024 ? Math.round(b / 1024) + ' KB' : b + ' B'; }
+function store(){ return $('store').value; }
+function q(){ var p = []; if (store()) p.push('store=' + encodeURIComponent(store())); if (TEST) p.push('test=1'); return p.length ? '?' + p.join('&') : ''; }
+function api(path, body, raw){
+  var o = {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K}, cache: 'no-store'};
+  if (body && !raw){ o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); } else if (body) o.body = body;
+  return fetch('../api/' + path, o).then(function(r){ return r.json().catch(function(){ return {error: 'Server error (' + r.status + ')'}; }); }).catch(function(){ return {error: 'Could not reach the server.'}; });
+}
+function login(k){
+  K = k; $('le').hidden = true;
+  api('money.php?fast=1').then(function(d){
+    if (d.error){ $('le').hidden = false; $('le').textContent = d.error; K = ''; return; }
+    try { sessionStorage.setItem('ttDesk', K); localStorage.setItem('ttOwner', '1'); } catch(e){}
+    $('login').hidden = true; $('app').hidden = false;
+    fillStores(d.stores); D.money = d; render(); loadAll(); if (window.TTSB) TTSB.init();
+  });
+}
+function fillStores(list){ var s = $('store'), cur = s.value; s.innerHTML = '<option value="">All stores</option>' + (list || []).map(function(x){ return '<option>' + esc(x) + '</option>'; }).join(''); s.value = cur; }
+$('lf').addEventListener('submit', function(e){ e.preventDefault(); login($('lk').value.trim()); });
+$('out').addEventListener('click', function(){ try { sessionStorage.removeItem('ttDesk'); localStorage.removeItem('ttOwner'); } catch(e){} location.reload(); });
+// Stores menu: every store and page this Command Center runs. Add one line per new store (playbook step).
+var STORE_LINKS = [['Urban Canvas Co. store', 'https://urbancanvasapparelco.com/'], ['Urban Canvas: custom design page', 'https://urbancanvasapparelco.com/custom/'], ['Urban Canvas: shop section', 'https://urbancanvasapparelco.com/#order'], ['Urban Canvas: reviews', 'https://urbancanvasapparelco.com/#reviews'], ['Say What You Want store', 'https://urbancanvasapparelco.com/say-what-you-want/'], ['DigiVault Creatives', 'https://digivault-creatives.com/'], ['3G\'s AI Web Solutions', 'https://urbancanvasapparelco.com/3gs-web-solutions/'], ['3G\'s AI Web Solutions: packages', 'https://3gswebsolutions.shop/packages.html'], ['The Blueprint Academy', 'https://urbancanvasapparelco.com/academy/'], ['Grahams Global Fundraising Group', 'https://grahamsglobalfundraisinggroup.com/'], ['GPTS: Pristine Drive', 'https://pristinedrive.online/'], ['GPTS: Transportation Hub', 'https://transportationservices.online/'], ['GPTS: Executive Airport', 'https://executiveairporttransportationservices.online/'], ['GPTS: Airport Flat Rates', 'https://airporttransportationservices.online/']];
+$('stlm').innerHTML = STORE_LINKS.map(function(l){ return '<a href="' + l[1] + '" target="ttstore" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('');
+$('store').addEventListener('change', function(){ loadAll(); });
+$('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; TAB = b.dataset.t; [].forEach.call(this.children, function(x){ x.setAttribute('aria-pressed', x === b); }); render(); if (TAB === 'lib' && !D.lib) loadLib(); if (TAB === 'stats') loadStats(); window.scrollTo(0, 0); });
+function loadAll(){
+  Promise.all([api('money.php' + q()), api('contact.php'), api('chat.php'), api('reviews.php?all=1'), api('subscribe.php')]).then(function(r){
+    D.money = r[0]; D.messages = r[1]; D.chats = r[2]; D.reviews = r[3]; D.subs = r[4];
+    if (r[0].stores) fillStores(r[0].stores);
+    var os = (r[0].orders || []).filter(function(o){ return !o.test || TEST; });
+    badge('orders', os.filter(function(o){ return o.status === 'new'; }).length);
+    badge('prod', queue().reduce(function(a, x){ return a + x.qty; }, 0));
+    badge('inbox', (r[1].messages || []).filter(function(x){ return x.status === 'new'; }).length + (r[2].chats || []).filter(function(c){ return c.status === 'new'; }).length);
+    badge('reviews', (r[3].reviews || []).filter(function(x){ return x.status === 'pending'; }).length);
+    render();
+  });
+}
+function badge(t, n){ var e = $('n-' + t); e.hidden = !n; e.textContent = n; }
+setInterval(function(){ if (K && !document.hidden && TAB !== 'lib' && TAB !== 'costs' && TAB !== 'art' && TAB !== 'build' && TAB !== 'pf' && !STU[TAB] && !(window.TTOPS && TTOPS.has(TAB)) && !(window.TTGROW && TTGROW.has(TAB)) && !(window.TTRES && TTRES.has(TAB)) && !(window.TTDATA && TTDATA.has(TAB)) && !(window.TTAMB && TTAMB.has(TAB)) && !(window.TTOG && TTOG.has(TAB)) && !(window.ttBusy && window.ttBusy())) loadAll(); }, 60000);
+var STU = {studio:'Design studio', vault:'🗄 Art Vault', art:'Art Studio', pf:'Print Files', gang:'Gang sheet', video:'Video Studio'};
+function stuNav(){ if (['studio','vault','gang'].indexOf(TAB) < 0) return ''; return '<div class="stu-nav"><b>🎨 Design Studio</b>' + ['studio','vault','gang'].map(function(k){ return '<button aria-pressed="' + (TAB === k) + '" onclick="TT.go(\'' + k + '\')">' + STU[k] + '</button>'; }).join('') + '<span>Design shirts, keep your art, gang your film. Saved designs go to Print Files › Library.</span></div>'; }
+function stuFrame(src, title){ return '<iframe data-stu="' + TAB + '" src="' + src + '" title="' + title + '" style="width:calc(100vw - 32px);max-width:1480px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 150px);min-height:1150px;border:0;border-radius:12px;background:#F3EFE8"></iframe>'; }
+function render(){
+  if (STU[TAB] && TAB !== 'art' && document.querySelector('#main iframe[data-stu="' + TAB + '"]')) return; // keep work in progress when data refreshes
+  var f = {home: rHome, orders: rOrders, prod: rProd, stats: rStats, lib: rLib, costs: rCosts, inbox: rInbox, reviews: rReviews, subs: rSubs, stock: function(){ return window.TTOPS ? TTOPS.html('stock') : '<div class="empty">Loading…</div>'; }, ship: function(){ return window.TTOPS ? TTOPS.html('ship') : '<div class="empty">Loading…</div>'; }, leads: function(){ return window.TTOPS ? TTOPS.html('leads') : '<div class="empty">Loading…</div>'; }, tools: function(){ return window.TTOPS ? TTOPS.html('tools') : '<div class="empty">Loading…</div>'; }, auto: function(){ return window.TTOPS ? TTOPS.html('auto') : '<div class="empty">Loading…</div>'; }, start: function(){ return window.TTWALK ? TTWALK.html() : '<div class="empty">Loading…</div>'; }, clients: function(){ return window.TTCLIENTS ? TTCLIENTS.html() : '<div class="empty">Loading…</div>'; },
+  crm: function(){ return window.TTCRM ? TTCRM.html() : '<div class="empty">Loading…</div>'; },
+  cal: function(){ return window.TTCAL ? TTCAL.html() : '<div class="empty">Loading…</div>'; },
+  sites: function(){ return window.TTSITES ? TTSITES.html() : '<div class="empty">Loading…</div>'; }, play: function(){ return window.TTOPS ? TTOPS.html('play') : '<div class="empty">Loading…</div>'; }, oe: function(){ return '<iframe src="outreach-engine.html?v=1" title="Crown Outreach Engine" style="width:calc(100vw - 32px);max-width:1240px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 120px);min-height:1000px;border:0;border-radius:12px;background:#F9F5EF"></iframe>'; }, ac: function(){ return '<iframe src="academy.html?v=1" title="Blueprint Academy" style="width:calc(100vw - 32px);max-width:1240px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 120px);min-height:1000px;border:0;border-radius:12px;background:#F9F5EF"></iframe>'; }, pub: function(){ return '<iframe src="publish.html?v=1" title="Crown Publish" style="width:calc(100vw - 32px);max-width:1240px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 120px);min-height:1000px;border:0;border-radius:12px;background:#F9F5EF"></iframe>'; }, outreach: function(){ return '<iframe src="outreach.html?v=1" title="Outreach (GGFG + GPTS)" style="width:calc(100vw - 32px);max-width:1240px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 120px);min-height:1000px;border:0;border-radius:12px;background:#F9F5EF"></iframe>'; }, studio: function(){ return stuFrame('studio.html?v=10', 'Print Studio design'); }, gang: function(){ return stuFrame('gang.html?v=1', 'Gang sheet'); },
+    video: function(){ return stuFrame('video-studio.html?v=1', "3G's Command Center Video Studio"); }, vault: function(){ return stuFrame('vault.html?v=5', 'Art Vault'); }, pf: function(){ var pq = window.TTPF_Q || ''; window.TTPF_Q = ''; var pB = false; try { pB = localStorage.getItem('ttPfVer') === 'b'; } catch(e){} return '<div class="pf-sw" role="group" aria-label="Print Files version"><b>🗂 Print Files</b><button type="button" data-pv="a" aria-pressed="' + !pB + '" onclick="TTPFSW(\'a\')">Print File Maker</button><button type="button" data-pv="b" aria-pressed="' + pB + '" onclick="TTPFSW(\'b\')">Word &amp; quote files</button><span>Both versions, same files. Saves go to Library › Print files.</span></div><iframe data-stu="pf" data-q="' + pq + '" src="' + (pB ? 'word-quote-files.html?v=3' : 'print-files.html?v=21') + pq + '" title="Print Files" style="width:calc(100vw - 32px);max-width:1240px;position:relative;left:50%;transform:translateX(-50%);height:calc(100vh - 120px);min-height:1000px;border:0;border-radius:12px;background:#F3EFE8"></iframe>'; }, dash: function(){ if (window.TTHQ && !TTHQ.classic) return TTHQ.html(); return (window.TTHQ ? '<div style="text-align:center;margin:6px 0 12px"><button class="btn sm" onclick="TTHQ.classic=false;TTHQ.go(\'dash\')">\u2190 Back to the new dashboard</button></div>' : '') + (window.TTDASH ? TTDASH.html() : '<div class="empty">Loading…</div>'); }, build: function(){ return window.TTSB ? TTSB.html() : '<div class="empty">Loading…</div>'; }, art: function(){ return window.TTART ? TTART.html() : '<div class="empty">Art tool did not load. Refresh the page.</div>'; }}[TAB] || function(){ return window.TTOG && TTOG.has(TAB) ? TTOG.html(TAB) : window.TTGROW && TTGROW.has(TAB) ? TTGROW.html(TAB) : window.TTRES && TTRES.has(TAB) ? TTRES.html(TAB) : window.TTDATA && TTDATA.has(TAB) ? TTDATA.html(TAB) : window.TTAMB && TTAMB.has(TAB) ? TTAMB.html(TAB) : '<div class="empty">Loading…</div>'; };
+  $('main').innerHTML = (STU[TAB] ? stuNav() : '') + f(); bindTips(); var sb = document.querySelector('nav#tabs button.tt-studio'); if (sb) sb.setAttribute('aria-pressed', ['studio','vault','gang'].indexOf(TAB) > -1 ? 'true' : 'false'); ['art','pf'].forEach(function(k){ var x = document.querySelector('nav#tabs button[data-t="' + k + '"]'); if (x) x.setAttribute('aria-pressed', TAB === k ? 'true' : 'false'); });
+  if (TAB === 'art' && window.TTART) TTART.bind();
+  if (TAB === 'dash') { if (window.TTHQ && !TTHQ.classic) TTHQ.bind(); else if (window.TTDASH) TTDASH.bind(); }
+  if (TAB === 'build' && window.TTSB) TTSB.bind();
+  if (window.TTOPS && TTOPS.has(TAB)) TTOPS.bind(TAB);
+  if (window.TTGROW && TTGROW.has(TAB)) TTGROW.bind(TAB);
+  if (window.TTRES && TTRES.has(TAB)) TTRES.bind(TAB);
+  if (window.TTDATA && TTDATA.has(TAB)) TTDATA.bind(TAB);
+  if (window.TTAMB && TTAMB.has(TAB)) TTAMB.bind(TAB);
+  if (window.TTOG && TTOG.has(TAB)) TTOG.bind(TAB);
+  if (TAB === 'reviews' && window.TTGROW) TTGROW.rvPhotos();
+}
+function orders(){ return ((D.money || {}).orders || []).filter(function(o){ return (TEST || !o.test) && (!store() || o.store === store()); }); }
+function cd(t){ var s = t - Date.now() / 1000; if (s <= 0) return 'passed'; var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600); return d ? d + 'd ' + h + 'h' : h + 'h'; }
+var GN = {tee:'T-shirt', crew:'Crewneck', hood:'Hoodie', xhood:'Exclusive Hoodie (Tapstitch)', xcrew:'Exclusive Crewneck (Tapstitch)', xtee:'Exclusive Tee (Tapstitch)', xpant:'Exclusive Sweatpants (Tapstitch)', hat:'Dad hat', mug:'Mug', tum:'Tumbler', tote:'Tote', jog:'Joggers', sock:'Crew socks'};
+
+/* ---------- Money Hub ---------- */
+function tile(l, v, s, cls){ return '<div class="card tile"><div class="l">' + l + '</div><div class="v ' + (cls || '') + '">' + v + '</div><div class="s">' + (s || '') + '</div></div>'; }
+function rHome(){
+  var d = D.money || {}; if (d.error) return '<div class="card err">' + esc(d.error) + '</div>';
+  if (!d.periods) return '<div class="empty">Loading…</div>';
+  var p = d.periods, s = d.settings || {}, goal = (s.q4_goal || 0) * 100, pct = goal ? Math.min(100, p.q4.net / goal * 100) : 0;
+  var dt = d.dates || {}, h = '';
+  h += '<div class="chips noprint">' + (dt.sale_end > Date.now() / 1000 ? '<span class="chip">Grand Opening sale ends in <b>' + cd(dt.sale_end) + '</b></span>' : '') +
+    '<span class="chip">Black Friday in <b>' + cd(dt.black_friday) + '</b></span><span class="chip">Christmas cutoff (Dec 12) in <b>' + cd(dt.xmas_cutoff) + '</b></span>' +
+    '<label class="chip toggle"><input type="checkbox" ' + (TEST ? 'checked' : '') + ' onchange="TT.test(this.checked)"> Include test orders</label></div>';
+  h += '<h2>Q4 goal' + (store() ? ' · ' + esc(store()) : ' · all stores') + '</h2><div class="card"><div class="row"><span class="big">' + m0(p.q4.net) + ' <span class="mute">of ' + m0(goal) + '</span></span><span class="mute">' + pct.toFixed(1) + '%</span></div><div class="goal" role="img" aria-label="' + pct.toFixed(1) + ' percent of Q4 goal"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="mute">Q4 true profit ' + m(p.q4.profit) + ' · ' + p.q4.orders + ' orders · goal is editable in Costs & settings</div></div>';
+  h += '<div class="grid">' + ['today', 'week', 'month', 'q4'].map(function(k){ var x = p[k], lab = {today:'Today', week:'This week', month:'This month', q4:'Q4 so far'}[k];
+    return tile(lab, m(x.net), x.orders + ' order' + (x.orders === 1 ? '' : 's') + ' · profit <b class="' + (x.profit >= 0 ? 'pos' : 'neg') + '">' + m(x.profit) + '</b>'); }).join('') + '</div>';
+  var needs = [], os = orders();
+  var nNew = os.filter(function(o){ return o.status === 'new'; }).length; if (nNew) needs.push(['Print queue', nNew + ' new order' + (nNew > 1 ? 's' : '') + ' to OK and print', "TT.go('prod')"]);
+  var nRush = os.filter(function(o){ return o.cart && o.cart.rush && ['new', 'approved', 'printed'].indexOf(o.status) > -1; }).length; if (nRush) needs.push(['RUSH', nRush + ' rush order' + (nRush > 1 ? 's' : '') + ': print first, ship next business day by Priority Mail', "TT.go('orders')", 1]);
+  var msgs = ((D.messages || {}).messages || []).filter(function(x){ return x.status === 'new'; }).length + ((D.chats || {}).chats || []).filter(function(c){ return c.status === 'new'; }).length; if (msgs) needs.push(['Inbox', msgs + ' customer message' + (msgs > 1 ? 's' : '') + ' waiting', "TT.go('inbox')"]);
+  var rv = ((D.reviews || {}).reviews || []).filter(function(x){ return x.status === 'pending'; }).length; if (rv) needs.push(['Reviews', rv + ' review' + (rv > 1 ? 's' : '') + ' need your OK', "TT.go('reviews')"]);
+  if ((d.low_margin || []).length) needs.push(['Profit alert', d.low_margin.length + ' order' + (d.low_margin.length > 1 ? 's' : '') + ' earned under $' + s.margin_floor, "TT.go('orders')", 1]);
+  var disp = os.filter(function(o){ return o.disputed; }).length; if (disp) needs.push(['Dispute', disp + ' payment dispute' + (disp > 1 ? 's' : '') + ': answer in Stripe fast', "window.open('https://dashboard.stripe.com/disputes')", 1]);
+  if (d.stripe === false) needs.push(['Stripe', 'Stripe list not reachable; showing webhook orders only', '', 1]);
+  h += '<h2>Needs you now</h2>' + (needs.length ? needs.map(function(n){ return '<div class="card alert' + (n[3] ? ' red' : '') + '"><div class="row"><span><b>' + n[0] + '</b> · ' + esc(n[1]) + '</span>' + (n[2] ? '<button class="btn sm" onclick="' + n[2] + '">Open</button>' : '') + '</div></div>'; }).join('') : '<div class="card mute">All clear. Nothing waiting on you.</div>');
+  h += '<h2>Keep-running essentials</h2><div class="card mute" style="font-size:13px">Everything that costs money to keep the stores, studio and posts running (prices checked Oct 13, 2026).</div>' + [['OpenAI credit', '$10–20 a month', 'Runs the Cartoon maker, Print Studio and AI images (about 3¢ per image). Keep a balance loaded so tools never stall.', 'https://platform.openai.com/settings/organization/billing/overview'],['Hostinger Business', '$16.99 a month at renewal', 'Hosts every site. Paid through Oct 3, 2029.', 'https://hpanel.hostinger.com/billing'],['Tapstitch', '$6–23 per item + shipping', 'Feature line. Paid per order out of each sale.', 'https://www.tapstitch.com'],['Meta ads', '$1–5 a day, only when boosting', 'Optional. Billing lives in Business Suite.', 'https://business.facebook.com/billing_hub/'],['Printify Premium', '$39 a month or $299 a year', 'Skip until Printify orders pass about $200 a month.', 'https://printify.com/app/'],['Pollinations', 'Retire it', 'Old free image engine now charges. Move the last tools to OpenAI.', '']].map(function(r){ return '<div class="card"><div class="row"><span><b>' + r[0] + '</b> · ' + r[1] + '</span>' + (r[3] ? '<a class="btn sm" target="_blank" rel="noopener" href="' + r[3] + '">Manage</a>' : '') + '</div><div class="mute" style="font-size:13px;margin-top:4px">' + r[2] + '</div></div>'; }).join('');
+  var x = p.q4;
+  h += '<div class="two"><div><h2>Where Q4 money went</h2><div class="card"><table>' +
+    [['Sales (incl. shipping + $1.99 fee)', x.revenue], ['Refunds', -x.refunded], ['Stripe fees (modeled ' + s.stripe_pct + '% + ' + (s.stripe_fixed * 100) + '¢)', -x.stripe], ['Blanks, ink & packaging', -x.cost], ['Postage (labels)', -x.postage], ['Sales tax ' + (s.tax_absorbed ? '(you absorb ' + s.sales_tax_pct + '%)' : '(collected)'), -x.tax]].map(function(r){ return '<tr><td>' + r[0] + '</td><td class="r">' + m(r[1]) + '</td></tr>'; }).join('') +
+    '<tr><td><b>True profit</b></td><td class="r"><b class="' + (x.profit >= 0 ? 'pos' : 'neg') + '">' + m(x.profit) + '</b></td></tr>' +
+    '<tr><td class="mute">Set aside for income tax (' + s.income_tax_pct + '%)</td><td class="r mute">' + m(Math.max(0, x.profit) * s.income_tax_pct / 100) + '</td></tr>' +
+    '<tr><td class="mute">Shipping collected vs labels paid</td><td class="r mute">' + m(x.shipping_collected) + ' / ' + m(x.postage) + '</td></tr></table></div></div>';
+  var bs = d.by_store || {}, ks = Object.keys(bs);
+  h += '<div><h2>By store (Q4)</h2><div class="card">' + (ks.length ? '<table><tr><th>Store</th><th class="r">Orders</th><th class="r">Net sales</th><th class="r">Profit</th></tr>' + ks.map(function(k){ var y = bs[k]; return '<tr><td>' + esc(k) + '</td><td class="r">' + y.orders + '</td><td class="r">' + m(y.net) + '</td><td class="r">' + m(y.profit) + '</td></tr>'; }).join('') + '</table>' : '<div class="mute">No Q4 orders yet. Stores: ' + esc((d.stores || []).join(', ')) + '</div>') + '</div></div></div>';
+  var ab = d.abandoned || [];
+  h += '<h2>Abandoned checkouts</h2><div class="card">' + (ab.length ? '<table>' + ab.slice(0, 10).map(function(a){ return '<tr><td>' + when(a.at) + '<br><span class="mute">' + esc(a.items.map(function(i){ return (i.qty || 1) + '× ' + (GN[i.g] || i.g) + (i.w ? ' ' + i.w : ''); }).join(', ') || 'items not saved') + '</span></td><td class="r">' + m(a.total) + '</td></tr>'; }).join('') + '</table><p class="mute">Started checkout but didn\'t pay. Many are tests. Stripe doesn\'t share their email unless they typed it.</p>' : '<div class="mute">None.</div>') + '</div>';
+  return h;
+}
+
+/* ---------- Orders ---------- */
+var NEXT = {new: ['approved', 'OK to print'], approved: ['printed', 'Mark printed'], printed: ['shipped', 'Mark shipped'], shipped: ['archived', 'Archive']};
+function items(o){ return (o.cart && o.cart.items) || []; }
+function itemTable(o){
+  var c = items(o);
+  if (c.length) return '<table>' + c.map(function(i){ return '<tr><td style="width:34px"><b>' + esc(i.qty || 1) + '×</b></td><td><b>' + esc(i.w || '') + '</b> ' + esc(i.r || '') + '<br><span class="mute">' + esc([GN[i.g] || i.g, i.color, i.size].filter(Boolean).join(' · ')) + '</span>' + (i.side ? '<span class="side">' + esc(TTSIDEL(i.side)) + ' PRINT</span>' : '') + (i.sl ? '<span class="side" style="background:#6D28D9">SLEEVE: ' + esc(i.sl) + '</span>' : '') + (i.nn ? '<span class="side" style="background:#0F766E">BACK: ' + esc(i.nn.n + ' #' + i.nn.num) + '</span>' : '') + (i.camp ? '<span class="pst">GROUP PAGE: ' + esc(i.camp) + '</span>' : '') + (i.g !== 'tum' ? '<span class="pst">' + ({std:'AS STORE',dist:'DISTRESSED',reg:'REGULAR (CLEAN)'})[i.ps || 'std'] + '</span>' : '') + (i.art ? '<span class="pst" style="background:#7C2D12;color:#fff">ART: ' + esc(({asis:'AS-IS $15',clean:'CLEANUP $35',text:'TEXT DESIGN $49',design:'DESIGN IT $125',detail:'DETAILED $250'})[i.art] || i.art) + (i.artrush ? ' · 24H PROOF' : '') + '</span>' : '') + (i.an ? '<br><span class="mute"><b>Customer notes:</b> ' + esc(i.an) + '</span>' : '') + (/^CUSTOM DESIGN (CD-[A-Z0-9-]+)/.test(i.w || '') ? '<br><button class="btn sm noprint" onclick="TTART.openUpload(\'' + esc(RegExp.$1) + '\',\'' + esc(i.g) + '\',\'' + esc(i.side || '') + '\',\'' + esc(i.size || '') + '\')">Open customer art</button>' : '<br><button class="btn sm noprint" data-mk="' + esc(JSON.stringify({w:i.w || '', r:i.r || '', g:i.g || '', color:i.color || '', size:i.size || '', side:i.side || '', ps:i.ps || 'std', camp:i.camp || ''})) + '" onclick="TT.mkPrint(this)">Make print file</button>') + '</td></tr>'; }).join('') + '</table>';
+  if (o.lines && o.lines.length) return '<table>' + o.lines.map(function(l){ return '<tr><td><b>' + esc(l.qty) + '×</b></td><td>' + esc(l.desc) + '</td><td class="r">' + m(l.amount) + '</td></tr>'; }).join('') + '</table>';
+  return '<p class="mute">Item details are in Stripe for this order.</p>';
+}
+function addr(a){ if (!a) return ''; var ad = a.address || a; return esc([a.name, ad.line1, ad.line2, [ad.city, ad.state, ad.postal_code].filter(Boolean).join(' ')].filter(Boolean).join(', ')); }
+function rOrders(){
+  var d = D.money || {}; if (d.error) return '<div class="card err">' + esc(d.error) + '</div>';
+  var low = d.low_margin || [];
+  var list = orders().filter(function(o){ return OF === 'all' ? true : OF === 'open' ? ['new', 'approved', 'printed'].indexOf(o.status) > -1 : o.status === OF; });
+  var h = '<div class="filters noprint">' + [['open','To do'],['new','New'],['approved',"OK'd"],['printed','Printed'],['shipped','Shipped'],['all','All']].map(function(f){ return '<button class="btn sm ' + (OF === f[0] ? '' : 'ghost') + '" onclick="TT.of(\'' + f[0] + '\')">' + f[1] + '</button>'; }).join('') + '</div>';
+  if (!list.length) return h + '<div class="empty">No orders here. New paid orders show up automatically.</div>';
+  return h + list.map(function(o){
+    var nx = NEXT[o.status], mo = o.money || {};
+    return '<div class="card"><div class="row"><span class="big">' + esc(o.name || 'Customer') + (o.test ? ' <span class="pill">TEST</span>' : '') + (o.cart && o.cart.rush ? ' <span class="pill" style="background:#DC2626;color:#fff;border-color:#DC2626">⚡ RUSH · ship next business day · Priority Mail</span>' : '') + (o.refunded ? ' <span class="pill" style="background:#FEE2E2">refunded ' + m(o.refunded) + '</span>' : '') + (o.disputed ? ' <span class="pill" style="background:#FEE2E2">DISPUTE</span>' : '') + '</span><span class="big">' + m(o.total) + '</span></div>' +
+      '<div class="row mute"><span>' + when(o.created) + ' · ' + esc(o.store) + '</span><span class="pill st-' + esc(o.status) + '">' + esc(o.status) + '</span></div>' +
+      itemTable(o) + (o.free_mug ? '<p><b>+ FREE MUG</b> (4+ crewnecks)</p>' : '') +
+      '<p class="mute">Ship to: ' + (addr(o.ship_to) || '—') + '<br>' + esc(o.email || '') + (o.phone ? ' · ' + esc(o.phone) : '') + '</p>' +
+      '<div class="mute">Profit <b class="' + (mo.profit >= 0 ? 'pos' : 'neg') + '">' + m(mo.profit) + '</b>' + (low.indexOf(o.key) > -1 ? ' ⚠' : '') + ' · blanks ' + m(mo.cost) + ' · label ' + m(mo.postage) + ' (' + (mo.weight_lb || 0) + ' lb) · Stripe ' + m(mo.stripe) + ' · tax ' + m(mo.tax) + '</div>' +
+      '<div class="noprint">' + (nx ? '<button class="btn sm" onclick="TT.st(\'' + esc(o.key) + '\',\'' + nx[0] + '\')">' + nx[1] + '</button>' : '') +
+      '<button class="btn sm ghost" onclick="TT.label(\'' + esc(o.key) + '\')">Real label cost</button>' +
+      (o.email ? '<a class="btn sm ghost" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Urban Canvas order') + '">Email</a>' : '') +
+      '<a class="btn sm ghost" target="_blank" rel="noopener" href="https://dashboard.stripe.com/' + (o.payment_intent ? 'payments/' + esc(o.payment_intent) : 'checkout/sessions/' + esc(o.session || o.key)) + '">Stripe</a></div></div>';
+  }).join('');
+}
+
+/* ---------- Print queue ---------- */
+function queue(){
+  var g = {}, HELD = 0;
+  orders().filter(function(o){ return o.status === 'new' || o.status === 'approved'; }).forEach(function(o){
+    var its = items(o).slice(); if (o.free_mug) its.push({g: 'mug', qty: 1, color: (its[0] || {}).color || '', w: (its[0] || {}).w || '', r: (its[0] || {}).r || ''});
+    its.forEach(function(i){ if (window.TTGROW && TTGROW.held(i.camp)){ HELD += Math.max(1, +i.qty || 1); return; } var k = [i.g, i.color, i.size, i.side, i.w, i.r, i.ps || 'std', i.sl || '', i.nn ? i.nn.n + '#' + i.nn.num : ''].join('|'); if (!g[k]) g[k] = {g: i.g, color: i.color, size: i.size, side: i.side, w: i.w, r: i.r, ps: i.ps || 'std', sl: i.sl || '', nn: i.nn || null, camp: i.camp || '', rush: false, qty: 0, orders: []}; if (o.cart && o.cart.rush) g[k].rush = true; g[k].qty += Math.max(1, +i.qty || 1); if (g[k].orders.indexOf(o.name) < 0) g[k].orders.push(o.name); });
+  });
+  window.TTHELD = HELD;
+  return Object.keys(g).map(function(k){ return g[k]; }).sort(function(a, b){ return (b.rush - a.rush) || (a.g + a.color + a.size).localeCompare(b.g + b.color + b.size); });
+}
+function rProd(){
+  var Q = queue(), HN = window.TTHELD ? '<p class="mute noprint">⏸ ' + window.TTHELD + ' piece' + (window.TTHELD > 1 ? 's' : '') + ' on open group pages are waiting. They join this list when you close the page in <a href="#" onclick="TT.go(\'fund\');return false">Fundraisers</a>.</p>' : '';
+  if (!Q.length) return HN + '<div class="empty">Nothing to print. New and OK\'d orders appear here, grouped by product, color, size and print side.</div>';
+  var RO = []; Q.forEach(function(x){ if (x.nn) for (var n = 0; n < x.qty; n++) RO.push(x.nn); });
+  var blanks = {}; Q.forEach(function(x){ var k = (GN[x.g] || x.g) + ' · ' + (x.color || '-') + (x.size ? ' · ' + x.size : ''); blanks[k] = (blanks[k] || 0) + x.qty; });
+  var total = Q.reduce(function(a, x){ return a + x.qty; }, 0);
+  return '<div class="row noprint"><span class="big">' + total + ' pieces to press</span><span><button class="btn sm" data-film="' + esc(JSON.stringify(Q.map(function(x){ return {w:x.w || '', r:x.r || '', g:x.g || '', color:x.color || '', size:x.size || '', side:x.side || '', ps:x.ps || 'std', sl:x.sl || '', nn:x.nn ? 1 : 0, camp:x.camp || '', qty:x.qty}; }))) + '" onclick="TTFILM.run(this)" title="Make every word &amp; verse print file and lay them out on a gang sheet">🎞 Today\'s film</button> <button class="btn sm ghost" onclick="window.print()">Print this list</button></span></div>' + HN + (RO.length ? '<div class="card noprint"><b>' + RO.length + ' team name' + (RO.length > 1 ? 's' : '') + ' &amp; number' + (RO.length > 1 ? 's' : '') + '</b> to print on backs. <button class="btn sm" data-roster="' + esc(JSON.stringify(RO)) + '" onclick="TTGROW.roster(this)">Open roster in Design Studio</button></div>' : '') +
+    '<h2>Press list</h2><div class="card"><table><tr><th>Qty</th><th>Design</th><th>Item</th><th class="noprint"></th></tr>' + Q.map(function(x){
+      return '<tr' + (x.rush ? ' style="background:#FEF2F2"' : '') + '><td><b>' + x.qty + '×</b>' + (x.rush ? '<br><span class="pill" style="background:#DC2626;color:#fff;border-color:#DC2626">⚡ RUSH</span>' : '') + '</td><td><b>' + esc(x.w || '—') + '</b><br><span class="mute">' + esc(x.r || '') + '</span></td><td>' + esc([GN[x.g] || x.g, x.color, x.size].filter(Boolean).join(' · ')) + (x.side ? '<span class="side">' + esc(TTSIDEL(x.side)) + '</span>' : '') + (x.sl ? '<span class="side" style="background:#6D28D9">SLEEVE: ' + esc(x.sl) + '</span>' : '') + (x.nn ? '<span class="side" style="background:#0F766E">BACK: ' + esc(x.nn.n + ' #' + x.nn.num) + '</span>' : '') + (x.camp ? '<span class="pst">GROUP PAGE</span>' : '') + (x.g !== 'tum' ? '<span class="pst">' + ({std:'AS STORE',dist:'DISTRESSED',reg:'REGULAR (CLEAN)'})[x.ps] + '</span>' : '') + '<br><span class="mute">for ' + esc(x.orders.join(', ')) + '</span></td>' +
+        '<td class="noprint"><button class="btn sm ghost" data-mk="' + esc(JSON.stringify({w:x.w || '', r:x.r || '', g:x.g || '', color:x.color || '', size:x.size || '', side:x.side || '', ps:x.ps || 'std', camp:x.camp || ''})) + '" onclick="TT.mkPrint(this)">Print file</button>' + (x.sl ? '<button class="btn sm ghost" data-mk="' + esc(JSON.stringify({w:x.sl, r:'', g:x.g || '', color:x.color || '', size:x.size || '', side:'sleeve', ps:'reg'})) + '" onclick="TT.mkPrint(this)">Sleeve file</button>' : '') + '</td></tr>'; }).join('') + '</table></div>' +
+    '<h2>Blanks to pull</h2><div class="card"><table>' + Object.keys(blanks).sort().map(function(k){ return '<tr><td>' + esc(k) + '</td><td class="r"><b>' + blanks[k] + '</b></td></tr>'; }).join('') + '</table></div>' +
+    '<p class="mute noprint">Custom word not in your print files? Make it in the <a href="' + PRINT_MAKER + '" target="_blank" rel="noopener">Print File Maker</a>.</p>';
+}
+
+/* ---------- Analytics ---------- */
+function loadStats(){ D.stats = null; render(); api('stats.php?days=' + DAYS + (TEST ? '&test=1' : '')).then(function(d){ D.stats = d; if (TAB === 'stats') render(); }); }
+function bars(rows, key, fmt){
+  var mx = Math.max.apply(null, rows.map(function(r){ return r[key]; }).concat([1]));
+  return '<div class="bars">' + rows.map(function(r){ return '<div style="height:' + Math.max(1, r[key] / mx * 100) + '%" data-tip="' + esc(r.day + ': ' + fmt(r[key])) + '"></div>'; }).join('') + '</div><div class="axis"><span>' + esc(rows[0].day.slice(5)) + '</span><span>' + esc(rows[rows.length - 1].day.slice(5)) + '</span></div>';
+}
+function hbars(obj, names, fmt){
+  var ks = Object.keys(obj || {}); if (!ks.length) return '<div class="mute">No data yet.</div>';
+  var mx = Math.max.apply(null, ks.map(function(k){ return obj[k]; }));
+  return ks.map(function(k){ return '<div class="hbar"><span title="' + esc(k) + '">' + esc((names && names[k]) || k) + '</span><span class="t"><i style="width:' + (obj[k] / mx * 100) + '%"></i></span><b>' + (fmt ? fmt(obj[k]) : obj[k]) + '</b></div>'; }).join('');
+}
+function rStats(){
+  var d = D.stats; var h = '<div class="filters noprint">' + [7, 30, 90].map(function(n){ return '<button class="btn sm ' + (DAYS === n ? '' : 'ghost') + '" onclick="TT.days(' + n + ')">' + n + ' days</button>'; }).join('') + '</div>';
+  if (!d) return h + '<div class="empty">Loading analytics…</div>'; if (d.error) return h + '<div class="card err">' + esc(d.error) + '</div>';
+  var t = d.totals;
+  if (!t.visitors) h += '<div class="card alert">Visitor tracking starts as soon as the tracker is on your store page. Sales analytics below already work.</div>';
+  h += '<div class="grid">' + tile('Visitors', t.visitors.toLocaleString(), t.views.toLocaleString() + ' page views') + tile('Conversion', t.conversion + '%', t.orders + ' orders') + tile('Average order', m(t.aov), 'net of refunds') + tile('Net sales', m(t.revenue), d.days + ' days') + '</div>';
+  h += '<h2>Funnel</h2><div class="card"><table>' + [['Visited', t.visitors], ['Added to cart', t.cart_visitors], ['Started checkout', t.checkout_visitors], ['Paid', t.orders], ['Left checkout unpaid', t.abandoned]].map(function(r){ return '<tr><td>' + r[0] + '</td><td class="r"><b>' + r[1] + '</b></td><td class="r mute">' + (t.visitors ? Math.round(r[1] / t.visitors * 1000) / 10 + '%' : '') + '</td></tr>'; }).join('') + '<tr><td class="mute">Chats · signups · contact messages</td><td class="r" colspan="2">' + t.chats + ' · ' + t.signups + ' · ' + t.contacts + '</td></tr></table></div>';
+  h += '<div class="two"><div><h2>Net sales per day</h2><div class="card">' + bars(d.daily, 'revenue', m) + '</div></div><div><h2>Visitors per day</h2><div class="card">' + bars(d.daily, 'visitors', function(v){ return v + ' visitors'; }) + '</div></div></div>';
+  h += '<div class="two"><div><h2>Where visitors come from</h2><div class="card">' + hbars(d.sources) + '</div></div><div><h2>Campaigns (utm_campaign)</h2><div class="card">' + hbars(d.campaigns) + '</div></div></div>';
+  h += '<div class="two"><div><h2>Top words sold</h2><div class="card">' + hbars(d.words) + '</div></div><div><h2>Products sold</h2><div class="card">' + hbars(d.products, d.names) + '</div></div></div>';
+  h += '<div class="two"><div><h2>Colors · print side</h2><div class="card">' + hbars(d.colors) + '<hr style="border:0;border-top:1px solid var(--line)">' + hbars(d.sides) + '</div></div><div><h2>Devices · sizes</h2><div class="card">' + hbars(d.devices) + '<hr style="border:0;border-top:1px solid var(--line)">' + hbars(d.sizes) + '</div></div></div>';
+  h += '<h2>Daily table</h2><div class="card" style="overflow-x:auto"><table><tr><th>Day</th><th class="r">Visitors</th><th class="r">Carts</th><th class="r">Checkouts</th><th class="r">Orders</th><th class="r">Net sales</th></tr>' + d.daily.slice().reverse().filter(function(r){ return r.visitors || r.orders || r.carts; }).map(function(r){ return '<tr><td>' + r.day + '</td><td class="r">' + r.visitors + '</td><td class="r">' + r.carts + '</td><td class="r">' + r.checkouts + '</td><td class="r">' + r.orders + '</td><td class="r">' + m(r.revenue) + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<h2>Link builder (track every post)</h2><div class="card noprint"><div class="two"><input id="ub-s" placeholder="Source: facebook, instagram, tiktok, church"><input id="ub-c" placeholder="Campaign: grand-opening, redeemed-video"></div><button class="btn sm" onclick="TT.utm()">Make link</button><input id="ub-o" readonly style="margin-top:8px" placeholder="Your tracked link appears here"></div>';
+  return h;
+}
+
+/* ---------- Library ---------- */
+var SEC = {'1_Print_Files': 'Print files', '2_Mockups_Photos': 'Mockups & photos', '3_Docs_Playbooks': 'Docs & playbooks', '4_Site_Backups': 'Site files & backups'};
+function loadLib(){ api('library.php?a=list').then(function(d){ D.lib = d; if (TAB === 'lib') render(); }); }
+function ext(p){ var e = (p.split('.').pop() || '').toLowerCase(); return /png|jpe?g|webp|gif|svg/.test(e) ? '🖼' : e === 'zip' ? '🗜' : e === 'pdf' ? '📕' : /md|txt|csv|docx?/.test(e) ? '📄' : /html?|php|js|css/.test(e) ? '🌐' : '📎'; }
+/* Library v3 (11/21/2026): By business + By type, picture previews, tags, Move. */
+var LIBLINK = {};
+function secName(x){ return SEC[x] || String(x).replace(/^Biz_/, '').replace(/^\d+_/, '').replace(/_/g, ' ').replace(/^3Gs /, "3G's "); }
+function libTags(p){ return ((D.lib && D.lib.tags) || {})[p] || []; }
+function libThumbs(){
+  var need = [].map.call(document.querySelectorAll('img[data-lp]'), function(im){ return im.dataset.lp; }).filter(function(p){ return !LIBLINK[p]; });
+  var fill = function(){ [].forEach.call(document.querySelectorAll('img[data-lp]'), function(im){ var u = LIBLINK[im.dataset.lp]; if (u && im.getAttribute('src') !== u) im.src = u; }); };
+  if (!need.length) return fill();
+  api('library.php?a=links', {ps: need.slice(0, 80)}).then(function(d){ var L = (d && d.links) || {}; Object.keys(L).forEach(function(k){ LIBLINK[k] = L[k]; }); fill(); });
+}
+function rLib(){
+  var d = D.lib; if (!d) return '<div class="empty">Loading the Library…</div>'; if (d.error) return '<div class="card err">' + esc(d.error) + '</div>';
+  var items = d.items || [], h = '', biz = d.business || [], typ = d.sections || [];
+  function tile(s){ var n = items.filter(function(i){ return !i.d && i.p.indexOf(s + '/') === 0; }); var b = n.reduce(function(a, i){ return a + i.s; }, 0);
+    return '<div class="card tile" style="cursor:pointer" role="button" tabindex="0" onclick="TT.cd(\'' + esc(s.replace(/'/g, "\\'")) + '\')" onkeydown="if(event.key===\'Enter\')this.click()"><div class="l">' + esc(secName(s)) + '</div><div class="v">' + n.length + '</div><div class="s">files · ' + size(b) + '</div></div>'; }
+  if (!LIBDIR && !LIBQ){
+    if (biz.length) h += '<h2>📁 By business</h2><div class="grid">' + biz.map(tile).join('') + '</div>';
+    h += '<h2>🗂 By type</h2><div class="grid">' + typ.map(tile).join('') + '</div>';
+    h += '<p class="mute">' + (d.root_private ? '🔒 Private: stored outside the website. Only this desk can open these files.' : '🔒 Locked folder inside the site.') + ' Total ' + size(d.bytes) + '.</p>';
+  }
+  h += '<div class="card noprint"><div class="row"><input id="libq" aria-label="Search the Library" placeholder="Search every file by name or tag (brand, product, season)…" value="' + esc(LIBQ) + '" style="flex:1;min-width:200px" onkeydown="if(event.key===\'Enter\')TT.libSearch(this.value)"><button class="btn sm" onclick="TT.libSearch(document.getElementById(\'libq\').value)">Search</button></div></div>';
+  var list;
+  if (LIBQ){ var words = LIBQ.toLowerCase().split(/\s+/).filter(Boolean); list = items.filter(function(i){ var t = (i.p + ' ' + libTags(i.p).join(' ')).toLowerCase(); return !i.d && words.every(function(w){ return t.indexOf(w) > -1; }); }).slice(0, 300);
+    h += '<div class="row"><span class="big">' + list.length + ' match' + (list.length === 1 ? '' : 'es') + ' for “' + esc(LIBQ) + '”</span><button class="btn sm ghost" onclick="TT.libSearch(\'\')">Clear</button></div>'; }
+  else if (LIBDIR){ list = items.filter(function(i){ var rest = i.p.slice(LIBDIR.length + 1); return i.p.indexOf(LIBDIR + '/') === 0 && rest.indexOf('/') < 0; }).sort(function(a, b){ return (b.d - a.d) || a.p.localeCompare(b.p); });
+    var parts = LIBDIR.split('/'), crumbs = '<a href="#" onclick="TT.cd(\'\');return false">Library</a>';
+    parts.forEach(function(x, i){ var p = parts.slice(0, i + 1).join('/'); crumbs += ' › <a href="#" onclick="TT.cd(\'' + esc(p.replace(/'/g, "\\'")) + '\');return false">' + esc(secName(x)) + '</a>'; });
+    h += '<div class="row"><span class="big lib">' + crumbs + '</span><span class="noprint"><label class="btn sm" style="cursor:pointer">Upload files<input type="file" multiple hidden onchange="TT.upload(this.files)"></label><button class="btn sm ghost" onclick="TT.mkdir()">New folder</button></span></div><p id="libmsg" class="mute"></p>'; }
+  else return h + '<div class="card mute">Open a folder above. Put each file in its business folder, add tags, and search finds it. Drop print-file zips into Print files and press Unzip.</div>';
+  if (!list.length) return h + '<div class="empty">Empty.</div>';
+  var pics = list.filter(function(i){ return !i.d && /\.(png|jpe?g|webp|gif)$/i.test(i.p); });
+  if (pics.length) { h += '<div class="libpics">' + pics.slice(0, 80).map(function(i){ var pe = esc(i.p.replace(/'/g, "\\'"));
+      return '<figure><button type="button" onclick="TT.dl(\'' + pe + '\',1)" title="Open ' + esc(i.p.split('/').pop()) + '"><img data-lp="' + esc(i.p) + '" alt="' + esc(i.p.split('/').pop()) + '" loading="lazy"></button><figcaption>' + esc(i.p.split('/').pop()) + '</figcaption></figure>'; }).join('') + '</div>';
+    setTimeout(libThumbs, 30); }
+  return h + '<div class="card lib" style="overflow-x:auto"><table>' + list.map(function(i){ var nm = LIBQ ? i.p : i.p.split('/').pop(), pe = esc(i.p.replace(/'/g, "\\'")), tg = libTags(i.p);
+    var tags = tg.length ? '<br>' + tg.map(function(t){ return '<span class="pill">#' + esc(t) + '</span>'; }).join(' ') : '';
+    if (i.d) return '<tr><td class="ico">📁</td><td colspan="2"><a href="#" onclick="TT.cd(\'' + pe + '\');return false"><b>' + esc(secName(nm)) + '</b></a></td><td class="r noprint" style="white-space:nowrap"><button class="btn sm ghost" onclick="TT.libMove(\'' + pe + '\')">Move</button><button class="btn sm ghost" onclick="TT.trash(\'' + pe + '\')">Remove</button></td></tr>';
+    return '<tr><td class="ico">' + ext(i.p) + '</td><td>' + esc(nm) + '<br><span class="mute">' + size(i.s) + ' · ' + day(i.m) + '</span>' + tags + '</td><td></td><td class="r noprint" style="white-space:nowrap">' +
+      (/\.(png|jpe?g|webp|gif|pdf|txt|md|csv)$/i.test(i.p) ? '<button class="btn sm ghost" onclick="TT.dl(\'' + pe + '\',1)">View</button>' : '') + '<button class="btn sm" onclick="TT.dl(\'' + pe + '\')">Download</button>' +
+      (/\.zip$/i.test(i.p) ? '<button class="btn sm ghost" onclick="TT.unzip(\'' + pe + '\')">Unzip</button>' : '') + '<button class="btn sm ghost" onclick="TT.libTag(\'' + pe + '\')">Tags</button><button class="btn sm ghost" onclick="TT.libMove(\'' + pe + '\')">Move</button><button class="btn sm ghost" onclick="TT.trash(\'' + pe + '\')">Remove</button></td></tr>'; }).join('') + '</table></div>';
+}
+
+/* ---------- Costs & settings ---------- */
+function rCosts(){
+  var d = D.money || {}; if (!d.settings) return '<div class="empty">Loading…</div>';
+  var s = d.settings, c = d.cost_now || {}, names = d.names || GN;
+  var h = '<h2>All-in cost per item</h2><div class="card"><p class="mute" style="margin-top:0">Blank + transfer/ink + pressing + packaging (no postage). Saving creates a new dated version, so past orders keep the costs that applied when they were placed.</p><table>' +
+    Object.keys(names).map(function(g){ return '<tr><td>' + esc(names[g]) + '</td><td class="r">$ <input class="num" id="c-' + g + '" type="number" step="0.01" min="0" value="' + (c[g] != null ? c[g] : '') + '"></td></tr>'; }).join('') +
+    '</table><div class="two" style="margin-top:8px"><label class="mute">Applies from<input id="c-from" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></label><label class="mute">Note<input id="c-note" placeholder="e.g. new tumbler supplier"></label></div><button class="btn" onclick="TT.saveCosts()">Save costs</button></div>';
+  h += '<h2>Cost history</h2><div class="card"><table>' + (s.costs_history || []).slice().reverse().map(function(x){ return '<tr><td><b>' + esc(x.from) + '</b><br><span class="mute">' + esc(x.note || '') + '</span></td><td class="mute">' + Object.keys(x.items).map(function(g){ return (names[g] || g) + ' $' + x.items[g]; }).join(' · ') + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<h2>Money settings</h2><div class="card"><table>' +
+    [['q4_goal', 'Q4 revenue goal ($)', 1], ['stripe_pct', 'Stripe % (modeled)', 0.1], ['stripe_fixed', 'Stripe fixed fee ($)', 0.01], ['sales_tax_pct', 'Sales tax %', 0.1], ['income_tax_pct', 'Income tax set-aside %', 1], ['margin_floor', 'Alert if order profit under ($)', 1], ['box_wt', 'Empty box weight (lb)', 0.1]].map(function(r){ return '<tr><td>' + r[1] + '</td><td class="r"><input class="num" id="s-' + r[0] + '" type="number" step="' + r[2] + '" min="0" value="' + s[r[0]] + '"></td></tr>'; }).join('') +
+    '<tr><td>I absorb sales tax (not charged at checkout)</td><td class="r"><input type="checkbox" id="s-tax_absorbed" ' + (s.tax_absorbed ? 'checked' : '') + ' style="width:auto"></td></tr></table>' +
+    '<h2 style="margin-top:14px">Label cost by box weight</h2><p class="mute">What you pay USPS. First two rows are real zone-4 rates; edit the rest after you price real boxes in Pirate Ship.</p><table id="post">' + (s.postage || []).map(function(t, i){ return '<tr><td>up to <input class="num" id="pw-' + i + '" type="number" step="0.1" value="' + t[0] + '"> lb</td><td class="r">$ <input class="num" id="pc-' + i + '" type="number" step="0.01" value="' + t[1] + '"></td></tr>'; }).join('') + '</table>' +
+    '<h2 style="margin-top:14px">Stores</h2><input id="s-stores" value="' + esc((s.stores || []).join(', ')) + '"><p class="mute">Comma separated. Each store\'s checkout tags its orders with its name.</p>' +
+    '<button class="btn" onclick="TT.saveSettings(' + (s.postage || []).length + ')">Save settings</button> <span id="setmsg" class="mute"></span></div>';
+  return h;
+}
+
+/* ---------- Inbox, reviews, subscribers ---------- */
+function rInbox(){
+  var M = D.messages || {}, C = D.chats || {}, h = '<h2>Live chats</h2>';
+  var cl = C.chats || []; h += C.error ? '<div class="card err">' + esc(C.error) + '</div>' : !cl.length ? '<div class="card mute">No chats yet.</div>' : cl.map(function(c){ return '<div class="card"><div class="row"><span class="big">' + esc(c.name) + '</span><span class="pill st-' + (c.status === 'new' ? 'new' : 'shipped') + '">' + esc(c.status) + '</span></div><div class="mute">' + esc(c.email) + (c.phone ? ' · ' + esc(c.phone) : '') + (c.cart ? '<br>Cart: ' + esc(c.cart) : '') + '</div>' +
+    c.msgs.map(function(x){ return '<div class="bub ' + (x.from === 'owner' ? 'bo' : 'bc') + '">' + esc(x.text) + '<div class="mute" style="font-size:11px">' + when(x.at) + '</div></div>'; }).join('') +
+    '<textarea id="rp-' + c.id + '" rows="2" placeholder="Reply (shows in their chat and emails them)"></textarea><button class="btn sm" onclick="TT.reply(\'' + c.id + '\')">Send reply</button><button class="btn sm ghost" onclick="TT.act(\'chat.php\',\'' + c.id + '\',\'done\')">Done</button><button class="btn sm red" onclick="TT.del(\'chat.php\',\'' + c.id + '\')">Delete</button></div>'; }).join('');
+  var ml = M.messages || []; h += '<h2>Contact form</h2>' + (M.error ? '<div class="card err">' + esc(M.error) + '</div>' : !ml.length ? '<div class="card mute">No messages yet.</div>' : ml.map(function(x){ return '<div class="card"><div class="row"><span class="big">' + esc(x.name) + '</span><span class="pill st-' + (x.status === 'done' ? 'shipped' : 'new') + '">' + (x.status === 'done' ? 'handled' : 'new') + '</span></div><div class="mute" style="color:#2A241E;font-weight:600">' + when(x.at) + ' · ' + esc(x.topic) + (x.order ? ' · order ' + esc(x.order) : '') + '</div><p class="msgbody" style="white-space:pre-wrap;color:#000;font-size:17px;font-weight:600;line-height:1.55;background:#FBF6EE;border-left:4px solid #C9A24E;padding:10px 12px;border-radius:8px">' + esc(x.message) + '</p>' +
+    '<a class="btn sm" href="mailto:' + esc(x.email) + '?subject=' + encodeURIComponent('Re: ' + (x.topic || 'your message')) + '">Reply by email</a><button class="btn sm ghost" onclick="TT.act(\'contact.php\',\'' + x.id + '\',\'' + (x.status === 'done' ? 'open' : 'done') + '\')">' + (x.status === 'done' ? 'Reopen' : 'Mark handled') + '</button><button class="btn sm red" onclick="TT.del(\'contact.php\',\'' + x.id + '\')">Delete</button></div>'; }).join(''));
+  return h;
+}
+function rReviews(){
+  var d = D.reviews || {}; if (d.error) return '<div class="card err">' + esc(d.error) + '</div>';
+  var l = d.reviews || []; if (!l.length) return '<div class="empty">No reviews yet.</div>';
+  return l.map(function(r){ return '<div class="card"><div class="row"><span class="big">' + '★★★★★'.slice(0, r.rating) + ' ' + esc(r.name) + '</span><span class="pill st-' + (r.status === 'approved' ? 'shipped' : 'new') + '">' + esc(r.status) + '</span></div><div class="mute">' + when(r.at) + ' · ' + esc([r.word, r.product].filter(Boolean).join(' · ')) + '</div><p>' + esc(r.text) + '</p>' + (r.photo ? '<div data-rvph="' + esc(r.id) + '" class="mute">Loading photo…</div><div class="mute">Photo: <b>' + ({pending:'waiting for your OK', ok:'showing on the store', hidden:'hidden'})[r.photo] + '</b></div>' + (r.photo !== 'ok' ? '<button class="btn sm" onclick="TT.act(\'reviews.php\',\'' + r.id + '\',\'photo_ok\')">Show photo</button>' : '<button class="btn sm ghost" onclick="TT.act(\'reviews.php\',\'' + r.id + '\',\'photo_no\')">Hide photo</button>') : '') +
+    (r.status !== 'approved' ? '<button class="btn sm" onclick="TT.act(\'reviews.php\',\'' + r.id + '\',\'approve\')">Approve</button>' : '<button class="btn sm ghost" onclick="TT.act(\'reviews.php\',\'' + r.id + '\',\'hide\')">Hide</button>') + '<button class="btn sm red" onclick="TT.del(\'reviews.php\',\'' + r.id + '\')">Delete</button></div>'; }).join('');
+}
+function rSubs(){
+  var d = D.subs || {}; if (d.error) return '<div class="card err">' + esc(d.error) + '</div>';
+  var l = (d.subscribers || []).filter(function(s){ return !s.unsub; });
+  var SV = window.TTGROW ? TTGROW.savedHtml() : '';
+  var h = SV + '<h2>Subscribers</h2><div class="card"><div class="row"><span class="big">' + l.length + ' subscribers</span><button class="btn sm" onclick="TT.csv()">Download CSV</button></div></div>';
+  if (!l.length) return h + '<div class="empty">No signups yet.</div>';
+  return h + '<div class="card"><table>' + l.map(function(s){ return '<tr><td>' + esc(s.email) + '<br><span class="mute">' + esc((s.sources || []).join(', ')) + (s.words && s.words.length ? ' · ' + esc(s.words.join(', ')) : '') + '</span></td><td class="r mute">' + day(s.at) + '</td></tr>'; }).join('') + '</table></div>';
+}
+function bindTips(){
+  var tip = $('tip');
+  [].forEach.call(document.querySelectorAll('[data-tip]'), function(el){
+    el.addEventListener('mousemove', function(e){ tip.hidden = false; tip.textContent = el.dataset.tip; tip.style.left = Math.min(e.clientX + 12, innerWidth - 180) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
+    el.addEventListener('mouseleave', function(){ tip.hidden = true; });
+    el.addEventListener('click', function(e){ tip.hidden = false; tip.textContent = el.dataset.tip; tip.style.left = Math.min(e.clientX, innerWidth - 180) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; setTimeout(function(){ tip.hidden = true; }, 1800); });
+  });
+}
+window.TT = {
+  libReset: function(){ D.lib = null; },
+  mkPrint: function(el){ var i = {}; try { i = JSON.parse(el.getAttribute('data-mk')); } catch(e){}
+    if (/^CUSTOM DESIGN/.test(i.w || '')) return TT.findPrint(i.w);
+    if (i.camp){ TT.go('studio'); return; }
+    var q = ['word=' + encodeURIComponent(i.w || ''), i.r ? 'ref=' + encodeURIComponent(i.r) : '', 'g=' + encodeURIComponent(i.g || ''), i.color ? 'color=' + encodeURIComponent(String(i.color).toLowerCase().replace(/heather\s*/, '')) : '', 'sty=' + encodeURIComponent(i.ps || 'std'), i.size ? 'size=' + encodeURIComponent(i.size) : '', i.side ? 'side=' + encodeURIComponent(i.side) : ''].filter(Boolean).join('&');
+    window.TTPF_Q = '&' + q; var f = document.querySelector('#main iframe[data-stu]'); if (f) f.remove(); TT.go('pf'); },
+  go: function(t){ var b = document.querySelector('nav button[data-t="' + t + '"]'); if (b) b.click(); },
+  test: function(v){ TEST = v; try { sessionStorage.setItem('ttTest', v ? '1' : '0'); } catch(e){} loadAll(); },
+  of: function(f){ OF = f; render(); },
+  days: function(n){ DAYS = n; loadStats(); },
+  st: function(id, s){ if (s === 'shipped' && window.TTOPS && TTOPS.shipOpen) return TTOPS.shipOpen(id); api('orders.php', {id: id, status: s}).then(function(d){ if (d.error) alert(d.error); loadAll(); }); },
+  label: function(id){ var v = prompt('What did the USPS label cost for this order? (e.g. 8.51)'); if (v === null || v === '') return; api('money.php', {action: 'label', id: id, cost: parseFloat(v)}).then(function(d){ if (d.error) alert(d.error); loadAll(); }); },
+  act: function(p, id, a){ api(p, {id: id, action: a}).then(function(d){ if (d.error) alert(d.error); loadAll(); }); },
+  del: function(p, id){ if (confirm('Delete this for good?')) TT.act(p, id, 'delete'); },
+  reply: function(id){ var t = $('rp-' + id).value.trim(); if (!t) return; api('chat.php', {id: id, action: 'reply', text: t}).then(function(d){ if (d.error) alert(d.error); loadAll(); }); },
+  csv: function(){ var l = ((D.subs || {}).subscribers || []).filter(function(s){ return !s.unsub; }); var rows = [['email','name','sources','words','joined']].concat(l.map(function(s){ return [s.email, s.name || '', (s.sources || []).join(' '), (s.words || []).join(' | '), new Date(s.at * 1000).toISOString().slice(0, 10)]; }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n')], {type: 'text/csv'})); a.download = 'urban-canvas-subscribers.csv'; a.click(); },
+  findPrint: function(w){ var cm = /^CUSTOM DESIGN (CD-[A-Z0-9-]+)/.exec(w || ''); if (cm && window.TTART) return TTART.openUpload(cm[1]); LIBQ = w; LIBDIR = ''; TT.go('lib'); if (!D.lib) loadLib(); else render(); },
+  cd: function(p){ LIBDIR = p; LIBQ = ''; render(); },
+  libSearch: function(v){ LIBQ = (v || '').trim(); render(); },
+  libTag: function(p){ var cur = ((D.lib && D.lib.tags) || {})[p] || []; var v = prompt('Tags for this file, separated by commas (example: Urban Canvas, hoodie, Christmas):', cur.join(', ')); if (v === null) return;
+    api('library.php?a=tag', {p: p, tags: v.split(',')}).then(function(d){ if (d.error) return alert(d.error); if (D.lib) { if (!D.lib.tags || Array.isArray(D.lib.tags)) D.lib.tags = {}; if (d.tags && d.tags.length) D.lib.tags[p] = d.tags; else delete D.lib.tags[p]; } render(); }); },
+  libMove: function(p){ var dirs = ((D.lib && D.lib.items) || []).filter(function(i){ return i.d && i.p !== p && i.p.indexOf(p + '/') !== 0; }).map(function(i){ return i.p; }).sort();
+    var box = document.createElement('div'); box.className = 'card'; box.setAttribute('role', 'dialog'); box.style.cssText = 'position:fixed;z-index:9999;left:50%;top:18%;transform:translateX(-50%);width:min(460px,92vw);max-height:64vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)';
+    box.innerHTML = '<h2 style="margin-top:0">Move “' + esc(p.split('/').pop()) + '” to…</h2><select id="libmv" size="10" style="width:100%;font-size:16px">' + dirs.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x.split('/').map(secName).join(' › ')) + '</option>'; }).join('') + '</select><div class="row" style="margin-top:12px"><button class="btn" id="libmvgo">Move here</button><button class="btn ghost" id="libmvx">Cancel</button></div>';
+    document.body.appendChild(box); var close = function(){ box.remove(); };
+    box.querySelector('#libmvx').onclick = close;
+    box.querySelector('#libmvgo').onclick = function(){ var to = box.querySelector('#libmv').value; if (!to) return; api('library.php?a=move', {p: p, to: to}).then(function(d){ if (d.error) return alert(d.error); close(); loadLib(); }); }; },
+  dl: function(p, view){ var w = view ? window.open('', '_blank') : null; api('library.php?a=link&p=' + encodeURIComponent(p)).then(function(d){ if (d.error){ if (w) w.close(); alert(d.error); return; } if (w) w.location = d.url + '&view=1'; else location.href = d.url; }); },
+  unzip: function(p){ if (!confirm('Unzip into a folder next to it?')) return; api('library.php?a=unzip', {p: p}).then(function(d){ if (d.error) alert(d.error); else alert('Unzipped ' + d.files + ' files into ' + d.folder); loadLib(); }); },
+  trash: function(p){ if (!confirm('Move to the Library trash? (Recoverable in File Manager > tt_library/.trash)')) return; api('library.php?a=trash', {p: p}).then(function(d){ if (d.error) alert(d.error); loadLib(); }); },
+  mkdir: function(){ var n = prompt('Folder name'); if (!n) return; api('library.php?a=mkdir', {dir: LIBDIR, name: n}).then(function(d){ if (d.error) alert(d.error); loadLib(); }); },
+  upload: function(files){ if (!files.length) return; var fd = new FormData(); fd.append('a', 'upload'); fd.append('dir', LIBDIR); [].forEach.call(files, function(f){ fd.append('f[]', f); });
+    var msg = $('libmsg'); msg.textContent = 'Uploading ' + files.length + ' file(s)…';
+    api('library.php?a=upload', fd, true).then(function(d){ msg.textContent = d.error ? d.error : 'Uploaded ' + (d.saved || []).filter(function(x){ return x.ok; }).length + ' of ' + files.length + '.'; loadLib(); }); },
+  utm: function(){ var s = $('ub-s').value.trim().toLowerCase().replace(/\s+/g, '-'), c = $('ub-c').value.trim().toLowerCase().replace(/\s+/g, '-'); if (!s) return; var u = 'https://threadedtruthsapparelco.com/?utm_source=' + encodeURIComponent(s) + '&utm_medium=social' + (c ? '&utm_campaign=' + encodeURIComponent(c) : ''); $('ub-o').value = u; $('ub-o').select(); try { navigator.clipboard.writeText(u); } catch(e){} },
+  saveCosts: function(){ var it = {}, names = (D.money || {}).names || GN; Object.keys(names).forEach(function(g){ it[g] = parseFloat($('c-' + g).value); });
+    api('money.php', {action: 'costs', items: it, from: $('c-from').value, note: $('c-note').value}).then(function(d){ if (d.error) alert(d.error); else { alert('Saved. Profit is recalculated.'); loadAll(); } }); },
+  saveSettings: function(n){ var s = {}; ['q4_goal', 'stripe_pct', 'stripe_fixed', 'sales_tax_pct', 'income_tax_pct', 'margin_floor', 'box_wt'].forEach(function(k){ s[k] = parseFloat($('s-' + k).value); });
+    s.tax_absorbed = $('s-tax_absorbed').checked; s.postage = []; for (var i = 0; i < n; i++) s.postage.push([parseFloat($('pw-' + i).value), parseFloat($('pc-' + i).value)]);
+    s.stores = $('s-stores').value.split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    api('money.php', {action: 'settings', settings: s}).then(function(d){ $('setmsg').textContent = d.error ? d.error : 'Saved.'; loadAll(); }); }
+};
+if (K) login(K);
+})();
+</script>
+<script id="tt-art-loader">
+/* Loads Customer art quick prep (art.js) with the Print Studio size chart (S–5XL, hoodie sizes) and a hand-off to the Design studio. */
+(function(){
+  function plain(){ var s = document.createElement('script'); s.src = 'art.js?v=4'; s.onload = after; document.body.appendChild(s); }
+  function after(){ try { if (typeof TAB !== 'undefined' && TAB === 'art') render(); } catch(e){} }
+  fetch('art.js?v=4', {cache:'no-cache'}).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
+    var n = 0, R = function(re, to){ var t2 = t.replace(re, to); if (t2 !== t) n++; t = t2; };
+    R(/var CHART = \{[\s\S]*?\n\};/, "var CHART = {\n  back:  {S:[10,12], M:[11,13], L:[12,14], XL:[12.5,15], '2XL':[13,15], '3XL':[14,16], '4XL':[14.5,16], '5XL':[15,17]},\n  front: {S:[10,12], M:[11,13], L:[12,14], XL:[12.5,15], '2XL':[13,15], '3XL':[14,16], '4XL':[14.5,16], '5XL':[15,17]}\n};\nvar HOOD = {\n  back:  {S:[10,11], M:[11,12], L:[12,13], XL:[12.5,14], '2XL':[13,14], '3XL':[14,15], '4XL':[14.5,15], '5XL':[15,16]},\n  front: {S:[9,7], M:[10,7.5], L:[11,8], XL:[11.5,8.5], '2XL':[12,9], '3XL':[12.5,9], '4XL':[13,9.5], '5XL':[13.5,9.5]}\n};");
+    R("wIn=CHART[A.prod][A.gsize][0]; hIn=CHART[A.prod][A.gsize][1]; if (A.hood && A.prod==='front') hIn=Math.min(hIn, 9);", "var cc=(A.hood&&HOOD[A.prod])?HOOD[A.prod][A.gsize]:CHART[A.prod][A.gsize]; wIn=cc[0]; hIn=cc[1];");
+    R("['S','M','L','XL','2XL','3XL'].map(function(z){ var c=CHART[A.prod][z];", "['S','M','L','XL','2XL','3XL','4XL','5XL'].map(function(z){ var c=(A.hood&&HOOD[A.prod])?HOOD[A.prod][z]:CHART[A.prod][z];");
+    R(/\+'>'\+z\+' (\u00b7|\\u00b7) up to '\+c\[0\]\+'" (\u00d7|\\u00d7) '\+\(A\.hood&&A\.prod==='front'\?Math\.min\(c\[1\],9\):c\[1\]\)\+'"/, "+'>'+z+(/[45]XL/.test(z)?' (special order)':'')+' $1 up to '+c[0]+'\" $2 '+c[1]+'\"");
+    R("Print-ready art from a customer\\'s image", "🖌 Art Studio");
+    R(/(<button class="btn ghost" onclick="TTART\.save\(\)">Save to Library<\\?\/button>)/, '$1 <button class="btn" onclick="TTSTU.fromArt()">Open in Design studio →<\\/button>');
+    R("window.TTART = {", "window.TTART = {\n  out: function(){ return A.out ? {canvas:A.out, name:(A.label||A.name||'Customer art').replace(/\\.[a-z0-9]+$/i,''), dpi:A.dpi||300} : null; },");
+    if (n < 5) console.warn('Print Studio: art.js patched ' + n + '/7');
+    var s = document.createElement('script'); s.textContent = t; document.body.appendChild(s); after();
+  }).catch(plain);
+  window.TTSTU = {fromArt: function(){ var o = window.TTART && TTART.out && TTART.out(); if (!o){ alert('Upload and prep an image first.'); return; } window.TTSTUDIO_IN = o; TT.go('studio'); }};
+})();
+</script>
+
+<script src="cc-config.js?v=1"></script>
+<script src="dash.js?v=2"></script>
+<script src="now.js?v=1"></script>
+<script src="builder.js?v=5"></script>
+<script src="factory-link.js?v=18"></script>
+<script src="dstore-ui.js?v=1"></script>
+<script src="ops.js?v=12"></script>
+<script src="grow.js?v=3"></script>
+<script src="research.js?v=13"></script>
+<script src="datacenter.js?v=2"></script>
+<script src="ambassadors.js?v=1"></script>
+<script src="rename.js?v=3"></script>
+<script src="film.js?v=2"></script>
+<script src="flyer.js?v=1"></script>
+<script src="sites.js?v=2"></script>
+<script src="posts.js?v=1"></script>
+<script src="walkthrough.js?v=2"></script>
+<script src="hq.js?v=2"></script>
+<script src="calendar.js?v=8"></script>
+<script src="crm.js?v=3"></script>
+<script src="crm_plus.js?v=1"></script>
+<script src="marketing_kit.js?v=1"></script>
+<script src="clients.js?v=1"></script>
+<script src="machine.js?v=1"></script>
+<script src="narrator.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="wall.js?v=1"></script>
+<script src="costs.js?v=1"></script>
+<script src="tidy.js?v=1"></script>
+<script src="status.js?v=1"></script>
+<script src="profile.js?v=1"></script>
+<script src="market.js?v=1"></script>
+<script src="refreshall.js?v=2" defer></script>
+<script src="brandbar.js?v=3"></script>
+<script src="navgroups.js?v=37" defer></script>
+<script src="cc-help.js?v=3" defer></script>
+<script src="art-editor-link.js?v=1" defer></script>
+<script src="theme-pack.js?v=3" defer></script>
+<script src="router-fix.js?v=1" defer></script>
+<!-- POSTBANK:START -->
+<style id="pbLink">#ccBankBtn{background:#C9A24E!important;color:#14110D!important;border:1px solid #F3D27A!important;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;text-decoration:none;cursor:pointer;display:inline-block;margin:2px 4px;box-shadow:0 0 10px rgba(243,210,122,.45)}</style>
+<script>(function(){function go(){var n=document.getElementById('tabs');if(!n)return setTimeout(go,300);if(document.getElementById('ccBankBtn'))return;var a=document.createElement('a');a.id='ccBankBtn';a.href='bank.html';a.textContent='Post Bank';n.appendChild(a);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setInterval(go,2000);})();</script>
+<!-- POSTBANK:END -->
+<!-- PHONE APP (11/29/2026): installs as "3G Command" on the home screen -->
+<script src="app.js?v=4" defer></script>
+<!-- PRIVATE SEARCH BAR (11/29/2026) -->
+<script src="ccsearch.js?v=2" defer></script>
+
+<!-- NEW FRONT PAGE LAYOUT (12/1/2026): layout only, same colors and sidebar -->
+<script src="home.js?v=5" defer></script>

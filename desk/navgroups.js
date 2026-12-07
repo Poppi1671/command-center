@@ -50,7 +50,7 @@ function boot(){
   // 12/07/2026 audit: hide duplicates (still on the page, just not listed; remove a code here to show it again):
   // mkt = same screen as CRM · a:ccSocialBtn = second Social link · a:ccHunt2Btn = second Lead Hunter · vault and gang open Crown Studio
   var HIDE = ['mkt', 'a:ccSocialBtn', 'a:ccHunt2Btn', 'vault', 'gang']; HIDE.forEach(function(t){ known[t] = '_hidden'; });
-  var hcss = document.createElement('style'); hcss.textContent = HIDE.map(function(t){ return 'html body #ccSide nav#tabs > button[data-t="' + t + '"],html body #tabs button[data-t="' + t + '"]'; }).join(',') + '{display:none!important}'; document.head.appendChild(hcss);
+  var hcss = document.createElement('style'); hcss.textContent = HIDE.map(function(t){ return t.indexOf('a:') === 0 ? 'html body #ccSide nav#tabs > #' + t.slice(2) + ',html body #' + t.slice(2) : 'html body #ccSide nav#tabs > button[data-t="' + t + '"],html body #tabs button[data-t="' + t + '"]'; }).join(',') + '{display:none!important}'; document.head.appendChild(hcss);
   var extra = [].map.call(nav.querySelectorAll('button[data-t]'), function(b){ return b.dataset.t; }).filter(function(t){ return !known[t]; });
   var groups = G.slice(); if (extra.length) { groups.push(['more','➕ More', extra]); extra.forEach(function(t){ known[t] = 'more'; }); }
   window.ccGroups = groups;
@@ -156,7 +156,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 (function(){ if (/companion\.html/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/desk/voice-clone.js?v=3'; document.head.appendChild(s); })();
 
-;(function(){ if (document.getElementById('ccSideJs')) return; var s=document.createElement('script'); s.id='ccSideJs'; s.src='sidebar-v2.js?v=4'; document.head.appendChild(s); })();
+;(function(){ if (document.getElementById('ccSideJs')) return; var s=document.createElement('script'); s.id='ccSideJs'; s.src='sidebar-v2.js?v=5'; document.head.appendChild(s); })();
 
 
 /* Name swap (11/21/2026): when cc-config.js has a different owner, the original owner's name is replaced on screen. */
