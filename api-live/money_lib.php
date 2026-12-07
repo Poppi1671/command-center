@@ -151,8 +151,8 @@ function tts_profit($o, $set) {
   $refunded = (int)($o['refunded'] ?? 0);
   $full = $refunded >= $total && $total > 0;
   $st = $o['status'] ?? 'new';
-  $printed = in_array($st, ['printed', 'shipped', 'archived'], true);
-  $shipped = in_array($st, ['shipped', 'archived'], true);
+  $printed = in_array($st, ['printed', 'shipped', 'delivered', 'archived'], true);
+  $shipped = in_array($st, ['shipped', 'delivered', 'archived'], true);
   if ($full) { $tax = 0; if (!$printed) $cost = 0; if (!$shipped) $postage = 0; }
   $net = $total - $refunded;
   $profit = $net - $stripe - (int)round($cost) - $postage - $tax;

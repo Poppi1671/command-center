@@ -219,3 +219,17 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested locally:** 4 orders: open, shipped, archived, fully refunded. Only the open order shows "Ship by".
 - **Live check:** sha1 matches. No password: 403 (locked, as before). Bad feed link: 404.
 - **Undo:** restore `api/calendar.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #23: "Delivered" status + one-tap invoice from any order
+- **Delivered:** orders now go New → OK to print → Printed → Shipped → **Delivered** → Archive. There's a "Delivered" filter and a green status tag. Updated everywhere that reads status: `orders.php` (accepts it), `money_lib.php` (profit counts it as printed and shipped), `stock.php` (blanks deducted), `analytics2.php` (ship-time stats), `calendar.php` (Ship-by clears; done in #22).
+- **🧾 Invoice button** on every order card (`desk/index.html`) → `invoices.php` op `from_order`.
+  - Builds a **Paid** invoice from what the order holds: one Merchandise line listing every piece, then rush, processing and shipping. Any leftover becomes "Sales tax" (or a discount). The invoice total always equals what the customer paid.
+  - Re-tapping opens the same invoice. No duplicates.
+  - The invoice keeps its order link when edited later.
+  - Fully refunded orders are marked "Refunded".
+- **Print queue:** it already existed (Production tab, grouped by product, color, size and side). No change needed.
+- **Tested:**
+  - Local: an order with a cart totals $134.26 = $115 + $1.99 + $8.99 + $8.28 tax. An order without a cart totals $20. A second tap returns the same invoice. Unknown order: "Order not found". No password: 403.
+  - Customer invoice page renders "PAID".
+  - Live desk (demo), 1366 and 390 wide: Delivered filter and buttons show, and Invoice opens `/invoice/?id=…&t=…`. 0 errors.
+- **Undo:** restore `api/{orders,money_lib,analytics2,stock,invoices}.php.bak-20261207-cs4` and `desk/index.html.bak-20261207-cs4`.
