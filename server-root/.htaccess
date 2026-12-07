@@ -1,0 +1,34 @@
+# Security (2026-11-21): never serve backup or old copies of files (they can hold passwords).
+# Blocks any file whose name contains .bak or .old (e.g. config.php.bak-20261013). Remove this block to undo.
+<FilesMatch "\.(bak|old)">
+  Require all denied
+</FilesMatch>
+
+# Urban Canvas Co. rename (2026-10-13): send old-domain visitors to the new domain.
+# /api/ stays on the old domain so Stripe order notifications keep arriving. Delete this file to undo.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?threadedtruthsapparelco\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://urbancanvasapparelco.com/$1 [R=301,L]
+# Store speed (2026-11-23): lets the Hostinger CDN keep a copy of store pages (.html) for 5 minutes, so visitors get them
+# in about 0.3 s even when the server is slow. Edits show within 5 minutes. /desk/ keeps its own no-cache rule.
+# Undo: delete this block (backup: .htaccess.bak-20261123-cdnpre).
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=60, s-maxage=300, stale-while-revalidate=86400"
+</FilesMatch>
+</IfModule>
+
+# Security (2026-12-07, Creative Studio audit): one-time deploy/patch scripts in the site root rewrite live pages
+# when anyone opens them. Block them from the web (files are kept, not deleted). Undo: delete this block
+# (backup: .htaccess.bak-20261207-cs).
+<FilesMatch "^(deploy-.+|patch-.+|fixpatch-.+|checkout-delivery-test|setup-check)\.php$">
+  Require all denied
+</FilesMatch>
+# Also never serve other backup/temp copies or database dumps.
+<FilesMatch "(\.(orig|save|tmp|sql)$|\.backup-|^index\.backup)">
+  Require all denied
+</FilesMatch>
+# Old backup folders (they hold runnable copies of older API files).
+RewriteRule ^_backup - [F,L]

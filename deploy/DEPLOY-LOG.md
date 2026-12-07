@@ -28,3 +28,10 @@ Undo: upload `navgroups.js.bak-20261207-cs` over `desk/navgroups.js`; remove `de
 - `desk/art-editor.html`: removed the "OpenAI key" box that saved a key in the browser (`gd_oai`). "Create art" now calls the existing server tool `api/ai_image.php?a=gen` with the desk password; the OpenAI key stays on the server. Any key left in a browser is wiped on page load.
 - Backup: `desk/art-editor.html.bak-20261207-cs`.
 - Live test: old browser key wiped (null); request goes only to `/api/ai_image.php` (no request to api.openai.com); wrong desk password is refused by the server; no page errors. Live hash = repo hash (`b755c6cf30a30303`).
+
+## 12/07/2026 — Security fix: root .htaccess (live)
+Audit found one-time scripts in the site root (deploy-command-center.php, deploy-gradient-glow.php, patch-*-20261029.php,
+fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbancanvasapparelco.com (root is served publicly there).
+- Added deny rules: those scripts, api/checkout-delivery-test.php, api/setup-check.php, *.orig/.save/.tmp/.sql, *.backup-*, and `_backup*` folders.
+- Files were NOT deleted. Backup of the old rules: `.htaccess.bak-20261207-cs` (web → 403).
+- Verified: store home 200, desk 200, studio 200, fundraiser 200, checkout 200, Stripe webhook 400 (unchanged), setup-check.php 403, _backup folder 403.
