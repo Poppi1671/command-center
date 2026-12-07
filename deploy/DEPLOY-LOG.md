@@ -134,3 +134,11 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **What:** datacenter.js and analytics-plus.js now check the data when it arrives. If the numbers are missing (demo mode, or a server hiccup), they show a plain message with ↻ instead of crashing. Real responses from analytics.php and analytics2.php always carry the checked fields (verified in their code), so signed-in reports are unchanged.
 - **Tested:** browser in demo mode at 1440 and 390 wide. Data Center and Analytics both render, with 0 page errors (it was 2 errors and a stuck screen).
 - **Undo:** restore `desk/datacenter.js.bak-20261207-cs` and `desk/analytics-plus.js.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #12: phone menu drawer is solid and on top
+- **Cause:**
+  - The page search bar sits at layer 2147482000, above the drawer at 900.
+  - theme-pack.js paints the drawer with a see-through card color, set directly on the element.
+- **What (navgroups.js):** while the drawer is open (`html.ccSideDrawer`), the drawer and its veil go above everything, the search bar steps back, and the drawer color is set back to solid #111A2B.
+- **Tested:** iPhone 13 emulation in the browser. The element at the search-bar spot is now the drawer. Screenshot: docs/menu-phone-20261207.png. Desktop menus were rechecked: same counts, 0 errors.
+- **Undo:** restore `desk/navgroups.js.bak-20261207-cs3`.

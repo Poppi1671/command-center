@@ -144,6 +144,14 @@ function boot(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+/* 12/07/2026 audit: on phones the open menu drawer was see-through and the search bar sat on top of it. While the drawer is open,
+   it is solid and above everything; the search bar steps back. Undo: delete this block. */
+(function(){ var st = document.createElement('style'); st.id = 'ccDrawerFix';
+  st.textContent = 'html.ccSideDrawer #ccSearch{z-index:1!important}html.ccSideDrawer #ccSide{background:#111A2B!important;z-index:2147483000!important;opacity:1!important;backdrop-filter:none!important}html.ccSideDrawer #ccSideVeil{z-index:2147482999!important}';
+  (document.head || document.documentElement).appendChild(st);
+  // theme-pack.js paints #ccSide with a see-through color set directly on the element, which beats any stylesheet; put it back while open.
+  function solid(){ var sd = document.getElementById('ccSide'); if (sd && document.documentElement.classList.contains('ccSideDrawer') && sd.style.getPropertyValue('background-color') !== '#111a2b' && sd.style.getPropertyValue('background-color') !== 'rgb(17, 26, 43)') sd.style.setProperty('background-color', '#111A2B', 'important'); }
+  new MutationObserver(solid).observe(document.documentElement, {attributes: true, attributeFilter: ['class'], subtree: true}); })();
 (function(){ if (/companion\.html/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/desk/companion-dock.js?v=23'; document.head.appendChild(s); })();
 
 (function(){ if (/companion\.html/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/desk/voice-clone.js?v=3'; document.head.appendChild(s); })();
