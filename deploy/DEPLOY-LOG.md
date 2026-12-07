@@ -157,3 +157,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **What:** `?a=recent` (first name, city, item) now returns an empty list unless the owner turned the "recent" widget on in Vitals. It now skips test orders (saved as `true`, which the old `'1'` check missed) and refunded orders.
 - **Live check:** sha1 matches. `recent` → `{"ok":true,"orders":[]}`, and `cfg` still loads for the stores.
 - **Undo:** restore `api/vitals.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #15: invoice numbers can't repeat (api/invoices.php)
+- **What:** the next number is now the highest number used today + 1 instead of a count. Deleting an invoice used to make the next one reuse a number. The numbering still runs inside the file lock.
+- **Tested:** with 001 and 003 on file, the old rule gave 003 (a duplicate) and the new rule gives 004.
+- **Undo:** restore `api/invoices.php.bak-20261207-cs`.
