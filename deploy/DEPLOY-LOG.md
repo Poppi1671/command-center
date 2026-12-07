@@ -251,3 +251,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - The 2nd load was throttled. Forced re-run made 0 duplicates.
 - **Live check:** hashes match. orders and money answer 403 without the password. The lib answers 404 to the web. Desk demo: 0 errors.
 - **Undo:** remove `api/shopify_orders_lib.php`. Restore `api/{orders,money}.php.bak-20261207-cs5` and `desk/index.html.bak-20261207-cs5`.
+
+## 12/07/2026 — Fix #25: checkout rate limit (api/checkout.php)
+- **Found:** every anonymous checkout POST writes a cart file and opens a Stripe session, with no limit. That risks filling the disk and abusing the Stripe API.
+- **What:** at most 20 checkout tries per visitor per 10 minutes (hashed IP, `tt_data/checkout_limits.json`, file lock). Over the limit, the visitor sees a friendly message with the phone number (429).
+- **Disputes (audit item):** already fine. The dispute record stores `payment_intent`, so the DISPUTE tag works. No change.
+- **Tested:**
+  - Local: 20 tries answered normally, the 21st and 22nd got 429.
+  - Live: empty cart → "Your cart is empty." (400). A real 1-item cart → Stripe checkout link (200). Stopped before the payment page; that session just expires.
+- **Undo:** restore `api/checkout.php.bak-20261207-cs`.
