@@ -142,3 +142,13 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **What (navgroups.js):** while the drawer is open (`html.ccSideDrawer`), the drawer and its veil go above everything, the search bar steps back, and the drawer color is set back to solid #111A2B.
 - **Tested:** iPhone 13 emulation in the browser. The element at the search-bar spot is now the drawer. Screenshot: docs/menu-phone-20261207.png. Desktop menus were rechecked: same counts, 0 errors.
 - **Undo:** restore `desk/navgroups.js.bak-20261207-cs3`.
+
+## 12/07/2026 — Fix #13: one-click upsell can't double-charge or be used later (api/sell_lib.php)
+- **What:** `sl_upsell()` now has three guards:
+  - It only works within 2 hours of the purchase, and never on a refunded order.
+  - It claims the order under the lock before calling Stripe, so a second click gets "already" or "one moment".
+  - It sends Stripe an Idempotency-Key (`sl-<order>-upsell|downsell`), so Stripe itself can't charge twice.
+  - `sl_stripe()` gained an optional 4th argument for that key. All 9 existing callers are unchanged.
+- **Tested:** local server with a fake Stripe that logs charges. 3 rapid clicks + 1 later click gave exactly **1 charge**, and the order total went up once (2700 → 4600). A 3-day-old order answered "This offer has ended."
+- **Live check:** sha1 matches. Unknown order → "Order not found." The thank-you lookup still answers.
+- **Undo:** restore `api/sell_lib.php.bak-20261207-cs`.
