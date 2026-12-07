@@ -94,3 +94,16 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local server with a real manager team key and the owner key. The manager was blocked on Robert's memory, on mailkey and on research keys, and allowed on another companion. The owner was allowed on all.
 - **Live check:** sha1s match. Both answer 401/403 without a key.
 - **Undo:** restore `api/companion.php.bak-20261207-cs` and `api/research.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #8: monthly AI spending caps are enforced, and costs are logged at the true price
+- **Problem:** the caps set in Running Costs were displayed but no tool checked them. The Companion logged gpt-4.1 answers at the cheaper gpt-4o-mini price, web searches logged at $0, and AI art images never reached Running Costs.
+- **What:**
+  - costs.php gains `tt_cost_guard()`, new rates for gpt-4.1 in/out ($2/$8 per 1M tokens) and web search ($0.025 a call), all list-price estimates. Grace and the Lounge get their own cap lines.
+  - Companion checks its cap before any action that spends, and logs the model that actually answered.
+  - AI art (ai_image) checks the "Pictures" cap and logs each image.
+  - Grace (both versions) tells visitors to tap Call once its cap is used up.
+  - No cap set = no limit, exactly as before.
+- **Not changed:** ElevenLabs. Its own plan quota limits it.
+- **Tested:** local server. With the Companion over its $1 cap, chat got a 429 with a plain message and memory still opened. Images under the cap passed through. The Running Costs view lists Grace with its cap.
+- **Live check:** 5 sha1s match, and every endpoint gives its usual locked or bad-input answer.
+- **Undo:** restore `api/companion.php.bak-20261207-cs2` and `api/{costs,ai_image,grace2,grace}.php.bak-20261207-cs`.

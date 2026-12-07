@@ -19,6 +19,8 @@ if (!tt_is_owner()) {
   if (preg_replace('/[^a-f0-9]/', '', (string)($in['id'] ?? ($_GET['id'] ?? ''))) === '16619410afe8') cp(['ok' => false, 'err' => 'This companion is private to the owner.'], 403);
 }
 $T = dirname(__DIR__, 2) . '/tt_data/companion';
+/* 12/07/2026 audit fix: respect the monthly cap set in Running Costs before any action that can spend. */
+if (!in_array($a, ['status', 'get', 'memory', 'remove', 'faceget', 'faceset', 'vcstatus', 'mailstatus', 'mailcancel', 'hostget', 'vckey', 'mailkey', 'didkey', 'vcon'], true) && is_file(__DIR__ . '/costs.php')) { require_once __DIR__ . '/costs.php'; if (function_exists('tt_cost_guard')) tt_cost_guard('companion'); }
 if (!is_dir($T)) @mkdir($T, 0750, true);
 function ck() { $k = (string)tt_c('TT_OPENAI_KEY', ''); if ($k === '') { $s = tt_read('ai_settings.json'); if (is_array($s)) $k = (string)($s['key'] ?? ''); } return trim($k); }
 $VOICES = ['onyx' => 'Onyx - deep, authoritative man', 'ash' => 'Ash - warm, steady man', 'echo' => 'Echo - clear, friendly man', 'verse' => 'Verse - smooth, expressive man', 'ballad' => 'Ballad - gentle storyteller', 'sage' => 'Sage - calm, wise woman', 'coral' => 'Coral - warm, welcoming woman', 'nova' => 'Nova - bright, energetic woman', 'shimmer' => 'Shimmer - soft, polished woman', 'alloy' => 'Alloy - neutral', 'fable' => 'Fable - expressive, British tone'];
@@ -129,7 +131,7 @@ function ai(string $key, array $msgs, int $max = 400, float $temp = 0.8) {
   if ($c === 200) break; }
   $j = json_decode($r, true);
   if ($c !== 200) $GLOBALS['AI_FAIL'] = [$c, is_array($j) ? (string)($j['error']['code'] ?? '') : '', is_array($j) ? (string)($j['error']['message'] ?? '') : ''];  /* 11/23/2026: remember why, so Dr. Graham can say it */
-  if ($c === 200 && isset($j['usage']) && is_file(__DIR__ . '/costs.php')) { require_once __DIR__ . '/costs.php'; if (function_exists('tt_cost_log')) { tt_cost_log('companion', 'gpt-4o-mini-in', (int)($j['usage']['prompt_tokens'] ?? 0), 'tokens'); tt_cost_log('companion', 'gpt-4o-mini-out', (int)($j['usage']['completion_tokens'] ?? 0), 'tokens'); } }
+  if ($c === 200 && isset($j['usage']) && is_file(__DIR__ . '/costs.php')) { require_once __DIR__ . '/costs.php'; if (function_exists('tt_cost_log')) { $P = $MDL === 'gpt-4.1' ? 'gpt-4.1' : 'gpt-4o-mini'; tt_cost_log('companion', $P . '-in', (int)($j['usage']['prompt_tokens'] ?? 0), 'tokens'); tt_cost_log('companion', $P . '-out', (int)($j['usage']['completion_tokens'] ?? 0), 'tokens');   /* 12/07/2026: log the model that answered */ } }
   return ($c === 200 && is_array($j)) ? trim((string)($j['choices'][0]['message']['content'] ?? '')) : '';
 }
 /* 11/23/2026: plain-English reason when the AI brain cannot answer (instead of a silent "try again"). */
