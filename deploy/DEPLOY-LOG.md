@@ -80,3 +80,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local stub mailer. Old calls kept "Urban Canvas" / "Threaded Truths", new calls carried the brand, and line breaks in a name were stripped.
 - **Live check:** all 6 live sha1s match the builds. Webhook 400 on a bad signature, desk pages 401/403, Academy info 200, digital shop 200.
 - **Undo:** restore from `api/_lib.php.bak-20261207-cs`, `api/svc_lib.php.bak-20261207-cs`, `api/stripe-webhook.php.bak-20261207-cs2`, `api/auto.php.bak-20261207-cs2`, `api/digital.php.bak-20261207-cs`, `api/academy.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #6: public forms can no longer be used to spam strangers
+- **Problem:** contact, chat, Word List and ambassador forms sent an automatic email to any address typed in, and contact and chat quoted the typed message in it. The per-device limits are weak because this host changes the visitor IP per request.
+- **What:** new `tt_autoreply_ok($email, $kind, $perDay)` in svc_lib: one auto-reply per address per form per day (3 for Word List, 2 for ambassador), and no more than 40 auto-replies an hour across the site. Contact and chat auto-replies no longer repeat the message. The form still saves, and the owner still gets every message. Sender shows "Urban Canvas Co.".
+- **Tested:** local server, stub mailer. The victim address got exactly 1 contact reply and 1 chat reply with no spam text, the owner got all messages, and Word List stopped at 3.
+- **Live check:** 5 sha1s match. Spam traps answer 200, bad input 400, ambassadors GET 405 (POST-only as before), desk 403.
+- **Undo:** restore `api/svc_lib.php.bak-20261207-cs2` and `api/{contact,chat,subscribe,ambassadors}.php.bak-20261207-cs`.

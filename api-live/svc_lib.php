@@ -191,6 +191,20 @@ function tt_notify($subject, $body, $replyTo = '') {
   $list[] = 'robert.graham1671@gmail.com';
   return tt_mail(implode(',', array_unique(array_map('strtolower', $list))), $subject, $body, $replyTo);
 }
+/* 12/07/2026 audit fix: public forms send an automatic "we got it" email to the address typed in. Without a cap, anyone could
+   use our forms to send our email to strangers. Rule: one auto-reply per address per kind per day ($perDay), and no more than
+   40 auto-replies an hour across the whole site. Returns false when the email should be skipped (the form still works). */
+function tt_autoreply_ok($email, $kind, $perDay = 1) {
+  $e = strtolower(trim((string)$email)); if (!filter_var($e, FILTER_VALIDATE_EMAIL)) return false;
+  $k = substr(hash('sha256', $kind . '|' . $e), 0, 24);
+  return (bool)tt_update('autoreply_limits.json', function ($d) use ($k, $perDay) {
+    $now = time(); $d = is_array($d) ? $d : [];
+    foreach ($d as $x => $ts) { $d[$x] = array_values(array_filter((array)$ts, function ($t) use ($now) { return $now - (int)$t < 86400; })); if (!$d[$x]) unset($d[$x]); }
+    $hour = 0; foreach ($d as $ts) foreach ($ts as $t) if ($now - $t < 3600) $hour++;
+    if ($hour >= 40 || count($d[$k] ?? []) >= $perDay) return ['data' => $d, 'result' => false];
+    $d[$k][] = $now; return ['data' => $d, 'result' => true];
+  });
+}
 function tt_unsub_secret() { return hash('sha256', 'tt-unsub|' . TTS_DATA . '|' . (tt_admin_key() ?: 'tt')); }
 function tt_unsub_link($email) {
   $e = strtolower($email); $t = substr(hash_hmac('sha256', 'unsub|' . $e, tt_unsub_secret()), 0, 20);
