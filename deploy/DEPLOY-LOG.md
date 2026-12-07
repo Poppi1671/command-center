@@ -193,3 +193,13 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** fake Stripe list. The shirt order stayed `new`, and the digital, academy and 3gs sales were labeled and `archived`.
 - **Live check:** sha1 matches. orders, money, stats, ship and analytics2 all answer the normal locked JSON (no errors).
 - **Undo:** restore `api/money_lib.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #20: store pages, all 6 in one pass (approved: "Proceed with all suggestions and all fixes")
+- **Pages:** `/`, `/say-what-you-want/`, `/gods-of-drip/`, `/tees-r-4-us/`, `/digivault/`, `/custom/`. Copies in `stores/`.
+- **Expired banner:** "FREE SHIPPING on every bundle until Black Friday" now reads "FREE SHIPPING on every bundle". Bundles still ship free (checkout.php).
+- **Hero video 404s:** the hero video script now stops unless `window.HERO_VIDEO_ON` is set. No more missing-video requests.
+- **Gods of Drip:** broken hero photo `assets/img/photo_hero.webp` swapped for the real product photo `/assets/i/i1z_10aw.webp`.
+- **Button colors:** only buy buttons are green (#1B7F3B). Chat bubble and selected tabs are brand gold (#C9A24E). DigiVault bundle add and /custom/ Buy and Keep buttons forced to the same buy green (no mixed greens).
+- **digivault-creatives.com:** it 302-forwards to `/digivault/`, so it carries the same fix. Nothing to upload there.
+- **Tested live:** 1366 and 390 wide on all 6 pages. 0 page errors, 0 404s, 0 broken images, no sideways scroll, colors as above. sha1 of every live file matches the build.
+- **Undo:** restore `<page>.bak-20261207-cs` for each page.

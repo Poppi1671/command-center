@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Your Own Design | Urban Canvas Co.</title>
+<meta name="description" content="Upload your own photo, logo or artwork and we press it by hand in Florida on premium crewnecks, hoodies, tees, hats, totes, mugs and tumblers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0F0E0D;--ink2:#1A1816;--ink3:#25221F;--cream:#F3ECDF;--muted:#BDB3A3;--gold:#C9A24E;--gold2:#E3C57F;--line:rgba(243,236,223,.14);--red:#F87171;--green:#4ADE80;--amber:#FBBF24;
+--display:'Anton',Impact,'Arial Narrow Bold',sans-serif;--serif:'Cinzel','Trajan Pro',Georgia,serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:4px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--ink2);position:sticky;top:0;z-index:5}
+.logo{font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:.95rem;text-decoration:none}.logo small{display:block;font-family:var(--body);letter-spacing:.04em;color:var(--gold);font-size:.72rem;font-weight:600}
+.back{font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.cartlink{position:relative}.cartlink b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.78rem;text-align:center}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+.hero{text-align:center;padding:40px 0 22px}
+.eyebrow{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;font-size:.8rem;font-weight:700}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;margin:.3rem 0 .6rem;letter-spacing:.02em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.05rem}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}.trust span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;gap:18px;margin-top:22px}
+@media(min-width:900px){.grid{grid-template-columns:1.05fr .95fr;align-items:start}.sticky{position:sticky;top:76px}}
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;letter-spacing:.06em;margin:4px 0 12px;font-size:1rem}
+.step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:var(--body);font-weight:800;font-size:.9rem;flex:0 0 auto}
+.sec+.sec{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:560px){.prods{grid-template-columns:repeat(5,1fr)}}
+.prod{border:1px solid var(--line);background:var(--ink3);color:var(--cream);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font:600 .85rem var(--body)}
+.prod span{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+.prod[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#2d271f}
+.drop{display:block;border:2px dashed rgba(201,162,78,.55);border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer;background:rgba(201,162,78,.05)}
+.drop:hover,.drop.over{background:rgba(201,162,78,.12)}
+.drop b{display:block;font-size:1.05rem}.drop small{color:var(--muted)}
+.opts{display:grid;gap:14px}
+.lab{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--ink3);color:var(--cream);border-radius:999px;padding:7px 14px;font:600 .9rem var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{border-color:var(--gold);background:#2d271f;box-shadow:inset 0 0 0 1px var(--gold)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{background:var(--ink3);color:var(--cream);border:0;width:40px;height:38px;font-size:1.2rem;cursor:pointer}.qty output{min-width:44px;text-align:center;font-weight:800}
+.stage{border-radius:16px;background:radial-gradient(circle at 50% 35%,#3a332b,#141210 75%);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;position:relative}
+.stage #blank{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#spots{position:absolute;inset:0}
+.spot{position:absolute;display:grid;place-items:center}
+.spot>img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 0 .4px rgba(0,0,0,.25))}
+.spot .shade{position:absolute;inset:0;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;overflow:hidden}
+.spot .shade img{position:absolute;max-width:none}
+.spot.ph{border:2px dashed rgba(201,162,78,.9);border-radius:4px;background:rgba(201,162,78,.08);color:#E3C57F;font:700 clamp(9px,1.6vw,14px) var(--body);letter-spacing:.06em;text-align:center}
+.stage .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;color:var(--muted)}
+.q{margin-top:12px;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:.92rem}
+.q b{display:block}.q.good{border-color:rgba(74,222,128,.5)}.q.good b{color:var(--green)}.q.ok b{color:var(--gold2)}.q.low{border-color:rgba(248,113,113,.5)}.q.low b{color:var(--red)}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:1.05rem}
+.price strong{font-family:var(--display);font-weight:400;font-size:2rem;color:var(--gold2);letter-spacing:.02em}
+.price s{color:var(--muted);margin-right:6px;font-size:1rem}
+.mute{color:var(--muted);font-size:.88rem}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.9rem;line-height:1.4;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto;margin-top:1px}
+.go{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:15px 18px;background:#22C55E;color:#0F1A12;border:2px solid #1B1714;font:800 1.02rem var(--body);cursor:pointer;letter-spacing:.02em}
+.go:disabled{opacity:.55;cursor:not-allowed}
+.go:hover:not(:disabled){background:#34D96B}
+.go.alt{background:#15803D;color:#fff;border:2px solid #1B1714;margin-top:10px}
+.go.alt:hover:not(:disabled){background:#16A34A}
+.msg{margin-top:10px;font-size:.92rem;min-height:1.2em}.msg.err{color:var(--red)}
+.how{display:grid;gap:12px;margin-top:34px}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{font-family:var(--serif);color:var(--gold);letter-spacing:.06em}
+.faq{margin-top:30px}.faq details{border-top:1px solid var(--line);padding:12px 2px}.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin:.5rem 0 0}
+.sidewarn{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;align-items:start;margin:10px 0 0;background:#FEE2E2;border:2px solid #B91C1C;color:#1B1714;border-radius:12px;padding:.6rem .75rem;font-size:.9rem;line-height:1.4}
+.sidewarn::before{content:"!";grid-row:1/3;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#B91C1C;color:#fff;font-weight:900}
+.sidewarn b{color:#B91C1C}.sidewarn .sw1{font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#B91C1C}
+.sum{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}.sum span{background:#2d271f;border:1px solid var(--gold);color:var(--cream);border-radius:999px;padding:4px 11px;font-size:.84rem;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px;border-top:1px solid var(--line)}
+</style>
+<style id="tt-conv-css">
+.tt-buybox{display:grid;gap:.8rem;margin-top:14px;padding:14px;border:2px solid var(--gold);border-radius:16px;background:#141210}
+.tt-buybox .lab{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+.tt-buybox .price{margin-top:0}
+.tt-buybox .go{margin-top:0;min-height:60px;font-size:1.15rem;background:#22C55E;color:#0F1A12;border:2px solid #1B1714;box-shadow:0 4px 0 #000}
+.tt-buybox .go.alt{background:#15803D;color:#fff;min-height:52px;font-size:1.02rem;margin-top:0}
+.tt-buybox .check{margin-top:0}
+.tt-buybox .msg:empty{display:none}
+.tt-buybox .go{width:auto;min-width:280px;max-width:100%;justify-self:center;padding:15px 2.4rem}
+@media (max-width:480px){.tt-buybox .go{min-width:0;width:100%;padding:15px 1.2rem}}
+
+.tt-seals{display:grid!important;grid-template-columns:repeat(3,minmax(0,92px));justify-content:center;align-items:start;gap:10px 8px;margin:4px 0 0;padding:0;list-style:none}
+.tt-seals li{min-width:0;text-align:center}
+.tt-seals svg{display:block;width:100%;max-width:80px;height:auto;margin:0 auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.tt-seals small{display:block;margin-top:4px;font-size:.68rem;line-height:1.2;font-weight:700;color:var(--muted)}
+</style>
+<script src="/api/pixels.php?js=1" async></script>
+<style id="std-20261207">/* 12/07/2026 brand standard: one buy green (#1B7F3B) */
+#buy.go,#keep.go{background:#1B7F3B!important;color:#fff!important;border-color:#1B7F3B!important}
+</style>
+</head>
+<body><div class="crest-strip" style="text-align:center;padding:10px 0 4px;background:transparent"><a href="/" style="display:inline-block"><img src="/assets/3gs-crest.png" alt="3G's Built By Faith crest" class="crestlogo" style="height:64px;width:auto;display:inline-block"></a></div>
+<header class="top">
+  <a class="logo" href="../">URBAN CANVAS CO.<small>Pressed by hand in Florida</small></a>
+  <a class="back cartlink" href="../" id="toStore">Back to the store<b id="cc" hidden>0</b></a>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">CUSTOM ORDERS</div>
+    <h1>Your design. <em>Our press.</em></h1>
+    <p class="lead">Upload your own photo, logo or artwork. We clean it up, size it to the print area and press it by hand on the same premium blanks we use for every Urban Canvas order.</p>
+    <div class="trust"><span>Same price as our designs</span><span>Free art check before we print</span><span>Ships in 2–4 business days</span></div>
+  </section>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="sec">
+        <div class="step"><i>1</i>Choose your item</div>
+        <div class="prods" id="prods"></div>
+      </div>
+      <div class="sec">
+        <div class="step"><i>2</i>Pick color, size &amp; print side</div>
+        <div class="opts">
+          <div id="colorRow"><span class="lab">Color</span><div class="chips" id="colors"></div></div>
+          <div id="sideRow"><span class="lab">Print side</span><div class="chips" id="sides"></div><p class="sidewarn" role="note"><span class="sw1">Check your print side: <span id="sideNow">BACK</span></span><span>Hoodies, crewnecks and t-shirts are printed on exactly the side you choose, <b>front or back</b>. We <b>cannot reprint</b> an order because the wrong side was picked.</span></p></div>
+          <div id="sizeRow"><span class="lab">Size</span><div class="chips" id="sizes"></div><p class="mute" id="sizeNote" style="margin:6px 0 0">Your print is sized to fit your shirt size automatically.</p></div>
+          <div><span class="lab">Quantity</span><div class="qty"><button type="button" id="qm" aria-label="One fewer">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="One more">+</button></div></div>
+          <div><label class="lab" for="note">Note for our press team (optional)</label><input id="note" maxlength="40" placeholder="e.g. remove white background, make it smaller" style="width:100%;font:15px var(--body);padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--ink3);color:var(--cream)"></div>
+        </div>
+      </div>
+<div class="sec">
+        <div class="step"><i>3</i>Upload your design</div>
+        <label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <b id="dropT">Tap to upload an image</b><small id="dropS">PNG, JPG or WebP, up to 25 MB. Bigger files print sharper.</small></label>
+        <p class="sidewarn" role="note"><span class="sw1">Artwork requirements</span><span>Best: <b>PNG with a transparent background, 300 DPI</b> at print size (about 3600 px wide for a full back print). High-quality JPG or WebP also works. Screenshots, blurry photos and images saved from social media usually will not print. <b>If we can't print from your file, we will let you know</b> before anything is made. Send a better file, or we can rebuild it for a <b>$75 artwork setup fee with 1 revision</b>.</span></p>
+      </div>
+          </div>
+
+    <div class="panel sticky">
+      <div class="stage" id="stage"><img id="blank" alt="" decoding="async"><div id="spots" role="img" aria-label="Preview of your design on the product"></div><span class="tag" id="stageTag">Preview</span></div>
+      <div class="sum" id="sum"></div>
+      <div class="q" id="quality" hidden></div>
+      <div class="price"><span id="pName">Crewneck</span><span><s id="pWas" hidden></s><strong id="pNow">$0</strong></span></div>
+      <p class="mute" style="margin:2px 0 0">+ shipping from $7.99 and a $1.99 order fee at checkout.</p>
+      <p class="sidewarn" role="note"><span class="sw1">Before you order</span><span>Print size is set automatically for your shirt size. We only print art you own or have permission to use: <b>no brand logos, sports team logos, cartoon characters or celebrity photos</b>.</span></p>
+      <label class="check"><input type="checkbox" id="rights"> <span>I own this image or have permission to print it.</span></label>
+      <label class="check" id="sideCheckWrap"><input type="checkbox" id="sideOk"> <span>I checked the print side: <b id="sideWord">back</b> print.</span></label>
+      <button type="button" class="go" id="buy">Add to cart &amp; checkout</button>
+      <button type="button" class="go alt" id="keep">Add to cart, keep shopping</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+
+  <section class="how">
+    <div><b>1 · YOU UPLOAD</b><p class="mute">Send any image you own: a family photo, your business logo, your church or team art, your own drawing.</p></div>
+    <div><b>2 · WE CHECK IT</b><p class="mute">Before we press, we check every custom file for size and sharpness. If it will not print well, we email you before anything is made.</p></div>
+    <div><b>3 · WE PRESS &amp; SHIP</b><p class="mute">Pressed by hand in Davenport, Florida and shipped USPS with tracking, usually in 2–4 business days.</p></div>
+  </section>
+
+  <section class="faq">
+    <details><summary>What kind of image works best?</summary><p>The bigger the better. For a full back print, an image about 3000 pixels wide or more looks sharp. A PNG with a transparent background prints cleanest. Phone photos work well too.</p></details>
+    <details><summary>What files do you accept?</summary><p>PNG (transparent background is best), JPG or WebP, up to 25 MB. For sharp prints, use the original file at 300 DPI at print size. Screenshots and images saved from social media are usually too small.</p></details>
+    <details><summary>What if my image can't be printed as is?</summary><p>We check every custom file before printing. If it will not print well, we contact you first. You can send a better file, choose a full refund, or have us rebuild the artwork for a $75 artwork setup fee, which includes 1 revision.</p></details>
+    <details><summary>What can't you print?</summary><p>We only print images you own or have permission to use. We can't print brand logos, sports team logos, cartoon or movie characters, celebrity photos or hateful content.</p></details>
+    <details><summary>Can I order for a group, church or team?</summary><p>Yes. Group prices apply automatically at 12+ of the same item. For bigger runs, email support@threadedtruthsapparelco.com.</p></details>
+  </section>
+</div>
+<footer>Urban Canvas Co. · Davenport, FL · <a href="../">Shop our designs</a> · <a href="/share/" style="color:#C9A24E;font-weight:800">🤝 Earn $5 per order as an Ambassador</a> · support@threadedtruthsapparelco.com</footer>
+
+<script>
+(function(){
+var $ = function(id){ return document.getElementById(id); };
+// same products, prices and sale rules as the store (server re-checks every price)
+var P = {
+  crew:{n:'Crewneck', p:[54.5,57.5,59.5], app:1, area:[12,16], front:[10,12]},
+  hood:{n:'Hoodie', p:[73.5,76.5,78.5], app:1, area:[12,16], front:[10,12]},
+  tee:{n:'T-shirt', p:[35.5,38.5,40], app:1, area:[12,16], front:[10,12]},
+  jog:{n:'Joggers', p:[52.5,55.5,57.5], area:[3.6,2.4], sizes:1, pocket:1},
+  hat:{n:'Dad hat', p:[37.5], area:[3.6,2.4]},
+  tote:{n:'Tote', p:[32.5], area:[12,12]},
+  mug:{n:'Mug', p:[32.5], area:[8.5,3.5], white:1},
+  tum:{n:'Tumbler', p:[40], area:[2.4,7], white:1},
+  sock:{n:'Crew socks', p:[19.5], area:[2.6,1.8], white:1, sock:1}
+};
+var ORDER = ['crew','hood','tee','hat','tote','mug','tum','jog','sock'];
+var CN = {black:'Black', gray:'Heather gray', white:'White'};
+var HEX = {black:'#161514', gray:'#9C9A97', white:'#F4F2EE'};
+var SIZES = ['S','M','L','XL','2XL','3XL'];
+// print area (max width × max height, inches) by garment size, so every size gets the right-looking print
+var CHART = {
+  back:  {S:[10,12.5], M:[11,13.5], L:[12,15], XL:[12,16], '2XL':[13,16], '3XL':[14,16]},
+  front: {S:[9,10], M:[10,11], L:[10,12], XL:[11,12], '2XL':[11.5,13], '3XL':[12,13]}
+};
+var SALE_END = 1792468799000, SALE_PCT = 10;
+var S = {g:'crew', color:'black', side:'back', size:'M', qty:1, img:null, file:null, w:0, h:0, upId:'', upKey:''};
+
+function saleOn(){ return Date.now() <= SALE_END; }
+function SP(x){ return saleOn() ? Math.round(Math.round(x * 100) * (100 - SALE_PCT) / 100) / 100 : x; }
+function $f(x){ return '$' + (Math.round(x * 100) % 100 ? x.toFixed(2) : String(Math.round(x))); }
+function unit(){ var p = P[S.g].p, t = S.size === '2XL' ? 1 : S.size === '3XL' ? 2 : 0; return p[t] != null ? p[t] : p[0]; }
+function cart(){ try { return JSON.parse(localStorage.getItem('ttCart') || '[]') || []; } catch(e){ return []; } }
+function setCart(c){ try { localStorage.setItem('ttCart', JSON.stringify(c)); } catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function chips(el, list, cur, fn){ el.innerHTML = list.map(function(o){ return '<button type="button" class="chip" data-v="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('');
+  el.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ fn(b.dataset.v); }; }); }
+
+function render(){
+  var d = P[S.g];
+  $('prods').innerHTML = ORDER.map(function(k){ return '<button type="button" class="prod" data-g="' + k + '" aria-pressed="' + (k === S.g) + '">' + P[k].n + '<span>' + $f(SP(P[k].p[0])) + '</span></button>'; }).join('');
+  $('prods').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ S.g = b.dataset.g; render(); }; });
+  var colors = d.white ? ['white'] : ['black','gray','white'];
+  if (colors.indexOf(S.color) < 0) S.color = colors[0];
+  chips($('colors'), colors.map(function(c){ return [c, '<span class="dot" style="background:' + HEX[c] + '"></span>' + CN[c]]; }), S.color, function(v){ S.color = v; render(); });
+  $('sideRow').hidden = !d.app; $('sideCheckWrap').hidden = !d.app;
+  if (d.app) chips($('sides'), [['back','Back print'],['front','Front print']], S.side, function(v){ S.side = v; $('sideOk').checked = false; render(); });
+  var sizes = d.app ? SIZES : d.sizes ? SIZES : d.sock ? ['M','L'] : [];
+  $('sizeRow').hidden = !sizes.length; $('sizeNote').hidden = !d.app;
+  if (sizes.length){ if (sizes.indexOf(S.size) < 0) S.size = d.sock ? 'L' : 'M';
+    chips($('sizes'), sizes.map(function(z){ var p = d.p, t = z === '2XL' ? 1 : z === '3XL' ? 2 : 0; var ex = d.p.length > 1 && t ? ' +' + $f(p[t] - p[0]) : ''; return [z, (d.sock ? (z === 'M' ? 'M · women 5–10' : 'L · men 8–12') : z) + ex]; }), S.size, function(v){ S.size = v; render(); }); }
+  else S.size = '';
+  $('sideWord').textContent = S.side; $('sideNow').textContent = S.side.toUpperCase();
+  $('qv').textContent = S.qty;
+  var u = unit();
+  $('pName').textContent = d.n + (S.qty > 1 ? ' × ' + S.qty : '');
+  $('pNow').textContent = $f(SP(u) * S.qty);
+  $('pWas').hidden = !saleOn(); $('pWas').textContent = $f(u * S.qty);
+  $('stageTag').textContent = d.n + ' · ' + CN[S.color] + (d.app ? ' · ' + S.side + ' print' : d.pocket ? ' · left pocket' : '');
+  var pa = d.app ? areaIn() : d.area; $('sum').innerHTML = [d.n, CN[S.color], S.size ? 'Size ' + S.size : '', d.app ? S.side.charAt(0).toUpperCase() + S.side.slice(1) + ' print' : (d.pocket ? 'Left pocket' : ''), 'Print area up to ' + pa[0] + '" × ' + pa[1] + '"', 'Qty ' + S.qty].filter(Boolean).map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('');
+  drawMock(); quality();
+  var cc = cart().reduce(function(n, x){ return n + (x.qty || 1); }, 0); $('cc').hidden = !cc; $('cc').textContent = cc;
+}
+
+function areaIn(){ var d = P[S.g]; if (!d.app) return d.area; var a = (CHART[S.side] || CHART.back)[S.size] || CHART[S.side].L; if (S.g === 'hood' && S.side === 'front') a = [a[0], Math.min(a[1], 9)]; return a; }
+function printSize(){ if (!S.img) return null; var a = areaIn(), k = Math.min(a[0] / S.w, a[1] / S.h); return [Math.round(S.w * k * 10) / 10, Math.round(S.h * k * 10) / 10]; }
+function quality(){
+  var q = $('quality'); if (!S.img){ q.hidden = true; return; }
+  var a = areaIn(), k = Math.min(a[0] / S.w, a[1] / S.h), dpi = Math.round(1 / k), wIn = (S.w * k).toFixed(1), hIn = (S.h * k).toFixed(1);
+  q.hidden = false;
+  var fit = 'Printed about ' + wIn + '" × ' + hIn + '"' + (P[S.g].app ? ' for size ' + S.size + ' (' + S.side + ' print), sized automatically to fit the shirt.' : ' on your ' + P[S.g].n.toLowerCase() + '.');
+  if (dpi >= 200){ q.className = 'q good'; q.innerHTML = '<b>Great: prints sharp</b>' + fit; }
+  else if (dpi >= 130){ q.className = 'q ok'; q.innerHTML = '<b>Good: fine from arm\'s length</b>' + fit + ' A bigger file would be a little sharper.'; }
+  else { q.className = 'q low'; q.innerHTML = '<b>Low resolution: may print blurry</b>Your image is ' + S.w + ' × ' + S.h + ' px. For best results upload a larger file. If you order anyway, we will check it and contact you before printing: send a better file, or we can rebuild it ($75 artwork setup fee with 1 revision).'; }
+}
+
+// real store mockups (same photos as the main store) with the design placed in each product's print area
+// spot = [center x, center y, max width, max height, rotation] as fractions of the photo
+var SPOTS = {
+  crew:{back:[[.5,.46,.36,.48,0]], front:[[.5,.412,.32,.384,0]]},
+  tee:{back:[[.5,.447,.37,.493,0]], front:[[.5,.404,.34,.408,0]]},
+  hood:{back:[[.5,.5,.30,.40,0]], front:[[.5,.45,.25,.30,0]]},
+  hat:{black:[[.5,.327,.2,.133,0]], gray:[[.5,.347,.2,.133,0]], white:[[.5,.414,.22,.147,0]]},
+  tote:{black:[[.5,.64,.34,.34,0]], gray:[[.5,.67,.34,.34,0]], white:[[.5,.645,.33,.33,0]]},
+  mug:{all:[[.45,.5,.30,.205,0]]},
+  tum:{black:[[.5,.655,.19,.55,0]], gray:[[.5,.58,.15,.44,0]], white:[[.5,.61,.17,.5,0]]},
+  jog:{black:[[.598,.342,.13,.087,0]], gray:[[.61,.371,.13,.087,0]], white:[[.596,.342,.13,.087,0]]},
+  sock:{white:[[.354,.361,.13,.09,-18],[.627,.342,.13,.09,5]]}
+};
+function spotsFor(){ var m = SPOTS[S.g]; if (P[S.g].app) return m[S.side]; return m[S.color] || m.all || m.white || m.black; }
+function drawMock(){
+  var bl = $('blank'), src = 'mockups/blank_' + S.g + '_' + S.color + '.webp';
+  if (bl.getAttribute('src') !== src) bl.setAttribute('src', src);
+  var html = '';
+  spotsFor().forEach(function(p){
+    var st = 'left:' + ((p[0] - p[2] / 2) * 100) + '%;top:' + ((p[1] - p[3] / 2) * 100) + '%;width:' + (p[2] * 100) + '%;height:' + (p[3] * 100) + '%;' + (p[4] ? 'transform:rotate(' + p[4] + 'deg);' : '');
+    if (!S.img){ html += '<div class="spot ph" style="' + st + '">' + (p[2] > .15 ? 'YOUR<br>DESIGN' : 'YOU') + '</div>'; return; }
+    html += '<div class="spot" style="' + st + '"><img src="' + S.img + '" alt=""></div>';
+  });
+  $('spots').innerHTML = html;
+  if (!S.img) return;
+  // fabric shading: lay the photo back over the print (masked to the design) so folds show through
+  var dark = S.color === 'black';
+  [].forEach.call($('spots').querySelectorAll('.spot'), function(sp, k){
+    var p = spotsFor()[k], im = sp.querySelector('img');
+    var place = function(){ if (!im.naturalWidth || p[4]) return;
+      var sw = sp.clientWidth, sh = sp.clientHeight, sc = Math.min(sw / im.naturalWidth, sh / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      var sh2 = document.createElement('div'); sh2.className = 'shade';
+      sh2.style.cssText = 'left:' + (sw - dw) / 2 + 'px;top:' + (sh - dh) / 2 + 'px;width:' + dw + 'px;height:' + dh + 'px;-webkit-mask-image:url(' + S.img + ');mask-image:url(' + S.img + ');mix-blend-mode:' + (dark ? 'soft-light' : 'multiply') + ';opacity:' + (dark ? .55 : .7);
+      var stage = $('stage'), W = stage.clientWidth, H = stage.clientHeight;
+      var b = document.createElement('img'); b.src = bl.getAttribute('src');
+      b.style.cssText = 'width:' + W + 'px;height:' + H + 'px;left:' + (-(p[0] - p[2] / 2) * W - (sw - dw) / 2) + 'px;top:' + (-(p[1] - p[3] / 2) * H - (sh - dh) / 2) + 'px';
+      sh2.appendChild(b); sp.appendChild(sh2); };
+    if (im.complete) place(); else im.onload = place;
+  });
+}
+window.addEventListener('resize', function(){ clearTimeout(window.__rz); window.__rz = setTimeout(drawMock, 150); });
+
+function pick(file){
+  var m = $('msg'); m.className = 'msg'; m.textContent = '';
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)){ m.className = 'msg err'; m.textContent = 'Please choose a PNG, JPG or WebP image.'; return; }
+  if (file.size > 25 * 1024 * 1024){ m.className = 'msg err'; m.textContent = 'That file is over 25 MB. Please use a smaller file.'; return; }
+  var url = URL.createObjectURL(file), im = new Image();
+  im.onload = function(){ S.file = file; S.img = url; S.w = im.naturalWidth; S.h = im.naturalHeight; S.upId = ''; S.upKey = '';
+    $('dropT').textContent = file.name.length > 34 ? file.name.slice(0, 31) + '…' : file.name;
+    $('dropS').textContent = S.w + ' × ' + S.h + ' px · tap to change'; render(); };
+  im.onerror = function(){ m.className = 'msg err'; m.textContent = 'That file could not be opened as an image.'; };
+  im.src = url;
+}
+$('file').onchange = function(){ pick(this.files[0]); };
+var drop = $('drop');
+['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function(e){ var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) pick(f); });
+$('qm').onclick = function(){ if (S.qty > 1){ S.qty--; render(); } };
+$('qp').onclick = function(){ if (S.qty < 99){ S.qty++; render(); } };
+
+function upload(){
+  var key = [S.file && S.file.name, S.file && S.file.size, S.g, S.color, S.side].join('|');
+  if (S.upId && S.upKey === key) return Promise.resolve(S.upId);
+  var fd = new FormData(); fd.append('f', S.file); fd.append('g', S.g); fd.append('color', S.color); fd.append('side', P[S.g].app ? S.side : ''); fd.append('rights', '1'); fd.append('size', S.size || '');
+  return fetch('../api/custom-upload.php', {method:'POST', body:fd}).then(function(r){ return r.text().then(function(t){ var j = null; try { j = JSON.parse(t); } catch(e){}
+    if (!j) throw new Error(r.status === 413 ? 'That file is too big for upload. Please use a file under 25 MB.' : 'The upload did not go through. Please try again.');
+    if (!r.ok || !j.id) throw new Error(j.error || 'The upload did not go through. Please try again.');
+    S.upId = j.id; S.upKey = key; return j.id; }); });
+}
+function addToCart(id){
+  var d = P[S.g], note = $('note').value.replace(/[<>]/g, '').trim().slice(0, 40);
+  var ps = printSize(), pr = ps ? 'Print ' + ps[0] + 'x' + ps[1] + 'in' : 'Your uploaded art';
+  var it = {g:S.g, color:S.color, side: d.app ? S.side : '', size: S.size || '', qty:S.qty, w:'CUSTOM DESIGN ' + id, r: (pr + (note ? ' · ' + note : '')).slice(0, 60)};
+  var c = cart(); c.push(it); setCart(c); return c;
+}
+function go(checkout){
+  var m = $('msg'); m.className = 'msg'; m.textContent = '';
+  if (!S.file){ m.className = 'msg err'; m.textContent = 'Upload your design first.'; $('drop').scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if (!$('rights').checked){ m.className = 'msg err'; m.textContent = 'Please confirm you own this image or have permission to print it.'; $('rights').focus(); return; }
+  if (P[S.g].app && !$('sideOk').checked){ m.className = 'msg err'; m.textContent = 'Please confirm the print side.'; $('sideOk').focus(); return; }
+  var b1 = $('buy'), b2 = $('keep'); b1.disabled = b2.disabled = true; m.textContent = 'Uploading your design…';
+  upload().then(function(id){
+    var c = addToCart(id);
+    if (!checkout){ m.textContent = 'Added to your cart. Taking you back to the store…'; setTimeout(function(){ location.href = '../#order'; }, 700); return; }
+    m.textContent = 'Opening secure checkout…';
+    return fetch('../api/checkout.php', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({items: c})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (d.url){ location.href = d.url; return; } throw new Error(d.error || 'Checkout did not open. Your design is in your cart; open the store to check out.'); });
+  }).catch(function(e){ m.className = 'msg err'; m.textContent = e.message || 'Something went wrong. Please try again.'; b1.disabled = b2.disabled = false; });
+}
+$('rights').onchange = $('sideOk').onchange = function(){ var m = $('msg'); if (m.className === 'msg err') m.textContent = ''; };
+$('buy').onclick = function(){ go(true); };
+$('keep').onclick = function(){ go(false); };
+var pre = (location.hash || '').slice(1); if (P[pre]) S.g = pre;
+render();
+})();
+</script>
+<!-- TT analytics v2: cookie-free, no personal data (api/track.php) -->
+<script>(function(){try{var q=new URLSearchParams(location.search),K='ttAttr',now=Date.now(),g=function(k){return(q.get(k)||'').slice(0,60)};
+var u={s:g('utm_source'),m:g('utm_medium'),c:g('utm_campaign'),ct:g('utm_content'),tm:g('utm_term')};
+if(!u.s){if(q.get('fbclid')){u.s='facebook';u.m=u.m||'social'}else if(q.get('gclid')){u.s='google';u.m='cpc'}else if(q.get('ttclid')){u.s='tiktok';u.m='paid_social'}else if(q.get('epik')){u.s='pinterest';u.m='paid_social'}}
+var ref=document.referrer,rh='';try{rh=ref?new URL(ref).hostname:''}catch(e){}if(rh===location.hostname)rh='';
+var st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+var t=null;if(u.s)t={s:u.s,m:u.m,c:u.c,ct:u.ct,tm:u.tm,l:location.pathname,t:now};else if(rh)t={s:rh.replace(/^(www|m|l|lm)\./,''),m:'referral',c:'',ct:'',tm:'',l:location.pathname,t:now};
+if(t){if(!st.f||now-st.f.t>7776e6)st.f=t;st.l=t;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var a=(st.l&&now-st.l.t<7776e6)?st.l:null;
+var S=function(e,x){var b=JSON.stringify({e:e,p:location.pathname+(location.hash||''),r:ref,us:u.s||(a?a.s:''),um:u.m||(a?a.m:''),uc:u.c||(a?a.c:''),ux:u.ct||(a?a.ct:''),ut:u.tm||(a?a.tm:''),lp:a?a.l:location.pathname,ft:st.f?st.f.s:'',x:x||''});if(navigator.sendBeacon)navigator.sendBeacon('/api/track.php',new Blob([b],{type:'application/json'}));else fetch('/api/track.php',{method:'POST',body:b,keepalive:true})};
+S('view');var F=window.fetch;window.fetch=function(r,o){try{var s=String(r&&r.url||r);if(o&&o.method==='POST'){if(/api\/checkout\.php/.test(s)){S('checkout');if(a&&typeof o.body==='string'){var j=JSON.parse(o.body);j.attrib={s:a.s,m:a.m,c:a.c,ct:a.ct,tm:a.tm,l:a.l,fs:st.f?st.f.s:'',fc:st.f?st.f.c:''};o=Object.assign({},o,{body:JSON.stringify(j)})}}else if(/api\/chat\.php/.test(s)&&o.body&&String(o.body).indexOf('"email"')>-1)S('chat');else if(/api\/subscribe\.php/.test(s))S('signup');else if(/api\/contact\.php/.test(s))S('contact')}}catch(e){}return F.call(this,r,o)};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a');if(b&&/add\s*(\d+\s*items?\s*)?to\s*cart|add\s+to\s+bag|buy\s*&\s*support|keep shopping/i.test(b.textContent||''))S('cart',(b.textContent||'').trim().slice(0,40))},true)}catch(e){}})();</script>
+<!-- Owner shortcut: shows only in a browser that has opened the Command Center -->
+<script>(function(){try{if(localStorage.getItem('ttOwner')!=='1')return;var a=document.createElement('a');a.href='../desk/';a.target='ttdesk';a.textContent='⚙ Command Center';a.style.cssText='position:fixed;left:12px;bottom:92px;z-index:9999;background:#1B1714;color:#F5EBDA;border:2px solid #C9A24E;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)';document.body.appendChild(a);}catch(e){}})();</script>
+<script id="tt-conv-js">
+(function(){
+  var SEALS = [
+    {top:'QUALITY', bot:'GUARANTEED', cap:'Our mistake? Fixed free', icon:'<path d="M38 51l8 8 16-17" fill="none" stroke="#E3C57F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'},
+    {top:'SECURE', bot:'CHECKOUT', cap:'Protected by Stripe', icon:'<rect x="40" y="48" width="20" height="15" rx="3" fill="#E3C57F"/><path d="M44 48v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#E3C57F" stroke-width="3.5"/>'},
+    {top:'PRESSED', bot:'FRESH', cap:'Made to order for you', icon:'<path d="M50 37l3.6 8.4 9.1.8-6.9 6 2.1 8.9L50 56.4l-7.9 4.7 2.1-8.9-6.9-6 9.1-.8z" fill="#E3C57F"/>'},
+    {top:'USPS', bot:'TRACKED', cap:'Tracking on every order', icon:'<path d="M35 44h18v14H35zM53 48h7l5 5v5H53z" fill="#E3C57F"/><circle cx="41" cy="60" r="3.4" fill="#1B1714" stroke="#E3C57F" stroke-width="2"/><circle cx="59" cy="60" r="3.4" fill="#1B1714" stroke="#E3C57F" stroke-width="2"/>'},
+    {top:'PREMIUM', bot:'PRODUCT', cap:'Premium blanks, checked by hand', icon:'<path d="M41 38l-8 5 4 7 4-2v14h18V48l4 2 4-7-8-5c-1.5 3-4.5 4.5-9 4.5S42.5 41 41 38z" fill="#E3C57F"/>'},
+    {top:'HAND MADE', bot:'IN FLORIDA', cap:'Pressed in Davenport, FL', icon:'<circle cx="50" cy="50" r="6.5" fill="#E3C57F"/><g stroke="#E3C57F" stroke-width="3" stroke-linecap="round"><path d="M50 36v4M50 60v4M36 50h4M60 50h4M40 40l2.8 2.8M57.2 57.2L60 60M40 60l2.8-2.8M57.2 42.8L60 40"/></g>'}
+  ];
+  var uid = 0;
+  function rosette(){ var p = [], n = 24; for (var i = 0; i < n * 2; i++){ var r = i % 2 ? 46 : 49.5, a = Math.PI * i / n; p.push((50 + r * Math.cos(a)).toFixed(2) + ',' + (50 + r * Math.sin(a)).toFixed(2)); } return p.join(' '); }
+  var ROS = rosette();
+  function seal(s){
+    var k = 'tts' + (++uid);
+    return '<svg viewBox="0 0 100 100" role="img" aria-label="' + s.top + ' ' + s.bot + ': ' + s.cap + '">' +
+      '<polygon points="' + ROS + '" fill="#C9A24E"/>' +
+      '<circle cx="50" cy="50" r="43" fill="#1B1714"/><circle cx="50" cy="50" r="40" fill="none" stroke="#C9A24E" stroke-width="1.2"/><circle cx="50" cy="50" r="22" fill="none" stroke="#C9A24E" stroke-width="1"/>' +
+      '<defs><path id="' + k + 't" d="M20,50 A30,30 0 0 1 80,50"/><path id="' + k + 'b" d="M15,50 A35,35 0 0 0 85,50"/></defs>' +
+      '<text font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing=".8" fill="#E3C57F"><textPath href="#' + k + 't" startOffset="50%" text-anchor="middle">' + s.top + '</textPath></text>' +
+      '<text font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing=".8" fill="#E3C57F"><textPath href="#' + k + 'b" startOffset="50%" text-anchor="middle">' + s.bot + '</textPath></text>' +
+      '<circle cx="21" cy="50" r="1.8" fill="#C9A24E"/><circle cx="79" cy="50" r="1.8" fill="#C9A24E"/>' + s.icon + '</svg>';
+  }
+  function seals(){ var u = document.createElement('ul'); u.className = 'tt-seals';
+    u.innerHTML = SEALS.filter(function(x){ return /^(QUALITY|SECURE|USPS)$/.test(x.top); }).map(function(s){ return '<li>' + seal(s) + '<small>' + s.cap + '</small></li>'; }).join(''); return u; }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var buy = $('buy'); if (!buy || buy.closest('.tt-buybox')) return;
+  var panel = buy.closest('.panel'), price = panel.querySelector('.price'), b = document.createElement('div'); b.className = 'tt-buybox';
+  panel.insertBefore(b, price);
+  var size = $('sizeRow'), qty = $('qv') && $('qv').closest('.qty').parentNode;
+  [qty, size].forEach(function(e){ if (e) b.appendChild(e); });
+  var after = []; var n = price; while (n){ after.push(n); n = n.nextElementSibling; }
+  after.forEach(function(e){ if (e.classList.contains('sidewarn')) b.parentNode.insertBefore(e, b); else b.appendChild(e); });
+  [].forEach.call(document.querySelectorAll('.step'), function(st){ if (/color, size/.test(st.textContent)) st.lastChild.textContent = 'Pick color & print side'; });
+  var msg = $('msg'); b.insertBefore(seals(), msg ? msg.nextSibling : null);
+})();
+</script>
+<script src="/fix/custom-art.js?v=9" defer></script>
+<script src="/fix/custom-place.js?v=1" defer></script>
+
+<style id="ttfix">/* readability fix 20261101 - text colour only */
+input::placeholder,textarea::placeholder{color:currentColor !important;opacity:.68 !important} .eyebrow,.kicker{color:#C9A24E !important} .uc-seal b,.uc-seal strong{color:#6E5212 !important} .fine,.uc-footer .fine{color:#57503F !important} @media (max-width:700px){ .mbar{display:none !important} .vl-fab{font-size:12px !important;padding:6px 10px !important;opacity:.92} body:has(#vl-sticky) .vl-fab{transform:translateY(-86px) !important} }
+</style>
+</body>
+</html>
