@@ -152,3 +152,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local server with a fake Stripe that logs charges. 3 rapid clicks + 1 later click gave exactly **1 charge**, and the order total went up once (2700 → 4600). A 3-day-old order answered "This offer has ended."
 - **Live check:** sha1 matches. Unknown order → "Order not found." The thank-you lookup still answers.
 - **Undo:** restore `api/sell_lib.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #14: "recent buyer" feed shares nothing unless switched on (api/vitals.php)
+- **What:** `?a=recent` (first name, city, item) now returns an empty list unless the owner turned the "recent" widget on in Vitals. It now skips test orders (saved as `true`, which the old `'1'` check missed) and refunded orders.
+- **Live check:** sha1 matches. `recent` → `{"ok":true,"orders":[]}`, and `cfg` still loads for the stores.
+- **Undo:** restore `api/vitals.php.bak-20261207-cs`.
