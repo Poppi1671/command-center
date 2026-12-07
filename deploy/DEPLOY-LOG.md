@@ -162,3 +162,12 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **What:** the next number is now the highest number used today + 1 instead of a count. Deleting an invoice used to make the next one reuse a number. The numbering still runs inside the file lock.
 - **Tested:** with 001 and 003 on file, the old rule gave 003 (a duplicate) and the new rule gives 004.
 - **Undo:** restore `api/invoices.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #16: Academy signups are no longer saved as apparel orders (api/stripe-webhook.php)
+- **Found:** Blueprint Academy checkouts (`metadata.kind=academy`) reached the apparel branch. The webhook would save a phantom print order and email the new member "Order confirmed - Urban Canvas". Every other checkout type on the server was checked: sell, digital and apparel (spec) are all routed correctly.
+- **What:** academy sessions are now skipped as orders (academy.php records the member), and the owner gets a "New Blueprint Academy member" email with name, email and Stripe link.
+- **Checked, no change needed:** cancelled and failed Academy payments. academy.php re-checks each membership with Stripe every 12 hours and ends access then.
+- **Tested:** signed test events. Academy → owner email only, no order. Apparel → order + owner email, as before.
+- **Live check:** sha1 matches. Unsigned post → 400.
+- **Undo:** restore `api/stripe-webhook.php.bak-20261207-cs3`.
+- **Also reviewed, not changed:** atomic `tt_update`. Readers already take a shared lock, so nothing reads a half-written file. A rewrite of the shared save function would touch every tool for a very small gain.

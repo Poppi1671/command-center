@@ -82,6 +82,11 @@ if ($type === 'checkout.session.completed' || $type === 'checkout.session.async_
     // 12/07/2026 audit fix: route by checkout type so course and digital sales do not become apparel print orders.
     $md = is_array($obj['metadata'] ?? null) ? $obj['metadata'] : [];
     if (($md['sell'] ?? '') === '1') tt_json(['ok' => true, 'note' => '3GS checkout order: recorded by sell.php / growth_cron']);
+    if (($md['kind'] ?? '') === 'academy') {   // 12/07/2026: Academy memberships are recorded by academy.php; never an apparel order
+        $cd = $obj['customer_details'] ?? [];
+        tt_mail($owner, 'New Blueprint Academy member $' . number_format(($obj['amount_total'] ?? 0) / 100, 2), "A new monthly member paid.\nName: " . ($cd['name'] ?? ($md['first'] ?? '')) . "\nEmail: " . ($cd['email'] ?? '') . "\nThey get access when they reach the welcome page. If they write in, check the Academy members list.\nStripe: https://dashboard.stripe.com/subscriptions/" . (is_string($obj['subscription'] ?? null) ? $obj['subscription'] : '') . "\n");
+        tt_json(['ok' => true, 'note' => 'academy membership: recorded by academy.php']);
+    }
     if (($md['kind'] ?? '') === 'digital') { tt_digital_fulfill($obj, $owner); tt_json(['ok' => true, 'note' => 'digital order fulfilled']); }
     $sid = $obj['id'];
     $existing = tt_load('orders', $sid);
