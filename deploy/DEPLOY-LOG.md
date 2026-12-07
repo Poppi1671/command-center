@@ -171,3 +171,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Live check:** sha1 matches. Unsigned post → 400.
 - **Undo:** restore `api/stripe-webhook.php.bak-20261207-cs3`.
 - **Also reviewed, not changed:** atomic `tt_update`. Readers already take a shared lock, so nothing reads a half-written file. A rewrite of the shared save function would touch every tool for a very small gain.
+
+## 12/07/2026 — Fix #17: every new review waits for the owner's OK (api/reviews.php)
+- **What:** new reviews are saved as `pending` (before, they went live at once unless they contained a link). The owner email already says "needs your OK", and the existing Approve button in the desk publishes them. The store already shows "Your review will appear after a quick check." Approved reviews already on the site are untouched.
+- **Live check:** sha1 matches, and the public review list still loads.
+- **Undo:** restore `api/reviews.php.bak-20261207-cs`.
