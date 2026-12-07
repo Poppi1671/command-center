@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="demo.js?v=2"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art Studio Editor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Bebas+Neue&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Anton&family=Pacifico&family=Oswald:wght@500&family=Cinzel:wght@700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<style>
+:root{--bg:#FBF6EE;--ink:#1B1714;--card:#fff;--line:#E7DDCF;--gold:#C9A24E;--goldfg:#14110D;--mut:#6B6258;--soft:#F4ECDD;--buy:#22C55E;--buyfg:#04210F;--danger:#B4400E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:#14110D;color:#F5ECD9;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top img{width:40px;height:40px;object-fit:contain}
+.top b{display:block;font-weight:800;letter-spacing:.08em;font-size:15px}
+.top span{display:block;font-size:12px;color:#C9A24E}
+.top a{margin-left:auto}
+.tick{background:linear-gradient(90deg,#2a1546,#4b2a7a,#2a1546);color:#F5ECD9;font-weight:700;letter-spacing:.12em;font-size:12px;padding:7px 16px;white-space:nowrap;overflow:hidden;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+h1{font:800 18px system-ui,sans-serif;margin:0 0 2px;color:var(--ink)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip,.btn{background:#fff;color:var(--ink);border:1.6px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.chip.on,.btn.gold{background:var(--gold);color:var(--goldfg);border-color:var(--gold);font-weight:800}
+.btn.buy{background:var(--buy);color:var(--buyfg);border-color:var(--buy);font-weight:800}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr) 260px;gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.box h2{font:800 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=number]{background:#fff;color:var(--ink);border:1.6px solid var(--line);border-radius:10px;padding:9px;font:inherit;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--gold)}
+label{font-size:12px;color:var(--mut);font-weight:600}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+#mock{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;background:#EFE5D3;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#mock svg.base{position:absolute;inset:0;width:100%;height:100%}
+#cw{position:absolute;overflow:hidden}
+#cw .canvas-container{position:absolute!important;left:0;top:0}
+#pa{position:absolute;border:1.5px dashed rgba(201,162,78,.95);pointer-events:none}
+.assets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.assets button{min-width:0;background:#14110D;border:1px solid var(--line);border-radius:10px;aspect-ratio:1;padding:5px;cursor:pointer}
+.assets svg{width:100%;height:100%}
+.layer{display:flex;gap:4px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px 6px;font-size:13px}
+.layer.sel{border-color:var(--gold);background:#fff}
+.layer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-weight:600}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw.on{border-color:var(--gold);box-shadow:0 0 0 2px #fff inset}
+.note{font-size:12px;color:var(--mut)}
+#msg{min-height:18px;font-size:13px;color:#8a6a1f;font-weight:700}
+[hidden]{display:none!important}
+</style></head><body>
+
+<div class="top"><img src="/desk/brand/3gs-mark.webp" alt="3G's"><div><b>3G'S COMMAND CENTER</b><span>Graham's Global Group</span></div><a class="btn gold sm" href="/desk/">← Back to Command Center</a></div>
+<div class="tick">3G's Apparel Group ◆ Excellence Is A Habit ◆ Built By Faith ◆ Kings Don't Quit ◆ Walk Like Royalty ◆ Discipline Wins</div>
+<div class="wrap">
+<h1>Art Studio · Design Editor</h1>
+<p class="sub">Design it here. Pick the product, add art and text, export a 300 DPI transparent PNG.</p>
+
+<div class="bar" id="prods" role="tablist" aria-label="Product"></div>
+
+<div class="grid">
+  <div class="stack">
+    <div class="box stack">
+      <h2>Add</h2>
+      <label class="btn gold" style="text-align:center;cursor:pointer">Upload image<input id="up" type="file" accept="image/*" hidden></label>
+      <button class="btn" id="addText">Add text</button>
+      <div class="row"><button class="btn sm" data-sh="rect">Square</button><button class="btn sm" data-sh="circ">Circle</button><button class="btn sm" data-sh="tri">Triangle</button></div>
+    </div>
+    <div class="box stack">
+      <h2>Artistly &amp; Video Express</h2>
+      <textarea id="brP" rows="3" placeholder="Describe the art or video you want" style="width:100%;border:1.6px solid var(--line);border-radius:10px;padding:9px;font:inherit;resize:vertical"></textarea>
+      <select id="brStyle" aria-label="Style"><option value="street">Gods of Drip streetwear</option><option value="badge">Vintage badge / emblem</option><option value="graf">Neon graffiti</option><option value="line">Clean line art</option><option value="none">No style added</option></select>
+      <div class="row"><button class="btn sm gold" id="brArt">Copy &amp; open Artistly</button><button class="btn sm" id="brVid">Copy &amp; open Video Express</button></div>
+      <div class="note" id="brNote">Your prompt is copied. Paste it there, make the art, then drag the picture here or press Ctrl+V.</div>
+      <div id="drop" style="border:2px dashed var(--gold);border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:13px">Drop a picture here</div>
+      <label>Video Express address <input type="text" id="vxUrl" placeholder="Paste your Video Express link once"></label>
+    </div>
+    <div class="box stack">
+      <h2>AI Create</h2>
+      <textarea id="aiP" rows="3" placeholder="Describe the art. Example: a crowned lion in a neon paint-drip jacket" style="width:100%;border:1.6px solid var(--line);border-radius:10px;padding:9px;font:inherit;resize:vertical"></textarea>
+      <select id="aiStyle" aria-label="Style"><option value="street">Gods of Drip streetwear</option><option value="badge">Vintage badge / emblem</option><option value="graf">Neon graffiti</option><option value="line">Clean line art</option><option value="none">No style added</option></select>
+      <div class="row"><select id="aiQ" style="width:auto" aria-label="Quality"><option value="low">Draft (cheapest)</option><option value="medium" selected>Standard</option><option value="high">Best</option></select><select id="aiS" style="width:auto" aria-label="Shape"><option value="1024x1024">Square</option><option value="1024x1536">Tall</option><option value="1536x1024">Wide</option></select></div>
+      <label class="row"><input type="checkbox" id="aiT" checked> Transparent background</label>
+      <button class="btn gold" id="aiGo">Create art</button>
+      <div class="note" id="aiNote">About $0.01 draft, $0.04 standard, $0.17 best per image (estimate). Billed to your OpenAI account.</div>
+      <div class="note" id="okNote">Uses the OpenAI key saved on the server (AI art › Settings). No key is kept in this browser.</div>
+    </div>
+    <div class="box">
+      <h2>3G's art library</h2>
+      <div class="assets" id="assets"></div>
+      <p class="note">Drawn for you. Yours to print and sell.</p>
+    </div>
+    <div class="box stack">
+      <h2>Gods of Drip</h2>
+      <select id="vTheme" aria-label="Verse theme"></select>
+      <label class="row"><input type="checkbox" id="vSig"> Add signature line</label>
+      <div class="stack" id="vList" style="max-height:220px;overflow:auto"></div>
+      <h2 style="margin-top:6px">Characters</h2>
+      <div class="stack" id="chList"><div class="note">Loading…</div></div>
+    </div>
+    <div class="box stack">
+      <h2>Free vector graphics</h2>
+      <div class="row"><input type="text" id="oq" placeholder="crown, lion, cross, eagle…" style="flex:1"><button class="btn sm gold" id="ogo">Search</button></div>
+      <div class="assets" id="ores"></div>
+      <div class="note" id="onote">Public domain and CC0 only: free to print and sell, no credit needed.</div>
+    </div>
+    <div class="box stack">
+      <h2>Projects</h2>
+      <input type="text" id="pName" placeholder="Project name">
+      <div class="row"><button class="btn sm gold" id="pSave">Save</button></div>
+      <div class="stack" id="pList"></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div id="mock"><svg class="base" id="base" viewBox="0 0 100 100"></svg><div id="cw"><canvas id="c"></canvas></div><div id="pa"></div></div>
+    <div class="row" id="colors"></div>
+    <div class="row">
+      <button class="btn sm" id="undo">Undo</button><button class="btn sm" id="redo">Redo</button>
+      <button class="btn sm" id="fit">Fit to print area</button><button class="btn sm" id="clear">Clear all</button>
+    </div>
+    <div class="row"><button class="btn gold" id="exp">Export 300 DPI PNG</button><button class="btn" id="expm">Save mockup preview</button></div>
+    <div id="msg" role="status"></div>
+  </div>
+
+  <div class="stack">
+    <div class="box stack" id="props">
+      <h2>Selected</h2>
+      <div id="noSel" class="note">Click anything on the design to edit it.</div>
+      <div id="txtP" hidden class="stack">
+        <input type="text" id="tTxt" aria-label="Text">
+        <select id="tFont"></select>
+        <div class="row"><label>Color <input type="color" id="tCol" value="#c9a24e"></label><label>Outline <input type="color" id="tStk" value="#000000"></label></div>
+        <label>Outline width<input type="range" id="tSw" min="0" max="12" value="0"></label>
+        <label>Curve<input type="range" id="tCurve" min="-100" max="100" value="0"></label>
+        <div class="row"><button class="btn sm" id="tB">Bold</button><button class="btn sm" id="tIt">Italic</button><select id="tAl" style="width:auto"><option>left</option><option>center</option><option>right</option></select></div>
+        <label>Letter spacing<input type="range" id="tLs" min="-5" max="40" value="0"></label>
+        <label>Line height<input type="range" id="tLh" min="8" max="25" value="12"></label>
+      </div>
+      <div id="imgP" hidden class="stack">
+        <label>Brightness<input type="range" id="fB" min="-50" max="50" value="0"></label>
+        <label>Contrast<input type="range" id="fC" min="-50" max="50" value="0"></label>
+        <div class="row"><button class="btn sm" id="fG">Black &amp; white</button><button class="btn sm" id="fI">Invert</button><button class="btn sm" id="fR">Reset</button></div>
+        <label>Crop</label>
+        <div class="row"><button class="btn sm" data-cr="none">None</button><button class="btn sm" data-cr="sq">Square</button><button class="btn sm" data-cr="round">Rounded</button><button class="btn sm" data-cr="circle">Circle</button></div>
+        <label>Remove background</label>
+        <label>Strength<input type="range" id="bgTol" min="5" max="90" value="30"></label>
+        <div class="row"><button class="btn sm gold" id="bgQ">Quick remove</button><button class="btn sm" id="bgAI">AI cut-out</button></div>
+        <div class="note">Quick works on plain backgrounds. AI cut-out handles photos (first use downloads a model).</div>
+      </div>
+      <div id="comP" hidden class="stack">
+        <label>Align on print area</label>
+        <div class="row"><button class="btn sm" data-al="ch">Center ↔</button><button class="btn sm" data-al="cv">Center ↕</button><button class="btn sm" data-al="l">Left</button><button class="btn sm" data-al="r">Right</button><button class="btn sm" data-al="t">Top</button><button class="btn sm" data-al="b">Bottom</button></div>
+        <label>Effect</label>
+        <div class="row"><button class="btn sm" data-fx="none">None</button><button class="btn sm" data-fx="shadow">Shadow</button><button class="btn sm" data-fx="glow">Gold glow</button></div>
+        <label>Opacity<input type="range" id="oOp" min="10" max="100" value="100"></label>
+        <label>Rotate<input type="range" id="oRot" min="-180" max="180" value="0"></label>
+        <div class="row"><button class="btn sm" id="fH">Flip</button><button class="btn sm" id="dup">Duplicate</button><button class="btn sm" id="del" style="color:var(--danger)">Delete</button></div>
+      </div>
+    </div>
+    <div class="box stack"><h2>Layers</h2><div class="stack" id="layers"></div></div>
+  </div>
+</div>
+</div>
+
+<script>
+var P=[
+ {k:'tee',n:'Tee / Crewneck',photo:1,w:12,h:14,pa:[34.5,19,33,38.5],d:'M30 14 L42 10 Q50 18 58 10 L70 14 L88 30 L78 42 L70 36 L70 90 L30 90 L30 36 L22 42 L12 30 Z'},
+ {k:'hood',n:'Hoodie',w:11,h:12,pa:[34,34,32,30],d:'M30 16 L40 8 Q50 22 60 8 L70 16 L90 34 L80 48 L70 42 L70 90 L30 90 L30 42 L20 48 L10 34 Z'},
+ {k:'hat',n:'Hat',w:4,h:2,pa:[36,38,28,14],d:'M18 62 Q18 28 50 28 Q82 28 82 62 L96 66 Q96 72 82 70 L18 70 Q10 66 18 62 Z'},
+ {k:'tote',n:'Tote',w:10,h:10,pa:[28,40,44,44],d:'M24 32 L76 32 L80 92 L20 92 Z M36 32 Q36 8 50 8 Q64 8 64 32 L58 32 Q58 16 50 16 Q42 16 42 32 Z'},
+ {k:'mug',n:'Mug',w:8.5,h:3.5,pa:[22,38,52,24],d:'M20 22 L72 22 L72 82 Q72 88 66 88 L26 88 Q20 88 20 82 Z M72 32 Q92 32 92 52 Q92 72 72 70 L72 62 Q82 62 82 52 Q82 42 72 42 Z'},
+ {k:'tumb',n:'Tumbler',w:8,h:7,pa:[34,30,32,40],d:'M26 10 L74 10 L68 92 L32 92 Z'},
+ {k:'blank',n:'Blanket',w:50,h:60,pa:[14,10,72,80],d:'M8 8 L92 8 L92 92 L8 92 Z'}
+];
+var COL=['#111111','#f4f4f0','#9a9a9a','#d8c9a8'];var PH={'#111111':'cut_black','#f4f4f0':'cut_white','#9a9a9a':'cut_gray','#d8c9a8':'cut_sand'};var PHC={};
+function phData(n,cb){if(PHC[n])return cb(PHC[n]);fetch('/assets/img/'+n+'.webp').then(function(r){return r.blob()}).then(function(b){var fr=new FileReader();fr.onload=function(){PHC[n]=fr.result;cb(fr.result)};fr.readAsDataURL(b)}).catch(function(){cb('/assets/img/'+n+'.webp')})}
+var cur=P[0],gcol=COL[0],K=1,hist=[],hi=-1,lock=false;
+var cv=new fabric.Canvas('c',{preserveObjectStacking:true,backgroundColor:null});
+var $=function(i){return document.getElementById(i)};
+function msg(t){$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(function(){$('msg').textContent=''},4000)}
+
+function layout(){
+  var m=$('mock'),W=m.clientWidth,p=cur.pa;
+  var bw=W*p[2]/100,bh=W*p[3]/100;
+  var s=$('cw').style;s.left=(W*p[0]/100)+'px';s.top=(W*p[1]/100)+'px';s.width=bw+'px';s.height=bh+'px';
+  var q=$('pa').style;q.left=s.left;q.top=s.top;q.width=bw+'px';q.height=bh+'px';
+  var ar=cur.w/cur.h,wr=bw/bh,w,h;
+  if(wr>ar){h=bh;w=bh*ar}else{w=bw;h=bw/ar}
+  cv.setDimensions({width:cur.w*40,height:cur.h*40},{backstoreOnly:true});
+  cv.setDimensions({width:w+'px',height:h+'px'},{cssOnly:true});
+  K=w/(cur.w*40);
+  var lw=$('cw').querySelector('.canvas-container');lw.style.left=((bw-w)/2)+'px';lw.style.top=((bh-h)/2)+'px';
+  q.left=(parseFloat(s.left)+(bw-w)/2)+'px';q.top=(parseFloat(s.top)+(bh-h)/2)+'px';q.width=w+'px';q.height=h+'px';
+  cv.calcOffset();cv.requestRenderAll();
+}
+function drawBase(){
+  if(cur.photo){var pn=PH[gcol]||'cut_black';phData(pn,function(u){if(cur.photo)$('base').innerHTML='<image href="'+u+'" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>'});return}
+  var dark=['#f4f4f0'].indexOf(gcol)>-1;
+  $('base').innerHTML='<path d="'+cur.d+'" fill="'+gcol+'" fill-rule="evenodd" stroke="'+(dark?'#999':'#555')+'" stroke-width=".6"/>';
+}
+function setProd(p){cur=p;[].forEach.call($('prods').children,function(b){b.classList.toggle('on',b.dataset.k===p.k)});drawBase();layout();msg(p.n+': '+p.w+'" × '+p.h+'" print area'+(p.photo?' · real product photo':' · shape shown, real photo not loaded yet'))}
+P.forEach(function(p){var b=document.createElement('button');b.className='chip';b.dataset.k=p.k;b.textContent=p.n;b.onclick=function(){setProd(p)};$('prods').appendChild(b)});
+COL.forEach(function(c){var b=document.createElement('button');b.className='sw'+(c===gcol?' on':'');b.style.background=c;b.setAttribute('aria-label','Garment color '+c);b.onclick=function(){gcol=c;[].forEach.call($('colors').children,function(x){x.classList.toggle('on',x===b)});drawBase()};$('colors').appendChild(b)});
+var FONTS=['Poppins','Bebas Neue','Permanent Marker','Playfair Display','Anton','Pacifico','Oswald','Cinzel'];
+FONTS.forEach(function(f){var o=document.createElement('option');o.textContent=f;o.style.fontFamily=f;$('tFont').appendChild(o)});
+
+/* history */
+function snap(){if(lock)return;hist=hist.slice(0,hi+1);hist.push(JSON.stringify(cv.toJSON(['name'])));hi=hist.length-1;if(hist.length>40){hist.shift();hi--}layers()}
+function load(i){lock=true;cv.loadFromJSON(hist[i],function(){cv.renderAll();lock=false;layers();sync()})}
+$('undo').onclick=function(){if(hi>0){hi--;load(hi)}};
+$('redo').onclick=function(){if(hi<hist.length-1){hi++;load(hi)}};
+['object:added','object:removed','object:modified'].forEach(function(e){cv.on(e,snap)});
+
+/* add things */
+function place(o,nm){o.set({name:nm});var s=Math.min(cv.width*.6/o.width,cv.height*.5/o.height,1.5);if(o.type!=='i-text'&&o.type!=='textbox')o.scale(s);o.set({left:cv.width/2,top:cv.height/2,originX:'center',originY:'center'});cv.add(o).setActiveObject(o);cv.requestRenderAll()}
+$('up').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){fabric.Image.fromURL(r.result,function(im){place(im,f.name.replace(/\.[^.]+$/,''))})};r.readAsDataURL(f);e.target.value=''};
+$('addText').onclick=function(){var t=new fabric.IText('GODS OF DRIP',{fontFamily:'Bebas Neue',fontSize:90,fill:'#c9a24e',stroke:'#000',strokeWidth:0,paintFirst:'stroke'});place(t,'Text')};
+document.querySelectorAll('[data-sh]').forEach(function(b){b.onclick=function(){var k=b.dataset.sh,o=k==='rect'?new fabric.Rect({width:200,height:200}):k==='circ'?new fabric.Circle({radius:100}):new fabric.Triangle({width:200,height:180});o.set({fill:'#c9a24e'});place(o,k)}});
+var A={crown:'<path d="M10 78 L10 30 L32 52 L50 18 L68 52 L90 30 L90 78 Z" fill="#c9a24e"/><rect x="10" y="80" width="80" height="10" fill="#c9a24e"/>',
+cross:'<path d="M40 8h20v32h32v20H60v32H40V60H8V40h32z" fill="#c9a24e"/>',
+drip:'<path d="M5 10h90v18c-6 0-6 8-6 14s-8 6-8-2 0-12-6-12-6 20-10 28-12 0-12-8-2-18-8-18-6 8-8 14-14 4-12-6 0-16-8-16z" fill="#22d3ee"/>',
+star:'<path d="M50 6l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 38l30-4z" fill="#c9a24e"/>',
+badge:'<circle cx="50" cy="50" r="42" fill="none" stroke="#c9a24e" stroke-width="6"/><circle cx="50" cy="50" r="32" fill="none" stroke="#c9a24e" stroke-width="2"/><path d="M50 26l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z" fill="#c9a24e"/>',
+ribbon:'<path d="M4 30h92l-12 20 12 20H4l12-20z" fill="#c9a24e"/>',
+bolt:'<path d="M58 4L20 54h26l-8 42 42-56H54z" fill="#facc15"/>',
+heart:'<path d="M50 90C10 60 6 36 22 24c12-8 24-2 28 8 4-10 16-16 28-8 16 12 12 36-28 66z" fill="#e0674f"/>',
+frame:'<rect x="8" y="8" width="84" height="84" rx="6" fill="none" stroke="#c9a24e" stroke-width="5"/><rect x="16" y="16" width="68" height="68" rx="3" fill="none" stroke="#c9a24e" stroke-width="1.5"/>',
+splat:'<path d="M50 6c10 10 8 18 18 16s14 8 8 16 10 10 4 20-14 6-14 16-12 14-20 6-14 4-20-6-16-8-10-20-8-16 6-18 6-14 14-14 14-2 20-14z" fill="#a855f7"/>',
+wing:'<path d="M6 60C20 30 50 14 94 14 70 22 62 34 60 44c12-6 22-8 34-6-16 6-26 16-30 28-8-4-16-4-24 0-8-8-18-10-34-6z" fill="#f4f4f0"/>',
+lion:'<circle cx="50" cy="50" r="40" fill="#c9a24e"/><circle cx="38" cy="44" r="5" fill="#14110d"/><circle cx="62" cy="44" r="5" fill="#14110d"/><path d="M42 62q8 8 16 0" stroke="#14110d" stroke-width="4" fill="none"/>'};
+Object.keys(A).forEach(function(k){var b=document.createElement('button');b.setAttribute('aria-label',k);b.innerHTML='<svg viewBox="0 0 100 100">'+A[k]+'</svg>';b.onclick=function(){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">'+A[k]+'</svg>';fabric.loadSVGFromString(s,function(os,op){var g=fabric.util.groupSVGElements(os,op);place(g,k)})};$('assets').appendChild(b)});
+
+/* selection panel */
+function sync(){var o=cv.getActiveObject();$('noSel').hidden=!!o;$('txtP').hidden=!(o&&(o.type==='i-text'||o.type==='textbox'));$('imgP').hidden=!(o&&o.type==='image');$('comP').hidden=!o;
+ if(!o)return;$('oOp').value=(o.opacity||1)*100;$('oRot').value=o.angle||0;
+ if(o.type==='i-text'||o.type==='textbox'){$('tTxt').value=o.text;$('tFont').value=o.fontFamily;$('tCol').value=o.fill;$('tSw').value=o.strokeWidth||0;$('tCurve').value=o._curve||0}layers()}
+cv.on('selection:created',sync);cv.on('selection:updated',sync);cv.on('selection:cleared',sync);
+function upd(f){var o=cv.getActiveObject();if(!o)return;f(o);cv.requestRenderAll()}
+function cm(){snap()}
+$('tTxt').oninput=function(){upd(function(o){o.set('text',$('tTxt').value)})};$('tTxt').onchange=cm;
+$('tFont').onchange=function(){var f=$('tFont').value;document.fonts.load('40px "'+f+'"').then(function(){upd(function(o){o.set('fontFamily',f);o.dirty=true});cm()})};
+$('tCol').oninput=function(){upd(function(o){o.set('fill',$('tCol').value)})};$('tCol').onchange=cm;
+$('tStk').oninput=function(){upd(function(o){o.set('stroke',$('tStk').value)})};$('tStk').onchange=cm;
+$('tSw').oninput=function(){upd(function(o){o.set('strokeWidth',+$('tSw').value)})};$('tSw').onchange=cm;
+$('tCurve').oninput=function(){var v=+$('tCurve').value;upd(function(o){o._curve=v;if(!v){o.set('path',null)}else{var w=Math.max(o.width,200),r=w*100/Math.max(Math.abs(v),1),sg=v>0?1:-1;var d=sg>0?'M 0 '+r+' A '+r+' '+r+' 0 0 1 '+w+' '+r:'M 0 0 A '+r+' '+r+' 0 0 0 '+w+' 0';o.set('path',new fabric.Path(d,{fill:'',stroke:'',objectCaching:false}))}})};$('tCurve').onchange=cm;
+$('oOp').oninput=function(){upd(function(o){o.set('opacity',$('oOp').value/100)})};$('oOp').onchange=cm;
+$('oRot').oninput=function(){upd(function(o){o.rotate(+$('oRot').value)})};$('oRot').onchange=cm;
+function filt(){var o=cv.getActiveObject();if(!o||o.type!=='image')return;var f=[];var b=+$('fB').value/100,c=+$('fC').value/100;if(b)f.push(new fabric.Image.filters.Brightness({brightness:b}));if(c)f.push(new fabric.Image.filters.Contrast({contrast:c}));if(o._g)f.push(new fabric.Image.filters.Grayscale());if(o._i)f.push(new fabric.Image.filters.Invert());o.filters=f;o.applyFilters();cv.requestRenderAll()}
+$('fB').oninput=filt;$('fC').oninput=filt;$('fB').onchange=cm;$('fC').onchange=cm;
+$('fG').onclick=function(){var o=cv.getActiveObject();o._g=!o._g;filt();cm()};$('fI').onclick=function(){var o=cv.getActiveObject();o._i=!o._i;filt();cm()};
+$('fR').onclick=function(){var o=cv.getActiveObject();o._g=o._i=false;$('fB').value=$('fC').value=0;filt();cm()};
+$('fH').onclick=function(){upd(function(o){o.set('flipX',!o.flipX)});cm()};
+$('dup').onclick=function(){var o=cv.getActiveObject();if(!o)return;o.clone(function(c){c.set({left:o.left+20,top:o.top+20});cv.add(c).setActiveObject(c)})};
+$('del').onclick=function(){var o=cv.getActiveObject();if(o){cv.remove(o);cv.discardActiveObject()}};
+document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;var o=cv.getActiveObject();if((e.key==='Delete'||e.key==='Backspace')&&o&&!o.isEditing){cv.remove(o);cv.discardActiveObject()}
+  if(o&&!o.isEditing&&/^Arrow/.test(e.key)){var st=e.shiftKey?10:1;if(e.key==='ArrowLeft')o.left-=st;if(e.key==='ArrowRight')o.left+=st;if(e.key==='ArrowUp')o.top-=st;if(e.key==='ArrowDown')o.top+=st;o.setCoords();cv.requestRenderAll();e.preventDefault()}});
+$('fit').onclick=function(){var o=cv.getActiveObject();if(!o)return msg('Click a layer first');var s=Math.min(cv.width/o.width,cv.height/o.height);o.scale(s).set({left:cv.width/2,top:cv.height/2,originX:'center',originY:'center'});o.setCoords();cv.requestRenderAll();cm()};
+$('clear').onclick=function(){cv.clear();snap();sync()};
+
+/* ---- v2 tools ---- */
+function ao(){return cv.getActiveObject()}
+$('tB').onclick=function(){upd(function(o){o.set('fontWeight',o.fontWeight==='bold'?'normal':'bold')});cm()};
+$('tIt').onclick=function(){upd(function(o){o.set('fontStyle',o.fontStyle==='italic'?'normal':'italic')});cm()};
+$('tAl').onchange=function(){upd(function(o){o.set('textAlign',$('tAl').value)});cm()};
+$('tLs').oninput=function(){upd(function(o){o.set('charSpacing',+$('tLs').value*10)})};$('tLs').onchange=cm;
+$('tLh').oninput=function(){upd(function(o){o.set('lineHeight',+$('tLh').value/10)})};$('tLh').onchange=cm;
+document.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var k=b.dataset.fx;upd(function(o){o.set('shadow',k==='none'?null:k==='shadow'?new fabric.Shadow({color:'rgba(0,0,0,.6)',blur:14,offsetX:6,offsetY:6}):new fabric.Shadow({color:'#C9A24E',blur:28,offsetX:0,offsetY:0}))});cm()}});
+document.querySelectorAll('[data-al]').forEach(function(b){b.onclick=function(){var o=ao();if(!o)return;var k=b.dataset.al;if(k==='ch')cv.centerObjectH(o);else if(k==='cv')cv.centerObjectV(o);else{var r=o.getBoundingRect(true,true);if(k==='l')o.left-=r.left;if(k==='r')o.left+=cv.width-(r.left+r.width);if(k==='t')o.top-=r.top;if(k==='b')o.top+=cv.height-(r.top+r.height)}o.setCoords();cv.requestRenderAll();cm()}});
+document.querySelectorAll('[data-cr]').forEach(function(b){b.onclick=function(){var o=ao();if(!o)return;var k=b.dataset.cr,m=Math.min(o.width,o.height);if(k==='none')o.clipPath=null;else if(k==='circle')o.clipPath=new fabric.Circle({radius:m/2,originX:'center',originY:'center'});else o.clipPath=new fabric.Rect({width:m,height:m,rx:k==='round'?m/6:0,ry:k==='round'?m/6:0,originX:'center',originY:'center'});o.dirty=true;cv.requestRenderAll();cm()}});
+function swapEl(o,src,done){var im=new Image();im.onload=function(){o.setElement(im);o.dirty=true;cv.requestRenderAll();cm();if(done)done()};im.src=src}
+function quickRemove(o,tol){var el=o._originalElement||o._element;var W=el.naturalWidth||el.width,H=el.naturalHeight||el.height;var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.drawImage(el,0,0);var im=g.getImageData(0,0,W,H),d=im.data;var pts=[0,(W-1)*4,(H-1)*W*4,((H-1)*W+W-1)*4],ref=[0,0,0];pts.forEach(function(i){ref[0]+=d[i]/4;ref[1]+=d[i+1]/4;ref[2]+=d[i+2]/4});var lim=tol*tol*3;function near(i){var a=d[i]-ref[0],b=d[i+1]-ref[1],c2=d[i+2]-ref[2];return a*a+b*b+c2*c2<=lim}var seen=new Uint8Array(W*H),st=[],x,y;for(x=0;x<W;x++){st.push(x);st.push((H-1)*W+x)}for(y=0;y<H;y++){st.push(y*W);st.push(y*W+W-1)}while(st.length){var p=st.pop();if(seen[p])continue;var i=p*4;if(!near(i))continue;seen[p]=1;d[i+3]=0;x=p%W;y=(p/W)|0;if(x>0)st.push(p-1);if(x<W-1)st.push(p+1);if(y>0)st.push(p-W);if(y<H-1)st.push(p+W)}g.putImageData(im,0,0);return c.toDataURL('image/png')}
+$('bgQ').onclick=function(){var o=ao();if(!o||o.type!=='image')return msg('Click an image first');msg('Removing background…');setTimeout(function(){swapEl(o,quickRemove(o,+$('bgTol').value),function(){msg('Background removed. Use Undo to bring it back.')})},30)};
+$('bgAI').onclick=function(){var o=ao();if(!o||o.type!=='image')return msg('Click an image first');msg('Loading AI cut-out. First use downloads a model, please wait…');import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm').then(function(m){return m.removeBackground(o.getSrc())}).then(function(blob){swapEl(o,URL.createObjectURL(blob),function(){msg('AI cut-out done')})}).catch(function(){msg('AI cut-out could not load here. Use Quick remove instead.')})};
+/* Gods of Drip verses + characters */
+var GV=null;
+function addVerse(t,ref,src){var w=cv.width*0.8,sig=$('vSig').checked||src==='g';var b=new fabric.Textbox(t,{width:w,fontFamily:'Oswald',fontSize:44,fill:'#C9A24E',textAlign:'center',lineHeight:1.1,stroke:'#000',strokeWidth:0,paintFirst:'stroke'});place(b,'Verse');var r=ref&&src!=='g'?'— '+ref:'';if(sig){r='— Dr. Robert D. Graham'}if(r){var rb=new fabric.Textbox(r,{width:w,fontFamily:'Poppins',fontSize:22,fill:'#F5ECD9',textAlign:'center'});rb.set({name:'Reference',left:cv.width/2,top:b.top+b.getScaledHeight()/2+30,originX:'center',originY:'top'});cv.add(rb)}cv.requestRenderAll()}
+function showVerses(){var L=$('vList');L.innerHTML='';if(!GV)return;(GV[$('vTheme').value]||[]).forEach(function(q){var b=document.createElement('button');b.className='btn sm';b.style.textAlign='left';b.style.justifyContent='flex-start';b.style.borderRadius='10px';b.textContent=q[0].length>70?q[0].slice(0,68)+'…':q[0];b.title=q[0];b.onclick=function(){addVerse(q[0],q[1],q[2])};L.appendChild(b)})}
+fetch('/assets/gd-verses.json').then(function(r){return r.json()}).then(function(j){GV=j.themes;Object.keys(GV).forEach(function(k){var o=document.createElement('option');o.textContent=k;$('vTheme').appendChild(o)});$('vTheme').onchange=showVerses;showVerses()}).catch(function(){$('vList').innerHTML='<div class="note">Verses not available here.</div>'});
+fetch('/gods-of-drip/characters.json').then(function(r){return r.json()}).then(function(j){var L=$('chList');L.innerHTML='';var live=(j.characters||[]).filter(function(c){return c.status==='live'});if(!live.length){L.innerHTML='<div class="note">No characters are live yet. Approved ones appear here.</div>';return}live.forEach(function(c){var b=document.createElement('button');b.className='btn sm';b.textContent=c.name;b.onclick=function(){fabric.Image.fromURL(c.img,function(im){place(im,c.name)},{crossOrigin:'anonymous'})};L.appendChild(b)})}).catch(function(){$('chList').innerHTML='<div class="note">Characters not available.</div>'});
+/* Projects */
+function pj(){try{return JSON.parse(localStorage.getItem('gd_proj')||'{}')}catch(e){return {}}}
+function pjSave(o){try{localStorage.setItem('gd_proj',JSON.stringify(o))}catch(e){msg('Could not save here (storage full).')}}
+function pjList(){var L=$('pList'),o=pj();L.innerHTML='';Object.keys(o).forEach(function(n){var d=document.createElement('div');d.className='layer';var s=document.createElement('span');s.textContent=n;d.appendChild(s);var l=document.createElement('button');l.className='btn sm';l.textContent='Open';l.onclick=function(){var p=pj()[n];if(!p)return;var pr=P.filter(function(x){return x.k===p.k})[0];if(pr){gcol=p.c||gcol;setProd(pr)}lock=true;cv.loadFromJSON(p.j,function(){lock=false;cv.renderAll();snap();msg('Opened '+n)})};var x=document.createElement('button');x.className='btn sm';x.textContent='✕';x.setAttribute('aria-label','Delete project');x.onclick=function(){var q=pj();delete q[n];pjSave(q);pjList()};d.appendChild(l);d.appendChild(x);L.appendChild(d)})}
+$('pSave').onclick=function(){var n=($('pName').value||'').trim()||('Design '+new Date().toLocaleTimeString());var q=pj();q[n]={k:cur.k,c:gcol,j:cv.toJSON(['name'])};pjSave(q);pjList();msg('Saved "'+n+'" in this browser')};
+pjList();
+/* Free vector graphics (Openverse, CC0 + public domain, SVG only) */
+function osearch(){var q=($('oq').value||'').trim();if(!q)return;$('onote').textContent='Searching…';$('ores').innerHTML='';var ctl=new AbortController();var tm=setTimeout(function(){ctl.abort()},9000);fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&extension=svg&license=cc0,pdm&page_size=20',{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){var rs=(j.results||[]).filter(function(x){return x.url});if(!rs.length){$('onote').textContent='Nothing found. Try another word.';return}$('onote').textContent=rs.length+' found. Click one to add it.';rs.forEach(function(x){var b=document.createElement('button');b.title=x.title||'';var im=document.createElement('img');im.src=x.thumbnail||x.url;im.alt=x.title||'graphic';im.style.cssText='width:100%;height:100%;object-fit:contain;background:#fff';b.style.background='#fff';b.appendChild(im);b.onclick=function(){msg('Adding vector…');fabric.loadSVGFromURL(x.url,function(os,op){if(!os||!os.length){msg('That one would not load. Try another.');return}var g=fabric.util.groupSVGElements(os,op);place(g,x.title||'graphic');msg('Added. License: '+(x.license||'cc0').toUpperCase()+(x.creator?' · '+x.creator:''))})};$('ores').appendChild(b)})}).catch(function(){$('onote').textContent='Search timed out. The free library may be busy. Try again in a minute.'}).then(function(){clearTimeout(tm)})}
+$('ogo').onclick=osearch;$('oq').addEventListener('keydown',function(e){if(e.key==='Enter')osearch()});
+/* AI Create (OpenAI images) */
+var AIST={street:'Gen-Z urban streetwear fashion-campaign look, oversized fit, fresh sneakers, gold chains, neon paint-drip jacket, bold neon graffiti street-art style, premium apparel graphic, isolated subject centered, no text, no logos, no watermark',badge:'vintage badge emblem illustration, bold clean shapes, limited color palette, centered, screen-print ready, no text, no watermark',graf:'neon graffiti street art, thick outlines, vivid paint drips, centered subject, apparel print graphic, no text, no watermark',line:'clean bold line art, high contrast, centered subject, apparel print graphic, no text, no watermark',none:''};
+/* 12/07/2026 security fix: art requests go through the server (api/ai_image.php). The OpenAI key never reaches the browser. */
+try{localStorage.removeItem('gd_oai')}catch(e){}
+$('aiGo').onclick=function(){var p=($('aiP').value||'').trim();if(!p)return msg('Type what you want first.');var K='';try{K=sessionStorage.getItem('ttDesk')||''}catch(e){}if(!K){$('aiNote').textContent='Sign in to the Command Center first.';return}
+ var full=p+(AIST[$('aiStyle').value]?'. '+AIST[$('aiStyle').value]:'');var tr=$('aiT').checked;var btn=$('aiGo');btn.disabled=true;btn.textContent='Creating…';$('aiNote').textContent='Working. This takes 20 to 60 seconds.';
+ var body={prompt:full,size:$('aiS').value,quality:$('aiQ').value,n:1,transparent:tr};
+ var ctl=new AbortController();var tm=setTimeout(function(){ctl.abort()},190000);
+ fetch('../api/ai_image.php?a=gen',{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(!x.ok||!x.j||!x.j.images||!x.j.images[0]){throw new Error((x.j&&x.j.error)||'The request was refused.')}fabric.Image.fromURL(x.j.images[0],function(im){place(im,'AI: '+p.slice(0,24));$('aiNote').textContent='Done. It is on your canvas. Click Create art again for another.'})}).catch(function(e){$('aiNote').textContent='Could not create it: '+String(e.message||e).slice(0,160)}).then(function(){clearTimeout(tm);btn.disabled=false;btn.textContent='Create art'})};
+/* Artistly / Video Express bridge */
+(function(){var S={street:'Gen-Z urban streetwear fashion-campaign look, oversized fit, fresh sneakers, gold chains, neon paint-drip jacket, bold neon graffiti street-art style, premium apparel graphic, isolated subject on a pure black background, no text, no logos, no watermark',badge:'vintage badge emblem illustration, bold clean shapes, limited color palette, centered, screen-print ready, pure black background, no text, no watermark',graf:'neon graffiti street art, thick outlines, vivid paint drips, centered subject, pure black background, no text, no watermark',line:'clean bold line art, high contrast, centered subject, pure black background, no text, no watermark',none:''};
+try{$('vxUrl').value=localStorage.getItem('gd_vx')||'https://app.videoexpress.ai/'}catch(e){}
+function cp(go){var p=($('brP').value||'').trim();if(!p){msg('Type what you want first.');return false}var t=p+(S[$('brStyle').value]?'. '+S[$('brStyle').value]:'');var done=function(){$('brNote').textContent='Prompt copied. Paste it there, then bring the result back here.';go()};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){$('brNote').textContent='Could not copy. Copy this: '+t;go()})}else{$('brNote').textContent='Copy this: '+t;go()}return true}
+$('brArt').onclick=function(){cp(function(){window.open('https://artistly.ai','_blank')})};
+$('brVid').onclick=function(){var u=($('vxUrl').value||'').trim();if(!u){msg('Paste your Video Express link in the box below first.');return}try{localStorage.setItem('gd_vx',u)}catch(e){}if(!/^https?:\/\//i.test(u))u='https://'+u;cp(function(){window.open(u,'_blank')})};
+function addFile(f){if(!f||!/^image\//.test(f.type))return msg('That is not a picture.');var r=new FileReader();r.onload=function(){fabric.Image.fromURL(r.result,function(im){place(im,f.name?f.name.replace(/\.[^.]+$/,''):'pasted')})};r.readAsDataURL(f)}
+var dz=$('drop');['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.style.background='#F4ECDD'})});['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.style.background=''})});dz.addEventListener('drop',function(ev){addFile(ev.dataTransfer.files[0])});
+$('mock').addEventListener('dragover',function(ev){ev.preventDefault()});$('mock').addEventListener('drop',function(ev){ev.preventDefault();addFile(ev.dataTransfer.files[0])});
+document.addEventListener('paste',function(ev){if(/INPUT|TEXTAREA/.test((ev.target||{}).tagName||''))return;var it=(ev.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(/^image\//.test(it[i].type)){addFile(it[i].getAsFile());ev.preventDefault();break}}})})();
+/* layers */
+function layers(){var L=$('layers');L.innerHTML='';var os=cv.getObjects(),a=cv.getActiveObject();if(!os.length){L.innerHTML='<div class="note">No layers yet.</div>';return}
+ os.slice().reverse().forEach(function(o,i){var idx=os.length-1-i,d=document.createElement('div');d.className='layer'+(o===a?' sel':'');
+  var s=document.createElement('span');s.textContent=(o.text!==undefined?'“'+o.text.slice(0,16)+'”':(o.name||o.type));s.onclick=function(){cv.setActiveObject(o);cv.requestRenderAll()};d.appendChild(s);
+  [['▲',function(){cv.bringForward(o)}],['▼',function(){cv.sendBackwards(o)}],[o.visible===false?'◌':'●',function(){o.visible=o.visible===false;o.evented=o.visible;cv.requestRenderAll()}],[o.lockMovementX?'🔒':'🔓',function(){var l=!o.lockMovementX;o.set({lockMovementX:l,lockMovementY:l,lockRotation:l,lockScalingX:l,lockScalingY:l})}]].forEach(function(x){var b=document.createElement('button');b.className='btn sm';b.textContent=x[0];b.setAttribute('aria-label','layer action');b.onclick=function(){x[1]();layers()};d.appendChild(b)});
+  L.appendChild(d)})}
+
+/* export */
+function dl(url,name){var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('exp').onclick=function(){cv.discardActiveObject();cv.renderAll();var px=cur.w*300,m=px/(cur.w*40);var u=cv.toDataURL({format:'png',multiplier:m});dl(u,'3gs-'+cur.k+'-'+cur.w+'x'+cur.h+'in-300dpi.png');msg('Exported '+Math.round(cur.w*300)+' × '+Math.round(cur.h*300)+' px, transparent'+(cur.w*300>8000?' (large file)':''))};
+$('expm').onclick=function(){cv.discardActiveObject();cv.renderAll();var W=1000,c=document.createElement('canvas');c.width=c.height=W;var x=c.getContext('2d');var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="'+W+'" height="'+W+'"><rect width="100" height="100" fill="#3a3226"/>'+$('base').innerHTML+'</svg>';var im=new Image();im.onload=function(){x.drawImage(im,0,0);var p=cur.pa,bw=W*p[2]/100,bh=W*p[3]/100,ar=cur.w/cur.h,w,h;if(bw/bh>ar){h=bh;w=bh*ar}else{w=bw;h=bw/ar}var d=new Image();d.onload=function(){x.drawImage(d,W*p[0]/100+(bw-w)/2,W*p[1]/100+(bh-h)/2,w,h);dl(c.toDataURL('image/png'),'3gs-mockup-'+cur.k+'.png');msg('Mockup saved')};d.src=cv.toDataURL({format:'png',multiplier:2})};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+
+window.addEventListener('resize',layout);
+document.fonts.ready.then(function(){setProd(P[0]);snap()});
+setProd(P[0]);
+</script>
+<script src="theme-pack.js?v=3" defer></script></body></html>

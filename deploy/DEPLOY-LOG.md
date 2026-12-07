@@ -23,3 +23,8 @@ Undo: upload `navgroups.js.bak-20261207-cs` over `desk/navgroups.js`; remove `de
 1. `php tests/cs_api_test.php` must print 0 failed.
 2. Generate an upload URL (Hostinger `hosting_files_generate-upload-url`), upload with TUS (see `deploy/up.sh.example`).
 3. Upload order: `.htaccess` locks → lib/modules/migrations → `index.php` last. Migrations run on the next request.
+
+## 12/07/2026 — Security fix: Art Studio Editor (live)
+- `desk/art-editor.html`: removed the "OpenAI key" box that saved a key in the browser (`gd_oai`). "Create art" now calls the existing server tool `api/ai_image.php?a=gen` with the desk password; the OpenAI key stays on the server. Any key left in a browser is wiped on page load.
+- Backup: `desk/art-editor.html.bak-20261207-cs`.
+- Live test: old browser key wiped (null); request goes only to `/api/ai_image.php` (no request to api.openai.com); wrong desk password is refused by the server; no page errors. Live hash = repo hash (`b755c6cf30a30303`).
