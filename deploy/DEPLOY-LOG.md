@@ -35,3 +35,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - Added deny rules: those scripts, api/checkout-delivery-test.php, api/setup-check.php, *.orig/.save/.tmp/.sql, *.backup-*, and `_backup*` folders.
 - Files were NOT deleted. Backup of the old rules: `.htaccess.bak-20261207-cs` (web → 403).
 - Verified: store home 200, desk 200, studio 200, fundraiser 200, checkout 200, Stripe webhook 400 (unchanged), setup-check.php 403, _backup folder 403.
+
+## 12/07/2026 — Desk-password guard: NOT active (host limitation)
+- Built `api/_guard.php` (10 wrong desk passwords per device in 15 min → 429). Passed local tests.
+- Live: this host runs PHP under LiteSpeed with `user_ini.filename` empty, so `.user.ini` / auto_prepend is ignored. `api/.user.ini` was reset to a comment; `_guard.php` is uploaded but inert.
+- The server also sees a different REMOTE_ADDR on most requests from the same client (probe), so per-IP lockout is unreliable here.
+- Probe `api/zz-probe-20261207.php` replaced with a 404 stub.
+- Real protection now: a long random desk password (20+ characters). Next step if wanted: add a failure delay + global alert inside `svc_lib.php` `tt_is_owner()` (needs a careful edit of the shared auth file).
