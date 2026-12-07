@@ -1,0 +1,7 @@
+#!/bin/bash
+# usage: up.sh <local file> <path inside public_html>
+. ./up.env   # holds URL, AK, RK from the upload-URL call; never commit
+F="$1"; R="$2"; SIZE=$(stat -c%s "$F")
+c1=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$URL/$R?override=true" -H "X-Auth: $AK" -H "X-Auth-Rest: $RK" -H "Tus-Resumable: 1.0.0" -H "Upload-Length: $SIZE" -H "Upload-Offset: 0")
+c2=$(curl -s -o /dev/null -w "%{http_code}" -X PATCH "$URL/$R?override=true" -H "X-Auth: $AK" -H "X-Auth-Rest: $RK" -H "Tus-Resumable: 1.0.0" -H "Content-Type: application/offset+octet-stream" -H "Upload-Offset: 0" --data-binary "@$F")
+echo "$R create=$c1 data=$c2"

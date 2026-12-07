@@ -1,0 +1,25 @@
+# Deploy log
+
+## 12/07/2026 — Creative Studio Phase 1 (live)
+Site: Hostinger u732570899, threadedtruthsapparelco.com (served as urbancanvasapparelco.com).
+
+| Live path | Action |
+|---|---|
+| MySQL `u732570899_cs` / user `u732570899_csapp` | Created. Password lives only in `api/cs/.cs-config.php` on the server (not in git). |
+| `api/cs/` (index.php, lib/, modules/, migrations/, .htaccess files) | New |
+| `api/cs/.cs-config.php` | New, server only. Web access → 403 (verified). |
+| `desk/studio/index.html` | New. Live hash matches repo. |
+| `desk/navgroups.js` | Added "🎬 AI Creative Studio" as the first link in the Make menu. Backup: `desk/navgroups.js.bak-20261207-cs` (web → 403). |
+
+Checks after deploy (all passed):
+- `api/cs/?r=setup.status` → 200, DB connected, migrations applied.
+- `api/cs/.cs-config.php`, `lib/`, `migrations/*.sql` → 403.
+- `api/checkout.php` → 200 (unchanged). `api/stripe-webhook.php` POST no body → 400 (unchanged). `api/companion.php?a=status` → 401 locked (unchanged).
+- Live desk in demo mode: Make menu shows the link, it opens the Studio, no page errors.
+
+Undo: upload `navgroups.js.bak-20261207-cs` over `desk/navgroups.js`; remove `desk/studio/` and `api/cs/`.
+
+## How to deploy the next change
+1. `php tests/cs_api_test.php` must print 0 failed.
+2. Generate an upload URL (Hostinger `hosting_files_generate-upload-url`), upload with TUS (see `deploy/up.sh.example`).
+3. Upload order: `.htaccess` locks → lib/modules/migrations → `index.php` last. Migrations run on the next request.

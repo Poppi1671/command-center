@@ -1,3 +1,4 @@
 # Server-only secrets: never commit
 api/cs/.cs-config.php
 *.sqlite
+deploy/up.env

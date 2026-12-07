@@ -1,0 +1,9 @@
+# Creative Studio API: only index.php is reachable from the web.
+Options -Indexes
+<FilesMatch "^\.|\.(sql|md|sqlite|bak)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(lib|modules|migrations)(/|$) - [F,L]
+</IfModule>

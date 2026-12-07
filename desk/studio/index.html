@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Creative Studio · 3G's Command Center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1A3A5C;--dark:#0D1F2D;--ink:#08141E;--gold:#D4AF37;--gold2:#E9CF7A;--green:#2E7D5E;--cream:#F9F5EF;--line:rgba(212,175,55,.28);--muted:#AFC0CF;--warn:#E0A43A;--bad:#E0614F;--ok:#4FBF8F}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d3f63 0%,transparent 60%),linear-gradient(180deg,var(--dark),var(--ink));color:var(--cream);font:400 17px/1.5 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;border-radius:10px;padding:11px 18px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1405;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--gold2)}
+button.small{padding:6px 12px;min-height:36px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button[disabled]{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;font:400 16px "Source Sans 3",sans-serif;background:#0b1a26;color:var(--cream);border:1px solid #2b4560;border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px;color:var(--gold2)}
+header.top{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(8,20,30,.75);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+header.top .crest{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,#8a6d16);display:grid;place-items:center;color:#1b1405;font:700 20px "Cormorant Garamond",serif;box-shadow:0 0 18px rgba(212,175,55,.35)}
+header.top h1{font-size:26px;line-height:1.1}
+header.top .sub{font-size:13px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+header.top .sp{flex:1}
+.who{font-size:14px;color:var(--muted);text-align:right}
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 73px)}
+nav.side{border-right:1px solid var(--line);padding:14px 10px;background:rgba(8,20,30,.45);overflow:auto}
+nav.side .grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 10px 6px}
+nav.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--cream);font-weight:600;padding:9px 12px;margin:2px 0}
+nav.side button:hover{border-color:var(--line);background:rgba(212,175,55,.06)}
+nav.side button[aria-current="page"]{border-color:var(--gold);background:rgba(212,175,55,.14);color:var(--gold2)}
+nav.side .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:#14283b;font-size:13px;color:var(--gold2)}
+main{padding:24px clamp(16px,3vw,36px);overflow:auto}
+.hero{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(135deg,rgba(26,58,92,.7),rgba(8,20,30,.6));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 65%);pointer-events:none}
+.hero h2{font-size:34px}
+.hero p{color:var(--muted);max-width:760px;margin:8px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(13,31,45,.8);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card h3{font-size:22px}
+.card .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--gold2);margin:6px 6px 0 0}
+.pill.ok{color:var(--ok);border-color:rgba(79,191,143,.5)}
+.pill.warn{color:var(--warn);border-color:rgba(224,164,58,.5)}
+.pill.off{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row > *{flex:0 0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(13,31,45,.85);margin-top:18px}
+.panel h3{font-size:24px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #1f3448;vertical-align:top}
+th{color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #fff3;vertical-align:middle;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1a26;border:1px solid var(--gold);border-radius:12px;padding:12px 18px;font-weight:600;z-index:20;max-width:90vw}
+.toast.bad{border-color:var(--bad);color:#ffd6cf}
+.center{max-width:460px;margin:8vh auto;padding:0 16px}
+.muted{color:var(--muted)}
+.dept-status{font-size:14px;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.filters select,.filters input{width:auto;min-width:200px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.side{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:8px}nav.side .grp{display:none}nav.side button{width:auto;white-space:nowrap}.two{grid-template-columns:1fr}header.top h1{font-size:20px}header.top .sub,header.top .crest{display:none}header.top{gap:10px;padding:10px 12px}header.top .btn{padding:6px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/desk/" class="btn ghost small" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Back to the Command Center">← Command Center</a>
+  <div class="crest" aria-hidden="true">3G</div>
+  <div><h1>AI Creative Studio</h1><div class="sub">Built By Faith · Excellence Is A Habit</div></div>
+  <div class="sp"></div>
+  <div class="who" id="who"></div>
+</header>
+<div id="app" aria-live="polite"><div class="center"><p class="muted">Loading the Creative Studio…</p></div></div>
+
+<script>
+(function(){
+'use strict';
+var API='/api/cs/index.php?r=';
+var DESK='';try{DESK=sessionStorage.getItem('ttDesk')||''}catch(e){}
+var S={user:null,ws:[],types:[],streams:[],view:'home',wsId:null};
+
+/* ---------- helpers (all text goes in with textContent: nothing from the server is treated as HTML) ---------- */
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==='text')n.textContent=v;else if(k==='on')for(var ev in v)n.addEventListener(ev,v[ev]);else if(k==='style')n.style.cssText=v;else n.setAttribute(k,v===true?'':v)}(kids||[]).forEach(function(c){if(c==null)return;n.appendChild(typeof c==='string'?document.createTextNode(c):c)});return n}
+function $(id){return document.getElementById(id)}
+function toast(msg,bad){var t=el('div',{'class':'toast'+(bad?' bad':''),role:'status',text:msg});document.body.appendChild(t);setTimeout(function(){t.remove()},bad?6000:3200)}
+function api(route,body,opts){opts=opts||{};var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;var init={method:body!==undefined?'POST':'GET',headers:h,credentials:'same-origin',cache:'no-store'};
+  if(body instanceof FormData)init.body=body;else if(body!==undefined){h['Content-Type']='application/json';init.body=JSON.stringify(body)}
+  return fetch(API+route,init).then(function(r){return r.json().catch(function(){return {ok:false,err:'The server answered in an unexpected way.'}}).then(function(j){if(!j.ok&&!opts.quiet)toast(j.err||'Something went wrong.',true);j._status=r.status;return j})})
+  .catch(function(){if(!opts.quiet)toast('No connection to the server. Check your internet and try again.',true);return {ok:false,err:'offline'}})}
+function busy(btn,p){if(btn)btn.disabled=true;return p.finally(function(){if(btn)btn.disabled=false})}
+function when(ts){if(!ts)return '—';var d=new Date(ts*1000);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+var TYPE_LABEL={business:'Business',income_stream:'Income stream',store:'Store',nonprofit:'Nonprofit',web_project:'Web project',agency_client:'Agency client',experimental:'Experimental'};
+
+/* ---------- The twelve departments + platform areas. Status text is honest: only Phase 1 areas work today. ---------- */
+var DEPTS=[
+ ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Phase 3 · waiting on your four Hollywood source documents'],
+ ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Phase 5'],
+ ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Phase 6'],
+ ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Phase 4'],
+ ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Phase 6 · links to Print Files and Store Builder today'],
+ ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Phase 6 · links to Social and Post Bank today'],
+ ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Phase 6'],
+ ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Phase 6'],
+ ['brand','Brand Development Studio','Brand kit per workspace: colors, fonts, voice, audience, taglines.','Working now · open any workspace'],
+ ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Phase 10'],
+ ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Phase 7 · people and access work now'],
+ ['library','Creative Intelligence Library','Reusable scenes, shots, prompts and approved assets.','Phase 2']
+];
+
+function shell(){
+  var app=$('app');app.textContent='';
+  var nav=el('nav',{'class':'side','aria-label':'Creative Studio sections'});
+  function nb(id,label,num){return el('button',{type:'button','aria-current':S.view===id?'page':null,on:{click:function(){go(id)}}},[num!=null?el('span',{'class':'num',text:String(num)}):null,label])}
+  nav.appendChild(el('div',{'class':'grp',text:'Command'}));
+  nav.appendChild(nb('home','Studio Home','★'));
+  nav.appendChild(nb('registry','Businesses & Clients','◆'));
+  if(S.user.is_owner){nav.appendChild(nb('streams','Income Streams','$'));nav.appendChild(nb('people','People & Access','☰'));nav.appendChild(nb('audit','Audit Log','✓'))}
+  nav.appendChild(el('div',{'class':'grp',text:'12 Departments'}));
+  DEPTS.forEach(function(d,i){nav.appendChild(nb('dept:'+d[0],d[1],i+1))});
+  nav.appendChild(el('div',{'class':'grp',text:'Account'}));
+  nav.appendChild(nb('account','My password',null));
+  var main=el('main',{id:'main',tabindex:'-1'});
+  app.appendChild(el('div',{'class':'wrap'},[nav,main]));
+  $('who').textContent='';
+  $('who').appendChild(el('div',{text:S.user.display_name+(S.user.is_owner?' · Owner':'')}));
+  $('who').appendChild(el('button',{type:'button','class':'ghost small',text:'Sign out',on:{click:function(){api('auth.logout',{}).then(function(){location.reload()})}}}));
+  return main;
+}
+function go(view,wsId){S.view=view;if(wsId!==undefined)S.wsId=wsId;try{history.replaceState(null,'','#'+view+(S.wsId&&view==='ws'?'/'+S.wsId:''))}catch(e){}render()}
+
+function render(){
+  var main=shell();
+  var v=S.view;
+  if(v==='home')return vHome(main);
+  if(v==='registry')return vRegistry(main);
+  if(v==='ws')return vWorkspace(main);
+  if(v==='streams')return vStreams(main);
+  if(v==='people')return vPeople(main);
+  if(v==='audit')return vAudit(main);
+  if(v==='account')return vAccount(main);
+  if(v.indexOf('dept:')===0)return vDept(main,v.slice(5));
+  vHome(main);
+}
+
+function load(){return Promise.all([api('ws.list'),api('streams.list')]).then(function(r){if(r[0].ok){S.ws=r[0].workspaces;S.types=r[0].types}if(r[1].ok)S.streams=r[1].streams})}
+
+/* ---------- Views ---------- */
+function vHome(m){
+  var active=S.ws.filter(function(w){return w.status==='active'});
+  m.appendChild(el('section',{'class':'hero'},[el('h2',{text:'One studio. Every business. Built by faith.'}),
+    el('p',{text:'Every business, store, nonprofit and client has its own private workspace with its own brand kit, files and team access. Pick a workspace to start.'}),
+    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'Phase 1 live: secure foundation'})])]));
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'How to use'}),el('ol',{style:'margin:6px 0 0 20px;padding:0;font-size:17px'},[
+    el('li',{text:'Open a workspace for the business you are working on.'}),
+    el('li',{text:'Fill in its brand kit: colors, fonts, voice and taglines. Every department uses it.'}),
+    el('li',{text:'Upload logos and real product photos into that workspace\'s Private files.'}),
+    el('li',{text:'Under People & Access, give each team member a role in only the workspaces they need.'}),
+    el('li',{text:'Rename your income streams under Income Streams, and link each workspace to one.'})])]));
+  m.appendChild(el('h3',{text:'Your workspaces',style:'margin-top:22px;font-size:26px'}));
+  m.appendChild(wsGrid(active.slice(0,12)));
+  m.appendChild(el('h3',{text:'Departments',style:'margin-top:26px;font-size:26px'}));
+  var g=el('div',{'class':'grid'});
+  DEPTS.forEach(function(d,i){g.appendChild(el('div',{'class':'card'},[el('h3',{text:(i+1)+'. '+d[1]}),el('p',{'class':'meta',text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]}),el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'ghost small',text:'Open',on:{click:function(){go('dept:'+d[0])}}})])]))});
+  m.appendChild(g);
+}
+function wsGrid(list){var g=el('div',{'class':'grid'});
+  if(!list.length)g.appendChild(el('p',{'class':'muted',text:'No workspaces here yet.'}));
+  list.forEach(function(w){var b=w.brand||{};var stream=S.streams.filter(function(s){return s.id===w.income_stream_id})[0];
+    g.appendChild(el('div',{'class':'card',style:b.primary?'border-left:6px solid '+b.primary:''},[el('h3',{text:w.name}),
+      el('div',{'class':'meta',text:(TYPE_LABEL[w.type]||w.type)+(stream?' · '+stream.name:'')}),
+      el('span',{'class':'pill '+(w.status==='active'?'ok':'off'),text:w.status}),w.my_role?el('span',{'class':'pill',text:'your role: '+w.my_role}):null,
+      el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'small',text:'Open workspace',on:{click:function(){go('ws',w.id)}}})])]))});
+  return g}
+
+function vRegistry(m){
+  m.appendChild(el('h2',{text:'Businesses & Clients',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Owner businesses, stores, nonprofits, web projects, agency clients and experiments. Each one is a private workspace.'}));
+  var ft=el('select',{'aria-label':'Filter by type'},[el('option',{value:'',text:'All types'})].concat(S.types.map(function(t){return el('option',{value:t,text:TYPE_LABEL[t]||t})})));
+  var fs=el('select',{'aria-label':'Filter by status'},[el('option',{value:'active',text:'Active'}),el('option',{value:'archived',text:'Archived'}),el('option',{value:'',text:'All'})]);
+  var q=el('input',{type:'search',placeholder:'Search by name','aria-label':'Search workspaces'});
+  var holder=el('div');
+  function draw(){holder.textContent='';var t=ft.value,s=fs.value,qq=q.value.toLowerCase();holder.appendChild(wsGrid(S.ws.filter(function(w){return(!t||w.type===t)&&(!s||w.status===s)&&(!qq||w.name.toLowerCase().indexOf(qq)>=0)})))}
+  [ft,fs].forEach(function(x){x.addEventListener('change',draw)});q.addEventListener('input',draw);
+  m.appendChild(el('div',{'class':'filters'},[ft,fs,q]));
+  m.appendChild(holder);draw();
+  if(S.user.is_owner){
+    var name=el('input',{id:'nw-name',maxlength:'120'}),type=el('select',{id:'nw-type'},S.types.map(function(t){return el('option',{value:t,text:TYPE_LABEL[t]||t})}));
+    var stream=streamSelect('nw-stream',null);
+    var btn=el('button',{type:'button',text:'Add workspace'});
+    btn.addEventListener('click',function(){if(!name.value.trim())return toast('Type a name first.',true);busy(btn,api('ws.create',{name:name.value,type:type.value,income_stream_id:stream.value||null}).then(function(j){if(j.ok){toast('Workspace added.');load().then(function(){go('ws',j.id)})}}))});
+    m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Add a business or client'}),el('div',{'class':'two'},[el('div',null,[el('label',{'for':'nw-name',text:'Name'}),name]),el('div',null,[el('label',{'for':'nw-type',text:'Type'}),type])]),el('label',{'for':'nw-stream',text:'Income stream (optional)'}),stream,el('div',{style:'margin-top:14px'},[btn])]));
+  }
+}
+function streamSelect(id,val){var s=el('select',{id:id},[el('option',{value:'',text:'— none —'})].concat(S.streams.map(function(x){return el('option',{value:String(x.id),text:x.name+(x.status!=='active'?' (archived)':'')})})));s.value=val?String(val):'';return s}
+
+function vWorkspace(m){
+  var w=S.ws.filter(function(x){return x.id===S.wsId})[0];
+  if(!w){m.appendChild(el('p',{text:'Workspace not found.'}));return}
+  var canEdit=w.my_role==='owner'||w.my_role==='manager', b=w.brand||{};
+  m.appendChild(el('div',{'class':'row'},[el('button',{type:'button','class':'ghost small',text:'← All workspaces',on:{click:function(){go('registry')}}})]));
+  m.appendChild(el('section',{'class':'hero',style:'margin-top:12px'+(b.primary?';border-left:8px solid '+b.primary:'')},[el('h2',{text:w.name}),el('p',{text:(TYPE_LABEL[w.type]||w.type)+' · your role: '+w.my_role+' · '+w.status})]));
+  // Details + brand kit
+  var f={};function inp(key,label,val,tag,ph){var id='f-'+key;var n=tag==='textarea'?el('textarea',{id:id,placeholder:ph||''}):el('input',{id:id,placeholder:ph||''});n.value=val||'';if(!canEdit)n.setAttribute('readonly','');f[key]=n;return el('div',null,[el('label',{'for':id,text:label}),n])}
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Details & brand kit'}),el('p',{'class':'muted',text:canEdit?'Edit and press Save. Colors use #RRGGBB.':'You can view this workspace. A manager or the owner can edit it.'}),
+    el('div',{'class':'two'},[inp('name','Name',w.name),w.my_role==='owner'?(function(){var s=streamSelect('f-stream',w.income_stream_id);f.stream=s;return el('div',null,[el('label',{'for':'f-stream',text:'Income stream'}),s])})():el('div')]),
+    inp('description','What this workspace is for',w.description,'textarea'),
+    el('div',{'class':'two'},[inp('primary','Primary color',b.primary,null,'#1A3A5C'),inp('secondary','Secondary color',b.secondary,null,'#0D1F2D'),inp('accent','Accent color (buttons)',b.accent,null,'#D4AF37'),inp('buy','Buy-button color',b.buy,null,'#2E7D5E'),inp('heading_font','Heading font',b.heading_font,null,'Cormorant Garamond'),inp('body_font','Body font',b.body_font,null,'Source Sans 3')]),
+    el('div',{'class':'row',style:'margin-top:8px'},['primary','secondary','accent','buy'].map(function(k){return b[k]?el('span',null,[el('span',{'class':'swatch',style:'background:'+b[k]}),k]):null})),
+    inp('voice','Brand voice',b.voice,'textarea'),inp('audience','Audience',b.audience,'textarea'),inp('taglines','Taglines and phrases',b.taglines,'textarea'),inp('notes','Brand notes',b.notes,'textarea')]);
+  if(canEdit){var sv=el('button',{type:'button',text:'Save workspace'});sv.addEventListener('click',function(){var body={id:w.id,name:f.name.value,description:f.description.value,brand:{}};['primary','secondary','accent','buy','heading_font','body_font','voice','audience','taglines','notes'].forEach(function(k){body.brand[k]=f[k].value});if(f.stream)body.income_stream_id=f.stream.value||null;
+      busy(sv,api('ws.update',body).then(function(j){if(j.ok){toast('Saved.');load().then(function(){go('ws',w.id)})}}))});
+    var row=el('div',{'class':'row',style:'margin-top:14px'},[sv]);
+    if(w.my_role==='owner'){var ar=el('button',{type:'button','class':'ghost',text:w.status==='active'?'Archive workspace':'Restore workspace'});ar.addEventListener('click',function(){busy(ar,api('ws.update',{id:w.id,status:w.status==='active'?'archived':'active'}).then(function(j){if(j.ok){toast('Updated.');load().then(function(){go('ws',w.id)})}}))});row.appendChild(ar)}
+    p.appendChild(row)}
+  m.appendChild(p);
+  // Files
+  var fp=el('div',{'class':'panel'},[el('h3',{text:'Private files'}),el('p',{'class':'muted',text:'Logos, product photos, scripts, audio and video for this workspace only. Stored off the public web.'})]);
+  var list=el('div');fp.appendChild(list);
+  if(w.my_role!=='viewer'){var fi=el('input',{type:'file',id:'f-up','aria-label':'Choose a file',accept:'image/png,image/jpeg,image/webp,image/gif,application/pdf,video/mp4,video/webm,audio/mpeg,audio/wav,text/plain,text/markdown'});var ub=el('button',{type:'button',text:'Upload'});
+    ub.addEventListener('click',function(){if(!fi.files[0])return toast('Choose a file first.',true);var fd=new FormData();fd.append('ws',String(w.id));fd.append('file',fi.files[0]);busy(ub,api('files.upload',fd).then(function(j){if(j.ok){toast('Uploaded.');fi.value='';drawFiles()}}))});
+    fp.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[fi,ub]))}
+  function drawFiles(){api('files.list&ws='+w.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.files.length){list.appendChild(el('p',{'class':'muted',text:'No files yet.'}));return}
+    var t=el('table',null,[el('thead',null,[el('tr',null,['Name','Type','Size','Added',''].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);
+    j.files.forEach(function(x){var dl=el('a',{href:API+'files.download&id='+x.id,text:'Download'});var cells=[el('td',{text:x.name}),el('td',{text:x.mime}),el('td',{text:(x.size/1024).toFixed(0)+' KB'}),el('td',{text:when(x.created_at)}),el('td',null,[dl])];
+      if(canEdit){var del=el('button',{type:'button','class':'ghost small',text:'Remove',style:'margin-left:8px'});del.addEventListener('click',function(){if(!confirm('Remove "'+x.name+'" from this workspace? (It stays in the server archive.)'))return;busy(del,api('files.delete',{id:x.id}).then(function(r){if(r.ok)drawFiles()}))});cells[4].appendChild(del)}
+      tb.appendChild(el('tr',null,cells))});list.appendChild(t)})}
+  drawFiles();m.appendChild(fp);
+  // Members
+  if(canEdit){var mp=el('div',{'class':'panel'},[el('h3',{text:'Who can open this workspace'})]);var ml=el('div');mp.appendChild(ml);m.appendChild(mp);
+    api('members.list&ws='+w.id).then(function(j){if(!j.ok)return;if(!j.members.length)ml.appendChild(el('p',{'class':'muted',text:'Only the owner. Add people under People & Access.'}));
+      j.members.forEach(function(x){ml.appendChild(el('div',{'class':'row',style:'margin:6px 0'},[el('strong',{text:x.display_name}),el('span',{'class':'pill',text:x.role}),x.status!=='active'?el('span',{'class':'pill off',text:'switched off'}):null]))})})}
+  // Recent activity
+  if(canEdit){var ap=el('div',{'class':'panel'},[el('h3',{text:'Recent activity'})]);m.appendChild(ap);api('audit.list&limit=15&ws='+w.id).then(function(j){if(j.ok)ap.appendChild(auditTable(j.entries))})}
+}
+
+function vStreams(m){
+  m.appendChild(el('h2',{text:'Income Streams',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Your income streams are settings, not code. Rename, reorder, add or archive them any time.'}));
+  var p=el('div',{'class':'panel'});m.appendChild(p);
+  var t=el('table',null,[el('thead',null,[el('tr',null,['Order','Name','Description','Color','Status',''].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);p.appendChild(t);
+  function rowFor(s){var o=el('input',{type:'number',value:String(s?s.sort:S.streams.length+1),'aria-label':'Order',style:'width:80px'}),n=el('input',{'aria-label':'Name',maxlength:'80'}),d=el('input',{'aria-label':'Description'}),c=el('input',{'aria-label':'Color',placeholder:'#D4AF37',style:'width:120px'}),st=el('select',{'aria-label':'Status'},[el('option',{value:'active',text:'Active'}),el('option',{value:'archived',text:'Archived'})]);
+    if(s){n.value=s.name;d.value=s.description||'';c.value=s.color||'';st.value=s.status}
+    var b=el('button',{type:'button','class':'small',text:s?'Save':'Add'});b.addEventListener('click',function(){var body={name:n.value,description:d.value,color:c.value,sort:parseInt(o.value||'0',10),status:st.value};if(s)body.id=s.id;busy(b,api('streams.save',body).then(function(j){if(j.ok){toast('Saved.');load().then(function(){go('streams')})}}))});
+    return el('tr',null,[el('td',null,[o]),el('td',null,[n]),el('td',null,[d]),el('td',null,[c]),el('td',null,[st]),el('td',null,[b])])}
+  S.streams.forEach(function(s){tb.appendChild(rowFor(s))});tb.appendChild(rowFor(null));
+}
+
+function vPeople(m){
+  m.appendChild(el('h2',{text:'People & Access',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Only you create accounts. There is no public sign-up and no client login. Give each person a role in each workspace they need.'}));
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Team'})]);var holder=el('div');p.appendChild(holder);m.appendChild(p);
+  api('users.list').then(function(j){if(!j.ok)return;var roles=j.roles;
+    j.users.forEach(function(u){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:u.display_name}),el('div',{'class':'meta',text:'@'+u.username+(u.is_owner?' · Owner (every workspace)':'')+' · last sign-in '+when(u.last_login)}),el('span',{'class':'pill '+(u.status==='active'?'ok':'off'),text:u.status})]);
+      if(!u.is_owner){
+        var ms=el('div',{style:'margin-top:8px'});u.memberships.forEach(function(x){var rm=el('button',{type:'button','class':'ghost small',text:'Remove'});rm.addEventListener('click',function(){busy(rm,api('members.remove',{ws:x.workspace_id,user_id:u.id}).then(function(r){if(r.ok)go('people')}))});ms.appendChild(el('div',{'class':'row',style:'margin:4px 0'},[el('span',{text:x.name}),el('span',{'class':'pill',text:x.role}),rm]))});box.appendChild(ms);
+        var wsSel=el('select',{'aria-label':'Workspace'},S.ws.map(function(w){return el('option',{value:String(w.id),text:w.name})})),rSel=el('select',{'aria-label':'Role'},roles.map(function(r){return el('option',{value:r,text:r})}));rSel.value='staff';
+        var gb=el('button',{type:'button','class':'small',text:'Give access'});gb.addEventListener('click',function(){busy(gb,api('members.set',{ws:parseInt(wsSel.value,10),user_id:u.id,role:rSel.value}).then(function(r){if(r.ok){toast('Access updated.');go('people')}}))});
+        var tg=el('button',{type:'button','class':'ghost small',text:u.status==='active'?'Switch off':'Switch on'});tg.addEventListener('click',function(){busy(tg,api('users.update',{id:u.id,status:u.status==='active'?'off':'active'}).then(function(r){if(r.ok)go('people')}))});
+        var pw=el('button',{type:'button','class':'ghost small',text:'Set new password'});pw.addEventListener('click',function(){var np=prompt('New password for '+u.display_name+' (12+ characters):');if(!np)return;busy(pw,api('users.update',{id:u.id,password:np}).then(function(r){if(r.ok)toast('Password changed. Their old sessions are signed out.')}))});
+        box.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[wsSel,rSel,gb,tg,pw]));
+      }
+      holder.appendChild(box)})});
+  var un=el('input',{id:'nu-u',maxlength:'40',autocomplete:'off'}),dn=el('input',{id:'nu-d',maxlength:'80'}),pw=el('input',{id:'nu-p',type:'password',autocomplete:'new-password'});
+  var add=el('button',{type:'button',text:'Create account'});add.addEventListener('click',function(){busy(add,api('users.create',{username:un.value,display_name:dn.value||un.value,password:pw.value}).then(function(j){if(j.ok){toast('Account created. Now give them access to a workspace.');go('people')}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Add a team member'}),el('div',{'class':'two'},[el('div',null,[el('label',{'for':'nu-u',text:'Username'}),un]),el('div',null,[el('label',{'for':'nu-d',text:'Full name'}),dn])]),el('label',{'for':'nu-p',text:'Starting password (12+ characters, hand it to them in person)'}),pw,el('div',{style:'margin-top:14px'},[add])]));
+}
+
+function auditTable(rows){var t=el('table',null,[el('thead',null,[el('tr',null,['When','Who','Action','Target'].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);
+  if(!rows.length)tb.appendChild(el('tr',null,[el('td',{colspan:'4','class':'muted',text:'Nothing yet.'})]));
+  rows.forEach(function(r){tb.appendChild(el('tr',null,[el('td',{text:when(r.at)}),el('td',{text:r.actor}),el('td',{text:r.action}),el('td',{text:r.target})]))});return t}
+function vAudit(m){m.appendChild(el('h2',{text:'Audit Log',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Every change, sign-in, lockout and upload, newest first.'}));var p=el('div',{'class':'panel'});m.appendChild(p);api('audit.list&limit=200').then(function(j){if(j.ok)p.appendChild(auditTable(j.entries))})}
+
+function vAccount(m){
+  m.appendChild(el('h2',{text:'My password',style:'font-size:34px'}));
+  if(!S.user.id){m.appendChild(el('p',{'class':'muted',text:'You are signed in with the desk key. Create your owner account first.'}));return}
+  var c=el('input',{id:'pw-c',type:'password',autocomplete:'current-password'}),n=el('input',{id:'pw-n',type:'password',autocomplete:'new-password'});
+  var b=el('button',{type:'button',text:'Change password'});b.addEventListener('click',function(){busy(b,api('auth.password',{current:c.value,'new':n.value}).then(function(j){if(j.ok){toast('Password changed. Other devices are signed out.');c.value='';n.value=''}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('label',{'for':'pw-c',text:'Current password'}),c,el('label',{'for':'pw-n',text:'New password (12+ characters)'}),n,el('div',{style:'margin-top:14px'},[b])]));
+}
+
+function vDept(m,id){
+  var d=DEPTS.filter(function(x){return x[0]===id})[0];if(!d)return vHome(m);
+  m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
+  var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
+  var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
+  if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
+  else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
+  m.appendChild(p);
+  if(id==='hollywood')m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Waiting on your source documents'}),el('p',{text:'The Scene Director must follow your Hollywood Motion Picture Bible, Script Bible, Scene Variation Bible and Shot Prompt Library. Upload them to Google Drive and this engine will be built from them, not from guesses.'})]));
+}
+
+/* ---------- Sign-in and first-time setup ---------- */
+function vLogin(setup){
+  var app=$('app');app.textContent='';
+  var box=el('div',{'class':'center'});app.appendChild(box);
+  if(setup){
+    box.appendChild(el('div',{'class':'panel'},[el('h2',{text:'Set up your owner account',style:'font-size:30px'}),el('p',{'class':'muted',text:'One time only. This creates your private Creative Studio sign-in and loads your businesses as starter workspaces you can edit.'})]));
+    var p=box.firstChild;var u=el('input',{id:'s-u',value:'robert',autocomplete:'username'}),d=el('input',{id:'s-d',value:'Dr. Robert D Graham'}),pw=el('input',{id:'s-p',type:'password',autocomplete:'new-password'}),pw2=el('input',{id:'s-p2',type:'password',autocomplete:'new-password'});
+    var b=el('button',{type:'button',text:'Create my account',style:'margin-top:16px;width:100%'});
+    b.addEventListener('click',function(){if(pw.value!==pw2.value)return toast('The two passwords do not match.',true);busy(b,api('setup.owner',{username:u.value,display_name:d.value,password:pw.value,seed:true}).then(function(j){if(j.ok){S.user=j.user;load().then(render)}}))});
+    [el('label',{'for':'s-u',text:'Username'}),u,el('label',{'for':'s-d',text:'Your name'}),d,el('label',{'for':'s-p',text:'Password (12+ characters)'}),pw,el('label',{'for':'s-p2',text:'Type it again'}),pw2,b].forEach(function(x){p.appendChild(x)});
+    return}
+  var u2=el('input',{id:'l-u',autocomplete:'username'}),p2=el('input',{id:'l-p',type:'password',autocomplete:'current-password'});
+  var lb=el('button',{type:'submit',text:'Sign in',style:'margin-top:16px;width:100%'});
+  var form=el('form',{'class':'panel'},[el('h2',{text:'Sign in',style:'font-size:30px'}),el('p',{'class':'muted',text:'AI Creative Studio · private to your team'}),el('label',{'for':'l-u',text:'Username'}),u2,el('label',{'for':'l-p',text:'Password'}),p2,lb]);
+  form.addEventListener('submit',function(e){e.preventDefault();busy(lb,api('auth.login',{username:u2.value,password:p2.value}).then(function(j){if(j.ok){S.user=j.user;load().then(render)}}))});
+  box.appendChild(form);setTimeout(function(){u2.focus()},50);
+}
+
+function start(){
+  api('auth.me',undefined,{quiet:true}).then(function(j){
+    if(j.ok){S.user=j.user;
+      if(j.user.via==='desk_key'&&!j.user.id){return api('setup.status',undefined,{quiet:true}).then(function(s){if(s.ok&&s.needs_setup)return vLogin(true);load().then(render)})}
+      var h=(location.hash||'').slice(1);if(h){var parts=h.split('/');S.view=parts[0];if(parts[1])S.wsId=parseInt(parts[1],10)}
+      return load().then(render)}
+    if(j._status===503){$('app').textContent='';$('app').appendChild(el('div',{'class':'center'},[el('div',{'class':'panel'},[el('h2',{text:'Almost ready'}),el('p',{text:j.err||'The Creative Studio database is not connected yet.'})])]));return}
+    vLogin(false)})}
+start();
+})();
+</script>
+</body>
+</html>
