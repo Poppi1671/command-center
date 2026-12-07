@@ -56,3 +56,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - New apparel orders email the customer an "Order confirmed" message once (store name, total, items, "tracking comes when it ships"). Test orders skipped.
 - Full refund (`charge.refunded`, refunded=true) switches off digital download links bought with that payment (tokens now store `pi`).
 - Dispute records store `payment_intent`. Verified locally; live unsigned POST → 400.
+
+## 12/07/2026 — Fix #3: email import no longer re-subscribes people who opted out (api/reach.php)
+- **What:** Reach "Import" now builds one do-not-email list from every opt-out we keep: site subscribers marked unsub, `oe/suppress.json`, oe contacts that are unsubscribed/bounced/complained, and Reach's own unsubscribes. Those people are skipped, and any of them already in Reach are marked unsubscribed. The result now reports `skipped_unsubscribed`.
+- **Also:** "Send campaign" now honors the saved send time (`send_at`) instead of always sending now.
+- **Tested:** local server with fixtures. The opted-out site subscriber and the unsubscribed oe contact were never added, the suppressed contact already in Reach was marked unsub, and the clean contacts were imported.
+- **Live check:** live sha1 matches the build (5d0a3c0c…). Desk actions still answer 401 without a key. The backup answers 403 publicly.
+- **Undo:** copy `api/reach.php.bak-20261207-cs` back over `api/reach.php`.
