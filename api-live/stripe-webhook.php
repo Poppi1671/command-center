@@ -32,7 +32,7 @@ function tt_digital_fulfill(array $s, string $owner): void {
       foreach ($tok as $kk => $x) if (($x['ref'] ?? '') === $ref) { $k = $kk; break; }
       if ($k !== '') continue;   // already delivered (thank-you page or an earlier webhook retry)
       $k = bin2hex(random_bytes(20));
-      $tok[$k] = ['p' => $p['id'], 'email' => $email, 'how' => 'paid', 'ref' => $ref, 'exp' => time() + 14 * 86400, 'left' => 10, 'at' => time()];
+      $tok[$k] = ['p' => $p['id'], 'email' => $email, 'how' => 'paid', 'ref' => $ref, 'pi' => (string)($s['payment_intent'] ?? ''), 'exp' => time() + 14 * 86400, 'left' => 10, 'at' => time()];
       $sales[] = ['p' => $p['id'], 'title' => $p['title'], 'email' => $email, 'amount' => $multi ? (int)$p['price'] : (int)($s['amount_total'] ?? $p['price']), 'session' => $sid, 'at' => time(), 'via' => 'webhook'];
       $fresh[] = [$p, $k]; $changed = true;
     }
@@ -121,6 +121,11 @@ if ($type === 'checkout.session.completed' || $type === 'checkout.session.async_
             "\nCustomer: " . $order['customer']['name'] . ' ' . $order['customer']['email'] . ' ' . $order['customer']['phone'] .
             "\nStripe: https://dashboard.stripe.com/payments/" . $order['payment_intent'] . "\n";
         tt_mail($owner, ($order['test'] ? '[TEST] ' : '') . 'Cha-ching! New Urban Canvas order $' . number_format($order['total'], 2), $text);
+        // 12/07/2026 audit fix: confirm the order to the customer (once).
+        $ce = $order['customer']['email']; $brand = ($order['store'] === 'Threaded Truths' || $order['store'] === '') ? 'Urban Canvas Co.' : $order['store'];
+        if ($ce && filter_var($ce, FILTER_VALIDATE_EMAIL) && !$order['test']) {
+            tt_mail($ce, 'Order confirmed - ' . $brand . ' ($' . number_format($order['total'], 2) . ')', "Thank you for your order" . ($order['customer']['name'] ? ', ' . $order['customer']['name'] : '') . "!\n\nWe received your payment of $" . number_format($order['total'], 2) . " and your order is in line for production.\n\n" . implode("\n", $lines) . "\n\nOrder number: " . substr($sid, -10) . "\nWe will email you the tracking number as soon as it ships.\n\nQuestions? Just reply to this email.\n\n" . $brand . "\nExcellence Is A Habit");
+        }
     }
     tt_json(['ok' => true]);
 }
@@ -134,7 +139,16 @@ if ($type === 'checkout.session.expired') {
 }
 if ($type === 'charge.refunded') {
     tt_save('refunds', $obj['id'], ['charge' => $obj['id'], 'payment_intent' => $obj['payment_intent'] ?? '', 'amount_refunded' => ($obj['amount_refunded'] ?? 0) / 100, 'at' => date('c')]);
-    tt_mail($owner, 'Refund issued: $' . number_format(($obj['amount_refunded'] ?? 0) / 100, 2), 'Charge ' . $obj['id'] . ' was refunded.');
+    // 12/07/2026 audit fix: a full refund switches off digital download links bought with this payment.
+    $pi = (string)($obj['payment_intent'] ?? ''); $off = 0;
+    if ($pi !== '' && !empty($obj['refunded']) && is_dir(tt_data_dir() . '/digital')) {
+        $DD = tt_data_dir() . '/digital'; $h = fopen("$DD/lock", 'c'); flock($h, LOCK_EX);
+        try { $f = "$DD/tokens.json"; $tk = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+            foreach ($tk as $k => $x) if (($x['pi'] ?? '') === $pi && (int)($x['left'] ?? 0) > 0) { $tk[$k]['left'] = 0; $tk[$k]['refunded'] = time(); $off++; }
+            if ($off) { $tmp = $f . '.tmp' . getmypid(); file_put_contents($tmp, json_encode($tk, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); rename($tmp, $f); }
+        } finally { flock($h, LOCK_UN); fclose($h); }
+    }
+    tt_mail($owner, 'Refund issued: $' . number_format(($obj['amount_refunded'] ?? 0) / 100, 2), 'Charge ' . $obj['id'] . ' was refunded.' . ($off ? "\nDigital download links switched off: " . $off : ''));
     tt_json(['ok' => true]);
 }
 if ($type === 'charge.dispute.created') {

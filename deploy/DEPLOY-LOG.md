@@ -51,3 +51,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - Dispute records now store `payment_intent`, so the Money Hub "disputed" flag can match.
 - Apparel orders: unchanged. Signature check: unchanged (unsigned POST → 400 verified live).
 - Local test: apparel → order; sell → no order; digital → 1 token/1 sale/1 email; retry → no duplicate; 2-item cart → 2 tokens, 1 email.
+
+## 12/07/2026 — Fix #2: customer confirmations + refund/dispute sync (live, same webhook)
+- New apparel orders email the customer an "Order confirmed" message once (store name, total, items, "tracking comes when it ships"). Test orders skipped.
+- Full refund (`charge.refunded`, refunded=true) switches off digital download links bought with that payment (tokens now store `pi`).
+- Dispute records store `payment_intent`. Verified locally; live unsigned POST → 400.
