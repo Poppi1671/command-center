@@ -87,3 +87,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local server, stub mailer. The victim address got exactly 1 contact reply and 1 chat reply with no spam text, the owner got all messages, and Word List stopped at 3.
 - **Live check:** 5 sha1s match. Spam traps answer 200, bad input 400, ambassadors GET 405 (POST-only as before), desk 403.
 - **Undo:** restore `api/svc_lib.php.bak-20261207-cs2` and `api/{contact,chat,subscribe,ambassadors}.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #7: team managers can no longer read Robert's private Companion or change keys
+- **What (companion.php):** for anyone but the owner, Robert's own Companion (memory, chat history, interview) answers 403 "private to the owner". Key and send-as-Robert actions are owner-only too: `vckey`, `mailkey`, `mailsend`, `mailcancel`, `mailstatus`, `didkey`, `vcadopt`, `vcclone`. Managers keep every other companion.
+- **What (research.php):** `a=keys` (DataForSEO and Etsy keys) is owner-only.
+- **Tested:** local server with a real manager team key and the owner key. The manager was blocked on Robert's memory, on mailkey and on research keys, and allowed on another companion. The owner was allowed on all.
+- **Live check:** sha1s match. Both answer 401/403 without a key.
+- **Undo:** restore `api/companion.php.bak-20261207-cs` and `api/research.php.bak-20261207-cs`.
