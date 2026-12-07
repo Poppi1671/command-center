@@ -32,3 +32,14 @@ Header set Cache-Control "public, max-age=60, s-maxage=300, stale-while-revalida
 </FilesMatch>
 # Old backup folders (they hold runnable copies of older API files).
 RewriteRule ^_backup - [F,L]
+
+# 12/07/2026 audit (Command Center): hide old packaged zips and the install log from the public. Files are kept, only blocked.
+# Undo: delete this block (backup: .htaccess.bak-20261207-cs2).
+<FilesMatch "^(UC_ROLL_MAIN|UC_SKIN|UC_PACK|CC_STORES|ROAD_CODES)\.zip$|^companion-install-log\.txt$">
+Require all denied
+</FilesMatch>
+# 12/07/2026: browsers always use https here, and links do not leak full page addresses to other sites.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=15552000"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

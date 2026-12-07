@@ -107,3 +107,16 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local server. With the Companion over its $1 cap, chat got a 429 with a plain message and memory still opened. Images under the cap passed through. The Running Costs view lists Grace with its cap.
 - **Live check:** 5 sha1s match, and every endpoint gives its usual locked or bad-input answer.
 - **Undo:** restore `api/companion.php.bak-20261207-cs2` and `api/{costs,ai_image,grace2,grace}.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #9: front-end audit criticals (root scripts, exposed files, security headers)
+- **Verified the deploy/patch block:** a harmless probe `patch-zzzprobe-20261207.php` (it only prints "RAN") answered **403**, so the block works and those scripts can't run. The probe was then replaced with a 404 stub.
+- **Note:** before this block existed, the front-end auditor's status check opened 8 root scripts once (about 21:44 UTC). Its source review found:
+  - The patch-share, patch-desk and patch-royalty scripts were already applied, so they did nothing.
+  - The two deploy scripts found no source, so they did nothing.
+  - `fixpatch-20261028.php` regenerated 5 *preview* copies. No live store page changed.
+- **Hidden (not deleted):** UC_ROLL_MAIN.zip, UC_SKIN.zip, UC_PACK.zip, CC_STORES.zip, ROAD_CODES.zip and companion-install-log.txt now answer 403.
+- **Security headers:**
+  - Site-wide: HSTS (180 days, no subdomains) and Referrer-Policy.
+  - Desk only: X-Frame-Options SAMEORIGIN and CSP `frame-ancestors 'self'`, so the desk can't be framed by another site.
+- **Tested:** the desk, the Studio, the home page and /custom/ all load (browser check, no frame errors). The Academy API answers 200. The home page is CDN-cached and will show the new headers when the cache refreshes.
+- **Undo:** restore `.htaccess.bak-20261207-cs2` and `desk/.htaccess.bak-20261207-cs`.
