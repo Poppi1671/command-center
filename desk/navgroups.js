@@ -6,7 +6,7 @@
    Old version: navgroups.js (untouched). */
 (function(){
 var G = [
- ['today', '🏠 Today',      ['a:ccMsgBtn','a:ccHeatBtn','start','dash','a:ccTodayBtn','a:ccCallCalBtn','a:ccHunt2Btn','cal','inbox','q4','cmdview']],
+ ['today', '🏠 Today',      ['a:ccMsgBtn','a:ccHeatBtn','start','dash','a:ccTodayBtn','a:ccCallCalBtn','a:ccHunt2Btn','cal','inbox','q4','cmdview','a:ccAppsBtn']],
  ['sell',  '🛍 Sell',       ['a:ccCheckoutBtn','orders','prod','pf','gang','stock','ship','inv','grp','reviews','subs','sites','a:ccShopifyBtn','build','lab','research','a:ccVitalsBtn']],
  ['make',  '👑 Make',       ['a:ccCreativeBtn','a:ccStudioBtn','studio','art','a:ccImagesBtn','video','a:ccVoicesBtn','a:ccElevenBtn','narr','a:ccCompBtn','a:ccDailyBtn','lib','vault']],
  ['grow',  '📣 Grow',       ['a:ccReachBtn','a:ccViralBtn','social','a:ccSocialBtn','posts','a:ccBankBtn','mkt','amb','wall','a:ccHuntBtn','crm','clients','orl','oe']],
@@ -62,7 +62,7 @@ function boot(){
    '#tabs button.tt-ghide,#tabs a.tt-ghide{display:none!important}' +
    '@media(max-width:700px){#ttGroups{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#ttGroups button{flex:0 0 auto;font-size:15px;padding:9px 13px}}';
   document.head.appendChild(css);
-  function ensure(){ heat(); [['ccCreativeBtn','studio/','🎬 AI Creative Studio'],['ccHuntBtn','leads.html','🎯 Lead Hunter'],['ccHunt2Btn','leads.html','🎯 Lead Hunter (find new leads)'],['ccMsgBtn','messages.html','💬 3GS Messages'],['ccStudioBtn','content-studio.html','🎨 3GS Content Studio'],['ccCheckoutBtn','checkout.html','💳 3GS Checkout'],['ccReachBtn','reach.html','📨 3GS Reach'],['ccHeatBtn','heat.html','🔥 Airport Heat'],['ccElevenBtn','eleven.html','🎙 ElevenLabs Studio'],['ccCardsBtn','cards.html','🎴 Card Scans & Leads'],['ccGraceBtn','grace.html','💬 Grace · AI Receptionist'],['ccCompBtn','companion.html','Companion Studio'],['ccViralBtn','viral.html','🚀 Viral Studio'],['ccShopifyBtn','shopify.html','🛒 Shopify'],['ccSocialBtn','social.html','Social Hub'],['ccTodayBtn','today.html','📞 Today\'s Calls'],['ccCallCalBtn','callcal.html','🗓 Call Calendar'],['ccDailyBtn','daily-avatar.html','🌅 Daily Avatar'],['ccFactoryBtn','factory.html','🏭 Site Factory'],['ccTeamBtn','team.html','👥 Team'],['ccConnBtn','connections.html','🔌 Connections'],['ccLogBtn','activity.html','📜 Activity log']].forEach(function(x){ var e = document.getElementById(x[0]); if (!e) { var n = document.getElementById('tabs'); if (!n) return; e = document.createElement('a'); e.id = x[0]; e.href = x[1]; e.textContent = x[2]; n.appendChild(e); } else if (x[0] === 'ccFactoryBtn' && e.textContent !== x[2]) e.textContent = x[2]; }); }
+  function ensure(){ heat(); [['ccCreativeBtn','studio/','🎬 AI Creative Studio'],['ccAppsBtn','apps.html','🧩 All apps (every tool)'],['ccHuntBtn','leads.html','🎯 Lead Hunter'],['ccHunt2Btn','leads.html','🎯 Lead Hunter (find new leads)'],['ccMsgBtn','messages.html','💬 3GS Messages'],['ccStudioBtn','content-studio.html','🎨 3GS Content Studio'],['ccCheckoutBtn','checkout.html','💳 3GS Checkout'],['ccReachBtn','reach.html','📨 3GS Reach'],['ccHeatBtn','heat.html','🔥 Airport Heat'],['ccElevenBtn','eleven.html','🎙 ElevenLabs Studio'],['ccCardsBtn','cards.html','🎴 Card Scans & Leads'],['ccGraceBtn','grace.html','💬 Grace · AI Receptionist'],['ccCompBtn','companion.html','Companion Studio'],['ccViralBtn','viral.html','🚀 Viral Studio'],['ccShopifyBtn','shopify.html','🛒 Shopify'],['ccSocialBtn','social.html','Social Hub'],['ccTodayBtn','today.html','📞 Today\'s Calls'],['ccCallCalBtn','callcal.html','🗓 Call Calendar'],['ccDailyBtn','daily-avatar.html','🌅 Daily Avatar'],['ccFactoryBtn','factory.html','🏭 Site Factory'],['ccTeamBtn','team.html','👥 Team'],['ccConnBtn','connections.html','🔌 Connections'],['ccLogBtn','activity.html','📜 Activity log']].forEach(function(x){ var e = document.getElementById(x[0]); if (!e) { var n = document.getElementById('tabs'); if (!n) return; e = document.createElement('a'); e.id = x[0]; e.href = x[1]; e.textContent = x[2]; n.appendChild(e); } else if (x[0] === 'ccFactoryBtn' && e.textContent !== x[2]) e.textContent = x[2]; }); }
   /* Airport Heat spotlight (11/23/2026): featured banner at the top of the Dashboard. */
   function heat(){
     if (!document.getElementById('ccHeatCss')) { var hs = document.createElement('style'); hs.id = 'ccHeatCss'; hs.textContent =
@@ -89,8 +89,39 @@ function boot(){
       '<div class="pl"><div><span>Free</span><b>$0</b></div><div class="h"><span>Pro · most drivers</span><b>$10.99/mo</b></div><div><span>Crew</span><b>$21.99/mo</b></div></div>';
     h2.parentNode.insertBefore(d, h2);
   }
+  /* AI Creative Studio spotlight (12/07/2026): featured first on the Dashboard. Brand gold buttons; crest is the real 3G mark. */
+  function creative(){
+    if (!document.getElementById('ccCsCss')) { var cs = document.createElement('style'); cs.id = 'ccCsCss'; cs.textContent =
+      '#ccCsHero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;margin:0 0 18px;padding:26px 28px;border-radius:20px;border:1px solid rgba(201,162,78,.7);background:radial-gradient(120% 140% at 100% 0%,#3A2A12 0%,#1B1714 45%,#0F0D0B 100%);color:#F3ECDF;box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}' +
+      '#ccCsHero .ey{font:800 12px/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E3C57F;margin:0 0 10px}' +
+      '#ccCsHero h3{margin:0 0 8px;font:800 clamp(24px,3vw,36px)/1.08 system-ui,sans-serif;color:#fff}#ccCsHero h3 span{color:#C9A24E;font-style:italic}' +
+      '#ccCsHero p{margin:0 0 16px;color:#D9CFBF;font-size:16px}' +
+      '#ccCsHero .bt{display:flex;gap:10px;flex-wrap:wrap}#ccCsHero .bt a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:999px;font:800 16px system-ui,sans-serif;text-decoration:none;border:2px solid #C9A24E}' +
+      'html body #ccCsHero .bt a.g{background:#C9A24E!important;color:#1B1714!important;border-color:#C9A24E!important}html body #ccCsHero .bt a.o{color:#E3C57F!important;background:rgba(0,0,0,.3)!important;border-color:#C9A24E!important}' +
+      '#ccCsHero ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#ccCsHero li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(201,162,78,.28);font-weight:700}' +
+      '#ccCsHero li b{color:#E3C57F;min-width:1.4em}#ccCsHero .cr{position:absolute;right:-30px;bottom:-30px;width:180px;opacity:.10;pointer-events:none}' +
+      '@media(max-width:800px){#ccCsHero{grid-template-columns:1fr;padding:22px 18px}}';
+      document.head.appendChild(cs); }
+    if (document.getElementById('ccCsHero')) return;
+    var h2 = [].filter.call(document.querySelectorAll('h2'), function(x){ return /^Dashboard\s*·/.test((x.textContent || '').trim()); })[0];
+    if (!h2 || !h2.parentNode) return;
+    var d = document.createElement('section'); d.id = 'ccCsHero'; d.setAttribute('aria-label', 'AI Creative Studio'); d.setAttribute('data-ccbg-keep', '1');
+    d.innerHTML = '<img class="cr" src="brand/3gs-mark.webp" alt="" aria-hidden="true"><div><p class="ey">🎬 New · AI Creative Studio</p><h3>One studio. <span>Every business.</span> Built by faith.</h3>' +
+      '<p>A private workspace for each of your 7 businesses: brand kit, real product photos, scripts and team roles in one place.</p>' +
+      '<div class="bt"><a class="g" href="studio/">Open the Studio</a><a class="o" href="#" onclick="var b=document.querySelector(\'#ttGroups button[data-g=make]\');if(b)b.click();return false">All Make tools</a></div></div>' +
+      '<ul><li><b>1</b>Open the workspace for the business</li><li><b>2</b>Fill in its brand kit</li><li><b>3</b>Upload logos + real product photos</li></ul>';
+    var hh = document.getElementById('ccHeatHero');
+    if (hh && hh.parentNode === h2.parentNode) h2.parentNode.insertBefore(d, hh); else h2.parentNode.insertBefore(d, h2);
+    // a desk theme script repaints every link button inline; keep these brand gold (only buy buttons are green)
+    [].forEach.call(d.querySelectorAll('.bt a'), function(a){
+      var gold = a.className === 'g' ? ['#C9A24E', '#1B1714'] : ['rgba(0,0,0,.3)', '#E3C57F'];
+      function fix(){ if (a.__last !== undefined && a.getAttribute('style') === a.__last) return;
+        a.style.setProperty('background', gold[0], 'important'); a.style.setProperty('background-color', gold[0], 'important'); a.style.setProperty('color', gold[1], 'important'); a.style.setProperty('border', '2px solid #C9A24E', 'important'); a.__last = a.getAttribute('style'); }
+      fix(); try { new MutationObserver(fix).observe(a, {attributes: true, attributeFilter: ['style']}); } catch (e) {}
+    });
+  }
   function icons(){ Object.keys(ICONS).forEach(function(t){ var el = t.indexOf('a:') === 0 ? document.getElementById(t.slice(2)) : nav.querySelector('button[data-t="' + t + '"]'); iconize(el, ICONS[t]); }); }
-  ensure(); icons(); setInterval(function(){ ensure(); icons(); links(); }, 1500);
+  ensure(); creative(); icons(); setInterval(function(){ ensure(); creative(); icons(); links(); }, 1500);
   var bar = document.createElement('div'); bar.id = 'ttGroups'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Command Center menus');
   bar.innerHTML = groups.map(function(g){ return '<button type="button" data-g="' + g[0] + '" aria-pressed="false">' + g[1] + '<span class="gn" hidden></span></button>'; }).join('');
   nav.parentNode.insertBefore(bar, nav);

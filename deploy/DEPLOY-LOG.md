@@ -275,3 +275,15 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Main desk demo: 49 tabs clicked, 0 errors at 1366 and 390. The demo link keeps `?demo=1`.
 - **Security check:** old `_backup_*`, `_backups`, `_inst*`, `_cp*`, `_install`, `fix`, `tt-practice` folders all answer 403 from the web.
 - **Undo:** restore `desk/<page>.html.bak-20261207-cs`, `desk/demo.js.bak-20261207-cs`, `desk/index.html.bak-20261207-cs6`.
+
+## 12/07/2026 — Fix #27: AI Creative Studio featured on the Dashboard; menu organized; "All apps" in the menu (desk/navgroups.js v39, desk/index.html)
+- **AI Creative Studio:**
+  - A featured card at the top of the Dashboard: "One studio. Every business. Built by faith.", with 3 starter steps.
+  - "Open the Studio" opens `studio/` (its own private sign-in). "All Make tools" opens the Make menu.
+  - Brand gold buttons. A small observer keeps them gold, because a desk theme script repaints link buttons inline. It's bounded: about 4 repaints in 3 seconds, no loop.
+  - It's also **first under Make**.
+- **Menu audit (live, demo):**
+  - 6 menus, 92 items: Today 11, Sell 16, Make 12, Grow 12, Businesses 29, Money 13. No duplicates; the second Lead Hunter and second Social were hidden in #21.
+  - Every one of the 64 desk pages is reachable. 30 tool pages open from the **All apps** page, which was buried inside a tab. It's now a permanent menu item: **Today → 🧩 All apps (every tool)** (65 tools).
+- **Tested live, 1366 and 390 wide:** the card is first with gold buttons, no sideways scroll, 0 errors. The All apps link is visible and opens. Main desk demo: 49 tabs, 0 errors. Today menu stays open on re-click.
+- **Undo:** restore `desk/navgroups.js.bak-20261207-cs3` and the previous `desk/index.html` backup.
