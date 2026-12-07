@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3GS Checkout · Command Center</title><meta name="robots" content="noindex">
+<style>
+:root{--navy:#142A4F;--navy2:#0d1d38;--gold:#C9A227;--gold2:#e2c35a;--ink:#16213a;--mute:#5d6a82;--line:#dfe4ec;--bg:#EEF1F6;--ok:#1f8f5a;--bad:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}body{font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header a{color:#cfd8e8;text-decoration:none;font-weight:700}header h1{font:700 22px Georgia,serif;letter-spacing:.03em;flex:1}header h1 span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:4}
+nav button{background:none;border:2px solid transparent;border-radius:999px;padding:9px 16px;font:700 16px system-ui;color:var(--navy);cursor:pointer}nav button.on{background:var(--navy);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(20,42,79,.07);padding:20px;margin-bottom:16px}
+h2{font:700 24px Georgia,serif;color:var(--navy);margin-bottom:10px}h3{font:700 19px Georgia,serif;color:var(--navy);margin:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 12px rgba(20,42,79,.07);border-top:4px solid var(--gold)}.kpi b{display:block;font:800 28px system-ui;color:var(--navy)}.kpi span{color:var(--mute);font-size:14px;font-weight:600}
+.bars{display:flex;gap:3px;align-items:flex-end;height:120px;margin-top:8px}.bars i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:11px 18px;font:700 16px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;border:2px solid var(--gold)}.btn.sm{padding:7px 12px;font-size:14px}.btn.red{background:#fff;border:2px solid var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:15px;margin-top:10px}label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;font:16px system-ui;margin-top:5px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.tog{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px}.tog input{width:22px;height:22px;margin:0}
+fieldset{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px}legend{font:700 16px Georgia,serif;color:var(--navy);padding:0 6px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}.live{background:#e5f5ec;color:#16774a}.draft{background:#fff3cd;color:#7a5b00}.ref{background:#fde8e8;color:#9b1c1c}
+.mute{color:var(--mute)}.code{font:13px ui-monospace,Menlo,monospace;background:#0d1d38;color:#e6ecf5;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;margin-top:6px}
+.msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;z-index:9;display:none}
+.sec{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fafbfd}.sec .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
+#gate{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.tile{border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);text-align:left;padding:0;font:inherit}
+.tile.on{border-color:var(--gold)}.tile .sw{height:62px;display:flex;flex-direction:column}.tile .sw i{display:block}.tile .sw i:first-child{height:18px}.tile .sw i:nth-child(2){flex:1;display:flex;align-items:center;justify-content:center}
+.tile .sw b{display:block;width:60%;height:12px;border-radius:4px}.tile span{display:block;padding:7px 9px;font-weight:700;font-size:14px;color:var(--navy)}
+.dz{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}@media(max-width:1000px){.dz{grid-template-columns:1fr}}
+.pvw{position:sticky;top:120px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;height:760px}.pvw iframe{width:100%;height:100%;border:0}
+.pvw p{padding:30px;color:var(--mute)}.clr{display:flex;gap:8px;align-items:center}.clr input[type=color]{width:56px;height:46px;padding:2px}
+.bdg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}.bdg label{display:flex;gap:6px;align-items:center;font-weight:600;margin:0}.bdg input{width:20px;height:20px;margin:0}
+
+</style></head><body>
+<header><a href="index.html">← Command Center</a><h1>💳 3GS <span>Checkout</span></h1><span id="stripe" class="mute"></span></header>
+<nav id="tabs"></nav>
+<main id="main"><div class="card">Loading…</div></main>
+<div id="gate" class="card" style="max-width:560px;margin:30px auto"></div>
+<div class="msg" id="msg"></div>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(s){ return document.querySelector(s); }, D = null, TAB = 'dash', ED = null, PG = null;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(c){ return '$' + ((c || 0) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function say(t){ var m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function(){ m.style.display = 'none'; }, 2800); }
+  function api(a, body){ return fetch('../api/sell.php?a=' + a, {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }); }
+  function copy(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ say('Copied'); }, function(){ prompt('Copy this:', t); }); }
+  window.G3C = {copy: copy};
+  var TABS = [['dash','📊 Dashboard'],['prod','📦 Products'],['pages','🧱 Pages'],['courses','🎓 Courses'],['orders','🧾 Orders'],['recov','♻️ Recovery'],['coup','🏷 Coupons'],['aff','🤝 Affiliates'],['share','🔗 Share']];
+  function nav(){ $('#tabs').innerHTML = TABS.map(function(t){ return '<button data-t="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join(''); }
+  $('#tabs').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; TAB = b.dataset.t; ED = null; PG = null; CO = null; draw(); };
+  function load(){ return api('admin').then(function(d){ if (!d.ok) { gate(); return; } D = d; $('#stripe').innerHTML = d.stripe ? '🟢 Stripe connected' : '🔴 Stripe not connected'; draw(); }); }
+  function gate(){ $('#main').style.display = 'none'; $('#tabs').style.display = 'none'; var g = $('#gate'); g.style.display = 'block'; g.innerHTML = '<h2>Sign in first</h2><p>Open the <a href="index.html">Command Center</a>, sign in, then come back here.</p>'; }
+  if (!K) return gate();
+
+  /* ---------- Dashboard ---------- */
+  function dash(){
+    var s = D.stats, days = Object.keys(s.daily), mx = Math.max.apply(null, days.map(function(k){ return s.daily[k]; }).concat([1]));
+    var k = [['Today', money(s.today)], ['Last 7 days', money(s.week)], ['Last 30 days', money(s.month)], ['Orders (30d)', s.orders30], ['Average order', money(s.aov)], ['Checkout conversion', s.conv + '%'],
+      ['Order bump take rate', s.bump_rate + '%'], ['Bump revenue', money(s.bump_rev)], ['Upsell take rate', s.up_rate + '%'], ['Upsell revenue', money(s.up_rev)],
+      ['Carts recovered', s.recovered + ' (' + s.recovery_rate + '%)'], ['Recovered revenue', money(s.recovered_rev)], ['Active subscriptions', s.subs]];
+    var bp = Object.keys(s.by_product).map(function(n){ return '<tr><td>' + esc(n) + '</td><td>' + s.by_product[n].orders + '</td><td>' + money(s.by_product[n].revenue) + '</td></tr>'; }).join('');
+    return '<div class="kpis">' + k.map(function(x){ return '<div class="kpi"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>'
+      + '<div class="card"><h2>Revenue, last 30 days</h2><div class="bars">' + days.map(function(d){ return '<i title="' + d + ': ' + money(s.daily[d]) + '" style="height:' + Math.max(2, 100 * s.daily[d] / mx) + '%"></i>'; }).join('') + '</div></div>'
+      + '<div class="card"><h2>By product</h2>' + (bp ? '<table><tr><th>Product</th><th>Orders</th><th>Revenue</th></tr>' + bp + '</table>' : '<p class="mute">No sales yet. Create a product, turn it on, and share the link.</p>') + '</div>'
+      + '<div class="card"><h2>⚡ On-page card form (highest conversion)</h2>' + (D.pk ? '<p><span class="pill live">On</span> Buyers pay right on your checkout page: card, Apple Pay, Google Pay, Cash App Pay and Link. No redirect.</p>'
+        : '<p><span class="pill draft">Off</span> Buyers are sent to a Stripe page to pay. Turn on the on-page form: in Stripe go to <b>Developers → API keys</b>, copy the <b>Publishable key</b> (starts with pk_live_), and paste it here.</p>')
+      + '<div class="row" style="margin-top:10px"><input id="pk" placeholder="pk_live_…" style="max-width:460px"><button class="btn" onclick="G3C.savepk()">' + (D.pk ? 'Replace key' : 'Turn it on') + '</button></div></div>'
+      + '<div class="card"><h2>Quick start</h2><ol style="margin-left:22px;line-height:2"><li>📦 <b>Products</b>: create a product, set the price, add a bump and an upsell.</li><li>🧱 <b>Pages</b>: build a sales page with the 3GS template.</li><li>🔗 <b>Share</b>: copy the link, or paste the slide-out button on any website.</li><li>♻️ <b>Recovery</b> runs on its own: unpaid checkouts get an email after 1 hour, a text at 24 hours, and emails at 24 and 72 hours.</li></ol>'
+      + '<div class="row" style="margin-top:10px"><button class="btn" onclick="G3C.newp()">+ New product</button><button class="btn ghost" onclick="G3C.test()">Send me a test order email</button></div></div>';
+  }
+  /* ---------- Products ---------- */
+  function prodList(){
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Products</h2><button class="btn" onclick="G3C.newp()">+ New product</button></div>'
+      + (D.products.length ? '<table><tr><th>Product</th><th>Price</th><th>Status</th><th></th></tr>' + D.products.map(function(p, i){
+        return '<tr><td><b>' + esc(p.name) + '</b><br><span class="mute">' + esc(D.types[p.type] || p.type) + ' · ' + esc(D.templates[p.template]) + (p.bump.on ? ' · bump' : '') + (p.upsell.on ? ' · upsell' : '') + '</span></td><td>' + esc(p.label) + '</td><td><span class="pill ' + (p.active ? 'live">Live' : 'draft">Draft') + '</span></td>'
+          + '<td class="row"><button class="btn sm" onclick="G3C.edit(' + i + ')">Edit</button><a class="btn sm ghost" target="_blank" href="' + esc(p.url) + '">Preview</a><button class="btn sm ghost" onclick="G3C.copy(\'' + esc(p.url) + '\')">Copy link</button></td></tr>'; }).join('') + '</table>' : '<p class="mute">No products yet.</p>') + '</div>';
+  }
+  function blank(){ return {name: '', tagline: '', description: '', bullets: [], image: '', type: 'digital', brand: '3GS', active: false, template: 'full', price: {structure: 'one_time', amount: 47, plan_count: 3, interval: 'month', trial_days: 0, pwyw_min: 0, compare_at: 0},
+    bump: {on: false, title: '', text: '', amount: 0}, upsell: {on: false, title: '', text: '', amount: 0, image: '', delivery_url: '', down_on: false, down_title: '', down_text: '', down_amount: 0},
+    delivery: {kind: 'link', url: '', file: '', note: ''}, thanks: 'Thank you! Your order is confirmed. Check your email for your receipt and access.', guarantee: '30-day money-back guarantee', testimonials: [], collect_phone: false, collect_address: false, sms_optin: true, calendar_url: ''}; }
+  function c2d(c){ return c ? (c / 100) : 0; }
+  var THEMES = {navy: ['#142A4F','#C9A227','#EEF1F6'], gold: ['#17120A','#C9A227','#FBF6E6'], light: ['#FFFFFF','#C9A227','#F7F7F5'], dark: ['#0B1220','#E2C35A','#131C2E'], faith: ['#3A2A1A','#B8860B','#FBF6EE'], minimal: ['#FFFFFF','#142A4F','#FFFFFF'], bold: ['#C9A227','#142A4F','#FFF4E5']};
+  function dzDefaults(){ return {theme: 'navy', logo: '', accent: '#C9A227', header: '#142A4F', font: 'georgia', layout: 'right', button_text: '', headline: '', countdown_until: '', countdown_text: 'This price ends in', scarcity: '', badges: ['ssl','guarantee','instant'], fields: [], show_wallets: true}; }
+  function designUI(p){
+    var z = Object.assign(dzDefaults(), p.design || {});
+    var tiles = Object.keys(D.themes).map(function(k){ var t = THEMES[k]; return '<button type="button" class="tile' + (z.theme === k ? ' on' : '') + '" data-th="' + k + '"><div class="sw" style="background:' + t[2] + '"><i style="background:' + t[0] + ';' + (t[0] === '#FFFFFF' ? 'border-bottom:1px solid #ddd' : '') + '"></i><i><b style="background:#1f8f5a"></b></i></div><span>' + esc(D.themes[k]) + '</span></button>'; }).join('');
+    var fo = Object.keys(D.fonts).map(function(k){ return '<option value="' + k + '"' + (z.font === k ? ' selected' : '') + '>' + esc(D.fonts[k]) + '</option>'; }).join('');
+    var bd = Object.keys(D.badges).map(function(k){ return '<label><input type="checkbox" data-badge="' + k + '"' + (z.badges.indexOf(k) > -1 ? ' checked' : '') + '>' + esc(D.badges[k]) + '</label>'; }).join('');
+    var pv = p.slug ? '<iframe id="pvf" title="Live preview" src="' + esc(D.site + '/pay/?p=' + p.slug + '&designer=1') + '"></iframe>' : '<p>💡 Save the product once, and the live preview appears here.</p>';
+    return '<fieldset id="dzbox"><legend>🎨 Checkout Designer</legend><div class="dz"><div>'
+      + '<label>Pick a template</label><div class="tiles" id="dzt">' + tiles + '</div>'
+      + '<div class="grid2"><label>Logo URL <small>(PNG, transparent works best)</small><input id="dz_logo" value="' + esc(z.logo) + '"></label><label>Headline <small>(blank = product name)</small><input id="dz_headline" value="' + esc(z.headline) + '"></label>'
+      + '<label>Header color<div class="clr"><input id="dz_header" type="color" value="' + esc(z.header) + '"><span class="mute">top bar</span></div></label><label>Accent color<div class="clr"><input id="dz_accent" type="color" value="' + esc(z.accent) + '"><span class="mute">lines, checks, highlights</span></div></label>'
+      + '<label>Font<select id="dz_font">' + fo + '</select></label><label>Form side <small>(full-page)</small><select id="dz_layout"><option value="right"' + (z.layout !== 'left' ? ' selected' : '') + '>Form on the right</option><option value="left"' + (z.layout === 'left' ? ' selected' : '') + '>Form on the left</option></select></label>'
+      + '<label>Pay button words <small>(stays green)</small><input id="dz_button_text" placeholder="Pay securely" value="' + esc(z.button_text) + '"></label><label>Scarcity line<input id="dz_scarcity" placeholder="Only 20 at this price" value="' + esc(z.scarcity) + '"></label>'
+      + '<label>Countdown ends<input id="dz_countdown_until" type="datetime-local" value="' + esc(z.countdown_until) + '"></label><label>Countdown words<input id="dz_countdown_text" value="' + esc(z.countdown_text) + '"></label></div>'
+      + '<label>Trust badges</label><div class="bdg">' + bd + '</div><label class="tog"><input id="dz_wallets" type="checkbox"' + (z.show_wallets !== false ? ' checked' : '') + '> Show payment logos (Apple Pay, Cash App Pay…)</label>'
+      + '<label>Custom questions <small>(one per line; add * for required, e.g. "T-shirt size *")</small><textarea id="dz_fields" style="min-height:70px">' + esc(z.fields.map(function(f){ return f.label + (f.required ? ' *' : ''); }).join('\n')) + '</textarea></label>'
+      + '</div><div class="pvw">' + pv + '</div></div></fieldset>';
+  }
+  function grabDesign(){
+    var th = (document.querySelector('#dzt .tile.on') || {}).dataset || {};
+    return {theme: th.th || 'navy', logo: v('dz_logo'), headline: v('dz_headline'), header: v('dz_header'), accent: v('dz_accent'), font: v('dz_font'), layout: v('dz_layout'), button_text: v('dz_button_text'),
+      scarcity: v('dz_scarcity'), countdown_until: v('dz_countdown_until'), countdown_text: v('dz_countdown_text'), show_wallets: v('dz_wallets'),
+      badges: [].map.call(document.querySelectorAll('[data-badge]:checked'), function(e){ return e.dataset.badge; }),
+      fields: v('dz_fields').split('\n').map(function(l){ l = l.trim(); return l ? {label: l.replace(/\s*\*$/, ''), required: /\*$/.test(l)} : null; }).filter(Boolean)};
+  }
+  function pushPreview(){ var f = document.getElementById('pvf'); if (f && f.contentWindow) f.contentWindow.postMessage({g3design: grabDesign(), template: v('template')}, '*'); }
+  window.addEventListener('message', function(e){ if (e.data && e.data.g3ready) pushPreview(); });
+  function wireDesign(){
+    var box = document.getElementById('dzbox'); if (!box) return;
+    box.addEventListener('click', function(e){ var t = e.target.closest('.tile'); if (!t) return; [].forEach.call(box.querySelectorAll('.tile'), function(x){ x.classList.toggle('on', x === t); });
+      var c = THEMES[t.dataset.th]; document.getElementById('dz_header').value = c[0]; document.getElementById('dz_accent').value = c[1]; pushPreview(); });
+    box.addEventListener('input', pushPreview); box.addEventListener('change', pushPreview); var tp = document.getElementById('template'); if (tp) tp.addEventListener('change', pushPreview);
+  }
+  function prodForm(p){
+    var pr = p.price, f = function(id, lbl, val, type, ph){ return '<label>' + lbl + '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"></label>'; };
+    var opt = function(o, v){ return Object.keys(o).map(function(k){ return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + esc(o[k]) + '</option>'; }).join(''); };
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>' + (p.id ? 'Edit product' : 'New product') + '</h2><button class="btn ghost" onclick="G3C.back()">← Back</button></div>'
+      + '<label class="tog"><input id="active" type="checkbox"' + (p.active ? ' checked' : '') + '> Live (people can buy)</label>'
+      + '<div class="grid2">' + f('name', 'Product name', p.name, 'text', 'Starting Over After 50 Bundle') + f('tagline', 'Tagline', p.tagline, 'text', 'One sentence promise')
+      + '<label>Product type<select id="type">' + opt(D.types, p.type) + '</select></label><label>Checkout type<select id="template">' + opt(D.templates, p.template) + '</select></label>'
+      + f('brand', 'Brand name on the checkout', p.brand) + f('image', 'Product image URL <small>(real photo)</small>', p.image, 'url') + '</div>'
+      + designUI(p)
+      + '<label>Description<textarea id="description">' + esc(p.description) + '</textarea></label><label>What they get <small>(one per line)</small><textarea id="bullets">' + esc(p.bullets.join('\n')) + '</textarea></label>'
+      + '<fieldset><legend>Price</legend><div class="grid2"><label>How they pay<select id="structure">' + opt(D.structures, pr.structure) + '</select></label>'
+      + f('amount', 'Price (USD)' + ' <small>(per payment for plans and subscriptions)</small>', c2d(pr.amount), 'number')
+      + f('plan_count', 'Number of payments <small>(payment plan)</small>', pr.plan_count, 'number') + '<label>Bills every <small>(subscription)</small><select id="interval">' + opt({week: 'Week', month: 'Month', year: 'Year'}, pr.interval) + '</select></label>'
+      + f('trial_days', 'Free trial days <small>(subscription)</small>', pr.trial_days, 'number') + f('pwyw_min', 'Lowest price <small>(pay what you want)</small>', c2d(pr.pwyw_min), 'number')
+      + f('compare_at', 'Compare-at price <small>(shows crossed out)</small>', c2d(pr.compare_at), 'number') + f('setup', 'One-time setup fee <small>(subscriptions: charged with the first payment)</small>', c2d(pr.setup || 0), 'number') + '</div></fieldset>'
+      + '<fieldset><legend>Order bump (one tap on the checkout)</legend><label class="tog"><input id="bump_on" type="checkbox"' + (p.bump.on ? ' checked' : '') + '> Show an order bump</label><div class="grid2">'
+      + f('bump_title', 'Bump title', p.bump.title, 'text', 'The Workbook') + f('bump_amount', 'Bump price (USD)', c2d(p.bump.amount), 'number') + '</div><label>Bump pitch<textarea id="bump_text">' + esc(p.bump.text) + '</textarea></label></fieldset>'
+      + '<fieldset><legend>One-click upsell and downsell (after payment)</legend><p class="mute">Charges the same card in one tap. No forms. Turning this on hides Affirm/Afterpay at checkout (they cannot be charged twice).</p>'
+      + '<label class="tog"><input id="up_on" type="checkbox"' + (p.upsell.on ? ' checked' : '') + '> Offer an upsell</label><div class="grid2">' + f('up_title', 'Upsell title', p.upsell.title) + f('up_amount', 'Upsell price (USD)', c2d(p.upsell.amount), 'number')
+      + f('up_image', 'Upsell image URL', p.upsell.image, 'url') + f('up_delivery', 'Upsell access link', p.upsell.delivery_url, 'url') + '</div><label>Upsell pitch<textarea id="up_text">' + esc(p.upsell.text) + '</textarea></label>'
+      + '<label class="tog"><input id="down_on" type="checkbox"' + (p.upsell.down_on ? ' checked' : '') + '> If they say no, offer a smaller downsell</label><div class="grid2">' + f('down_title', 'Downsell title', p.upsell.down_title) + f('down_amount', 'Downsell price (USD)', c2d(p.upsell.down_amount), 'number')
+      + '</div><label>Downsell pitch<textarea id="down_text">' + esc(p.upsell.down_text) + '</textarea></label></fieldset>'
+      + '<fieldset><legend>Delivery (automatic after payment)</legend><div class="grid2"><label>How they get it<select id="dkind">' + opt({link: 'Send a link (course, Drive, video…)', file: 'Upload a file (PDF, zip…)', none: 'Nothing to deliver (service, physical)'}, p.delivery.kind) + '</select></label>'
+      + f('durl', 'Access link', p.delivery.url, 'url') + '</div><label>File <small>' + (p.delivery.file ? 'current: ' + esc(p.delivery.file.replace(/^[a-f0-9]{12}-/, '')) : '') + '</small><input id="dfile" type="file"></label>'
+      + '<label>Note in the receipt email<textarea id="dnote">' + esc(p.delivery.note) + '</textarea></label>' + f('calendar', 'Booking link <small>(sell a call: Calendly etc.)</small>', p.calendar_url, 'url') + '</fieldset>'
+      + '<fieldset><legend>Trust and thank-you</legend>' + f('guarantee', 'Guarantee', p.guarantee) + '<label>Testimonials <small>(one per line: quote | name)</small><textarea id="tst">' + esc(p.testimonials.map(function(t){ return t.quote + ' | ' + t.who; }).join('\n')) + '</textarea></label>'
+      + '<label>Thank-you message<textarea id="thanks">' + esc(p.thanks) + '</textarea></label>'
+      + '<label class="tog"><input id="cphone" type="checkbox"' + (p.collect_phone ? ' checked' : '') + '> Require mobile phone</label><label class="tog"><input id="caddr" type="checkbox"' + (p.collect_address ? ' checked' : '') + '> Collect billing address</label>'
+      + '<label class="tog"><input id="smsopt" type="checkbox"' + (p.sms_optin ? ' checked' : '') + '> Show the text-me checkbox (SMS consent)</label></fieldset>'
+      + '<div class="row" style="margin-top:16px"><button class="btn" onclick="G3C.save()">Save product</button>' + (p.id ? '<a class="btn ghost" target="_blank" href="' + esc(D.site + '/pay/?p=' + p.slug) + '">Preview checkout</a><button class="btn red" onclick="G3C.del()">Delete</button>' : '') + '</div><p id="perr" style="color:var(--bad);font-weight:700;margin-top:8px"></p></div>';
+  }
+  function v(id){ var e = document.getElementById(id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
+  function fileB64(f){ return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(f); }); }
+  G3C.newp = function(){ TAB = 'prod'; ED = blank(); draw(); };
+  G3C.edit = function(i){ ED = JSON.parse(JSON.stringify(D.products[i])); draw(); };
+  G3C.back = function(){ ED = null; PG = null; CO = null; draw(); };
+  G3C.save = function(){
+    var p = ED, fi = $('#dfile'), up = fi && fi.files[0] ? fileB64(fi.files[0]).then(function(b){ return api('upload', {name: fi.files[0].name, data: b}); }) : Promise.resolve(null);
+    say('Saving…');
+    up.then(function(u){
+      if (u && !u.ok) throw new Error(u.err);
+      var prod = {id: p.id || '', slug: p.slug || '', name: v('name'), tagline: v('tagline'), type: v('type'), template: v('template'), brand: v('brand'), image: v('image'), active: v('active'), description: v('description'),
+        bullets: v('bullets').split('\n'), price: {structure: v('structure'), amount: v('amount'), plan_count: v('plan_count'), interval: v('interval'), trial_days: v('trial_days'), pwyw_min: v('pwyw_min'), compare_at: v('compare_at'), setup: v('setup')},
+        bump: {on: v('bump_on'), title: v('bump_title'), amount: v('bump_amount'), text: v('bump_text')},
+        upsell: {on: v('up_on'), title: v('up_title'), amount: v('up_amount'), image: v('up_image'), delivery_url: v('up_delivery'), text: v('up_text'), down_on: v('down_on'), down_title: v('down_title'), down_amount: v('down_amount'), down_text: v('down_text')},
+        delivery: {kind: v('dkind'), url: v('durl'), file: u ? u.file : p.delivery.file, note: v('dnote')}, calendar_url: v('calendar'), guarantee: v('guarantee'), thanks: v('thanks'),
+        testimonials: v('tst').split('\n').map(function(l){ var x = l.split('|'); return {quote: (x[0] || '').trim(), who: (x[1] || '').trim()}; }), collect_phone: v('cphone'), collect_address: v('caddr'), sms_optin: v('smsopt'), design: grabDesign()};
+      return api('save_product', {product: prod});
+    }).then(function(r){ if (!r.ok) throw new Error(r.err); say('Saved ✓'); var keep = r.id; return load().then(function(){ var i = D.products.findIndex(function(x){ return x.id === keep; }); if (i > -1) { TAB = 'prod'; ED = JSON.parse(JSON.stringify(D.products[i])); draw(); } }); }).catch(function(e){ $('#perr').textContent = e.message || 'Could not save.'; });
+  };
+  G3C.del = function(){ if (!confirm('Delete this product? Past orders stay.')) return; api('del_product', {id: ED.id}).then(function(){ ED = null; load(); }); };
+  G3C.savepk = function(){ api('save_pk', {pk: v('pk')}).then(function(r){ say(r.ok ? (r.on ? 'On-page card form is ON' : 'Turned off') : r.err); load(); }); };
+  G3C.test = function(){ api('test_email', {}).then(function(r){ say(r.ok ? 'Sent to your Gmail' : 'Could not send'); }); };
+
+  /* ---------- Pages (builder) ---------- */
+  var SEC = {hero: ['Hero', ['kicker','headline','sub','button','image']], text: ['Story / text', ['heading','body']], bullets: ['Bullet list', ['heading','items']], image: ['Image', ['url','caption']], video: ['Video', ['heading','url']],
+    testimonials: ['Testimonials', ['heading','items2']], guarantee: ['Guarantee', ['heading','body']], faq: ['FAQ', ['heading','qa']], countdown: ['Countdown', ['heading','until','button']], cta: ['Buy section', ['heading','sub','button']], about: ['About you', ['heading','body','image']]};
+  function tplPage(){ return [{type:'hero', f:{kicker:'A NEW START', headline:'It is not too late to start over.', sub:'The step-by-step plan that turns "someday" into today.', button:'Get instant access', image:''}},
+    {type:'text', f:{heading:'This is for you if…', body:'You have the experience. You have the drive. You just need the plan.\n\nThis is the plan.'}},
+    {type:'bullets', f:{heading:'What you get', items:['The complete guide','Ready-to-use templates','Daily action checklists','Lifetime access and updates']}},
+    {type:'testimonials', f:{heading:'Real people, real results', items:[{quote:'Exactly what I needed to finally begin.', who:'— Happy customer'}]}},
+    {type:'guarantee', f:{heading:'Try it risk-free for 30 days', body:'If it does not help you, email us within 30 days for a full refund. No questions asked.'}},
+    {type:'faq', f:{heading:'Questions', items:[{q:'How do I get it?', a:'Instantly. You get an email with your access the moment you pay.'},{q:'Is there a guarantee?', a:'Yes. 30 days, full refund.'}]}},
+    {type:'cta', f:{heading:'Your new start begins today', sub:'Excellence is a habit. Start yours now.', button:'Get instant access'}}]; }
+
+  var PT = {
+    ebook: ['📘 Ebook', 'navy', [
+      {type:'hero', f:{kicker:'THE NEW EBOOK', headline:'The book that turns "someday" into today.', sub:'A practical, step-by-step guide you can finish this weekend and use for life.', button:'Get the ebook now', image:''}},
+      {type:'text', f:{heading:'Why I wrote this', body:'I wrote the book I wish someone had handed me.\n\nNo fluff. No theory. Just the plan, the steps, and the faith to take them.'}},
+      {type:'bullets', f:{heading:'Inside the book', items:['Chapter-by-chapter action steps','Real examples you can copy','Worksheets at the end of every chapter','Instant PDF download, read on any device']}},
+      {type:'testimonials', f:{heading:'Readers are saying', items:[{quote:'I read it in one night and started the next morning.', who:'— Reader'}]}},
+      {type:'guarantee', f:{heading:'Love it or your money back', body:'Read the whole thing. If it does not help, email us within 30 days for a full refund.'}},
+      {type:'faq', f:{heading:'Questions', items:[{q:'How do I get it?', a:'Instantly. The download link arrives in your email the moment you pay.'},{q:'Can I read it on my phone?', a:'Yes. It is a PDF that works on any phone, tablet or computer.'}]}},
+      {type:'cta', f:{heading:'Start reading in 60 seconds', sub:'Excellence is a habit. Start yours today.', button:'Get the ebook now'}}]],
+    course: ['🎓 Online course', 'dark', [
+      {type:'hero', f:{kicker:'ONLINE COURSE', headline:'Learn it step by step. Finish with results.', sub:'Short video lessons, real templates, and a clear path from day one to done.', button:'Enroll now', image:''}},
+      {type:'video', f:{heading:'Watch the free preview', url:''}},
+      {type:'bullets', f:{heading:'What you will learn', items:['Module 1: The foundation','Module 2: The system','Module 3: Putting it to work','Module 4: Scaling up','Bonus: templates and checklists']}},
+      {type:'about', f:{heading:'Your instructor', body:'Dr. Robert D. Graham has helped people and businesses build systems that last. Excellence Proven Since 1/6/1971.', image:''}},
+      {type:'testimonials', f:{heading:'Student results', items:[{quote:'Clear, simple, and it actually works.', who:'— Student'}]}},
+      {type:'guarantee', f:{heading:'30-day results guarantee', body:'Do the lessons. If you do not see progress in 30 days, get every penny back.'}},
+      {type:'faq', f:{heading:'Questions', items:[{q:'How long do I have access?', a:'For life, including every update.'},{q:'What if I am a beginner?', a:'Perfect. It starts from zero.'}]}},
+      {type:'cta', f:{heading:'Your seat is ready', sub:'Progress over perfection. Start today.', button:'Enroll now'}}]],
+    coaching: ['🤝 Coaching / call', 'faith', [
+      {type:'hero', f:{kicker:'1-ON-1 COACHING', headline:'One call. A clear plan. Real momentum.', sub:'Bring your biggest challenge. Leave with your next three steps written down.', button:'Book my session', image:''}},
+      {type:'bullets', f:{heading:'On our call we will', items:['Find the one bottleneck holding you back','Map your next 30 days','Leave with a written action plan','Follow-up email with every resource']}},
+      {type:'about', f:{heading:'Who you will work with', body:'Dr. Robert D. Graham: strategist, builder, and coach. Built By Faith. Kings Don\'t Quit.', image:''}},
+      {type:'testimonials', f:{heading:'What clients say', items:[{quote:'Worth ten times the price.', who:'— Client'}]}},
+      {type:'cta', f:{heading:'Spots are limited each week', sub:'Book now and pick your time right after checkout.', button:'Book my session'}}]],
+    webinar: ['🎤 Webinar / event', 'bold', [
+      {type:'hero', f:{kicker:'LIVE TRAINING', headline:'Join us live: the 60-minute training that changes the game.', sub:'Live teaching, real Q&A, and a replay if you cannot make it.', button:'Save my seat', image:''}},
+      {type:'countdown', f:{heading:'We go live in', until:'', button:'Save my seat'}},
+      {type:'bullets', f:{heading:'In 60 minutes you will discover', items:['The 3 mistakes keeping most people stuck','The simple system that fixes them','The exact next step to take that night']}},
+      {type:'faq', f:{heading:'Questions', items:[{q:'Is there a replay?', a:'Yes. Every registered guest gets the replay.'}]}},
+      {type:'cta', f:{heading:'Seats are filling up', sub:'Reserve yours now.', button:'Save my seat'}}]],
+    membership: ['👑 Membership', 'gold', [
+      {type:'hero', f:{kicker:'MEMBERS ONLY', headline:'Join the inner circle.', sub:'New content every month, live calls, and a community that keeps you moving.', button:'Join today', image:''}},
+      {type:'bullets', f:{heading:'Every month you get', items:['New training and templates','A live group call','Member-only discounts','Priority support']}},
+      {type:'testimonials', f:{heading:'Members love it', items:[{quote:'The best money I spend every month.', who:'— Member'}]}},
+      {type:'faq', f:{heading:'Questions', items:[{q:'Can I cancel anytime?', a:'Yes. One click in your Customer Hub. No calls, no hassle.'}]}},
+      {type:'cta', f:{heading:'Your seat at the table is waiting', sub:'Cancel anytime.', button:'Join today'}}]],
+    physical: ['📦 Physical product', 'light', [
+      {type:'hero', f:{kicker:'MADE BY HAND', headline:'Wear what you believe.', sub:'Premium quality, pressed by hand, shipped fast.', button:'Order now', image:''}},
+      {type:'image', f:{url:'', caption:'Real product photo'}},
+      {type:'bullets', f:{heading:'Why people love it', items:['Premium materials','Made in Davenport, FL','Fast shipping','Gift-ready']}},
+      {type:'testimonials', f:{heading:'Customer reviews', items:[{quote:'Even better in person.', who:'— Customer'}]}},
+      {type:'guarantee', f:{heading:'Love it or return it', body:'If you are not happy, send it back within 30 days.'}},
+      {type:'cta', f:{heading:'Get yours today', sub:'Walk like royalty.', button:'Order now'}}]],
+    freebie: ['🎁 Free gift (lead magnet)', 'minimal', [
+      {type:'hero', f:{kicker:'FREE DOWNLOAD', headline:'Get the free guide: start in 10 minutes.', sub:'Enter your email and it is yours instantly.', button:'Send me the free guide', image:''}},
+      {type:'bullets', f:{heading:'Inside the free guide', items:['The first three steps','A one-page checklist','A simple plan for this week']}},
+      {type:'cta', f:{heading:'It is free. Grab it now.', sub:'No credit card. Unsubscribe anytime.', button:'Send me the free guide'}}]],
+    fundraiser: ['💛 Fundraiser', 'navy', [
+      {type:'hero', f:{kicker:'SUPPORT OUR CAUSE', headline:'Every order makes a difference.', sub:'No upfront cost, zero risk. We only succeed when you do.', button:'Support now', image:''}},
+      {type:'text', f:{heading:'Why it matters', body:'Your support goes straight to the work: feeding, serving, and real community impact.'}},
+      {type:'bullets', f:{heading:'How it works', items:['Pick your item','We make and ship it','Your group keeps the profit']}},
+      {type:'cta', f:{heading:'Thank you for helping', sub:'Helping people help themselves.', button:'Support now'}}]]
+  };
+  function pickTpl(){
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Pick a page template</h2><button class="btn ghost" onclick="G3C.back()">← Back</button></div><p class="mute">Every template is a full sales page with starter words in your voice. Change anything after.</p><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">'
+      + Object.keys(PT).map(function(k){ var t = THEMES[PT[k][1]] || THEMES.navy; return '<button type="button" class="tile" onclick="G3C.usept(\'' + k + '\')"><div class="sw" style="background:' + t[2] + ';height:90px"><i style="background:' + t[0] + '"></i><i><b style="background:#1f8f5a;width:50%"></b></i></div><span>' + PT[k][0] + ' <small class="mute">· ' + PT[k][2].length + ' sections</small></span></button>'; }).join('') + '</div></div>';
+  }
+  function pageList(){
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Sales pages</h2><button class="btn" onclick="G3C.newpg()">+ New page</button></div><p class="mute">Build a sales page from ready sections. Every Buy button opens that product\'s checkout.</p>'
+      + (D.pages.length ? '<table><tr><th>Page</th><th>Views (30d)</th><th>Status</th><th></th></tr>' + D.pages.map(function(g, i){ var u = D.site + '/pay/page.html?s=' + g.slug;
+        return '<tr><td><b>' + esc(g.title) + '</b><br><span class="mute">' + esc(u) + '</span></td><td>' + (D.page_views[g.slug] || 0) + '</td><td><span class="pill ' + (g.active ? 'live">Live' : 'draft">Draft') + '</span></td><td class="row"><button class="btn sm" onclick="G3C.editpg(' + i + ')">Edit</button><a class="btn sm ghost" target="_blank" href="' + esc(u) + '">View</a><button class="btn sm ghost" onclick="G3C.copy(\'' + esc(u) + '\')">Copy link</button></td></tr>'; }).join('') + '</table>' : '') + '</div>';
+  }
+  function fieldUI(i, k, val){
+    if (k === 'items') return '<label>Items <small>(one per line)</small><textarea data-s="' + i + '" data-k="items">' + esc((val || []).join('\n')) + '</textarea></label>';
+    if (k === 'items2') return '<label>Testimonials <small>(quote | name, one per line)</small><textarea data-s="' + i + '" data-k="items2">' + esc((val || []).map(function(t){ return t.quote + ' | ' + t.who; }).join('\n')) + '</textarea></label>';
+    if (k === 'qa') return '<label>Questions <small>(question | answer, one per line)</small><textarea data-s="' + i + '" data-k="qa">' + esc((val || []).map(function(t){ return t.q + ' | ' + t.a; }).join('\n')) + '</textarea></label>';
+    if (k === 'body' || k === 'sub') return '<label>' + k + '<textarea data-s="' + i + '" data-k="' + k + '">' + esc(val) + '</textarea></label>';
+    return '<label>' + k + '<input data-s="' + i + '" data-k="' + k + '" value="' + esc(val) + '"' + (k === 'until' ? ' type="datetime-local"' : '') + '></label>';
+  }
+  function pageForm(g){
+    var popt = '<option value="">(none)</option>' + D.products.map(function(p){ return '<option value="' + p.id + '"' + (p.id === g.product ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>' + (g.id ? 'Edit page' : 'New sales page') + '</h2><button class="btn ghost" onclick="G3C.back()">← Back</button></div>'
+      + '<label class="tog"><input id="pg_active" type="checkbox"' + (g.active ? ' checked' : '') + '> Live</label><div class="grid2"><label>Page title<input id="pg_title" value="' + esc(g.title) + '"></label><label>Product it sells<select id="pg_product">' + popt + '</select></label>'
+      + '<label>Buy buttons<select id="pg_cta"><option value="slideout"' + (g.cta === 'slideout' ? ' selected' : '') + '>Slide-out checkout (stays on the page)</option><option value="link"' + (g.cta === 'link' ? ' selected' : '') + '>Go to the checkout page</option></select></label>'
+      + '<label>Look<select id="pg_theme">' + ['navy','light','dark'].map(function(t){ return '<option' + (g.theme === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label></div><label>Google description<input id="pg_seo" value="' + esc(g.seo || '') + '"></label>'
+      + '<h3>Sections</h3>' + g.sections.map(function(s, i){ return '<div class="sec"><div class="hd"><span>' + (i + 1) + '. ' + esc(SEC[s.type][0]) + '</span><span class="row"><button class="btn sm ghost" onclick="G3C.mv(' + i + ',-1)">↑</button><button class="btn sm ghost" onclick="G3C.mv(' + i + ',1)">↓</button><button class="btn sm red" onclick="G3C.rm(' + i + ')">✕</button></span></div>'
+        + SEC[s.type][1].map(function(k){ var key = k === 'items2' || k === 'qa' ? 'items' : k; return fieldUI(i, k, s.f[key]); }).join('') + '</div>'; }).join('')
+      + '<div class="row" style="margin-top:12px"><select id="addt" style="max-width:260px">' + Object.keys(SEC).map(function(t){ return '<option value="' + t + '">' + SEC[t][0] + '</option>'; }).join('') + '</select><button class="btn ghost" onclick="G3C.add()">+ Add section</button><button class="btn ghost" onclick="G3C.newpg()">Start over from a template</button></div>'
+      + '<div class="row" style="margin-top:16px"><button class="btn" onclick="G3C.savepg()">Save page</button>' + (g.id ? '<a class="btn ghost" target="_blank" href="' + esc(D.site + '/pay/page.html?s=' + g.slug) + '">View page</a><button class="btn red" onclick="G3C.delpg()">Delete</button>' : '') + '</div></div>';
+  }
+  function grab(){ [].forEach.call(document.querySelectorAll('[data-s]'), function(e){ var s = PG.sections[+e.dataset.s], k = e.dataset.k, val = e.value;
+    if (k === 'items') s.f.items = val.split('\n').filter(Boolean); else if (k === 'items2') s.f.items = val.split('\n').filter(Boolean).map(function(l){ var x = l.split('|'); return {quote: x[0].trim(), who: (x[1] || '').trim()}; });
+    else if (k === 'qa') s.f.items = val.split('\n').filter(Boolean).map(function(l){ var x = l.split('|'); return {q: x[0].trim(), a: (x[1] || '').trim()}; }); else s.f[k] = val; });
+    PG.title = v('pg_title'); PG.product = v('pg_product'); PG.cta = v('pg_cta'); PG.theme = v('pg_theme'); PG.active = v('pg_active'); PG.seo = v('pg_seo'); }
+  G3C.newpg = function(){ TAB = 'pages'; PG = 'pick'; draw(); };
+  G3C.usept = function(k){ var t = PT[k]; PG = {title: t[0].replace(/^\S+\s/, '') + ' page', product: D.products[0] ? D.products[0].id : '', cta: k === 'freebie' ? 'link' : 'slideout', theme: ['navy','light','dark'].indexOf(t[1]) > -1 ? t[1] : (t[1] === 'minimal' ? 'light' : 'navy'), active: false, sections: JSON.parse(JSON.stringify(t[2]))}; draw(); };
+  G3C.editpg = function(i){ PG = JSON.parse(JSON.stringify(D.pages[i])); draw(); };
+  G3C.add = function(){ grab(); PG.sections.push({type: v('addt'), f: {}}); draw(); };
+  G3C.rm = function(i){ grab(); PG.sections.splice(i, 1); draw(); };
+  G3C.mv = function(i, d){ grab(); var j = i + d; if (j < 0 || j >= PG.sections.length) return; var t = PG.sections[i]; PG.sections[i] = PG.sections[j]; PG.sections[j] = t; draw(); };
+  G3C.tpl = function(){ grab(); if (PG.sections.length && !confirm('Replace the sections with the 3GS template?')) return; PG.sections = tplPage(); draw(); };
+  G3C.savepg = function(){ grab(); api('save_page', {page: PG}).then(function(r){ if (!r.ok) return say(r.err || 'Could not save'); say('Saved'); PG = null; load(); }); };
+  G3C.delpg = function(){ if (!confirm('Delete this page?')) return; api('del_page', {id: PG.id}).then(function(){ PG = null; load(); }); };
+
+  /* ---------- Courses ---------- */
+  var CO = null;
+  function starterCourse(){ var L = function(t, m){ return {title: t, type: 'video', video_url: '', body: '', file: '', drip_days: 0, preview: false, minutes: m || 8}; };
+    return {title: 'New course', subtitle: 'Step by step, from day one to done.', image: '', product: '', active: false, modules: [
+      {title: 'Start here', lessons: [Object.assign(L('Welcome and how to use this course', 4), {preview: true}), L('Your first win', 10)]},
+      {title: 'The foundation', lessons: [L('Lesson 1'), L('Lesson 2'), Object.assign(L('Worksheet'), {type: 'file'})]},
+      {title: 'The system', lessons: [Object.assign(L('Lesson 3'), {drip_days: 7}), Object.assign(L('Lesson 4'), {drip_days: 7})]},
+      {title: 'Putting it to work', lessons: [Object.assign(L('Lesson 5'), {drip_days: 14}), Object.assign(L('Your next step', 5), {drip_days: 14})]}]}; }
+  function courseList(){
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Courses</h2><button class="btn" onclick="G3C.newco()">+ New course</button></div><p class="mute">Link a course to a product. Everyone who buys it is enrolled on their own, gets one-tap access from their email, and lessons open on your schedule.</p>'
+      + (D.courses.length ? '<table><tr><th>Course</th><th>Lessons</th><th>Students</th><th>Avg. done</th><th>Status</th><th></th></tr>' + D.courses.map(function(c, i){ var pr = D.products.filter(function(p){ return p.id === c.product; })[0];
+        return '<tr><td><b>' + esc(c.title) + '</b><br><span class="mute">Sold with: ' + esc(pr ? pr.name : '(no product linked)') + '</span></td><td>' + c.lessons + '</td><td>' + c.students + '</td><td>' + c.avg_done + '%</td><td><span class="pill ' + (c.active ? 'live">Live' : 'draft">Draft') + '</span></td><td class="row"><button class="btn sm" onclick="G3C.editco(' + i + ')">Edit</button><a class="btn sm ghost" target="_blank" href="' + esc(D.site + '/pay/learn.html?c=' + c.id) + '">Preview</a></td></tr>'; }).join('') + '</table>' : '<p class="mute">No courses yet.</p>') + '</div>';
+  }
+  function courseForm(c){
+    var popt = '<option value="">(pick the product that sells it)</option>' + D.products.map(function(p){ return '<option value="' + p.id + '"' + (p.id === c.product ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
+    var ty = function(v){ return ['video','text','file'].map(function(t){ return '<option' + (t === v ? ' selected' : '') + '>' + t + '</option>'; }).join(''); };
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>' + (c.id ? 'Edit course' : 'New course') + '</h2><button class="btn ghost" onclick="G3C.back()">← Back</button></div>'
+      + '<label class="tog"><input id="co_active" type="checkbox"' + (c.active ? ' checked' : '') + '> Live (buyers can open it)</label><div class="grid2"><label>Course title<input id="co_title" value="' + esc(c.title) + '"></label><label>Sold with product<select id="co_product">' + popt + '</select></label>'
+      + '<label>Subtitle<input id="co_subtitle" value="' + esc(c.subtitle) + '"></label><label>Cover image URL<input id="co_image" value="' + esc(c.image) + '"></label></div>'
+      + c.modules.map(function(m, mi){ return '<fieldset><legend>Module ' + (mi + 1) + '</legend><div class="row"><input data-m="' + mi + '" data-k="title" value="' + esc(m.title) + '" style="flex:1"><button class="btn sm ghost" onclick="G3C.mvm(' + mi + ',-1)">↑</button><button class="btn sm ghost" onclick="G3C.mvm(' + mi + ',1)">↓</button><button class="btn sm red" onclick="G3C.rmm(' + mi + ')">✕ Module</button></div>'
+        + m.lessons.map(function(l, li){ var at = 'data-m="' + mi + '" data-l="' + li + '"';
+          return '<div class="sec"><div class="hd"><span>Lesson ' + (li + 1) + '</span><span class="row"><button class="btn sm ghost" onclick="G3C.mvl(' + mi + ',' + li + ',-1)">↑</button><button class="btn sm ghost" onclick="G3C.mvl(' + mi + ',' + li + ',1)">↓</button><button class="btn sm red" onclick="G3C.rml(' + mi + ',' + li + ')">✕</button></span></div>'
+            + '<div class="grid2"><label>Title<input ' + at + ' data-k="title" value="' + esc(l.title) + '"></label><label>Type<select ' + at + ' data-k="type">' + ty(l.type) + '</select></label>'
+            + '<label>Video link <small>(YouTube, Vimeo or an MP4 link)</small><input ' + at + ' data-k="video_url" value="' + esc(l.video_url) + '"></label><label>Minutes<input ' + at + ' data-k="minutes" type="number" value="' + (l.minutes || 0) + '"></label>'
+            + '<label>Opens <small>(days after they buy, 0 = right away)</small><input ' + at + ' data-k="drip_days" type="number" value="' + (l.drip_days || 0) + '"></label><label class="tog" style="margin-top:34px"><input ' + at + ' data-k="preview" type="checkbox"' + (l.preview ? ' checked' : '') + '> Free preview lesson</label></div>'
+            + '<label>Lesson notes / text<textarea ' + at + ' data-k="body">' + esc(l.body) + '</textarea></label><label>Download file <small>' + (l.file ? 'current: ' + esc(l.file.replace(/^[a-f0-9]{12}-/, '')) : '') + '</small><input ' + at + ' data-k="file" type="file"></label></div>'; }).join('')
+        + '<button class="btn sm ghost" style="margin-top:10px" onclick="G3C.addl(' + mi + ')">+ Lesson</button></fieldset>'; }).join('')
+      + '<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="G3C.addm()">+ Module</button></div>'
+      + '<div class="row" style="margin-top:16px"><button class="btn" onclick="G3C.saveco()">Save course</button>' + (c.id ? '<a class="btn ghost" target="_blank" href="' + esc(D.site + '/pay/learn.html?c=' + c.id) + '">Preview as a student</a><button class="btn red" onclick="G3C.delco()">Delete</button>' : '') + '</div><p id="coerr" style="color:var(--bad);font-weight:700;margin-top:8px"></p></div>';
+  }
+  function grabCo(){ CO.title = v('co_title'); CO.product = v('co_product'); CO.subtitle = v('co_subtitle'); CO.image = v('co_image'); CO.active = v('co_active');
+    [].forEach.call(document.querySelectorAll('[data-m]'), function(e){ var m = CO.modules[+e.dataset.m]; if (e.dataset.l === undefined) { m[e.dataset.k] = e.value; return; }
+      var l = m.lessons[+e.dataset.l], k = e.dataset.k; if (k === 'file') return; l[k] = e.type === 'checkbox' ? e.checked : (e.type === 'number' ? parseInt(e.value, 10) || 0 : e.value); }); }
+  function uploads(){ var jobs = [];
+    [].forEach.call(document.querySelectorAll('input[type=file][data-m]'), function(e){ if (!e.files[0]) return; var l = CO.modules[+e.dataset.m].lessons[+e.dataset.l], f = e.files[0];
+      jobs.push(fileB64(f).then(function(b){ return api('upload', {name: f.name, data: b}); }).then(function(r){ if (!r.ok) throw new Error(r.err); l.file = r.file; })); });
+    return Promise.all(jobs); }
+  G3C.newco = function(){ TAB = 'courses'; CO = starterCourse(); draw(); };
+  G3C.editco = function(i){ CO = JSON.parse(JSON.stringify(D.courses[i])); draw(); };
+  G3C.addm = function(){ grabCo(); CO.modules.push({title: 'New module', lessons: []}); draw(); };
+  G3C.rmm = function(i){ grabCo(); if (confirm('Remove this module and its lessons?')) CO.modules.splice(i, 1); draw(); };
+  G3C.mvm = function(i, d){ grabCo(); var j = i + d; if (j < 0 || j >= CO.modules.length) return; var t = CO.modules[i]; CO.modules[i] = CO.modules[j]; CO.modules[j] = t; draw(); };
+  G3C.addl = function(mi){ grabCo(); CO.modules[mi].lessons.push({title: 'New lesson', type: 'video', video_url: '', body: '', file: '', drip_days: 0, preview: false, minutes: 8}); draw(); };
+  G3C.rml = function(mi, li){ grabCo(); CO.modules[mi].lessons.splice(li, 1); draw(); };
+  G3C.mvl = function(mi, li, d){ grabCo(); var a = CO.modules[mi].lessons, j = li + d; if (j < 0 || j >= a.length) return; var t = a[li]; a[li] = a[j]; a[j] = t; draw(); };
+  G3C.saveco = function(){ grabCo(); say('Saving…'); uploads().then(function(){ return api('save_course', {course: CO}); }).then(function(r){ if (!r.ok) throw new Error(r.err); say('Course saved'); CO = null; return load(); }).catch(function(e){ $('#coerr').textContent = e.message || 'Could not save.'; }); };
+  G3C.delco = function(){ if (confirm('Delete this course? Students lose access.')) api('del_course', {id: CO.id}).then(function(){ CO = null; load(); }); };
+  /* ---------- Orders / Recovery / Coupons / Affiliates / Share ---------- */
+  function orders(){
+    return '<div class="card"><h2>Orders</h2>' + (D.orders.length ? '<table><tr><th>Order</th><th>Customer</th><th>Total</th><th>Extras</th><th></th></tr>' + D.orders.map(function(o){
+      var x = [o.bump ? 'bump' : '', o.upsell && o.upsell.ok ? 'upsell' : '', o.downsell && o.downsell.ok ? 'downsell' : '', o.coupon ? 'coupon ' + o.coupon : '', o.ref ? 'aff ' + o.ref : '', o.recovered ? '♻️ recovered' : '', o.structure !== 'one_time' ? o.structure + (o.sub_status ? ' (' + o.sub_status + ')' : '') : ''].filter(Boolean).join(' · ');
+      return '<tr><td><b>' + esc(o.number) + '</b><br><span class="mute">' + new Date(o.at * 1000).toLocaleString() + '</span></td><td>' + esc(o.name) + '<br><span class="mute">' + esc(o.email) + '</span></td><td>' + money(o.total) + (o.refunded ? ' <span class="pill ref">Refunded</span>' : '') + '<br><span class="mute">' + esc(o.name_p) + '</span></td><td class="mute">' + esc(x) + '</td>'
+        + '<td>' + (!o.refunded && o.pi ? '<button class="btn sm red" onclick="G3C.refund(\'' + o.id + '\')">Refund</button>' : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="mute">No orders yet.</p>') + '</div>';
+  }
+  G3C.refund = function(id){ if (!confirm('Refund this order in full through Stripe?')) return; api('refund', {id: id}).then(function(r){ say(r.ok ? 'Refunded' : r.err); load(); }); };
+  function recov(){
+    var s = D.stats;
+    return '<div class="kpis"><div class="kpi"><b>' + s.recovery_sent + '</b><span>Carts chased (30d)</span></div><div class="kpi"><b>' + s.recovered + '</b><span>Recovered</span></div><div class="kpi"><b>' + money(s.recovered_rev) + '</b><span>Recovered revenue</span></div><div class="kpi"><b>' + s.recovery_rate + '%</b><span>Recovery rate</span></div></div>'
+      + '<div class="card"><h2>Unpaid checkouts</h2><p class="mute">Automatic: email at 1 hour, text at 24 hours (if they opted in), emails at 24 and 72 hours. Edit the words in 📨 3GS Reach → Flows → Abandoned checkout.</p>'
+      + (D.abandoned.length ? '<table><tr><th>When</th><th>Who</th><th>Product</th><th>Amount</th><th>Status</th></tr>' + D.abandoned.map(function(a){ return '<tr><td>' + new Date(a.created * 1000).toLocaleString() + '</td><td>' + esc(a.name || '') + '<br><span class="mute">' + esc(a.email) + '</span></td><td>' + esc(a.slug) + '</td><td>' + money(a.amount) + '</td><td>' + (a.recover && a.recover.length ? '♻️ reminders sent' : esc(a.status)) + '</td></tr>'; }).join('') + '</table>' : '<p class="mute">Nothing waiting. 🎉</p>') + '</div>';
+  }
+  function coup(){
+    var c = D.coupons, ks = Object.keys(c);
+    return '<div class="card"><h2>Coupons</h2>' + (ks.length ? '<table><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Expires</th><th></th></tr>' + ks.map(function(k){ var x = c[k]; return '<tr><td><b>' + esc(k) + '</b> ' + (x.active ? '' : '<span class="pill draft">Off</span>') + '</td><td>' + (x.kind === 'pct' ? x.amount + '%' : '$' + x.amount) + '</td><td>' + (x.uses || 0) + (x.max_uses ? ' / ' + x.max_uses : '') + '</td><td>' + esc(x.expires || '—') + '</td><td><button class="btn sm red" onclick="G3C.delc(\'' + esc(k) + '\')">Delete</button></td></tr>'; }).join('') + '</table>' : '<p class="mute">No coupons yet.</p>')
+      + '<h3>New coupon</h3><div class="grid2"><label>Code<input id="c_code" placeholder="WELCOME10"></label><label>Type<select id="c_kind"><option value="pct">Percent off</option><option value="fixed">Dollars off</option></select></label><label>Amount<input id="c_amt" type="number" value="10"></label><label>Expires<input id="c_exp" type="date"></label><label>Max uses <small>(0 = no limit)</small><input id="c_max" type="number" value="0"></label></div>'
+      + '<button class="btn" style="margin-top:12px" onclick="G3C.savec()">Save coupon</button><p class="mute" style="margin-top:8px">Share it with a link: add <b>&coupon=CODE</b> to any checkout link.</p></div>';
+  }
+  G3C.savec = function(){ api('save_coupon', {code: v('c_code'), kind: v('c_kind'), amount: v('c_amt'), expires: v('c_exp'), max_uses: v('c_max'), active: true}).then(function(r){ say(r.ok ? 'Saved' : r.err); load(); }); };
+  G3C.delc = function(k){ if (confirm('Delete ' + k + '?')) api('del_coupon', {code: k}).then(load); };
+  function aff(){
+    var a = D.affiliates, ks = Object.keys(a), st = D.stats.by_aff;
+    return '<div class="card"><h2>Affiliates</h2><p class="mute">Partners share a link with their code. Every sale in the next 30 days is credited to them.</p>' + (ks.length ? '<table><tr><th>Partner</th><th>Link</th><th>Sales</th><th>Owed</th><th></th></tr>' + ks.map(function(k){ var x = a[k], s = st[k] || {orders: 0, revenue: 0};
+      return '<tr><td><b>' + esc(x.name || k) + '</b><br><span class="mute">' + esc(x.email) + ' · ' + x.rate + '%</span></td><td><span class="mute">?ref=' + esc(k) + '</span></td><td>' + s.orders + ' · ' + money(s.revenue) + '</td><td><b>' + money(D.aff_owed[k] || 0) + '</b></td><td class="row">' + (D.aff_owed[k] ? '<button class="btn sm" onclick="G3C.paid(\'' + esc(k) + '\')">Mark paid</button>' : '') + '<button class="btn sm red" onclick="G3C.dela(\'' + esc(k) + '\')">Delete</button></td></tr>'; }).join('') + '</table>' : '<p class="mute">No partners yet.</p>')
+      + '<h3>New partner</h3><div class="grid2"><label>Name<input id="a_name"></label><label>Email<input id="a_email" type="email"></label><label>Code <small>(goes in the link)</small><input id="a_code" placeholder="pastorjames"></label><label>Commission %<input id="a_rate" type="number" value="30"></label></div><button class="btn" style="margin-top:12px" onclick="G3C.savea()">Save partner</button></div>';
+  }
+  G3C.savea = function(){ api('save_aff', {name: v('a_name'), email: v('a_email'), code: v('a_code'), rate: v('a_rate'), active: true}).then(function(r){ say(r.ok ? 'Saved' : r.err); load(); }); };
+  G3C.dela = function(k){ if (confirm('Delete partner ' + k + '?')) api('del_aff', {code: k}).then(load); };
+  G3C.paid = function(k){ if (confirm('Mark everything owed to ' + k + ' as paid?')) api('aff_paid', {code: k}).then(function(r){ say(r.orders + ' orders marked paid'); load(); }); };
+  function share(){
+    if (!D.products.length) return '<div class="card"><h2>Share</h2><p class="mute">Create a product first.</p></div>';
+    var js = '<script src="' + D.site + '/pay/embed.js" defer><\/script>';
+    return D.products.map(function(p){ var u = p.url;
+      var items = [['Checkout link', u], ['Express checkout (fastest)', u + '&t=express'], ['Slide-out button (any website)', js + '\n<a href="' + u + '" data-3gs-checkout="' + p.slug + '">Buy now</a>'], ['Embedded checkout (inside a page)', js + '\n<div data-3gs-embed="' + p.slug + '"></div>'], ['Affiliate link pattern', u + '&ref=PARTNERCODE'], ['Customer Hub', D.site + '/pay/hub.html']];
+      return '<div class="card"><h2>' + esc(p.name) + ' <span class="pill ' + (p.active ? 'live">Live' : 'draft">Draft') + '</span></h2>' + items.map(function(x){ return '<label>' + x[0] + '</label><div class="code">' + esc(x[1]) + '</div><button class="btn sm ghost" style="margin-top:6px" onclick=\'G3C.copy(' + JSON.stringify(x[1]).replace(/'/g, '&#39;') + ')\'>Copy</button>'; }).join('') + '</div>'; }).join('');
+  }
+  function draw(){
+    nav(); var h = '';
+    if (TAB === 'dash') h = dash(); else if (TAB === 'prod') h = ED ? prodForm(ED) : prodList(); else if (TAB === 'pages') h = PG === 'pick' ? pickTpl() : PG ? pageForm(PG) : pageList(); else if (TAB === 'courses') h = CO ? courseForm(CO) : courseList();
+    else if (TAB === 'orders') h = orders(); else if (TAB === 'recov') h = recov(); else if (TAB === 'coup') h = coup(); else if (TAB === 'aff') h = aff(); else h = share();
+    $('#main').innerHTML = h; window.scrollTo(0, 0); wireDesign();
+  }
+  load();
+})();
+</script>
+</body></html>

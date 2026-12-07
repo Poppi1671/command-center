@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Site Analyzer · 3G's Command Center</title>
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.55 var(--lq-sans)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:12px;border-bottom:var(--lq-hair)}
+.top a{color:#7E6020;font-weight:800;text-decoration:none}.top .sp{flex:1}.top img{width:36px;height:36px;border-radius:50%}
+h1{font:400 clamp(32px,5vw,50px)/1.08 var(--lq-serif);letter-spacing:-.03em;margin:18px 0 6px}
+h1 em,.eb{color:#7E6020}
+h2{font:400 24px/1.2 var(--lq-serif);margin:0 0 10px}
+h3{font:800 17px var(--lq-sans);margin:0}
+.eb{font:800 12px var(--lq-sans);letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eb,:root:not([data-theme="light"]) h1 em,:root:not([data-theme="light"]) .top a{color:#F3D27A}}
+.sub{color:var(--lq-mute);margin:0 0 18px;max-width:72ch}
+.card{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:20px;margin-bottom:18px}
+label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
+.f1{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.f1{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end}}
+textarea.lq-input{min-height:130px;font-size:15px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tab{min-height:44px;padding:8px 16px;border-radius:var(--lq-pill);border:1px solid var(--lq-gold);background:transparent;color:var(--lq-ink);font:700 15px var(--lq-sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--lq-gold);color:#1B1714}
+.std{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0;padding:0;list-style:none}
+.std li{border:var(--lq-hair);border-radius:var(--lq-r);padding:12px 14px;background:var(--lq-bg);font-size:15px}
+.std b{display:block;font-size:16px}
+.verdict{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px;border-radius:var(--lq-r);border:2px solid var(--lq-line);margin-bottom:14px}
+.badge{font:800 26px/1 var(--lq-sans);padding:12px 20px;border-radius:var(--lq-pill);letter-spacing:.04em}
+.v-GO{border-color:#15803D}.v-GO .badge{background:#15803D;color:#fff}
+.v-MAYBE{border-color:#B45309}.v-MAYBE .badge{background:#B45309;color:#fff}
+.v-SKIP{border-color:#6B6158}.v-SKIP .badge{background:#6B6158;color:#fff}
+.v-CHECK{border-color:var(--lq-gold)}.v-CHECK .badge{background:var(--lq-gold);color:#1B1714}
+.verdict p{margin:0;flex:1;min-width:220px;font-size:18px}
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.cat{border:var(--lq-hair);border-radius:var(--lq-r);padding:14px;background:var(--lq-bg)}
+.cat .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cat .n{font:800 22px var(--lq-sans)}
+.bar{height:10px;border-radius:99px;background:var(--lq-line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:#6B6158}
+.bar i.hot{background:#B91C1C}.bar i.warm{background:#B45309}
+.cat ul{margin:6px 0 0;padding-left:20px;font-size:15px}.cat li{margin:4px 0}
+.cat .pass{color:var(--lq-mute);font-size:15px;margin:6px 0 0}
+.facts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:12px 0 0;padding:0;list-style:none}
+.facts li{border:var(--lq-hair);border-radius:var(--lq-r);padding:10px 12px;font-size:14px;color:var(--lq-mute)}
+.facts b{display:block;color:var(--lq-ink);font-size:17px;word-break:break-word}
+.good{color:var(--lq-mute);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list th,.list td{text-align:left;padding:10px 8px;border-bottom:var(--lq-hair);vertical-align:top}
+.list th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--lq-mute)}
+.list .pill{display:inline-block;font:800 13px var(--lq-sans);padding:3px 10px;border-radius:99px;color:#fff}
+.p-GO{background:#15803D}.p-MAYBE{background:#B45309}.p-SKIP{background:#6B6158}.p-CHECK{background:var(--lq-gold);color:#1B1714!important}
+.tblwrap{overflow-x:auto}
+.mini{min-height:40px;padding:6px 14px;font-size:14px}
+.busy{display:none;align-items:center;gap:10px;color:var(--lq-mute);margin-top:12px}
+.busy.on{display:flex}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--lq-line);border-top-color:var(--lq-gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.heat{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--lq-r);color:#fff}
+.heat b{font:800 40px/1 var(--lq-sans)}.heat span{font:800 15px/1.2 var(--lq-sans)}.heat small{font-weight:600;font-size:13px;opacity:.95}
+.h-hot{background:#B91C1C;color:#fff}.h-warm{background:#C2410C;color:#fff}.h-luke{background:#A16207;color:#fff}.h-cold{background:#1E5A8A;color:#fff}.h-none{background:#6B6158;color:#fff}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 14px}
+.scale i{font:700 13px/26px var(--lq-sans);text-align:center;border-radius:6px;opacity:.35;font-style:normal}
+.scale i.on{opacity:1;outline:3px solid var(--lq-ink);outline-offset:1px}
+.hpill{display:inline-block;min-width:34px;text-align:center;font:800 15px/28px var(--lq-sans);border-radius:99px}
+.legend li{color:#fff;border:0}.legend li b{color:#fff}
+.err{color:#B91C1C;font-weight:700}
+.gate{display:none;text-align:center;padding:60px 10px}
+footer{color:var(--lq-mute);font-size:14px;padding-block:24px}
+@media print{.top,.tabs,#formCard,#stdCard,.btns,#histCard,footer{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="36" height="36"><a href="/desk/">&larr; Command Center</a><a href="/desk/apps.html">All apps</a><a href="/desk/web-studio.html">Web Studio</a><a href="/desk/factory.html">Site Factory</a><span class="sp"></span><a href="tel:+18778643748">(877) 864-3748</a></div>
+  <div class="gate" id="gate"><b style="font-size:24px">Sign in first.</b><br><a class="lq-btn" href="/desk/?go=analyzer" style="margin-top:12px">Tap here to sign in</a></div>
+</div>
+<main id="app" class="wrap">
+  <div class="eb">3G's Web Studio · Site Analyzer</div>
+  <h1>Check their website <em>before</em> we spend time on it.</h1>
+  <p class="sub">Paste any website. In about 15 seconds every site gets a <b>Lead Heat score from 1 to 10</b> and a <b>GO</b>, <b>MAYBE</b> or <b>SKIP</b>, judged by our 5 standards. Only small businesses with weak websites get a GO.</p>
+
+  <section class="card" id="formCard" aria-labelledby="chkH">
+    <h2 id="chkH">Check a website</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" id="tOne" type="button">One website</button>
+      <button class="tab" role="tab" aria-selected="false" id="tMany" type="button">Up to 10 at once</button>
+    </div>
+    <form id="one" class="f1" onsubmit="return false">
+      <div><label for="url">Website address</label><input class="lq-input" id="url" inputmode="url" autocomplete="off" placeholder="example: smithplumbing.com"></div>
+      <div><label for="name">Business name <small style="font-weight:500;color:var(--lq-mute)">(optional)</small></label><input class="lq-input" id="name" autocomplete="off" placeholder="Smith Plumbing"></div>
+      <button class="lq-btn" type="submit" id="go1">Check this site</button>
+    </form>
+    <form id="many" hidden onsubmit="return false">
+      <label for="urls">One website per line (up to 10). About 15 seconds each.</label>
+      <textarea class="lq-input" id="urls" placeholder="smithplumbing.com&#10;jonessalon.com"></textarea>
+      <div class="btns"><button class="lq-btn" type="submit" id="go2">Check all</button></div>
+    </form>
+    <div class="busy" id="busy" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span id="busyT">Checking the site: speed, links, pictures, phone setup...</span></div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section class="card" id="stdCard" aria-labelledby="stdH">
+    <div class="eb">Our standards</div>
+    <h2 id="stdH">What gets a GO</h2>
+    <ul class="std">
+      <li><b>0. Small business</b>Independent and local. Chains and big companies are always SKIP.</li>
+      <li><b>1. Outdated</b>Old footer year, not built for phones, old builders or code, Flash, no https.</li>
+      <li><b>2. Visible flaws</b>Placeholder text, no phone or call button, no booking form, thin text, no title.</li>
+      <li><b>3. Broken parts</b>Site down, error pages, dead links, broken pictures, missing files, broken map.</li>
+      <li><b>4. Slow</b>Server slower than 0.8 s, page over 2 MB, huge pictures, too many files.</li>
+      <li><b>5. Trust &amp; local basics</b>No reviews, no clear "Book / Call / Get a quote", no address, hours, map, contact page or Google business details.</li>
+    </ul>
+    <h3 style="margin:18px 0 8px">Lead heat, 1 to 10 (every site gets one)</h3><ul class="std legend"><li class="h-hot"><b>9–10 · Hot · GO</b>Website is broken or bad. Call these first.</li><li class="h-warm"><b>7–8 · Warm · GO</b>Poor website. A strong lead. Build the sample.</li><li class="h-luke"><b>5–6 · Lukewarm · MAYBE</b>Fair website. Only if they look busy or you know them.</li><li class="h-cold"><b>1–4 · Cold · SKIP</b>Good or great website, or not a small business.</li></ul><p class="sub" style="margin:12px 0 0"><b>CHECK BY HAND</b> = the site blocks automatic checks. Open it on your phone and judge it by eye.</p>
+  </section>
+
+  <section class="card" id="histCard" aria-labelledby="hH">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="hH" style="margin:0">Recent checks</h2><button class="lq-btn lq-btn--line mini" type="button" id="csv">Download as spreadsheet (CSV)</button></div>
+    <div class="tblwrap"><table class="list"><thead><tr><th>Heat</th><th>Verdict</th><th>Business / site</th><th>Website</th><th>Phone</th><th>Checked</th></tr></thead><tbody id="hist"><tr><td colspan="5">Loading...</td></tr></tbody></table></div>
+  </section>
+  <footer>3G's Web Solutions · (877) 864-3748 · Excellence Proven Since 1/6/1971</footer>
+</main>
+<script>
+try{if(!sessionStorage.getItem('ttDesk')){document.getElementById('gate').style.display='block';document.getElementById('app').style.display='none'}}catch(e){}
+(function(){
+var $=function(i){return document.getElementById(i)},API='/api/analyze.php',H=[],LAST=null;
+function K(){try{return sessionStorage.getItem('ttDesk')||''}catch(e){return ''}}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function api(body){return fetch(API,{method:body?'POST':'GET',headers:Object.assign({'X-TT-Key':K()},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return {error:'The checker did not answer ('+r.status+').'}})})}
+var NAMES={outdated:'1. Outdated',flaws:'2. Visible flaws',broken:'3. Broken parts',slow:'4. Slow',basics:'5. Trust & local basics'};
+function hc(n){return n>=9?'h-hot':(n>=7?'h-warm':(n>=5?'h-luke':'h-cold'))}
+function heatHtml(r){var n=r.heat||0;if(!n)return '<div class="heat h-none"><b>?</b><span>Lead heat<br><small>Not scored</small></span></div>';return '<div class="heat '+hc(n)+'" role="img" aria-label="Lead heat '+n+' out of 10, '+e(r.heat_label)+'"><b>'+n+'</b><span>/10 '+e(r.heat_label)+'<br><small>Website: '+e(r.quality)+'</small></span></div>'}
+var VT={GO:'GO',MAYBE:'MAYBE',SKIP:'SKIP',CHECK:'CHECK BY HAND'};
+function busy(on,t){$('busy').classList.toggle('on',on);if(t)$('busyT').textContent=t;$('go1').disabled=on;$('go2').disabled=on}
+function card(r){
+  var v=r.verdict||'CHECK',h='<article class="card" aria-label="Result for '+e(r.name||r.url)+'">';
+  h+='<div class="eb">'+e(r.final_url||r.url)+'</div><h2 style="margin:4px 0 12px">'+e(r.name||r.title||r.url)+'</h2>';
+  h+='<div class="verdict v-'+v+'">'+heatHtml(r)+'<span class="badge">'+VT[v]+'</span><p>'+e(r.verdict_text||'')+'</p></div>'+scale(r.heat||0);
+  if(r.small_why)h+='<p class="good" style="margin:0 0 12px"><b>Small business?</b> '+e(r.small_why)+'</p>';
+  if(r.categories){h+='<div class="cats">';Object.keys(NAMES).forEach(function(k){var c=r.categories[k]||{score:0,why:[]},cl=c.score>=70?'hot':(c.score>=35?'warm':'');
+    h+='<div class="cat"><div class="hd"><h3>'+NAMES[k]+'</h3><span class="n">'+c.score+'</span></div><div class="bar" role="img" aria-label="'+c.score+' out of 100"><i class="'+cl+'" style="width:'+Math.max(2,c.score)+'%"></i></div>';
+    h+=c.why.length?'<ul>'+c.why.map(function(w){return '<li>'+e(w)+'</li>'}).join('')+'</ul>':'<p class="pass">'+(r.down?'Not checked, because the site did not load.':(r.verdict==='CHECK'?'Not checked.':'Passes. Nothing found.'))+'</p>';h+='</div>'});h+='</div>'}
+  var f=r.facts||{},F=[['Server answer',f.first_byte_s!=null?f.first_byte_s+' s':''],['Page download',f.load_s!=null?f.load_s+' s':''],['Page weight',f.page_weight||f.html],['Files loaded',f.requests],['Footer year',f.footer_year],['Links tested',f.links_tested],['Pictures tested',f.pictures_tested],['Status',f.status]];
+  h+='<ul class="facts">'+F.filter(function(x){return x[1]!==undefined&&x[1]!==''}).map(function(x){return '<li>'+e(x[0])+'<b>'+e(x[1])+'</b></li>'}).join('')+'<li id="psi-'+e(r.checked||'')+'">Google speed score<b><button class="lq-btn lq-btn--line mini" type="button" data-psi="'+e(r.final_url||r.url)+'">Run it (about 30 s)</button></b></li></ul>';
+  var bl=r.broken_list||{},B=[].concat(bl.links||[],bl.pictures||[],bl.files||[]);
+  if(B.length)h+='<details style="margin-top:12px"><summary><b>See the broken items ('+B.length+')</b></summary><ul style="font-size:14px;word-break:break-all">'+B.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul></details>';
+  if(r.good&&r.good.length)h+='<p class="good" style="margin:12px 0 0"><b>What already works:</b> '+r.good.map(e).join(' ')+'</p>';
+  if((r.phones&&r.phones.length)||(r.emails&&r.emails.length))h+='<p class="good" style="margin:8px 0 0"><b>Found on the site:</b> '+e((r.phones||[]).concat(r.emails||[]).join(' · '))+'</p>';
+  h+='<div class="btns">'+(v==='GO'||v==='MAYBE'?'<a class="lq-btn" href="factory.html">Build their sample in Site Factory</a>':'')+'<button class="lq-btn lq-btn--line" type="button" data-copy="1">Copy the report</button><button class="lq-btn lq-btn--line" type="button" onclick="print()">Print</button></div>';
+  return h+'</article>'}
+function scale(n){var h='<div class="scale" aria-hidden="true">';for(var i=1;i<=10;i++)h+='<i class="'+hc(i)+(i===n?' on':'')+'">'+i+'</i>';return h+'</div>'}
+function text(r){var t=(r.name||r.url)+'\n'+(r.final_url||r.url)+'\nLead heat: '+(r.heat||'?')+'/10 ('+(r.heat_label||'')+'). Website: '+(r.quality||'')+'.\nVerdict: '+VT[r.verdict]+'. '+(r.verdict_text||'')+'\n';
+  if(r.categories)Object.keys(NAMES).forEach(function(k){var c=r.categories[k];t+='\n'+NAMES[k]+': '+c.score+'/100'+(c.why.length?'\n- '+c.why.join('\n- '):' (passes)')});
+  return t+'\n\nChecked by 3G\'s Web Solutions Site Analyzer · (877) 864-3748'}
+function show(list){LAST=list;$('out').innerHTML=list.map(card).join('');var f=$('out').querySelector('article');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
+$('out').addEventListener('click',function(ev){var t=ev.target;
+  if(t.getAttribute('data-copy')){var i=[].indexOf.call($('out').querySelectorAll('article'),t.closest('article'));var s=text(LAST[i]);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){t.textContent='Copied'},function(){prompt('Copy the report:',s)})}
+  var u=t.getAttribute('data-psi');if(u){t.disabled=true;t.textContent='Running...';api({a:'speed',url:u}).then(function(d){var b=t.parentNode;if(d.ok)b.innerHTML=d.score+'/100 <span style="font-size:13px;font-weight:500;display:block">Phone, Google. Main picture shows at '+e(d.lcp)+'</span>';else b.innerHTML='<span style="font-size:14px">'+e(d.error)+'</span>'})}});
+function one(){var u=$('url').value.trim();$('err').textContent='';if(!u){$('err').textContent='Type a website address first.';$('url').focus();return}
+  busy(true,'Checking '+u+': speed, links, pictures, phone setup... about 15 seconds.');
+  api({a:'analyze',url:u,name:$('name').value.trim()}).then(function(d){busy(false);if(d.error){$('err').textContent=d.error;return}show([d.result]);hist()}).catch(function(){busy(false);$('err').textContent='Could not reach the checker. Check your connection and try again.'})}
+function many(){var L=$('urls').value.split(/\s*[\n,]\s*/).filter(Boolean);$('err').textContent='';if(!L.length){$('err').textContent='Paste at least one website.';return}
+  if(L.length>10)$('err').textContent='Only the first 10 are checked. Run the rest after.';
+  busy(true,'Checking '+Math.min(10,L.length)+' sites... about '+(Math.min(10,L.length)*15)+' seconds. Keep this page open.');
+  var todo=L.slice(0,10),done=[],n=0;
+  (function next(){if(n>=todo.length){busy(false);var o={GO:0,MAYBE:1,CHECK:2,SKIP:3};done.sort(function(a,b){return ((b.heat||0)-(a.heat||0))||(o[a.verdict]-o[b.verdict])});show(done);hist();return}
+    var u=todo[n];busy(true,'Checking site '+(n+1)+' of '+todo.length+': '+u+' ... keep this page open.');
+    api({a:'analyze',url:u}).then(function(d){done.push(d.result||{url:u,verdict:'CHECK',verdict_text:d.error||'Could not check this one. Try it again on its own.'});n++;next()})
+      .catch(function(){done.push({url:u,verdict:'CHECK',verdict_text:'Could not check this one. Try it again on its own.'});n++;next()})})()}
+$('go1').addEventListener('click',one);$('url').addEventListener('keydown',function(ev){if(ev.key==='Enter')one()});$('go2').addEventListener('click',many);
+function tab(m){$('tOne').setAttribute('aria-selected',!m);$('tMany').setAttribute('aria-selected',!!m);$('one').hidden=!!m;$('many').hidden=!m}
+$('tOne').addEventListener('click',function(){tab(0)});$('tMany').addEventListener('click',function(){tab(1)});
+function hist(){fetch(API+'?a=history',{headers:{'X-TT-Key':K()},cache:'no-store'}).then(function(r){return r.json()}).then(function(d){H=d.items||[];
+  $('hist').innerHTML=H.length?H.slice(0,60).map(function(x){return '<tr><td><span class="hpill '+hc(x.heat||0)+'">'+(x.heat||'?')+'</span></td><td><span class="pill p-'+e(x.verdict)+'">'+e(VT[x.verdict]||x.verdict)+'</span></td><td><b>'+e(x.name||'')+'</b><br><a href="'+e(x.final_url||x.url)+'" target="_blank" rel="noopener" style="color:#7E6020;word-break:break-all">'+e(x.final_url||x.url)+'</a></td><td>'+e(x.quality||'')+'</td><td>'+e((x.phones||[])[0]||'')+'</td><td>'+e((x.checked||'').slice(0,10))+'</td></tr>'}).join(''):'<tr><td colspan="6">No checks yet.</td></tr>'}).catch(function(){$('hist').innerHTML='<tr><td colspan="5">Could not load the list.</td></tr>'})}
+$('csv').addEventListener('click',function(){var q=function(s){return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'};
+  var rows=[['Lead heat (1-10)','Verdict','Business','Website address','Website quality','Outdated','Visible flaws','Broken parts','Slow','Trust & local basics','Phone','Email','Checked']].concat(H.map(function(x){var s=x.scores||{};return [x.heat,x.verdict,x.name,x.final_url||x.url,x.quality,s.outdated,s.flaws,s.broken,s.slow,s.basics,(x.phones||[])[0],(x.emails||[])[0],(x.checked||'').slice(0,10)]}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv'}));a.download='site-checks.csv';document.body.appendChild(a);a.click();a.remove()});
+var p=new URLSearchParams(location.search);if(p.get('url')){$('url').value=p.get('url');if(p.get('name'))$('name').value=p.get('name');if(K())one()}
+if(K())hist();
+})();
+</script>
+</body>
+</html>

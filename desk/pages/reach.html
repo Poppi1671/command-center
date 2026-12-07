@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3GS Reach · Command Center</title><meta name="robots" content="noindex">
+<style>
+:root{--navy:#142A4F;--gold:#C9A227;--ink:#16213a;--mute:#5d6a82;--line:#dfe4ec;--bg:#EEF1F6;--ok:#1f8f5a;--bad:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}body{font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header a{color:#cfd8e8;text-decoration:none;font-weight:700}header h1{font:700 22px Georgia,serif;flex:1}header h1 span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:4}
+nav button{background:none;border:0;border-radius:999px;padding:9px 16px;font:700 16px system-ui;color:var(--navy);cursor:pointer}nav button.on{background:var(--navy);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(20,42,79,.07);padding:20px;margin-bottom:16px}
+h2{font:700 24px Georgia,serif;color:var(--navy);margin-bottom:10px}h3{font:700 19px Georgia,serif;color:var(--navy);margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 12px rgba(20,42,79,.07);border-top:4px solid var(--gold)}.kpi b{display:block;font:800 28px system-ui;color:var(--navy)}.kpi span{color:var(--mute);font-size:14px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:11px 18px;font:700 16px system-ui;cursor:pointer;text-decoration:none;display:inline-block}.btn.ghost{background:#fff;border:2px solid var(--gold)}.btn.sm{padding:7px 12px;font-size:14px}.btn.red{background:#fff;border:2px solid var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:15px;margin-top:10px}label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;font:16px system-ui;margin-top:5px;background:#fff;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+.tog{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px}.tog input{width:22px;height:22px;margin:0}
+.step{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fafbfd}.step .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--navy);gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}.on{background:#e5f5ec;color:#16774a}.off{background:#fff3cd;color:#7a5b00}.bad{background:#fde8e8;color:#9b1c1c}
+.mute{color:var(--mute)}.code{font:13px ui-monospace,Menlo,monospace;background:#0d1d38;color:#e6ecf5;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;margin-top:6px}
+.cnt{font-size:13px;font-weight:700}.cnt.over{color:var(--bad)}
+.chk li{list-style:none;padding:6px 0}.msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;z-index:9;display:none}
+</style></head><body>
+<header><a href="index.html">← Command Center</a><h1>📨 3GS <span>Reach</span> · Email + SMS</h1><span class="mute" id="cap"></span></header>
+<nav id="tabs"></nav><main id="main"><div class="card">Loading…</div></main><div class="msg" id="msg"></div>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(s){ return document.querySelector(s); }, D = null, TAB = 'dash', FL = null, CP = null;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(c){ return '$' + ((c || 0) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '—'; }
+  function say(t){ var m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function(){ m.style.display = 'none'; }, 2800); }
+  function api(a, body){ return fetch('../api/reach.php?a=' + a, {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }); }
+  function v(id){ var e = document.getElementById(id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
+  function copy(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ say('Copied'); }, function(){ prompt('Copy this:', t); }); }
+  var R = window.G3R = {copy: copy};
+  var TABS = [['dash','📊 Report'],['contacts','👥 Contacts'],['flows','⚙️ Flows'],['camp','📣 Campaigns'],['forms','📝 Signup forms'],['sms','📱 SMS'],['deliver','✅ Deliverability'],['sellit','💼 Sell this service']];
+  $('#tabs').onclick = function(e){ var b = e.target.closest('button'); if (b) { TAB = b.dataset.t; FL = null; CP = null; draw(); } };
+  function load(){ return api('admin').then(function(d){ if (!d.ok) return gate(); D = d; $('#cap').textContent = 'Sent today: ' + d.sent_today + ' / ' + d.settings.daily_cap; draw(); }); }
+  function gate(){ $('#main').innerHTML = '<div class="card"><h2>Sign in first</h2><p>Open the <a href="index.html">Command Center</a>, sign in, then come back here.</p></div>'; }
+  if (!K) return gate();
+
+  function dash(){
+    var r = D.report, ms = Object.keys(r.months), m0 = ms[0] ? r.months[ms[0]] : {sent: 0, opens: 0, clicks: 0, revenue: 0, sms: 0}, seg = D.segments;
+    var rows = r.by.slice().sort(function(a, b){ return b.sent - a.sent; }).map(function(x){ var name = x.kind === 'campaign' ? ((D.campaigns[x.ref] || {}).name || 'Campaign') : x.ref.replace('#', ' · step ');
+      return '<tr><td><b>' + esc(name) + '</b>' + (x.variant ? ' <span class="pill off">' + esc(x.variant) + '</span>' : '') + '<br><span class="mute">' + esc(x.subject) + '</span></td><td>' + x.channel + '</td><td>' + x.sent + '</td><td>' + pct(x.opens, x.sent) + '</td><td>' + pct(x.clicks, x.sent) + '</td><td>' + money(x.revenue) + '</td><td>' + (x.sent ? money(Math.round(x.revenue / x.sent)) : '—') + '</td></tr>'; }).join('');
+    return '<div class="kpis"><div class="kpi"><b>' + D.total + '</b><span>Contacts</span></div><div class="kpi"><b>' + seg.subscribers.count + '</b><span>Can get email</span></div><div class="kpi"><b>' + seg.sms.count + '</b><span>Text list</span></div><div class="kpi"><b>' + seg.buyers.count + '</b><span>Buyers</span></div>'
+      + '<div class="kpi"><b>' + (m0.sent || 0) + '</b><span>Emails this month</span></div><div class="kpi"><b>' + pct(m0.opens, m0.sent) + '</b><span>Open rate</span></div><div class="kpi"><b>' + pct(m0.clicks, m0.sent) + '</b><span>Click rate</span></div><div class="kpi"><b>' + money(m0.revenue) + '</b><span>Revenue from email</span></div></div>'
+      + '<div class="card"><h2>Monthly report</h2><table><tr><th>Month</th><th>Emails</th><th>Texts</th><th>Open</th><th>Click</th><th>Revenue</th><th>Per send</th><th>New contacts</th></tr>' + ms.map(function(k){ var m = r.months[k];
+        return '<tr><td><b>' + k + '</b></td><td>' + m.sent + '</td><td>' + m.sms + '</td><td>' + pct(m.opens, m.sent) + '</td><td>' + pct(m.clicks, m.sent) + '</td><td>' + money(m.revenue) + '</td><td>' + (m.sent ? money(Math.round(m.revenue / m.sent)) : '—') + '</td><td>' + (r.growth[k] || 0) + '</td></tr>'; }).join('') + '</table>' + (ms.length ? '' : '<p class="mute">Your report fills in as emails go out.</p>') + '<p class="mute" style="margin-top:8px">Unsubscribed total: ' + r.unsubs + '. Revenue counts a paid 3GS Checkout order within 7 days of a click.</p></div>'
+      + '<div class="card"><h2>Every flow step and campaign</h2>' + (rows ? '<table><tr><th>Message</th><th>Ch</th><th>Sent</th><th>Open</th><th>Click</th><th>Revenue</th><th>Per send</th></tr>' + rows + '</table>' : '<p class="mute">Nothing sent yet.</p>') + '</div>';
+  }
+  function contacts(){
+    var segs = D.segments;
+    return '<div class="card"><h2>Segments</h2><table><tr><th>Segment</th><th>People</th></tr>' + Object.keys(segs).map(function(k){ return '<tr><td>' + esc(segs[k].label) + '</td><td><b>' + segs[k].count + '</b></td></tr>'; }).join('') + '</table></div>'
+      + '<div class="card"><div class="row" style="justify-content:space-between"><h2>Contacts (' + D.total + ')</h2><button class="btn" onclick="G3R.imp()">Import everyone we already have</button></div><p class="mute">Pulls in your website email signups, digital-store downloads and every 3GS Checkout buyer. Consent is kept for each one.</p>'
+      + '<h3>Add one</h3><div class="grid2"><label>Email<input id="ce"></label><label>First name<input id="cf"></label><label>Phone<input id="cph"></label><label>Tags <small>(comma separated)</small><input id="ct"></label></div><label class="tog"><input id="cok" type="checkbox"> They asked to get emails</label><button class="btn" style="margin-top:10px" onclick="G3R.addc()">Add contact</button>'
+      + '<table style="margin-top:16px"><tr><th>Contact</th><th>Email</th><th>Text</th><th>Buyer</th><th>Tags</th><th></th></tr>' + D.contacts.slice(0, 500).map(function(c){
+        return '<tr><td><b>' + esc(c.first || '') + '</b><br><span class="mute">' + esc(c.email) + (c.phone ? ' · ' + esc(c.phone) : '') + '</span></td><td>' + (c.unsub ? '<span class="pill bad">Unsubscribed</span>' : c.email_ok ? '<span class="pill on">Opted in</span>' : c.buyer ? '<span class="pill off">Buyer</span>' : '<span class="pill off">No consent</span>') + '</td>'
+          + '<td>' + (c.sms_stop ? '<span class="pill bad">STOP</span>' : c.sms_ok ? '<span class="pill on">Yes</span>' : '—') + '</td><td>' + (c.buyer ? money(c.ltv) : '—') + '</td><td class="mute">' + esc((c.tags || []).join(', ')) + '</td><td><button class="btn sm red" onclick="G3R.delc(\'' + esc(c.email) + '\')">✕</button></td></tr>'; }).join('') + '</table></div>';
+  }
+  R.imp = function(){ say('Importing…'); api('import', {}).then(function(r){ say('Done: ' + r.total + ' contacts'); load(); }); };
+  R.addc = function(){ api('save_contact', {email: v('ce'), first: v('cf'), phone: v('cph'), tags: v('ct'), email_ok: v('cok')}).then(function(r){ say(r.ok ? 'Added' : r.err); load(); }); };
+  R.delc = function(e){ if (confirm('Delete ' + e + '?')) api('del_contact', {email: e}).then(load); };
+
+  function stepUI(s, i){
+    var h = '<div class="step"><div class="hd"><span>Step ' + (i + 1) + '</span><span class="row"><label style="margin:0">Wait <input data-i="' + i + '" data-k="delay" type="number" step="0.5" value="' + s.delay + '" style="width:90px;display:inline-block"> hours</label>'
+      + '<select data-i="' + i + '" data-k="channel" style="width:auto">' + ['email','sms','suppress'].map(function(c){ return '<option' + (c === s.channel ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select><button class="btn sm red" onclick="G3R.rms(' + i + ')">✕</button></span></div>';
+    if (s.channel === 'email') h += '<div class="grid2"><label>Subject<input data-i="' + i + '" data-k="subject" value="' + esc(s.subject) + '"></label><label>Headline<input data-i="' + i + '" data-k="headline" value="' + esc(s.headline) + '"></label></div><label>Message <small>(blank line = new paragraph · {{first}} {{product}} {{cart}} {{hub}} {{offer}} {{gift}})</small><textarea data-i="' + i + '" data-k="body">' + esc(s.body) + '</textarea></label>'
+      + '<div class="grid2"><label>Gold button text<input data-i="' + i + '" data-k="button" value="' + esc(s.button) + '"></label><label>Button link<input data-i="' + i + '" data-k="url" value="' + esc(s.url) + '"></label><label>Style<select data-i="' + i + '" data-k="style"><option value="designed"' + (s.style !== 'letter' ? ' selected' : '') + '>Designed (navy header, gold button)</option><option value="letter"' + (s.style === 'letter' ? ' selected' : '') + '>Plain letter (story emails)</option></select></label></div>'
+      + '<button class="btn sm ghost" style="margin-top:8px" onclick="G3R.tests(' + i + ')">Send me a test</button>';
+    else if (s.channel === 'sms') h += '<label>Text <small>(160 max, one link, must end with STOP info)</small><textarea data-i="' + i + '" data-k="text" style="min-height:70px" oninput="this.nextElementSibling.textContent=this.value.length+\'/160\';this.nextElementSibling.className=\'cnt\'+(this.value.length>160?\' over\':\'\')">' + esc(s.text) + '</textarea><span class="cnt">' + (s.text || '').length + '/160</span></label>';
+    else h += '<p class="mute">Stops marketing to anyone who did not open or click. Protects your inbox delivery.</p>';
+    return h + '</div>';
+  }
+  function grabFlow(){ [].forEach.call(document.querySelectorAll('[data-i]'), function(e){ var s = FL.steps[+e.dataset.i]; s[e.dataset.k] = e.dataset.k === 'delay' ? parseFloat(e.value) || 0 : e.value; }); FL.active = v('fl_on'); }
+  function flows(){
+    if (FL) return '<div class="card"><div class="row" style="justify-content:space-between"><h2>' + esc(FL.name) + '</h2><button class="btn ghost" onclick="G3R.back()">← Back</button></div><label class="tog"><input id="fl_on" type="checkbox"' + (FL.active ? ' checked' : '') + '> On (runs by itself)</label>'
+      + FL.steps.map(stepUI).join('') + '<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="G3R.adds(\'email\')">+ Email step</button><button class="btn ghost" onclick="G3R.adds(\'sms\')">+ Text step</button></div><div class="row" style="margin-top:14px"><button class="btn" onclick="G3R.savef()">Save flow</button></div></div>';
+    var trig = {signup: 'Someone joins your list', abandoned: 'Checkout started, not paid for 1 hour', purchase: 'Someone buys', winback: 'No opens, clicks or orders for 90 days'};
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Always-on flows</h2><button class="btn ghost sm" onclick="G3R.resetf()">Reset to the 3GS defaults</button></div><p class="mute">Revenue on autopilot. Each flow runs by itself when its trigger happens.</p><table><tr><th>Flow</th><th>Starts when</th><th>Steps</th><th>In it now</th><th>Status</th><th></th></tr>'
+      + Object.keys(D.flows).map(function(k){ var f = D.flows[k]; return '<tr><td><b>' + esc(f.name) + '</b></td><td>' + esc(trig[f.trigger] || f.trigger) + '</td><td>' + f.steps.map(function(s){ return s.channel === 'sms' ? '📱' : s.channel === 'suppress' ? '🧹' : '✉️'; }).join(' ') + '</td><td>' + (D.in_flow[k] || 0) + '</td><td><span class="pill ' + (f.active ? 'on">On' : 'off">Off') + '</span></td><td><button class="btn sm" onclick="G3R.editf(\'' + k + '\')">Edit</button></td></tr>'; }).join('') + '</table></div>';
+  }
+  R.editf = function(k){ FL = JSON.parse(JSON.stringify(D.flows[k])); FL.id = k; draw(); };
+  R.back = function(){ FL = null; CP = null; draw(); };
+  R.adds = function(ch){ grabFlow(); FL.steps.push(ch === 'sms' ? {delay: 24, channel: 'sms', text: '3GS: {{first}}, … Reply STOP to stop.'} : {delay: 24, channel: 'email', subject: '', headline: '', body: '', button: '', url: '', style: 'designed'}); draw(); };
+  R.rms = function(i){ grabFlow(); FL.steps.splice(i, 1); draw(); };
+  R.savef = function(){ grabFlow(); api('save_flow', {id: FL.id, active: FL.active, steps: FL.steps}).then(function(r){ say(r.ok ? 'Saved' : r.err); FL = null; load(); }); };
+  R.resetf = function(){ if (confirm('Put all 4 flows back to the 3GS defaults?')) api('reset_flows', {}).then(load); };
+  R.tests = function(i){ grabFlow(); api('test', {msg: FL.steps[i]}).then(function(r){ say(r.ok ? 'Test sent to your Gmail' : 'Could not send'); }); };
+
+  function camp(){
+    if (CP) { var segs = D.segments, c = CP;
+      return '<div class="card"><div class="row" style="justify-content:space-between"><h2>' + (c.id ? 'Edit campaign' : 'New campaign') + '</h2><button class="btn ghost" onclick="G3R.back()">← Back</button></div><div class="grid2"><label>Name <small>(only you see it)</small><input id="c_name" value="' + esc(c.name) + '"></label>'
+        + '<label>Channel<select id="c_ch"><option value="email"' + (c.channel !== 'sms' ? ' selected' : '') + '>Email</option><option value="sms"' + (c.channel === 'sms' ? ' selected' : '') + '>Text (SMS)</option></select></label>'
+        + '<label>Send to<select id="c_seg">' + Object.keys(segs).map(function(k){ return '<option value="' + k + '"' + (k === c.segment ? ' selected' : '') + '>' + esc(segs[k].label) + ' (' + segs[k].count + ')</option>'; }).join('') + '</select></label>'
+        + '<label>Style<select id="c_style"><option value="designed"' + (c.style !== 'letter' ? ' selected' : '') + '>Designed (offer)</option><option value="letter"' + (c.style === 'letter' ? ' selected' : '') + '>Plain letter (story)</option></select></label>'
+        + '<label>Subject A<input id="c_sa" value="' + esc(c.subjectA) + '"></label><label>Subject B <small>(optional A/B test, 50/50 split)</small><input id="c_sb" value="' + esc(c.subjectB) + '"></label></div>'
+        + '<label>Headline<input id="c_hd" value="' + esc(c.headline) + '"></label><label>Message <small>(blank line = new paragraph · {{first}})</small><textarea id="c_body" style="min-height:180px">' + esc(c.body) + '</textarea></label>'
+        + '<div class="grid2"><label>Gold button text<input id="c_btn" value="' + esc(c.button) + '"></label><label>Button link<input id="c_url" value="' + esc(c.url) + '"></label></div>'
+        + '<label>Text message <small>(SMS campaigns: 160 max, include "Reply STOP to stop")</small><input id="c_sms" maxlength="160" value="' + esc(c.sms) + '"></label>'
+        + '<div class="row" style="margin-top:16px"><button class="btn" onclick="G3R.savec()">Save draft</button><button class="btn ghost" onclick="G3R.testc()">Send me a test</button><label style="margin:0">Send at <input id="c_when" type="datetime-local" style="width:auto;display:inline-block"></label><button class="btn" onclick="G3R.sendc()">Send</button></div>'
+        + '<p class="mute" style="margin-top:8px">Sends in batches (' + D.settings.hourly_cap + '/hour, ' + D.settings.daily_cap + '/day) so your mailbox stays healthy. Texts never go out before 8am or after 9pm.</p></div>'; }
+    var cs = Object.keys(D.campaigns).map(function(k){ return D.campaigns[k]; }).sort(function(a, b){ return b.updated - a.updated; });
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2>Campaigns</h2><button class="btn" onclick="G3R.newc()">+ New campaign</button></div><p class="mute">Monthly rhythm: 1 story email, 1 offer email, 1 seasonal or spotlight email. Buyers get the next product; non-buyers get the offer.</p>'
+      + (cs.length ? '<table><tr><th>Campaign</th><th>To</th><th>Status</th><th>Sent</th><th></th></tr>' + cs.map(function(c){ return '<tr><td><b>' + esc(c.name) + '</b><br><span class="mute">' + esc(c.channel === 'sms' ? c.sms : c.subjectA) + '</span></td><td>' + esc((D.segments[c.segment] || {}).label || c.segment) + '</td><td><span class="pill ' + (c.status === 'sent' ? 'on' : 'off') + '">' + esc(c.status) + '</span></td><td>' + (c.sent || 0) + ' / ' + (c.targets || '—') + '</td><td class="row">' + (c.status === 'draft' ? '<button class="btn sm" onclick="G3R.editc(\'' + c.id + '\')">Edit</button><button class="btn sm red" onclick="G3R.delcp(\'' + c.id + '\')">✕</button>' : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="mute">No campaigns yet.</p>') + '</div>';
+  }
+  function grabC(){ ['name','ch','seg','style','sa','sb','hd','body','btn','url','sms'].forEach(function(k){ var map = {ch: 'channel', seg: 'segment', sa: 'subjectA', sb: 'subjectB', hd: 'headline', btn: 'button'}; CP[map[k] || k] = v('c_' + k); }); }
+  R.newc = function(){ CP = {name: 'New campaign', channel: 'email', segment: 'subscribers', style: 'designed', subjectA: '', subjectB: '', headline: '', body: '', button: '', url: '', sms: ''}; draw(); };
+  R.editc = function(id){ CP = JSON.parse(JSON.stringify(D.campaigns[id])); draw(); };
+  R.savec = function(){ grabC(); return api('save_campaign', CP).then(function(r){ if (r.ok) { CP.id = r.id; say('Draft saved'); } else say(r.err); return r; }); };
+  R.testc = function(){ grabC(); api('test', {msg: {subject: CP.subjectA, headline: CP.headline, body: CP.body, button: CP.button, url: CP.url, style: CP.style}}).then(function(r){ say(r.ok ? 'Test sent to your Gmail' : 'Could not send'); }); };
+  R.sendc = function(){ R.savec().then(function(r){ if (!r.ok) return; var seg = D.segments[CP.segment] || {count: 0};
+    if (!confirm('Send "' + CP.name + '" to ' + (CP.channel === 'sms' ? D.segments.sms.count : seg.count) + ' people?')) return;
+    api('send_campaign', {id: CP.id, when: v('c_when')}).then(function(x){ say(x.ok ? 'Queued for ' + x.targets + ' people' : x.err); if (x.ok) { CP = null; load(); } }); }); };
+  R.delcp = function(id){ if (confirm('Delete this draft?')) api('del_campaign', {id: id}).then(load); };
+
+  function forms(){
+    var u = D.join_url, f = '<form action="' + u + '" method="post" style="max-width:420px;font-family:system-ui">\n  <input name="email" type="email" placeholder="Your email" required style="width:100%;padding:12px;margin:4px 0">\n  <input name="name" placeholder="First name" style="width:100%;padding:12px;margin:4px 0">\n  <input name="phone" type="tel" placeholder="Mobile (optional)" style="width:100%;padding:12px;margin:4px 0">\n  <label style="font-size:13px"><input type="checkbox" name="sms_ok" value="1"> Text me offers. Msg &amp; data rates may apply. Reply STOP to stop.</label>\n  <input name="company" style="position:absolute;left:-9999px" tabindex="-1">\n  <input type="hidden" name="list" value="main">\n  <button style="background:#C9A227;color:#142A4F;border:0;padding:14px 20px;font-weight:700;border-radius:8px;width:100%">Send me the free gift</button>\n</form>';
+    return '<div class="card"><h2>Signup form</h2><p class="mute">Paste this on any of your websites. New signups get the Welcome flow right away.</p><div class="code">' + esc(f) + '</div><button class="btn sm ghost" style="margin-top:8px" onclick=\'G3R.copy(' + JSON.stringify(f).replace(/'/g, '&#39;') + ')\'>Copy form</button></div>'
+      + '<div class="card"><h2>Welcome settings</h2><div class="grid2"><label>Free gift link <small>({{gift}})</small><input id="s_gift" value="' + esc(D.settings.gift_url || '') + '"></label><label>Main offer link <small>({{offer}}, usually a 3GS Checkout or sales page)</small><input id="s_offer" value="' + esc(D.settings.offer_url || '') + '"></label><label>From name<input id="s_from" value="' + esc(D.settings.from_name) + '"></label><label>Daily send cap<input id="s_day" type="number" value="' + D.settings.daily_cap + '"></label><label>Hourly send cap<input id="s_hr" type="number" value="' + D.settings.hourly_cap + '"></label></div><button class="btn" style="margin-top:12px" onclick="G3R.sets()">Save settings</button></div>'
+      + '<div class="card"><h2>Checkout capture</h2><p class="mute">Every 3GS Checkout already captures email, and asks for text consent with a checkbox. Buyers flow in here on their own.</p></div>';
+  }
+  R.sets = function(){ api('settings', {settings: {gift_url: v('s_gift'), offer_url: v('s_offer'), from_name: v('s_from'), daily_cap: v('s_day'), hourly_cap: v('s_hr')}}).then(function(r){ say(r.ok ? 'Saved' : r.err); load(); }); };
+  function sms(){
+    var s = D.settings;
+    return '<div class="card"><h2>SMS (text messages)</h2><p>Status: ' + (s.sms_on && s.twilio_sid ? '<span class="pill on">Connected</span>' : '<span class="pill off">Not connected yet</span>') + '</p>'
+      + '<p class="mute" style="margin-top:8px">Texts go through Twilio. Cost (estimate): about $1.15/month for the number, about $0.01 per text, plus a one-time carrier registration (A2P 10DLC, about $20) before texts can go out. Consent, quiet hours (8am-9pm), 160 characters and STOP are handled for you.</p>'
+      + '<div class="grid2"><label>Twilio Account SID<input id="t_sid" value="' + esc(s.twilio_sid || '') + '"></label><label>Twilio Auth Token<input id="t_tok" type="password" value="' + esc(s.twilio_token || '') + '"></label><label>Twilio phone number<input id="t_from" placeholder="+13525551234" value="' + esc(s.twilio_from || '') + '"></label></div>'
+      + '<label class="tog"><input id="t_on" type="checkbox"' + (s.sms_on ? ' checked' : '') + '> Turn texting on</label><button class="btn" style="margin-top:12px" onclick="G3R.savesms()">Save SMS settings</button>'
+      + '<h3>Reply handling</h3><p class="mute">In Twilio, set the number\'s "A message comes in" webhook to:</p><div class="code">' + esc(D.site + '/api/reach.php?a=sms_in') + '</div>'
+      + '<h3>Rules (built in)</h3><ul class="chk"><li>✅ Only people who checked the text box or texted to join</li><li>✅ 2-4 texts per month plus order and cart texts</li><li>✅ No texts before 8am or after 9pm</li><li>✅ Every text under 160 characters with one link</li><li>✅ STOP stops all texts automatically</li></ul></div>';
+  }
+  R.savesms = function(){ api('settings', {settings: {twilio_sid: v('t_sid'), twilio_token: v('t_tok'), twilio_from: v('t_from'), sms_on: v('t_on')}}).then(function(r){ say(r.ok ? 'Saved' : r.err); load(); }); };
+  function deliver(){
+    return '<div class="card"><h2>Deliverability checklist</h2><ul class="chk"><li>✅ <b>Sending domain:</b> robert@3gswebsolutions.com, a real mailbox on your own domain</li><li>✅ <b>SPF:</b> set (Hostinger mail)</li><li>✅ <b>DKIM:</b> 3 Hostinger signing records set</li><li>✅ <b>DMARC:</b> set (p=none, the safe start)</li>'
+      + '<li>✅ <b>One-click unsubscribe</b> in every marketing email</li><li>✅ <b>Real postal address</b> in every footer: ' + esc(D.address) + '</li><li>✅ <b>List hygiene:</b> win-back flow, then suppress people quiet for 90+ days</li><li>✅ <b>Never buy a list.</b> Only people who opted in or bought.</li><li>✅ <b>Send caps:</b> ' + D.settings.hourly_cap + '/hour, ' + D.settings.daily_cap + '/day</li></ul></div>';
+  }
+  function sellit(){
+    return '<div class="card"><h2>💼 3GS Email + SMS Growth System</h2><p style="font-size:19px"><b>"Your website brings them in once. This system brings them back every month, on autopilot, on channels you own."</b></p>'
+      + '<h3>Setup (one time)</h3><ul class="chk"><li>✅ Platform setup and integration</li><li>✅ Sending domain authentication (SPF, DKIM, DMARC)</li><li>✅ List import, cleaning and segments</li><li>✅ The 4 flows: welcome, abandoned cart, post-purchase, win-back</li><li>✅ Branded email template in their colors</li><li>✅ Text consent capture</li></ul>'
+      + '<h3>Monthly</h3><ul class="chk"><li>✅ Campaign calendar (2-4 campaigns)</li><li>✅ Custom email graphics</li><li>✅ Copy in their voice</li><li>✅ A/B testing</li><li>✅ Deliverability care</li><li>✅ Monthly report: opens, clicks, revenue per send</li><li>✅ Strategy call + text access</li></ul>'
+      + '<h3>Pricing (recommended)</h3><table><tr><th>Tier</th><th>Setup</th><th>Monthly</th><th>Includes</th></tr><tr><td><b>Starter</b></td><td>$497</td><td>$597/mo</td><td>4 flows maintained + 2 campaigns/mo + report</td></tr><tr><td><b>Growth</b> (top pick)</td><td>$997</td><td>$1,497/mo</td><td>+ 4 campaigns/mo, SMS, A/B testing, strategy call</td></tr><tr><td><b>Partner</b></td><td>$1,497</td><td>$2,497/mo</td><td>+ weekly sends, custom graphics, launches, priority text access</td></tr></table>'
+      + '<p class="mute" style="margin-top:10px">Natural upsell for every website client: "We built your site. Now we make it pay every month." Prices are estimates in line with the agency market ($500-3,000/mo).</p></div>';
+  }
+  function draw(){ $('#tabs').innerHTML = TABS.map(function(t){ return '<button data-t="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+    var h = TAB === 'dash' ? dash() : TAB === 'contacts' ? contacts() : TAB === 'flows' ? flows() : TAB === 'camp' ? camp() : TAB === 'forms' ? forms() : TAB === 'sms' ? sms() : TAB === 'deliver' ? deliver() : sellit();
+    $('#main').innerHTML = h; window.scrollTo(0, 0); }
+  load();
+})();
+</script>
+</body></html>

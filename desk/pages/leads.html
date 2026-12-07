@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8"><script>/*remember-me*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Lead Hunter · Command Center</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0B1626;--card:#122238;--line:#24395A;--ink:#F5EBDA;--mute:#AEB9CC;--gold:#D4AF37;--gold2:#F3D27A;--ok:#2E9D6A;--bad:#E26B5A}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:6;background:rgba(11,22,38,.97);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header a{color:var(--gold2);text-decoration:none;font-weight:700}header h1{font:700 22px Georgia,serif;color:var(--gold2);flex:1}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>label{flex:1 1 180px}
+label{display:block;font-weight:700;font-size:15px;color:var(--gold2)}label small{color:var(--mute);font-weight:400}
+input,select{width:100%;min-height:50px;margin-top:5px;border-radius:12px;border:1.5px solid var(--line);background:#0E1C30;color:var(--ink);font:17px system-ui;padding:10px 12px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{min-height:50px;padding:10px 20px;border-radius:12px;border:2px solid var(--gold);background:var(--gold);color:#14110D;font:800 16px system-ui;cursor:pointer}.btn.ghost{background:transparent;color:var(--gold2)}.btn:disabled{opacity:.55;cursor:wait}
+/* the topic button + its dropdown */
+.tp{position:relative;flex:2 1 320px}.tpb{width:100%;min-height:58px;margin-top:5px;display:flex;align-items:center;gap:10px;justify-content:space-between;border-radius:14px;border:2px solid var(--gold);background:rgba(212,175,55,.12);color:var(--ink);font:800 18px system-ui;padding:10px 16px;cursor:pointer;text-align:left}
+.tpb small{display:block;font:600 13px system-ui;color:var(--mute)}.tpb .ar{color:var(--gold);font-size:20px}
+.tpm{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:9;background:#0E1C30;border:2px solid var(--gold);border-radius:14px;max-height:min(70vh,560px);overflow:auto;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tpm h3{font:700 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:10px 8px 6px}.tpm button{display:block;width:100%;text-align:left;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 16px system-ui;padding:8px 12px;cursor:pointer}
+.tpm button:hover,.tpm button[aria-selected=true]{background:rgba(212,175,55,.18)}.tpm .cu{display:flex;gap:8px;padding:6px 8px}.tpm .cu input{margin:0}
+.eng{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.eng label{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:700}
+.eng input{width:22px;height:22px;min-height:0;margin:2px 0 0}.eng small{display:block;font-weight:400;color:var(--mute)}.st{font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:800}
+.st.on{background:rgba(46,157,106,.2);color:#7CE0AE}.st.off{background:rgba(226,107,90,.18);color:#F3A99E}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 12px}.kpi{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:10px 12px}.kpi b{display:block;font:800 26px system-ui;color:var(--gold2)}.kpi span{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+td a{color:var(--gold2)}.src{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin:1px 2px 0 0;background:rgba(212,175,55,.16);color:var(--gold2)}
+.msg{color:var(--mute);margin-top:8px}.wrap{overflow-x:auto}.chk{width:22px;height:22px;min-height:0;margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#14110D;font-weight:800;padding:12px 20px;border-radius:12px;display:none;z-index:20}
+</style></head><body>
+<header><a href="./">← Command Center</a><h1>🎯 Lead Hunter</h1><a href="outreach-engine.html">📬 Outreach Engine →</a></header>
+<main>
+<div class="card">
+  <div class="row">
+    <div class="tp"><label for="tpb">Who are we hunting? <small>(tap to change the topic)</small></label>
+      <button type="button" class="tpb" id="tpb" aria-haspopup="listbox" aria-expanded="false"><span><span id="tpL">⛪ Churches</span><small id="tpG">GGFG Fundraising</small></span><span class="ar" aria-hidden="true">▾</span></button>
+      <div class="tpm" id="tpm" role="listbox" hidden></div></div>
+    <label>City and state<input id="place" value="Davenport, FL" autocomplete="off"></label>
+    <label style="flex:0 1 140px">Miles<select id="miles"><option>5</option><option>10</option><option selected>15</option><option>25</option><option>40</option><option>60</option></select></label>
+  </div>
+  <div class="eng" id="eng"><span class="msg">Checking search engines…</span></div>
+  <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">🔎 Find leads</button><button class="btn ghost" id="em" disabled>📧 Get emails</button><button class="btn ghost" id="add" disabled>➕ Add to Outreach</button><button class="btn ghost" id="csv" disabled>⬇ CSV</button></p>
+  <p class="msg" id="msg">Pick a topic, a city, then Find leads. Every search engine that is on runs at the same time, and duplicates are merged.</p>
+</div>
+<div class="card" id="res" hidden><div class="kpis"><div class="kpi"><b id="kT">0</b><span>Leads found</span></div><div class="kpi"><b id="kW">0</b><span>With a website</span></div><div class="kpi"><b id="kE">0</b><span>With an email</span></div><div class="kpi"><b id="kP">0</b><span>With a phone</span></div></div>
+  <div class="wrap"><table><thead><tr><th><input type="checkbox" class="chk" id="all" checked aria-label="Select all"></th><th>Business</th><th>Contact</th><th>Where</th><th>Found by</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</main><div id="toast" role="status"></div>
+<script>
+/* 🎯 Lead Hunter (11/29/2026). Topic button + dropdown → runs every lead engine at once → merges → emails → Outreach.
+   Engines: OpenStreetMap (oe.php find), Google Maps via DataForSEO (leadhunt.php gmaps), DuckDuckGo (leadhunt.php web). */
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(s){ return document.querySelector(s); };
+  // [label, osm niche (oe.php), search words, Outreach business]
+  var T = [
+   ['🎉 GGFG Fundraising', 'GGFG', [['⛪ Churches','church','church'],['🏫 Schools','school','school'],['🎓 Private & Christian schools','private school','private christian school'],['🏈 Sports teams & leagues','sports team','youth sports league'],['⚾ Youth leagues','youth league','youth league'],['🤝 Nonprofits','nonprofit','nonprofit organization'],['🏛 Community centers','community center','community center'],['🧸 Daycares','daycare','daycare'],['🎓 Colleges','college','college'],['🎩 Fraternities & clubs','fraternity','fraternity lodge']]],
+   ["💻 3G's Web Solutions", '3GS', [['🦷 Dentists','dentist','dentist'],['🩺 Chiropractors','chiropractor','chiropractor'],['🏥 Medical offices','medical office','medical clinic'],['🔧 Plumbers','plumber','plumber'],['❄️ HVAC','hvac','HVAC air conditioning'],['🏠 Roofers','roofer','roofing contractor'],['⚡ Electricians','electrician','electrician'],['🌿 Landscapers','landscaping','landscaping lawn care'],['🐜 Pest control','pest control','pest control'],['🚗 Auto repair','auto repair','auto repair shop'],['🍽 Restaurants','restaurant','restaurant'],['💇 Salons & barbers','salon','hair salon barber'],['⚖️ Lawyers','law firm','lawyer'],['🛡 Insurance agents','insurance','insurance agency'],['🏡 Real estate','real estate','real estate agency'],['🏋️ Gyms','gym','gym fitness']]],
+   ['🚗 GPTS Rides', 'GPTS', [['🏨 Hotels','hotel','hotel'],['🌴 Resorts','resort','resort'],['💍 Wedding venues','wedding venue','wedding venue'],['🎪 Event venues','event venue','event venue'],['👵 Senior living','senior living','assisted living'],['⚱️ Funeral homes','funeral home','funeral home'],['🏢 Corporate offices','business','corporate office'],['🚘 Car dealers','car dealer','car dealership']]],
+   ['👕 Urban Canvas apparel', 'UC', [['⛪ Church groups','church','church'],['🏫 Schools & teams','school','school'],['🏋️ Gyms','gym','gym'],['🛍 Boutiques','boutique','clothing boutique'],['🖨 Print shops','print shop','print shop'],['💼 Local businesses','business','small business']]]
+  ];
+  var CUR = {label: '⛪ Churches', niche: 'church', words: 'church', biz: 'GGFG', group: 'GGFG Fundraising'}, LEADS = [], ENG = {};
+  function api(u, body){ return fetch(u, {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {ok: false, err: 'No connection'}; }); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function(){ e.style.display = 'none'; }, 3500); }
+  function say(t){ $('#msg').textContent = t; }
+  if (!K) { document.querySelector('main').innerHTML = '<div class="card"><h2>Locked</h2><p class="msg">Open the Lead Hunter from the Command Center after you sign in.</p></div>'; return; }
+  try { var saved = JSON.parse(localStorage.getItem('lhTopic') || 'null'); if (saved && saved.label) CUR = saved; } catch(e){}
+  // ---- topic dropdown
+  function drawMenu(){ $('#tpm').innerHTML = T.map(function(g, gi){ return '<h3>' + esc(g[0]) + '</h3>' + g[2].map(function(t, ti){ return '<button type="button" role="option" data-g="' + gi + '" data-t="' + ti + '" aria-selected="' + (CUR.label === t[0] && CUR.biz === g[1]) + '">' + esc(t[0]) + '</button>'; }).join(''); }).join('')
+    + '<h3>✏️ Any other topic</h3><div class="cu"><input id="cuT" placeholder="Type any kind of business, like food trucks"><button type="button" class="btn" id="cuG" style="width:auto">Use</button></div>'; }
+  function setTopic(t){ CUR = t; $('#tpL').textContent = t.label; $('#tpG').textContent = t.group; try { localStorage.setItem('lhTopic', JSON.stringify(t)); } catch(e){} closeMenu(); }
+  function openMenu(){ drawMenu(); $('#tpm').hidden = false; $('#tpb').setAttribute('aria-expanded', 'true'); var s = $('#tpm [aria-selected=true]'); if (s) s.scrollIntoView({block: 'nearest'}); }
+  function closeMenu(){ $('#tpm').hidden = true; $('#tpb').setAttribute('aria-expanded', 'false'); }
+  $('#tpb').onclick = function(){ $('#tpm').hidden ? openMenu() : closeMenu(); };
+  $('#tpm').addEventListener('click', function(e){ var b = e.target.closest('button[data-g]'); if (b) { var g = T[+b.dataset.g], t = g[2][+b.dataset.t]; setTopic({label: t[0], niche: t[1], words: t[2], biz: g[1], group: g[0].replace(/^\S+\s/, '')}); return; }
+    if (e.target.id === 'cuG') { var w = $('#cuT').value.trim(); if (w) setTopic({label: '✏️ ' + w, niche: w, words: w, biz: '3GS', group: 'Custom topic'}); } });
+  $('#tpm').addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.id === 'cuT') { e.preventDefault(); $('#cuG').click(); } });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.tp')) closeMenu(); }); document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+  $('#tpL').textContent = CUR.label; $('#tpG').textContent = CUR.group;
+  // ---- engines
+  api('../api/leadhunt.php?a=status').then(function(r){ if (!r.ok) { $('#eng').innerHTML = '<span class="msg">' + esc(r.err || 'Could not check engines') + '</span>'; return; }
+    $('#eng').innerHTML = r.engines.map(function(e){ ENG[e.id] = e.state; var on = e.state === 'on'; return '<label><input type="checkbox" data-e="' + e.id + '"' + (on ? ' checked' : ' disabled') + '><span>' + esc(e.name) + '<span class="st ' + (on ? 'on' : 'off') + '">' + (on ? 'ON' : e.state === 'empty' ? 'NEEDS FUNDS' : e.state === 'blocked' ? 'BLOCKED' : 'OFF') + '</span><small>' + esc(e.note) + '</small></span></label>'; }).join(''); });
+  // ---- merge: same website, or same name + phone, is one lead
+  function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function merge(list, src){ list.forEach(function(x){ if (!x.name) return; var site = norm((x.website || '').replace(/^https?:\/\/(www\.)?/, '')), ph = norm(x.phone).slice(-10), nm = norm(x.name);
+    var hit = LEADS.find(function(y){ return (site && y._site === site) || (nm && y._nm === nm && (!ph || !y._ph || ph === y._ph)); });
+    if (hit) { ['website','phone','email','address','city','state','zip','kind'].forEach(function(k){ if (!hit[k] && x[k]) hit[k] = x[k]; }); if (hit.src.indexOf(src) < 0) hit.src.push(src); if (!hit._site && site) hit._site = site; if (!hit._ph && ph) hit._ph = ph; return; }
+    LEADS.push(Object.assign({}, x, {src: [src], _site: site, _ph: ph, _nm: nm, sel: true})); }); }
+  function draw(){ $('#res').hidden = !LEADS.length;
+    $('#kT').textContent = LEADS.length; $('#kW').textContent = LEADS.filter(function(x){ return x.website; }).length; $('#kE').textContent = LEADS.filter(function(x){ return x.email; }).length; $('#kP').textContent = LEADS.filter(function(x){ return x.phone; }).length;
+    $('#rows').innerHTML = LEADS.map(function(x, i){ return '<tr><td><input type="checkbox" class="chk" data-i="' + i + '"' + (x.sel ? ' checked' : '') + ' aria-label="Select ' + esc(x.name) + '"></td><td><b>' + esc(x.name) + '</b>' + (x.kind ? '<br><small style="color:var(--mute)">' + esc(x.kind) + (x.rating ? ' · ★ ' + x.rating + ' (' + x.reviews + ')' : '') + '</small>' : '') + (x.website ? '<br><a href="' + esc(x.website) + '" target="_blank" rel="noopener">' + esc(x.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a>' : '') + '</td>'
+      + '<td>' + (x.email ? '📧 ' + esc(x.email) + '<br>' : (x._tried ? '<small style="color:var(--mute)">no email on site</small><br>' : '')) + (x.phone ? '📞 <a href="tel:' + esc(String(x.phone).replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a>' : '') + '</td>'
+      + '<td>' + esc([x.address, x.city, x.state].filter(Boolean).join(', ')) + '</td><td>' + x.src.map(function(s){ return '<span class="src">' + esc(s) + '</span>'; }).join('') + '</td></tr>'; }).join('');
+    $('#em').disabled = $('#add').disabled = $('#csv').disabled = !LEADS.length; }
+  $('#rows').addEventListener('change', function(e){ var c = e.target.closest('[data-i]'); if (c) LEADS[+c.dataset.i].sel = c.checked; });
+  $('#all').onchange = function(){ var v = this.checked; LEADS.forEach(function(x){ x.sel = v; }); draw(); };
+  // ---- run every engine that is on, at the same time
+  $('#go').onclick = function(){ var place = $('#place').value.trim(); if (!place) { say('Type a city and state first.'); return; }
+    var use = [].map.call(document.querySelectorAll('#eng input:checked'), function(i){ return i.dataset.e; }); if (!use.length) { say('Turn on at least one search engine.'); return; }
+    LEADS = []; draw(); var b = this; b.disabled = true; var done = 0, notes = [];
+    say('Searching ' + use.length + ' engine' + (use.length > 1 ? 's' : '') + ' for ' + CUR.label.replace(/^\S+\s/, '') + ' near ' + place + '…');
+    var jobs = use.map(function(e){
+      var p = e === 'osm' ? api('../api/oe.php?a=find', {niche: CUR.niche, keyword: '', place: place, miles: +$('#miles').value, limit: 150})
+        : api('../api/leadhunt.php?a=' + e, {topic: CUR.words, place: place, max: 80});
+      return p.then(function(r){ var nm = e === 'osm' ? 'OpenStreetMap' : e === 'gmaps' ? 'Google Maps' : 'DuckDuckGo'; done++;
+        if (r.ok) { merge(r.leads || [], nm); notes.push(nm + ': ' + (r.leads || []).length); } else notes.push(nm + ': ' + (r.err || 'no answer')); draw(); }); });
+    Promise.all(jobs).then(function(){ b.disabled = false; say(LEADS.length + ' leads after merging duplicates. ' + notes.join(' · ') + (LEADS.length ? ' Next: 📧 Get emails.' : '')); }); };
+  // ---- emails: find a missing website, then read the website for emails (4 at a time)
+  $('#em').onclick = function(){ var b = this, list = LEADS.filter(function(x){ return x.sel && !x.email; }); if (!list.length) { toast('Every selected lead already has an email.'); return; }
+    b.disabled = true; var i = 0, got = 0, n = list.length;
+    function one(){ var x = list[i++]; if (!x) return Promise.resolve();
+      var site = x.website ? Promise.resolve(x.website) : api('../api/oe.php?a=findsite', {name: x.name, city: x.city || $('#place').value}).then(function(r){ if (r.ok && r.website) { x.website = r.website; } return x.website; });
+      return site.then(function(w){ if (!w) { x._tried = 1; return; } return api('../api/oe.php?a=enrich', {website: w}).then(function(r){ x._tried = 1; if (r.ok && r.emails && r.emails.length) { x.email = r.emails[0].email; got++; } if (!x.phone && r.phones && r.phones.length) x.phone = r.phones[0]; }); })
+        .then(function(){ say('Reading websites for emails… ' + Math.min(i, n) + ' of ' + n + ' · ' + got + ' found'); draw(); return one(); }); }
+    Promise.all([one(), one(), one(), one()]).then(function(){ b.disabled = false; say(got + ' new emails found. Next: ➕ Add to Outreach.'); }); };
+  // ---- send to the Outreach Engine (its business tag follows the topic)
+  $('#add').onclick = function(){ var rows = LEADS.filter(function(x){ return x.sel && x.email; }).map(function(x){ return {biz: CUR.biz, email: x.email, first: '', title: '', org: x.name, city: x.city, state: x.state, phone: x.phone, website: x.website, source: 'Lead Hunter: ' + CUR.label.replace(/^\S+\s/, '')}; });
+    if (!rows.length) { toast('Select leads that have an email first (📧 Get emails).'); return; }
+    api('../api/oe.php?a=contacts_add', {rows: rows}).then(function(r){ toast(r.ok ? r.added + ' added to Outreach (' + CUR.biz + ')' + (r.dupes ? ', ' + r.dupes + ' were already there' : '') : (r.err || 'Could not add')); }); };
+  $('#csv').onclick = function(){ var h = ['Business','Website','Email','Phone','Address','City','State','Zip','Type','Found by'], q = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var csv = [h.join(',')].concat(LEADS.filter(function(x){ return x.sel; }).map(function(x){ return [x.name, x.website, x.email, x.phone, x.address, x.city, x.state, x.zip, x.kind, x.src.join(' + ')].map(q).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'leads-' + norm(CUR.label) + '-' + norm($('#place').value) + '.csv'; a.click(); };
+})();
+</script></body></html>

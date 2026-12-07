@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>App Maker · 3G's Command Center</title>
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.55 var(--lq-sans)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:12px;border-bottom:var(--lq-hair)}
+.top a{color:#7E6020;font-weight:800;text-decoration:none}.top .sp{flex:1}.top img{width:36px;height:36px;border-radius:50%}
+h1{font:400 clamp(32px,5vw,50px)/1.08 var(--lq-serif);letter-spacing:-.03em;margin:18px 0 6px}
+h1 em,.eb{color:#7E6020}
+h2{font:400 24px/1.2 var(--lq-serif);margin:0 0 10px}
+.eb{font:800 12px var(--lq-sans);letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eb,:root:not([data-theme="light"]) h1 em,:root:not([data-theme="light"]) .top a{color:#F3D27A}}
+.sub{color:var(--lq-mute);margin:0 0 18px;max-width:70ch}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.card{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:20px}
+label{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}
+label small{font-weight:500;color:var(--lq-mute)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+input[type=color]{width:100%;height:44px;border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);padding:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.steps{margin:0;padding-left:22px}.steps li{margin:6px 0}
+code,pre{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--lq-bg);border:var(--lq-hair);border-radius:var(--lq-r);padding:12px;margin:8px 0 0;max-height:220px;overflow:auto}
+.phone{width:min(100%,300px);aspect-ratio:9/18;margin:0 auto;border-radius:36px;border:10px solid #1B1714;background:linear-gradient(160deg,#3a3229,#14110d);position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 8px;padding:44px 14px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:600 11px var(--lq-sans);text-align:center}
+.app i{display:block;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.14)}
+.app canvas{width:54px;height:54px;border-radius:14px;display:block}
+.app span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.splash{margin-top:14px;border-radius:var(--lq-r);overflow:hidden;border:var(--lq-hair);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;font:700 16px var(--lq-sans)}
+.splash canvas{width:72px;height:72px;border-radius:16px}
+.note{font-size:15px;color:var(--lq-mute)}
+.ok{color:var(--lq-buy);font-weight:800}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1B1714;color:#fff;padding:10px 18px;border-radius:var(--lq-pill);font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.gate{display:none;text-align:center;padding:60px 10px}
+footer{color:var(--lq-mute);font-size:14px;padding-block:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="36" height="36"><a href="/desk/">&larr; Command Center</a><a href="/desk/apps.html">All apps</a><a href="/desk/web-studio.html">Web Studio</a><span class="sp"></span><a href="tel:+18778643748">(877) 864-3748</a></div>
+  <div class="gate" id="gate"><b style="font-size:24px">Sign in first.</b><br><a class="lq-btn" href="/desk/?go=app-maker" style="margin-top:12px">Tap here to sign in</a></div>
+</div>
+<div id="app" class="wrap">
+  <div class="eb">3G's Web Studio · App Maker</div>
+  <h1>Turn any site into a <em>phone app.</em></h1>
+  <p class="sub">For any site we host: client sites, stores, Motion Cards and samples. Fill this in, download one zip, and put its files in the site's folder. Customers can then add the site to their home screen with its own icon, and it opens full screen like an app.</p>
+
+  <div class="cols">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <h2>1. About the app</h2>
+      <label for="name">App name <small>(shown on the splash screen)</small></label>
+      <input class="lq-input" id="name" maxlength="45" value="Atelier Rivière">
+      <label for="short">Name under the icon <small>(12 letters or fewer)</small></label>
+      <input class="lq-input" id="short" maxlength="12" value="Atelier">
+      <label for="desc">One line about it</label>
+      <input class="lq-input" id="desc" maxlength="120" value="Book a design consultation in a few taps.">
+      <label for="url">Site address <small>(the folder the app opens)</small></label>
+      <input class="lq-input" id="url" type="url" value="https://3gswebsolutions.com/preview/atelier-riviere/">
+
+      <h2 style="margin-top:22px">2. Icon and colors</h2>
+      <label for="logo">Logo <small>(square PNG or JPG works best. No logo? We make one from the letters below.)</small></label>
+      <input class="lq-input" id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+      <div class="row">
+        <div><label for="letters">Letters for the icon</label><input class="lq-input" id="letters" maxlength="3" value="AR"></div>
+        <div><label for="bg">Icon background</label><input id="bg" type="color" value="#111111"></div>
+        <div><label for="fg">Letters color</label><input id="fg" type="color" value="#ffffff"></div>
+        <div><label for="theme">Top bar color</label><input id="theme" type="color" value="#111111"></div>
+      </div>
+      <label for="fit">Logo size inside the icon</label>
+      <select class="lq-input" id="fit"><option value="0.78">Large</option><option value="0.64" selected>Medium</option><option value="0.5">Small</option></select>
+
+      <div class="btns">
+        <button class="lq-btn" type="button" id="dl">Download app files (.zip)</button>
+        <button class="lq-btn lq-btn--line" type="button" id="cpHead">Copy head code</button>
+        <button class="lq-btn lq-btn--line" type="button" id="cpBtn">Copy install button code</button>
+      </div>
+      <p class="note" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div>
+      <div class="card">
+        <h2>Phone preview</h2>
+        <div class="phone" aria-label="Home screen preview">
+          <div class="app"><i></i><span>Phone</span></div><div class="app"><i></i><span>Photos</span></div><div class="app"><i></i><span>Maps</span></div><div class="app"><i></i><span>Mail</span></div>
+          <div class="app"><canvas id="pv" width="180" height="180" aria-label="App icon preview"></canvas><span id="pvName">Atelier</span></div>
+        </div>
+        <div class="splash" id="splash"><canvas id="pv2" width="180" height="180" aria-hidden="true"></canvas><span id="spName">Atelier Rivière</span></div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h2>3. Put it on the site</h2>
+        <ol class="steps">
+          <li><b>Unzip</b> the download into the same folder as the site's <code>index.html</code>.</li>
+          <li><b>Paste the head code</b> inside the site's <code>&lt;head&gt;</code>.</li>
+          <li><b>Paste the install button code</b> where the button should show, usually near the footer.</li>
+          <li><b>Test on a phone.</b> Android: the button says "Add to home screen". iPhone: it shows "Tap Share, then Add to Home Screen".</li>
+          <li><b>Add it to the App Center</b> and the client's Launch Checklist notes.</li>
+        </ol>
+        <p class="note">Works only on sites with https (all of ours have it). It doesn't put the app in the App Store or Google Play.</p>
+        <pre id="headOut" aria-label="Head code"></pre>
+      </div>
+    </div>
+  </div>
+  <footer>3G's Web Solutions · (877) 864-3748 · Excellence Proven Since 1/6/1971</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+try{if(!sessionStorage.getItem('ttDesk')){document.getElementById('gate').style.display='block';document.getElementById('app').style.display='none'}}catch(e){}
+(function(){
+var $=function(i){return document.getElementById(i)},logo=null;
+function toast(t){var x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(function(){x.classList.remove('on')},2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function v(i){return $(i).value.trim()}
+// draw an icon on a canvas. pad = share of the side kept empty around the logo (maskable icons need more)
+function draw(cv,size,pad){cv.width=size;cv.height=size;var c=cv.getContext('2d');c.fillStyle=v('bg');c.fillRect(0,0,size,size);
+  var inner=size*(1-pad*2);
+  if(logo){var s=inner*parseFloat(v('fit'))/0.78,r=Math.min(s/logo.width,s/logo.height),w=logo.width*r,h=logo.height*r;c.drawImage(logo,(size-w)/2,(size-h)/2,w,h)}
+  else{var t=(v('letters')||v('short').slice(0,2)||'3G').toUpperCase();c.fillStyle=v('fg');c.textAlign='center';c.textBaseline='middle';
+    c.font='400 '+Math.round(inner*(t.length>2?0.36:0.48))+'px "Noto Serif",Georgia,serif';c.fillText(t,size/2,size/2+size*0.02)}
+  return cv}
+function png(size,pad){return new Promise(function(res){draw(document.createElement('canvas'),size,pad).toBlob(function(b){b.arrayBuffer().then(function(a){res(new Uint8Array(a))})},'image/png')})}
+function manifest(){var u=v('url');return JSON.stringify({id:'./',name:v('name')||v('short'),short_name:v('short')||v('name').slice(0,12),description:v('desc'),start_url:'./?app=1',scope:'./',display:'standalone',orientation:'portrait',background_color:v('bg'),theme_color:v('theme'),
+  icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icons/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'icons/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)}
+function sw(){return "/* App Maker service worker (3G's Web Solutions). Opens the site full screen and keeps the last pages for weak signal. */\n"+
+"var C='app-v1';\nself.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.add('./')}).catch(function(){}));self.skipWaiting()});\n"+
+"self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});\n"+
+"self.addEventListener('fetch',function(e){var q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin||q.mode!=='navigate')return;\n"+
+"  e.respondWith(fetch(q).then(function(r){if(r.ok){var cp=r.clone();caches.open(C).then(function(c){c.put(q,cp)})}return r}).catch(function(){return caches.match(q).then(function(m){return m||caches.match('./')})}))});\n"}
+function head(){return '<!-- App Maker: phone app -->\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="'+esc(v('theme'))+'">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="'+esc(v('short')||v('name'))+'">\n<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})<\/script>'}
+function btn(){return '<!-- App Maker: install button (gold, not a buy button) -->\n<div id="am-install" hidden style="text-align:center;margin:24px 16px">\n  <button type="button" id="am-btn" style="min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid #C9A24E;background:#C9A24E;color:#1B1714;font:700 16px system-ui,sans-serif;cursor:pointer">Add '+esc(v('short')||'this app')+' to your home screen</button>\n  <p id="am-ios" hidden style="margin:10px 0 0;font:15px system-ui,sans-serif">On iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>\n</div>\n<script>(function(){var w=document.getElementById("am-install"),b=document.getElementById("am-btn"),i=document.getElementById("am-ios"),ev=null;\nif(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;\nvar ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(ios){w.hidden=false;b.onclick=function(){i.hidden=false}}\naddEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;w.hidden=false});\nb.addEventListener("click",function(){if(ev){ev.prompt();ev.userChoice.then(function(){w.hidden=true;ev=null})}})})()<\/script>'}
+function readme(){return 'App Maker files for: '+v('name')+'\nSite: '+v('url')+'\nMade: '+new Date().toLocaleDateString()+'\n\n1. Put every file in this zip in the same folder as the site\'s index.html (keep the icons folder).\n2. Paste head-code.html inside the site\'s <head>.\n3. Paste install-button.html where the button should show.\n4. Test on a phone (Android and iPhone).\n5. Add the site to the Command Center App Center.\n\n3G\'s Web Solutions · (877) 864-3748\n'}
+// tiny zip writer (stored, no compression), no libraries
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(d){var c=0xFFFFFFFF;for(var i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cen=[],off=0;
+  files.forEach(function(f){var nm=enc.encode(f[0]),d=typeof f[1]==='string'?enc.encode(f[1]):f[1],c=crc(d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    var e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+    cen.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length});
+  var cs=cen.reduce(function(a,b){return a+b.length},0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob(parts.concat(cen,[new Uint8Array(end.buffer)]),{type:'application/zip'})}
+function slug(){return (v('short')||v('name')||'app').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app'}
+function check(){var u=v('url');if(!/^https:\/\//i.test(u)){$('status').textContent='The site address must start with https://';return false}if(!v('name')&&!v('short')){$('status').textContent='Add an app name first.';return false}return true}
+function refresh(){draw($('pv'),180,0.08);draw($('pv2'),180,0.08);$('pvName').textContent=v('short')||v('name');$('spName').textContent=v('name')||v('short');
+  $('splash').style.background=v('bg');$('splash').style.color=v('fg');$('headOut').textContent=head()}
+['name','short','desc','url','letters','bg','fg','theme','fit'].forEach(function(i){$(i).addEventListener('input',refresh)});
+$('logo').addEventListener('change',function(e){var f=e.target.files[0];if(!f){logo=null;refresh();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){logo=im;refresh();toast('Logo added')};im.src=r.result};r.readAsDataURL(f)});
+$('dl').addEventListener('click',function(){if(!check())return;$('status').textContent='Making the files...';
+  Promise.all([png(192,0.08),png(512,0.08),png(512,0.2),png(180,0.08)]).then(function(p){
+    var z=zip([['manifest.webmanifest',manifest()],['sw.js',sw()],['icons/icon-192.png',p[0]],['icons/icon-512.png',p[1]],['icons/icon-maskable-512.png',p[2]],['icons/apple-touch-icon.png',p[3]],['head-code.html',head()],['install-button.html',btn()],['README.txt',readme()]]);
+    var a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=slug()+'-app-files.zip';document.body.appendChild(a);a.click();a.remove();
+    $('status').innerHTML='<span class="ok">Done.</span> 9 files downloaded. Next: unzip them into the site folder.';toast('App files downloaded')})});
+function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg)},function(){$('headOut').textContent=t;toast('Copy it from the box')})}
+$('cpHead').addEventListener('click',function(){copy(head(),'Head code copied')});
+$('cpBtn').addEventListener('click',function(){copy(btn(),'Install button code copied')});
+window.__am={manifest:manifest,sw:sw,head:head,btn:btn,png:png,zip:zip};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);refresh();
+})();
+</script>
+</body>
+</html>

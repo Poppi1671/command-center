@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>References · Command Center</title>
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+/* Page-only tokens. --rf-link is a darker deep gold so small text passes AA on cream; in dark mode it is the token's light gold. */
+:root{--rf-link:#7A5B1C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rf-link:var(--lq-mark)}}
+:root[data-theme="dark"]{--rf-link:var(--lq-mark)}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.55 var(--lq-sans);overflow-x:hidden}
+a{color:var(--rf-link)}
+:focus-visible{outline:3px solid var(--lq-gold);outline-offset:3px}
+.wrap{max-width:var(--lq-max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-bottom:var(--lq-hair)}
+.top a{color:var(--rf-link);font-weight:700;text-decoration:none;font-size:17px;padding:8px 0}
+.top .sp{flex:1}
+.top small{color:var(--lq-mute);font-size:15px}
+.lq-eyebrow{color:var(--rf-link);font-size:13px}
+.lq-btn{font-size:16px;min-height:48px}
+.lq-btn--line{background:var(--lq-card)}
+.lq-btn--sm{min-height:44px;padding:10px 18px}
+.lq-btn--danger{background:var(--lq-card);color:var(--lq-red);border-color:var(--lq-red)}
+.lq-btn--solid-danger{background:var(--lq-red);border-color:var(--lq-red);color:#fff}
+.lq-btn[disabled]{opacity:.6;cursor:wait}
+.mute{color:var(--lq-mute)}
+.head{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(36px,7vw,var(--lq-fs-h1));line-height:1.05;margin:6px 0 8px}
+.head p{margin:0;max-width:56ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Filters */
+.filters{border-top:var(--lq-hair);border-bottom:var(--lq-hair);padding-block:16px;display:grid;gap:14px}
+.fl{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:720px){.fl{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+label.lb{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.lq-input{font-size:17px;min-height:48px}
+select.lq-input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--lq-ink) 50%),linear-gradient(135deg,var(--lq-ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.tagbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tagbar .lb{margin:0 6px 0 0}
+/* Phones: one swipeable row of tags so the cards are not pushed far down. Scrolls inside its own box, never the page. */
+@media (max-width:719px){.tagbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:4px 2px 8px;margin:0 -2px}.tagbar .tchip,.tagbar .lb{flex:none}}
+.tchip{min-height:44px;padding:8px 16px;border-radius:var(--lq-pill);border:var(--lq-hair);background:var(--lq-card);color:var(--lq-ink);font:700 15px var(--lq-sans);cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--lq-gold);border-color:var(--lq-gold);color:#1B1714}
+.tchip:hover{border-color:var(--lq-gold)}
+.count{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:16px}
+.linkbtn{background:none;border:0;padding:10px 4px;color:var(--rf-link);font:700 16px var(--lq-sans);text-decoration:underline;cursor:pointer;min-height:44px}
+/* Cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding-block:22px 60px}
+.grid>*{min-width:0}
+.ref{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;border-bottom:var(--lq-hair);background:var(--lq-w-gold);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.thumb .ph{font:400 clamp(22px,5vw,28px)/1.15 var(--lq-serif);letter-spacing:-.02em;color:var(--lq-ink);padding:0 18px;text-align:center;overflow-wrap:anywhere}
+.thumb .ph small{display:block;font:700 13px var(--lq-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--lq-mute);margin-top:8px}
+.rb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rb h2{font:400 24px/1.2 var(--lq-serif);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.dom{color:var(--lq-mute);font-size:15px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:3px 11px;border-radius:var(--lq-pill);border:var(--lq-hair);background:var(--lq-w-gold);color:var(--rf-link);font:700 14px/1.4 var(--lq-sans)}
+.notes{margin:0;font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.inc{font-size:15px;color:var(--lq-mute)}
+.inc b{color:var(--lq-ink);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.acts .lq-btn{flex:1 1 auto}
+.empty{grid-column:1/-1;border:1px dashed var(--lq-line);border-radius:var(--lq-r);padding:36px 20px;text-align:center;background:var(--lq-card)}
+.empty p{margin:0 0 14px}
+/* Dialogs */
+dialog.lq-modal{width:min(560px,calc(100vw - 24px));max-width:560px;max-height:calc(100dvh - 24px);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(20,17,13,.55)}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:var(--lq-hair);position:sticky;top:0;background:var(--lq-card);z-index:1}
+.dlg-h h2{font:400 26px/1.2 var(--lq-serif);letter-spacing:-.02em;margin:0}
+.x{width:48px;height:48px;border-radius:50%;border:var(--lq-hair);background:var(--lq-card);color:var(--lq-ink);font:700 24px/1 var(--lq-sans);cursor:pointer;flex:none}
+.dlg-b{padding:18px 20px;display:grid;gap:16px}
+.dlg-f{padding:16px 20px 20px;border-top:var(--lq-hair);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dlg-f .sp{flex:1}
+.hint{font-size:15px;color:var(--lq-mute);margin:6px 0 0}
+textarea.lq-input{min-height:120px;resize:vertical;line-height:1.5}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
+.checks{display:grid;gap:6px}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border:var(--lq-hair);border-radius:var(--lq-r);cursor:pointer;font-size:16px}
+.check input{width:24px;height:24px;accent-color:var(--lq-gold);flex:none;margin:0}
+.shotbox{display:grid;gap:10px}
+.shotprev{border:var(--lq-hair);border-radius:var(--lq-r);overflow:hidden;aspect-ratio:16/10;background:var(--lq-w-gold);display:flex;align-items:center;justify-content:center;color:var(--lq-mute);font-size:15px;text-align:center;padding:0}
+.shotprev img{width:100%;height:100%;object-fit:cover;object-position:top center}
+input[type=file].lq-input{padding:10px;font-size:16px}
+.err{color:var(--lq-red);background:var(--lq-w-red);border:1px solid var(--lq-red);border-radius:var(--lq-r);padding:10px 14px;font-weight:600;font-size:16px}
+.confirm{width:100%;border:1px solid var(--lq-red);background:var(--lq-w-red);border-radius:var(--lq-r);padding:14px 16px;display:grid;gap:10px}
+.confirm p{margin:0;font-weight:700;color:var(--lq-ink)}
+.crow{border:var(--lq-hair);border-radius:var(--lq-r);padding:12px;display:grid;gap:10px}
+.crow .row{gap:8px}
+.crow .lq-input{flex:1 1 180px}
+.crow small{color:var(--lq-mute);font-size:15px}
+/* Gate and toast */
+.gate{max-width:520px;margin:12vh auto;padding:28px;text-align:center}
+.gate b{display:block;font:400 34px/1.2 var(--lq-serif);margin-bottom:12px}
+.gate a{font-size:19px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lq-ink);color:var(--lq-bg);padding:12px 20px;border-radius:var(--lq-pill);font-weight:700;font-size:16px;max-width:calc(100vw - 32px);z-index:50}
+.toast:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/desk/">&larr; Command Center</a><span class="sp"></span><small>3G's Web Solutions</small></div>
+</div>
+
+<div id="gate" class="gate lq-card" hidden><b>Sign in first.</b><a href="/desk/?go=refs">Tap here to sign in</a></div>
+
+<main id="app" class="wrap" hidden>
+  <div class="head">
+    <div>
+      <div class="lq-eyebrow">Design references</div>
+      <h1 class="lq-h">References</h1>
+      <p class="mute">Sites we learn from. Add your own screenshot, tags and notes, and sort them into collections.</p>
+    </div>
+    <div class="row">
+      <button class="lq-btn" type="button" id="addBtn">+ Add a reference</button>
+      <button class="lq-btn lq-btn--line" type="button" id="collBtn">Collections</button>
+    </div>
+  </div>
+
+  <section class="filters" aria-label="Find a reference">
+    <div class="fl">
+      <div><label class="lb" for="q">Search</label><input class="lq-input" id="q" type="search" placeholder="Name, site, tag or note" autocomplete="off"></div>
+      <div><label class="lb" for="cf">Collection</label><select class="lq-input" id="cf"></select></div>
+    </div>
+    <div class="tagbar" id="tags" role="group" aria-label="Filter by tag"></div>
+    <div class="count"><span id="count" aria-live="polite"></span><button class="linkbtn" type="button" id="clearBtn" hidden>Clear filters</button></div>
+  </section>
+
+  <div class="grid" id="grid" aria-busy="true"><div class="empty"><p>Loading…</p></div></div>
+</main>
+
+<dialog class="lq-modal" id="refDlg" aria-labelledby="refTitle">
+  <form id="refForm" novalidate>
+    <div class="dlg-h"><h2 id="refTitle">Add a reference</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dlg-b">
+      <div id="refErr" class="err" role="alert" hidden></div>
+      <div><label class="lb" for="fUrl">Web address</label><input class="lq-input" id="fUrl" type="url" inputmode="url" placeholder="https://" required autocomplete="off"></div>
+      <div><label class="lb" for="fTitle">Name</label><input class="lq-input" id="fTitle" type="text" maxlength="120" placeholder="Leave empty to use the web address"></div>
+      <div><label class="lb" for="fTags">Tags</label><input class="lq-input" id="fTags" type="text" maxlength="400" aria-describedby="fTagsHint" autocomplete="off"><p class="hint" id="fTagsHint">Separate with commas, like: landing pages, minimal</p></div>
+      <div><label class="lb" for="fNotes">Notes</label><textarea class="lq-input" id="fNotes" maxlength="1200" placeholder="What is this site good for?"></textarea></div>
+      <fieldset><legend>Collections</legend><div class="checks" id="fColls"></div></fieldset>
+      <div class="shotbox">
+        <label class="lb" for="fShot" style="margin:0">Screenshot</label>
+        <div class="shotprev" id="shotPrev">No screenshot yet</div>
+        <input class="lq-input" id="fShot" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="fShotHint">
+        <p class="hint" id="fShotHint" style="margin:0">Pick a picture you took of the site. PNG, JPG or WebP. It is made smaller before upload.</p>
+      </div>
+    </div>
+    <div class="dlg-f" id="refFoot">
+      <button class="lq-btn" type="submit" id="saveBtn">Save</button>
+      <button class="lq-btn lq-btn--line" type="button" data-close>Cancel</button>
+      <span class="sp"></span>
+      <button class="lq-btn lq-btn--danger" type="button" id="delBtn" hidden>Delete</button>
+    </div>
+    <div class="dlg-f" id="delConfirm" hidden>
+      <div class="confirm" role="alertdialog" aria-labelledby="delQ">
+        <p id="delQ">Delete this reference? This cannot be undone.</p>
+        <div class="row"><button class="lq-btn lq-btn--solid-danger" type="button" id="delYes">Yes, delete</button><button class="lq-btn lq-btn--line" type="button" id="delNo">Keep it</button></div>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="lq-modal" id="collDlg" aria-labelledby="collTitle">
+  <div class="dlg-h"><h2 id="collTitle">Collections</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-b">
+    <div id="collErr" class="err" role="alert" hidden></div>
+    <form id="newColl" class="crow" novalidate>
+      <label class="lb" for="newName" style="margin:0">New collection</label>
+      <div class="row"><input class="lq-input" id="newName" type="text" maxlength="40" placeholder="Name" autocomplete="off"><button class="lq-btn lq-btn--sm" type="submit">Add</button></div>
+    </form>
+    <div id="collList" class="checks" style="gap:10px"></div>
+  </div>
+  <div class="dlg-f"><button class="lq-btn lq-btn--line" type="button" data-close>Done</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY = ''; try { KEY = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(id){ return document.getElementById(id); };
+  if (!KEY) { $('gate').hidden = false; return; }
+  $('app').hidden = false;
+
+  var API = '/api/refs.php?a=';
+  var S = { refs: [], colls: [], q: '', tag: '', coll: '' };
+  var imgCache = {};            // id|shotv -> blob URL
+  var edit = null, pendingBlob = null, pendingURL = '';
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(function(){ t.textContent = ''; }, 3200); }
+  function signedOut(){ $('app').hidden = true; $('gate').hidden = false; document.querySelectorAll('dialog[open]').forEach(function(d){ d.close(); }); }
+
+  function api(action, opts){
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', headers: { 'X-TT-Key': KEY } };
+    if (opts.json) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opts.json); }
+    if (opts.form) { init.method = 'POST'; init.body = opts.form; }
+    return fetch(API + action + (opts.qs || ''), init).then(function(r){
+      if (r.status === 401 || r.status === 403) { signedOut(); throw new Error('Please sign in again.'); }
+      if (opts.raw) { if (!r.ok) throw new Error('Could not load the picture.'); return r.blob(); }
+      return r.json().catch(function(){ return { error: 'The server sent a bad answer.' }; }).then(function(j){
+        if (!r.ok || j.error) throw new Error(j.error === 'not_found' ? 'That item is gone. The list was refreshed.' : (j.error || 'Something went wrong.'));
+        return j;
+      });
+    }, function(){ throw new Error('No connection. Check your internet and try again.'); });
+  }
+
+  function load(){
+    return api('list').then(function(j){ S.refs = j.refs || []; S.colls = j.colls || []; render(); })
+      .catch(function(e){ $('grid').setAttribute('aria-busy', 'false'); $('grid').innerHTML = '<div class="empty"><p>' + esc(e.message) + '</p><button class="lq-btn" type="button" onclick="location.reload()">Try again</button></div>'; });
+  }
+
+  function collName(id){ for (var i = 0; i < S.colls.length; i++) if (S.colls[i].id === id) return S.colls[i].name; return ''; }
+  function matches(r){
+    if (S.tag && r.tags.indexOf(S.tag) < 0) return false;
+    if (S.coll && r.colls.indexOf(S.coll) < 0) return false;
+    if (S.q) { var hay = (r.title + ' ' + r.domain + ' ' + r.notes + ' ' + r.tags.join(' ') + ' ' + r.colls.map(collName).join(' ')).toLowerCase(); if (hay.indexOf(S.q) < 0) return false; }
+    return true;
+  }
+
+  function renderFilters(){
+    var cf = $('cf'), keep = S.coll;
+    if (keep && !collName(keep)) S.coll = keep = '';
+    cf.innerHTML = '<option value="">All collections</option>' + S.colls.map(function(c){ var n = S.refs.filter(function(r){ return r.colls.indexOf(c.id) > -1; }).length; return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + n + ')</option>'; }).join('');
+    cf.value = keep;
+    var counts = {}; S.refs.forEach(function(r){ r.tags.forEach(function(t){ counts[t] = (counts[t] || 0) + 1; }); });
+    var tags = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a] || a.localeCompare(b); });
+    if (S.tag && !counts[S.tag]) S.tag = '';
+    $('tags').innerHTML = tags.length ? '<span class="lb">Tags</span>' + tags.map(function(t){ return '<button type="button" class="tchip" data-tag="' + esc(t) + '" aria-pressed="' + (S.tag === t) + '">' + esc(t) + '</button>'; }).join('') : '';
+  }
+
+  function card(r){
+    var cn = r.colls.map(collName).filter(Boolean);
+    return '<article class="ref" data-id="' + esc(r.id) + '">' +
+      '<div class="thumb">' + (r.shot ? '<img alt="Screenshot of ' + esc(r.title) + '" data-img="' + esc(r.id) + '" data-v="' + r.shotv + '">' : '<div class="ph" aria-hidden="true">' + esc(r.domain) + '<small>No screenshot</small></div>') + '</div>' +
+      '<div class="rb">' +
+        '<h2>' + esc(r.title) + '</h2>' +
+        '<div class="dom">' + esc(r.domain) + '</div>' +
+        (r.tags.length ? '<div class="chips" aria-label="Tags">' + r.tags.map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+        (r.notes ? '<p class="notes">' + esc(r.notes) + '</p>' : '') +
+        (cn.length ? '<div class="inc">In: <b>' + cn.map(esc).join(', ') + '</b></div>' : '') +
+        '<div class="acts"><a class="lq-btn lq-btn--sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open site<span class="sr"> ' + esc(r.title) + ' (new tab)</span></a>' +
+        '<button class="lq-btn lq-btn--line lq-btn--sm" type="button" data-edit="' + esc(r.id) + '">Edit<span class="sr"> ' + esc(r.title) + '</span></button></div>' +
+      '</div></article>';
+  }
+
+  function render(){
+    renderFilters();
+    var list = S.refs.filter(matches), g = $('grid');
+    g.setAttribute('aria-busy', 'false');
+    var filtered = !!(S.q || S.tag || S.coll);
+    $('clearBtn').hidden = !filtered;
+    $('count').textContent = filtered ? 'Showing ' + list.length + ' of ' + S.refs.length + ' references' : S.refs.length + (S.refs.length === 1 ? ' reference' : ' references');
+    if (!list.length) {
+      g.innerHTML = filtered ? '<div class="empty"><p>Nothing matches these filters.</p><button class="lq-btn lq-btn--line" type="button" data-clear>Clear filters</button></div>'
+        : '<div class="empty"><p>No references yet.</p><button class="lq-btn" type="button" data-add>+ Add a reference</button></div>';
+      return;
+    }
+    g.innerHTML = list.map(card).join('');
+    g.querySelectorAll('img[data-img]').forEach(loadImg);
+  }
+
+  function shotURL(id, v){
+    var k = id + '|' + v;
+    if (!imgCache[k]) imgCache[k] = api('img', { qs: '&id=' + encodeURIComponent(id) + '&v=' + v, raw: true }).then(function(b){ return URL.createObjectURL(b); });
+    return imgCache[k];
+  }
+  function loadImg(img){
+    shotURL(img.getAttribute('data-img'), img.getAttribute('data-v')).then(function(u){ img.src = u; }, function(){ var t = img.parentNode; if (t) t.innerHTML = '<div class="ph" aria-hidden="true">Picture did not load</div>'; delete imgCache[img.getAttribute('data-img') + '|' + img.getAttribute('data-v')]; });
+  }
+
+  function clearFilters(){ S.q = ''; S.tag = ''; S.coll = ''; $('q').value = ''; render(); }
+
+  // ---------- Add / edit ----------
+  function showErr(el, msg){ el.textContent = msg; el.hidden = !msg; if (msg) el.scrollIntoView({ block: 'nearest' }); }
+  function setPrev(html){ $('shotPrev').innerHTML = html; }
+  function openRef(r){
+    edit = r || null; pendingBlob = null; if (pendingURL) { URL.revokeObjectURL(pendingURL); pendingURL = ''; }
+    $('refTitle').textContent = r ? 'Edit reference' : 'Add a reference';
+    $('fUrl').value = r ? r.url : ''; $('fTitle').value = r ? r.title : ''; $('fTags').value = r ? r.tags.join(', ') : ''; $('fNotes').value = r ? r.notes : ''; $('fShot').value = '';
+    $('fColls').innerHTML = S.colls.length ? S.colls.map(function(c){ return '<label class="check"><input type="checkbox" value="' + esc(c.id) + '"' + (r && r.colls.indexOf(c.id) > -1 ? ' checked' : '') + '> ' + esc(c.name) + '</label>'; }).join('')
+      : '<p class="hint" style="margin:0">No collections yet. Make one with the Collections button.</p>';
+    setPrev('No screenshot yet');
+    if (r && r.shot) shotURL(r.id, r.shotv).then(function(u){ if (edit === r && !pendingBlob) setPrev('<img alt="Current screenshot" src="' + u + '">'); }, function(){});
+    $('delBtn').hidden = !r; $('refFoot').hidden = false; $('delConfirm').hidden = true;
+    showErr($('refErr'), '');
+    $('refDlg').showModal(); $('fUrl').focus();
+  }
+
+  // Resize on the device: max 1600px wide JPEG at 0.82 (smaller again if it is still over 3 MB).
+  function shrink(file){
+    return new Promise(function(res, rej){
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return rej(new Error('Pick a PNG, JPG or WebP picture.'));
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        var w = im.naturalWidth, h = im.naturalHeight, s = Math.min(1, 1600 / w);
+        var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        (function go(q){ c.toBlob(function(b){ if (!b) return rej(new Error('Could not read that picture.')); if (b.size > 2.9 * 1024 * 1024 && q > 0.5) return go(q - 0.12); res(b); }, 'image/jpeg', q); })(0.82);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); rej(new Error('Could not read that picture.')); };
+      im.src = u;
+    });
+  }
+  $('fShot').addEventListener('change', function(){
+    var f = this.files && this.files[0]; pendingBlob = null; if (pendingURL) { URL.revokeObjectURL(pendingURL); pendingURL = ''; }
+    showErr($('refErr'), '');
+    if (!f) { setPrev('No screenshot yet'); return; }
+    setPrev('Getting the picture ready…');
+    shrink(f).then(function(b){ pendingBlob = b; pendingURL = URL.createObjectURL(b); setPrev('<img alt="New screenshot" src="' + pendingURL + '">'); },
+      function(e){ setPrev('No screenshot yet'); $('fShot').value = ''; showErr($('refErr'), e.message); });
+  });
+
+  $('refForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var url = $('fUrl').value.trim();
+    if (url && !/^https?:\/\//i.test(url) && /^[\w-]+(\.[\w-]+)+/.test(url)) url = 'https://' + url;
+    if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)) { showErr($('refErr'), 'Add a web address that starts with https://'); $('fUrl').focus(); return; }
+    var body = { url: url, title: $('fTitle').value, notes: $('fNotes').value,
+      tags: $('fTags').value.split(',').map(function(t){ return t.trim(); }).filter(Boolean),
+      colls: Array.prototype.map.call($('fColls').querySelectorAll('input:checked'), function(i){ return i.value; }) };
+    if (edit) body.id = edit.id;
+    var btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'Saving…'; showErr($('refErr'), '');
+    var wasNew = !edit;
+    api('save', { json: body }).then(function(j){
+      if (!pendingBlob) return j;
+      var fd = new FormData(); fd.append('id', j.ref.id); fd.append('img', pendingBlob, 'screenshot.jpg');
+      return api('shot', { form: fd }).then(function(){ return j; }, function(e){ throw new Error('Saved, but the screenshot did not upload: ' + e.message); });
+    }).then(function(){
+      $('refDlg').close(); toast(wasNew ? 'Reference added.' : 'Changes saved.'); return load();
+    }).catch(function(e){ showErr($('refErr'), e.message); if (/gone/.test(e.message)) load(); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Save'; });
+  });
+
+  $('delBtn').addEventListener('click', function(){ $('refFoot').hidden = true; $('delConfirm').hidden = false; $('delNo').focus(); });
+  $('delNo').addEventListener('click', function(){ $('delConfirm').hidden = true; $('refFoot').hidden = false; $('delBtn').focus(); });
+  $('delYes').addEventListener('click', function(){
+    var b = this; b.disabled = true;
+    api('del', { json: { id: edit.id } }).then(function(){ $('refDlg').close(); toast('Reference deleted.'); return load(); })
+      .catch(function(e){ showErr($('refErr'), e.message); $('delConfirm').hidden = true; $('refFoot').hidden = false; })
+      .then(function(){ b.disabled = false; });
+  });
+
+  // ---------- Collections ----------
+  var collAsk = '';
+  function renderColls(){
+    var el = $('collList');
+    if (!S.colls.length) { el.innerHTML = '<p class="hint" style="margin:0">No collections yet.</p>'; return; }
+    el.innerHTML = S.colls.map(function(c){
+      var n = S.refs.filter(function(r){ return r.colls.indexOf(c.id) > -1; }).length, fid = 'cn_' + c.id;
+      if (collAsk === c.id) return '<div class="confirm" role="alertdialog" aria-labelledby="cq_' + esc(c.id) + '"><p id="cq_' + esc(c.id) + '">Delete the collection “' + esc(c.name) + '”? The ' + n + ' reference' + (n === 1 ? '' : 's') + ' in it stay on the board.</p><div class="row"><button class="lq-btn lq-btn--solid-danger lq-btn--sm" type="button" data-cyes="' + esc(c.id) + '">Yes, delete</button><button class="lq-btn lq-btn--line lq-btn--sm" type="button" data-cno>Keep it</button></div></div>';
+      return '<form class="crow" data-cid="' + esc(c.id) + '" novalidate><label class="sr" for="' + esc(fid) + '">Collection name</label>' +
+        '<div class="row"><input class="lq-input" id="' + esc(fid) + '" type="text" maxlength="40" value="' + esc(c.name) + '" autocomplete="off"><button class="lq-btn lq-btn--line lq-btn--sm" type="submit">Rename</button><button class="lq-btn lq-btn--danger lq-btn--sm" type="button" data-cdel="' + esc(c.id) + '">Delete</button></div>' +
+        '<small>' + n + ' reference' + (n === 1 ? '' : 's') + '</small></form>';
+    }).join('');
+  }
+  function collDone(msg, focusSel){ return load().then(function(){ renderColls(); toast(msg); var f = focusSel && $('collDlg').querySelector(focusSel); if (f) f.focus(); }); }
+  $('collBtn').addEventListener('click', function(){ collAsk = ''; renderColls(); showErr($('collErr'), ''); $('newName').value = ''; $('collDlg').showModal(); $('newName').focus(); });
+  $('newColl').addEventListener('submit', function(ev){
+    ev.preventDefault(); var name = $('newName').value.trim(); showErr($('collErr'), '');
+    if (!name) { showErr($('collErr'), 'Type a name for the collection.'); $('newName').focus(); return; }
+    api('coll_save', { json: { name: name } }).then(function(){ $('newName').value = ''; return collDone('Collection added.', '#newName'); }).catch(function(e){ showErr($('collErr'), e.message); });
+  });
+  $('collList').addEventListener('submit', function(ev){
+    ev.preventDefault(); var f = ev.target, id = f.getAttribute('data-cid'), name = f.querySelector('input').value.trim(); showErr($('collErr'), '');
+    if (!name) { showErr($('collErr'), 'A collection needs a name.'); return; }
+    api('coll_save', { json: { id: id, name: name } }).then(function(){ return collDone('Collection renamed.', '#cn_' + id); }).catch(function(e){ showErr($('collErr'), e.message); });
+  });
+  $('collList').addEventListener('click', function(ev){
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-cdel')) { collAsk = t.getAttribute('data-cdel'); renderColls(); var no = $('collList').querySelector('[data-cno]'); if (no) no.focus(); }
+    else if (t.hasAttribute('data-cno')) { var id = collAsk; collAsk = ''; renderColls(); var d = $('collList').querySelector('[data-cdel="' + id + '"]'); if (d) d.focus(); }
+    else if (t.hasAttribute('data-cyes')) { t.disabled = true; api('coll_del', { json: { id: t.getAttribute('data-cyes') } }).then(function(){ collAsk = ''; return collDone('Collection deleted.', '#newName'); }).catch(function(e){ collAsk = ''; renderColls(); showErr($('collErr'), e.message); }); }
+  });
+
+  // ---------- Wiring ----------
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click', function(ev){ if (ev.target.closest('[data-close]')) d.close(); else if (ev.target === d) d.close(); });
+  });
+  $('addBtn').addEventListener('click', function(){ openRef(null); });
+  $('grid').addEventListener('click', function(ev){
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-edit')) { var id = t.getAttribute('data-edit'); openRef(S.refs.filter(function(r){ return r.id === id; })[0]); }
+    else if (t.hasAttribute('data-clear')) clearFilters();
+    else if (t.hasAttribute('data-add')) openRef(null);
+  });
+  $('tags').addEventListener('click', function(ev){ var t = ev.target.closest('[data-tag]'); if (!t) return; var tag = t.getAttribute('data-tag'); S.tag = S.tag === tag ? '' : tag; render(); var b = $('tags').querySelector('[data-tag="' + CSS.escape(tag) + '"]'); if (b) b.focus(); });
+  $('cf').addEventListener('change', function(){ S.coll = this.value; render(); });
+  var qt; $('q').addEventListener('input', function(){ var v = this.value; clearTimeout(qt); qt = setTimeout(function(){ S.q = v.trim().toLowerCase(); render(); }, 150); });
+  $('clearBtn').addEventListener('click', function(){ clearFilters(); $('q').focus(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

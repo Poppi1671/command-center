@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Link Image Maker - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<link rel="stylesheet" href="sb/sb-tools.css?v=1">
+<style>
+.cols{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}.cols>*{min-width:0}
+@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.sticky{position:sticky;top:12px}}
+.form{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.form>*{min-width:0}
+.hint{font-size:16px;color:var(--lq-mute);margin:6px 0 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:17px;margin-bottom:6px;padding:0}
+.styles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.styles label{display:flex;gap:10px;align-items:center;min-height:56px;padding:10px 14px;border:1px solid var(--lq-line);border-radius:var(--lq-r);background:var(--lq-card);cursor:pointer;font-weight:700;font-size:17px}
+.styles label:has(input:checked){border:2px solid var(--lq-gold);background:var(--lq-w-gold)}
+.styles input{width:22px;height:22px;accent-color:#A8812F;flex:none}
+.sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--lq-line);flex:none}
+.file{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.file input[type=file]{font:500 16px var(--lq-sans);max-width:100%;min-height:48px;color:var(--lq-ink)}
+.file input[type=file]::file-selector-button{min-height:44px;padding:8px 16px;border-radius:var(--lq-pill);border:1px solid var(--lq-gold);background:transparent;color:var(--lq-ink);font:700 16px var(--lq-sans);margin-right:10px;cursor:pointer}
+.stage{background:var(--lq-card);border:1px solid var(--lq-line);border-radius:var(--lq-r);padding:12px}
+#cv{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:4px;border:1px solid var(--lq-line);background:#FBF6EE}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acts .btn{flex:1 1 200px}
+.status{font-size:16px;color:var(--lq-mute);margin:10px 0 0;min-height:1.5em}
+.meta{font:15.5px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:220px;white-space:pre;overflow:auto}
+.batch-out{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin-top:14px}
+.batch-out figure{margin:0;border:1px solid var(--lq-line);border-radius:var(--lq-r);background:var(--lq-card);padding:8px}
+.batch-out img{width:100%;height:auto;display:block;border-radius:4px}
+.batch-out figcaption{font-size:16px;margin-top:6px;overflow-wrap:anywhere}
+.check{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--lq-line);border-radius:var(--lq-r);background:var(--lq-card);cursor:pointer;font-weight:700;font-size:17px}
+.check input{width:24px;height:24px;accent-color:#A8812F;flex:none;margin:0}
+.monoopts{display:grid;gap:12px;padding:14px;border:1px dashed var(--lq-line);border-radius:var(--lq-r)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;gap:8px;align-items:center;min-height:48px;padding:8px 14px;border:1px solid var(--lq-line);border-radius:var(--lq-pill);background:var(--lq-card);cursor:pointer;font-weight:700;font-size:17px}
+.seg label:has(input:checked){border:2px solid var(--lq-gold);background:var(--lq-w-gold)}
+.seg input{width:20px;height:20px;accent-color:#A8812F;margin:0}
+h2.h{font:400 clamp(26px,3.6vw,34px)/1.15 var(--lq-serif);letter-spacing:-.03em;margin:0 0 8px}
+section.blk{margin-top:28px}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><a href="/desk/?go=og">Tap here to sign in</a></div>
+<div id="app">
+<div class="wrap">
+  <nav class="top" aria-label="Command Center"><a href="/desk/">&larr; Command Center</a><a href="/desk/blocks.html">Section Builder</a><a href="/desk/gallery.html">Templates</a><a href="/desk/headlines.html">Headlines</a><a href="/desk/og.html" aria-current="page">Link images</a></nav>
+  <header class="page-head">
+    <div class="eb">3G's Web Solutions · Section Builder</div>
+    <h1>Link image *maker*</h1>
+    <p>Makes the picture people see when a page link is shared in a text, on Facebook or in an email. Size: 1200 by 630. Type the words, pick a look, download the PNG and put it on the client's site.</p>
+  </header>
+
+  <div class="cols">
+    <form class="panel form" id="f" onsubmit="return false">
+      <div><label class="l" for="title">Page title (the big words)</label><input class="in" id="title" value="Leak, clog or no heat? *We pick up.*" maxlength="140"><p class="hint">Put *stars* around words to show them in gold italic. Long titles shrink to fit.</p></div>
+      <div><label class="l" for="eyebrow">Small line on top</label><input class="in" id="eyebrow" value="Plumbing, heating and cooling" maxlength="60"></div>
+      <div><label class="l" for="biz">Business name</label><input class="in" id="biz" value="[Business name]" maxlength="60"></div>
+      <fieldset><legend>Look</legend>
+        <div class="styles">
+          <label><input type="radio" name="sty" value="light" checked><span class="sw" style="background:radial-gradient(circle at 30% 30%,#F3D27A,#E9D3A6 60%,#FBF6EE)"></span>Liquid light</label>
+          <label><input type="radio" name="sty" value="dark"><span class="sw" style="background:radial-gradient(circle at 30% 30%,#A8812F,#2A2318 60%,#14110D)"></span>Liquid dark</label>
+          <label><input type="radio" name="sty" value="cream"><span class="sw" style="background:#FBF6EE"></span>Cream plain</label>
+          <label><input type="radio" name="sty" value="mono"><span class="sw" style="background:linear-gradient(135deg,#fff 50%,#000 50%);border-color:#000;border-radius:0"></span>Editorial Mono</label>
+        </div>
+      </fieldset>
+      <div class="monoopts" id="monoOpts" hidden>
+        <fieldset><legend>Editorial Mono background</legend>
+          <div class="seg"><label><input type="radio" name="monoBg" value="light" checked>White</label><label><input type="radio" name="monoBg" value="dark">Black (dark)</label></div>
+        </fieldset>
+        <fieldset><legend>Words in the black pill</legend>
+          <div class="seg"><label><input type="radio" name="pill" value="biz" checked>Business name</label><label><input type="radio" name="pill" value="book">Book a consultation</label></div>
+        </fieldset>
+        <p class="hint" style="margin:0">Clean black and white look with thin Inter type and square corners. A background photo is shown in black and white.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="stamp"> Sample stamp: adds “Sample built by 3G's Web Solutions” in the corner</label>
+      <div><span class="l" id="photoL">Background photo (optional)</span>
+        <div class="file"><input type="file" id="photo" accept="image/*" aria-labelledby="photoL"><button class="btn btn--line btn--sm" type="button" id="photoX" hidden>Remove photo</button></div>
+        <p class="hint">Use a real photo of the business. It stays on this computer.</p></div>
+      <div><span class="l" id="logoL">Logo (optional)</span>
+        <div class="file"><input type="file" id="logo" accept="image/*" aria-labelledby="logoL"><button class="btn btn--line btn--sm" type="button" id="logoX" hidden>Remove logo</button></div></div>
+    </form>
+
+    <div class="sticky">
+      <div class="stage">
+        <canvas id="cv" width="1200" height="630" role="img" aria-label="Link image preview"></canvas>
+        <div class="acts"><button class="btn" type="button" id="dl">Download PNG</button><button class="btn btn--line" type="button" id="copyMeta">Copy meta tags</button></div>
+        <p class="status" id="status" aria-live="polite">Loading fonts…</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="blk panel" aria-labelledby="metaH">
+    <h2 class="h" id="metaH">Meta tags for the page</h2>
+    <p class="mute" style="margin:0 0 14px">Paste these into the page's &lt;head&gt;. First upload the PNG to the client's site and put its web address below.</p>
+    <div class="form">
+      <div><label class="l" for="desc">Short description (one sentence)</label><input class="in" id="desc" value="Licensed plumbing, heating and cooling in [Town]. Upfront prices and real arrival windows." maxlength="200"></div>
+      <div><label class="l" for="imgUrl">Image web address (where you will put the PNG)</label><input class="in" id="imgUrl" type="url" inputmode="url" placeholder="https://clientsite.com/og/page-name.png"></div>
+      <div><label class="l" for="meta">Meta tags</label><textarea class="in meta" id="meta" readonly></textarea></div>
+    </div>
+  </section>
+
+  <section class="blk panel" aria-labelledby="batchH">
+    <h2 class="h" id="batchH">Batch: many pages at once</h2>
+    <p class="mute" style="margin:0 0 14px">One page title per line. Each one uses the look, small line, business name, photo and logo above. Up to 30 at a time.</p>
+    <label class="l" for="batch">Page titles</label>
+    <textarea class="in" id="batch" rows="5" placeholder="Drain cleaning in [Town]&#10;Water heater *repair and installs*&#10;Furnace tune-ups before the *first cold night*"></textarea>
+    <div class="acts"><button class="btn" type="button" id="batchGo">Make and download all</button></div>
+    <p class="status" id="batchStatus" aria-live="polite"></p>
+    <div class="batch-out" id="batchOut"></div>
+  </section>
+  <p class="foot">Nothing here is uploaded. Photos and logos stay on this computer until you put the PNG on the site yourself.</p>
+</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document, W = 1200, H = 630;
+  var $ = function (id) { return D.getElementById(id); };
+  var cv = $('cv'), st = {photo: null, logo: null, fontsOk: false};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function emph(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  function plain(s) { return String(s || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim(); }
+  function slug(s) { return plain(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || 'link-image'; }
+  var h1 = D.querySelector('.page-head h1'); h1.innerHTML = emph(h1.textContent);
+  var toastEl = $('toast');
+  function toast(t) { toastEl.textContent = t; toastEl.hidden = false; clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.hidden = true; }, 2400); }
+
+  var SERIF = '"Noto Serif", Georgia, serif', SANS = 'Manrope, system-ui, sans-serif';
+  var LOOK = {
+    light: {base: ['#FBF6EE', '#F5EBDA', '#E9D3A6'], blobs: [[.12, .2, '243,210,122', 1], [.85, .15, '231,201,160', 1], [.7, .9, '201,162,78', 1], [.25, .95, '180,83,9', .55]], scrim: 'rgba(251,246,238,.86)', line: '#E7DDCF', ink: '#1B1714', mute: '#6B6158', em: '#A8812F', eb: '#7E6020', rule: '#C9A24E', photoTint: 'rgba(251,246,238,.25)'},
+    dark: {base: ['#14110D', '#1E1A15', '#2A2318'], blobs: [[.12, .2, '243,210,122', .55], [.85, .15, '201,162,78', .45], [.7, .9, '180,83,9', .5], [.25, .95, '168,129,47', .55]], scrim: 'rgba(20,17,13,.78)', line: '#3A3229', ink: '#F5EBDA', mute: '#B9AE9C', em: '#F3D27A', eb: '#F3D27A', rule: '#C9A24E', photoTint: 'rgba(20,17,13,.3)'},
+    cream: {flat: '#FBF6EE', scrim: 'rgba(251,246,238,.9)', line: '#E7DDCF', ink: '#1B1714', mute: '#6B6158', em: '#A8812F', eb: '#7E6020', rule: '#C9A24E', photoTint: 'rgba(251,246,238,.2)'}
+  };
+
+  /* --- background --- */
+  function liquid(ctx, L, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha;
+    var g = ctx.createLinearGradient(0, 0, W, H * .9);
+    g.addColorStop(0, L.base[0]); g.addColorStop(.45, L.base[1]); g.addColorStop(1, L.base[2]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    L.blobs.forEach(function (b) {
+      var x = b[0] * W, y = b[1] * H, r = Math.max(W, H) * .62;
+      var rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, 'rgba(' + b[2] + ',' + b[3] + ')'); rg.addColorStop(.6, 'rgba(' + b[2] + ',0)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    });
+    ctx.restore();
+  }
+  function cover(ctx, img) {
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(W / iw, H / ih);
+    var w = iw * s, h = ih * s; ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function spacing(ctx, px) { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; }
+
+  /* --- title: parse *em*, wrap, shrink to fit --- */
+  function tokens(s) {
+    var out = [], parts = String(s || '').split('*');
+    parts.forEach(function (p, i) { p.split(/\s+/).forEach(function (w) { if (w) out.push({w: w, em: i % 2 === 1}); }); });
+    return out;
+  }
+  function tFont(size, em) { return (em ? 'italic ' : '') + '400 ' + size + 'px ' + SERIF; }
+  function layout(ctx, toks, size, maxW) {
+    spacing(ctx, -size * .03);
+    ctx.font = tFont(size, false); var sp = ctx.measureText(' ').width;
+    var lines = [], line = [], lw = 0, tooWide = false;
+    toks.forEach(function (t) {
+      ctx.font = tFont(size, t.em); var w = ctx.measureText(t.w).width; if (w > maxW) tooWide = true;
+      var add = line.length ? sp + w : w;
+      if (line.length && lw + add > maxW) { lines.push({toks: line, w: lw}); line = [{t: t, w: w}]; lw = w; }
+      else { line.push({t: t, w: w}); lw += add; }
+    });
+    if (line.length) lines.push({toks: line, w: lw});
+    return {lines: lines, sp: sp, tooWide: tooWide, size: size};
+  }
+  function fitTitle(ctx, text, maxW, maxH) {
+    var toks = tokens(text), lh = 1.12, best = null;
+    for (var size = 92; size >= 34; size -= 2) {
+      var L = layout(ctx, toks, size, maxW);
+      if (!L.tooWide && L.lines.length * size * lh <= maxH) { best = L; break; }
+    }
+    if (!best) { /* still too long at the smallest size: cut and add an ellipsis */
+      var size2 = 34, maxLines = Math.floor(maxH / (size2 * lh)); best = layout(ctx, toks, size2, maxW);
+      if (best.lines.length > maxLines) { best.lines = best.lines.slice(0, maxLines); var last = best.lines[maxLines - 1].toks; last[last.length - 1].t = {w: last[last.length - 1].t.w + '…', em: last[last.length - 1].t.em}; best.cut = true; }
+    }
+    best.lh = lh; return best;
+  }
+
+  /* --- draw everything --- */
+  function draw(canvas, o) {
+    if (o.style === 'mono') return drawMono(canvas, o);
+    var ctx = canvas.getContext('2d'), L = LOOK[o.style] || LOOK.light;
+    ctx.save(); ctx.clearRect(0, 0, W, H); spacing(ctx, 0);
+    if (o.photo) {
+      cover(ctx, o.photo);
+      if (L.base) liquid(ctx, L, .35); ctx.fillStyle = L.photoTint; ctx.fillRect(0, 0, W, H);
+    } else if (L.base) liquid(ctx, L, 1);
+    else { ctx.fillStyle = L.flat; ctx.fillRect(0, 0, W, H); }
+
+    var M = 48, P = 56, px = M, py = M, pw = o.photo ? 760 : W - M * 2, ph = H - M * 2;
+    if (L.base || o.photo) { rrect(ctx, px, py, pw, ph, 7); ctx.fillStyle = L.scrim; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = L.line; ctx.stroke(); }
+    else { ctx.fillStyle = L.rule; ctx.fillRect(px, py, 10, ph); }
+    var x = px + P, right = px + pw - P, inner = right - x;
+
+    /* sample stamp: top right (inside the panel, or over the photo when the panel is narrow) */
+    var top = py + P, stampW = 0;
+    if (o.stamp) {
+      var dark = o.style === 'dark', onPhoto = o.photo && pw < W - M * 2;
+      stampW = stamp(ctx, onPhoto ? W - M : right, onPhoto ? M : top - 8, SANS, '700', dark && !onPhoto ? 'light' : 'dark');
+      if (onPhoto) stampW = 0;
+    }
+
+    /* eyebrow */
+    if (o.eyebrow) {
+      ctx.font = '800 24px ' + SANS; spacing(ctx, 2.6); ctx.fillStyle = L.eb; ctx.textBaseline = 'top';
+      var ebMax = inner - (stampW ? stampW + 24 : 0);
+      var eb = plain(o.eyebrow).toUpperCase(); while (ctx.measureText(eb).width > ebMax && eb.length > 4) eb = eb.slice(0, -2) + '…';
+      ctx.fillText(eb, x, top); spacing(ctx, 0);
+    }
+    /* footer row: business name left, logo right */
+    var footY = py + ph - P, logoH = 0, logoW = 0;
+    if (o.logo) { var lw0 = o.logo.naturalWidth || o.logo.width, lh0 = o.logo.naturalHeight || o.logo.height, s = Math.min(240 / lw0, 76 / lh0); logoW = lw0 * s; logoH = lh0 * s; ctx.drawImage(o.logo, right - logoW, footY - logoH, logoW, logoH); }
+    ctx.fillStyle = L.rule; ctx.fillRect(x, footY - Math.max(logoH, 36) - 22, 72, 3);
+    if (o.biz) {
+      ctx.font = '700 30px ' + SANS; ctx.fillStyle = L.ink; ctx.textBaseline = 'alphabetic';
+      var bz = plain(o.biz), maxB = inner - (logoW ? logoW + 24 : 0); while (ctx.measureText(bz).width > maxB && bz.length > 4) bz = bz.slice(0, -2) + '…';
+      ctx.fillText(bz, x, footY - 4);
+    }
+    /* title area between eyebrow and rule */
+    var tTop = top + (o.eyebrow ? 58 : 6), tBot = footY - Math.max(logoH, 36) - 22 - 26, maxH = tBot - tTop;
+    var T = fitTitle(ctx, o.title || ' ', inner, maxH), lhPx = T.size * T.lh, block = T.lines.length * lhPx;
+    var y0 = tTop + Math.max(0, (maxH - block) / 2);
+    ctx.textBaseline = 'alphabetic'; spacing(ctx, -T.size * .03);
+    T.lines.forEach(function (ln, i) {
+      var cx = x, by = y0 + i * lhPx + T.size * .92;
+      ln.toks.forEach(function (tk, j) { ctx.font = tFont(T.size, tk.t.em); ctx.fillStyle = tk.t.em ? L.em : L.ink; ctx.fillText(tk.t.w, cx, by); cx += tk.w + T.sp; });
+    });
+    spacing(ctx, 0); ctx.restore();
+    var info = {size: T.size, lines: T.lines.length, cut: !!T.cut, top: y0, bottom: y0 + block, areaTop: tTop, areaBottom: tBot, maxLineW: Math.max.apply(null, T.lines.map(function (l) { return l.w; })), innerW: inner};
+    canvas.dataset.fit = JSON.stringify(info);
+    return info;
+  }
+
+  /* --- sample stamp: small pill, right edge at rx, top at ty. Returns its width. --- */
+  var STAMP = "Sample built by 3G's Web Solutions";
+  function stamp(ctx, rx, ty, family, weight, tone) {
+    ctx.save(); spacing(ctx, 0.3);
+    ctx.font = weight + ' 18px ' + family; ctx.textBaseline = 'middle';
+    var tw = ctx.measureText(STAMP).width, h = 40, w = Math.ceil(tw + 36), x = rx - w;
+    rrect(ctx, x, ty, w, h, h / 2);
+    ctx.fillStyle = tone === 'light' ? 'rgba(255,255,255,.94)' : 'rgba(17,17,17,.88)'; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = tone === 'light' ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.35)'; ctx.stroke();
+    ctx.fillStyle = tone === 'light' ? '#111111' : '#FFFFFF'; ctx.fillText(STAMP, x + 18, ty + h / 2 + 1);
+    ctx.restore(); return w;
+  }
+
+  /* --- Editorial Mono: white (or black) canvas, Inter 300 title, square corners, one black pill --- */
+  var INTER = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  var grayCache = {img: null, cv: null};
+  function grayPhoto(img) {   /* black and white copy of the photo, made once (works where ctx.filter does not, like Safari) */
+    if (grayCache.img === img) return grayCache.cv;
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.min(1, 2400 / Math.max(iw, ih));
+    var c = D.createElement('canvas'); c.width = Math.max(1, Math.round(iw * s)); c.height = Math.max(1, Math.round(ih * s));
+    var x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+    try {
+      var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) { var g = Math.round(p[i] * .2126 + p[i + 1] * .7152 + p[i + 2] * .0722); p[i] = p[i + 1] = p[i + 2] = g; }
+      x.putImageData(d, 0, 0);
+    } catch (e) { /* picture from another site: leave it */ }
+    grayCache = {img: img, cv: c}; return c;
+  }
+  function monoFont(size, em) { return (em ? '400 ' : '300 ') + size + 'px ' + INTER; }
+  function monoLayout(ctx, toks, size, maxW) {
+    spacing(ctx, -size * .025);
+    ctx.font = monoFont(size, false); var sp = ctx.measureText(' ').width;
+    var lines = [], line = [], lw = 0, tooWide = false;
+    toks.forEach(function (t) {
+      ctx.font = monoFont(size, t.em); var w = ctx.measureText(t.w).width; if (w > maxW) tooWide = true;
+      var add = line.length ? sp + w : w;
+      if (line.length && lw + add > maxW) { lines.push({toks: line, w: lw}); line = [{t: t, w: w}]; lw = w; }
+      else { line.push({t: t, w: w}); lw += add; }
+    });
+    if (line.length) lines.push({toks: line, w: lw});
+    return {lines: lines, sp: sp, tooWide: tooWide, size: size};
+  }
+  function monoFit(ctx, text, maxW, maxH) {
+    var toks = tokens(text), lh = 1.06, best = null;
+    for (var size = 118; size >= 40; size -= 2) {
+      var L = monoLayout(ctx, toks, size, maxW);
+      if (!L.tooWide && L.lines.length * size * lh <= maxH) { best = L; break; }
+    }
+    if (!best) {
+      var maxLines = Math.max(1, Math.floor(maxH / (40 * lh))); best = monoLayout(ctx, toks, 40, maxW);
+      if (best.lines.length > maxLines) { best.lines = best.lines.slice(0, maxLines); var last = best.lines[maxLines - 1].toks; last[last.length - 1].t = {w: last[last.length - 1].t.w + '…', em: last[last.length - 1].t.em}; best.cut = true; }
+    }
+    best.lh = lh; return best;
+  }
+  function drawMono(canvas, o) {
+    var ctx = canvas.getContext('2d'), dark = o.monoBg === 'dark';
+    var bg = dark ? '#000000' : '#FFFFFF', ink = dark ? '#FFFFFF' : '#000000', mute = dark ? '#BDBDBD' : '#4A4A4A';
+    ctx.save(); ctx.clearRect(0, 0, W, H); spacing(ctx, 0);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    var M = 56, px = 0, py = 0, pw = W, ph = H;
+    if (o.photo) {
+      var g = grayPhoto(o.photo); cover(ctx, g);
+      px = 40; py = 40; pw = 780; ph = H - 80;               /* scrim panel, square corners */
+      ctx.fillStyle = dark ? 'rgba(0,0,0,.9)' : 'rgba(255,255,255,.92)'; ctx.fillRect(px, py, pw, ph);
+      M = 48;
+    }
+    var x = px + M, right = px + pw - M, inner = right - x, top = py + M, bottom = py + ph - M;
+
+    var stampW = 0;
+    if (o.stamp) {
+      var onPhoto = !!o.photo;
+      stampW = stamp(ctx, onPhoto ? W - 40 : right, onPhoto ? 40 : top - 10, INTER, '400', onPhoto ? (dark ? 'dark' : 'light') : (dark ? 'light' : 'dark'));
+      if (onPhoto) stampW = 0;
+    }
+
+    /* label line: uppercase, 18px, tracking .08em */
+    ctx.textBaseline = 'top'; ctx.fillStyle = ink;
+    if (o.eyebrow) {
+      ctx.font = '400 18px ' + INTER; spacing(ctx, 18 * .08);
+      var ebMax = inner - (stampW ? stampW + 24 : 0), eb = plain(o.eyebrow).toUpperCase();
+      while (ctx.measureText(eb).width > ebMax && eb.length > 4) eb = eb.slice(0, -2) + '…';
+      ctx.fillText(eb, x, top); spacing(ctx, 0);
+      ctx.fillRect(x, top + 34, Math.min(inner, 64), 1);    /* hairline under the label */
+    }
+
+    /* the one black pill (white in the black version so it still shows) */
+    var pillTxt = o.pill === 'book' ? 'Book a consultation' : plain(o.biz) || 'Book a consultation';
+    ctx.font = '400 24px ' + INTER; spacing(ctx, 0.2);
+    var maxPill = inner - 64 - (o.logo ? 260 : 0);
+    while (ctx.measureText(pillTxt).width > maxPill && pillTxt.length > 4) pillTxt = pillTxt.slice(0, -2) + '…';
+    var pH = 64, pW = Math.ceil(ctx.measureText(pillTxt).width + 64), pY = bottom - pH;
+    rrect(ctx, x, pY, pW, pH, Math.min(75, pH / 2));
+    ctx.fillStyle = dark ? '#FFFFFF' : '#000000'; ctx.fill();
+    ctx.fillStyle = dark ? '#000000' : '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.fillText(pillTxt, x + 32, pY + pH / 2 + 1); spacing(ctx, 0);
+
+    /* logo bottom right */
+    if (o.logo) { var lw0 = o.logo.naturalWidth || o.logo.width, lh0 = o.logo.naturalHeight || o.logo.height, s = Math.min(220 / lw0, pH / lh0); ctx.drawImage(o.logo, right - lw0 * s, bottom - lh0 * s, lw0 * s, lh0 * s); }
+
+    /* title: Inter 300, left aligned, shrinks to fit */
+    var tTop = top + (o.eyebrow ? 70 : 0), tBot = pY - 40, maxH = tBot - tTop;
+    var T = monoFit(ctx, o.title || ' ', inner, maxH), lhPx = T.size * T.lh, block = T.lines.length * lhPx;
+    var y0 = tTop + Math.max(0, (maxH - block) / 2);
+    ctx.textBaseline = 'alphabetic'; spacing(ctx, -T.size * .025);
+    T.lines.forEach(function (ln, i) {
+      var cx = x, by = y0 + i * lhPx + T.size * .9;
+      ln.toks.forEach(function (tk) { ctx.font = monoFont(T.size, tk.t.em); ctx.fillStyle = ink; ctx.fillText(tk.t.w, cx, by); cx += tk.w + T.sp; });
+    });
+    spacing(ctx, 0); ctx.restore();
+    var info = {size: T.size, lines: T.lines.length, cut: !!T.cut, top: y0, bottom: y0 + block, areaTop: tTop, areaBottom: tBot, maxLineW: Math.max.apply(null, T.lines.map(function (l) { return l.w; })), innerW: inner, mono: true, mute: mute};
+    canvas.dataset.fit = JSON.stringify(info);
+    return info;
+  }
+
+  /* --- fonts: draw only after the web fonts are really in --- */
+  function fontsFor(text) {
+    if (!D.fonts || !D.fonts.load) return Promise.resolve();
+    var sample = plain(text) + ' ABCabc…';
+    sample += " " + STAMP;
+    return Promise.all([D.fonts.load('400 80px "Noto Serif"', sample), D.fonts.load('italic 400 80px "Noto Serif"', sample), D.fonts.load('800 24px Manrope', sample.toUpperCase()), D.fonts.load('700 30px Manrope', sample),
+      D.fonts.load('300 80px Inter', sample), D.fonts.load('400 24px Inter', sample.toUpperCase())])
+      .then(function () { return D.fonts.ready; }).catch(function () {});
+  }
+  function opts(title) {
+    return {title: title != null ? title : $('title').value, eyebrow: $('eyebrow').value, biz: $('biz').value, style: (D.querySelector('input[name=sty]:checked') || {}).value || 'light', photo: st.photo, logo: st.logo,
+      monoBg: (D.querySelector('input[name=monoBg]:checked') || {}).value || 'light', pill: (D.querySelector('input[name=pill]:checked') || {}).value || 'biz', stamp: $('stamp').checked};
+  }
+  var pend = 0;
+  function redraw() {
+    var o = opts(), my = ++pend;
+    return fontsFor(o.title + ' ' + o.eyebrow + ' ' + o.biz).then(function () {
+      if (my !== pend) return; var info = draw(cv, o); st.fontsOk = true;
+      cv.setAttribute('aria-label', 'Link image preview: ' + plain(o.title));
+      $('status').textContent = info.cut ? 'This title is too long to fit. It was cut short. Try fewer words.' : 'Ready. Title size ' + info.size + 'px on ' + info.lines + (info.lines === 1 ? ' line.' : ' lines.');
+      meta();
+    });
+  }
+  var raf = 0; function soon() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { redraw(); }); }
+  ['title', 'eyebrow', 'biz'].forEach(function (id) { $(id).addEventListener('input', soon); });
+  function monoUI() { $('monoOpts').hidden = ((D.querySelector('input[name=sty]:checked') || {}).value !== 'mono'); }
+  [].forEach.call(D.querySelectorAll('input[name=sty]'), function (r) { r.addEventListener('change', function () { monoUI(); soon(); }); });
+  [].forEach.call(D.querySelectorAll('input[name=monoBg],input[name=pill]'), function (r) { r.addEventListener('change', soon); });
+  $('stamp').addEventListener('change', soon); monoUI();
+
+  /* --- uploads (stay local) --- */
+  function pick(inputId, key, xId) {
+    $(inputId).addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { toast('That file is not a picture.'); return; }
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function () { st[key] = img; $(xId).hidden = false; soon(); };
+      img.onerror = function () { toast('Could not open that picture.'); URL.revokeObjectURL(url); };
+      img.src = url;
+    });
+    $(xId).addEventListener('click', function () { st[key] = null; $(inputId).value = ''; this.hidden = true; soon(); $(inputId).focus(); });
+  }
+  pick('photo', 'photo', 'photoX'); pick('logo', 'logo', 'logoX');
+
+  /* --- download --- */
+  function save(canvas, name) {
+    return new Promise(function (res) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast('Could not make the PNG.'); return res(null); }
+        var url = URL.createObjectURL(blob), a = D.createElement('a');
+        a.href = url; a.download = name; D.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000); res(blob);
+      }, 'image/png');
+    });
+  }
+  $('dl').addEventListener('click', function () { redraw().then(function () { return save(cv, 'og-' + slug($('title').value) + '.png'); }).then(function (b) { if (b) toast('PNG downloaded'); }); });
+
+  /* --- meta tags --- */
+  function meta() {
+    var t = plain($('title').value), d = plain($('desc').value), u = $('imgUrl').value.trim() || 'https://clientsite.com/og/og-' + slug($('title').value) + '.png', b = plain($('biz').value);
+    var a = function (s) { return esc(s); };
+    $('meta').value = [
+      '<meta property="og:type" content="website">',
+      '<meta property="og:title" content="' + a(t) + '">',
+      '<meta property="og:description" content="' + a(d) + '">',
+      '<meta property="og:image" content="' + a(u) + '">',
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta property="og:image:alt" content="' + a(t + (b ? ' - ' + b : '')) + '">',
+      b ? '<meta property="og:site_name" content="' + a(b) + '">' : '',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta name="twitter:title" content="' + a(t) + '">',
+      '<meta name="twitter:description" content="' + a(d) + '">',
+      '<meta name="twitter:image" content="' + a(u) + '">'
+    ].filter(Boolean).join('\n');
+  }
+  ['desc', 'imgUrl'].forEach(function (id) { $(id).addEventListener('input', meta); });
+  $('copyMeta').addEventListener('click', function () {
+    meta(); var txt = $('meta').value, box = $('meta');
+    if (!$('imgUrl').value.trim()) toast('Add the image web address first. Using a sample address for now.');
+    function fallback() { box.focus(); box.select(); var ok = false; try { ok = D.execCommand('copy'); } catch (e) {} toast(ok ? 'Meta tags copied' : 'Tags selected. Press Ctrl+C (or Cmd+C) to copy.'); }
+    try { navigator.clipboard.writeText(txt).then(function () { toast('Meta tags copied'); }, fallback); } catch (e) { fallback(); }
+    box.scrollIntoView({block: 'nearest'});
+  });
+
+  /* --- batch --- */
+  $('batchGo').addEventListener('click', function () {
+    var titles = $('batch').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 30);
+    var out = $('batchOut'), btn = this;
+    if (!titles.length) { $('batchStatus').textContent = 'Type at least one page title, one per line.'; $('batch').focus(); return; }
+    btn.disabled = true; out.innerHTML = '';
+    var off = D.createElement('canvas'); off.width = W; off.height = H; var i = 0, used = {};
+    fontsFor(titles.join(' ') + ' ' + $('eyebrow').value + ' ' + $('biz').value).then(function next() {
+      if (i >= titles.length) { btn.disabled = false; $('batchStatus').textContent = 'Done. ' + titles.length + ' images made. If your browser blocked some downloads, use the links under each picture.'; return; }
+      var t = titles[i++], name = 'og-' + slug(t); if (used[name]) name += '-' + i; used[name] = 1; name += '.png';
+      $('batchStatus').textContent = 'Making ' + i + ' of ' + titles.length + '…';
+      var info = draw(off, opts(t));
+      return save(off, name).then(function (blob) {
+        if (blob) {
+          var url = URL.createObjectURL(blob), fig = D.createElement('figure');
+          fig.innerHTML = '<img alt="" src="' + url + '"><figcaption>' + esc(plain(t)) + (info.cut ? ' <b>(cut short: too long)</b>' : '') + '<br><a href="' + url + '" download="' + esc(name) + '">Download again</a></figcaption>';
+          fig.querySelector('img').alt = 'Link image for ' + plain(t); out.appendChild(fig);
+        }
+        return new Promise(function (r) { setTimeout(r, 350); });
+      }).then(next);
+    });
+  });
+
+  window.OGMaker = {draw: draw, redraw: redraw, fontsFor: fontsFor, opts: opts, LOOK: LOOK};
+  meta(); redraw();
+})();
+</script>
+</body>
+</html>

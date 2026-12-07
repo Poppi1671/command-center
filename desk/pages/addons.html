@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Add-ons · Command Center</title>
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="toolkit/tk.css?v=1">
+<style>
+.pick{display:grid;gap:8px;max-width:560px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin:20px 0 60px}
+.ad{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ad.on{background:#FFFCF3;border-color:var(--gold)}
+.ad h2{font-size:26px;margin:0}
+.ad p{margin:0}
+.ad ul{margin:0;padding-left:22px}
+.ad li{margin:2px 0}
+.ad h3{font:700 16px/1.3 var(--sans);margin:0;letter-spacing:0}
+.price{background:var(--gold-soft);border:2px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:16px}
+.price b{display:block}
+.who{font-size:16px;border-top:1px solid var(--line);padding-top:10px}
+.who b{display:block}
+.tog{display:flex;align-items:center;gap:14px;min-height:56px;width:100%;padding:8px 14px;border-radius:var(--pill);border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 17px/1.2 var(--sans);cursor:pointer;text-align:left;margin-top:auto}
+.tog .sw{flex:none;width:56px;height:32px;border-radius:999px;background:#C8C2B6;position:relative;transition:background .2s}
+.tog .sw:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .2s}
+.tog[aria-checked="true"]{background:var(--navy);color:var(--cream)}
+.tog[aria-checked="true"] .sw{background:var(--gold)}
+.tog[aria-checked="true"] .sw:after{left:28px}
+.tog[disabled]{opacity:.55;cursor:not-allowed}
+.tog .t{flex:1;min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/desk/">&larr; Command Center</a><span class="sp"></span><span class="brand"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="" width="36" height="36"><span class="bt">3G's Web Solutions</span></span></div></header>
+
+<div id="gate" class="gate card" hidden><b>Sign in first.</b><a href="/desk/?go=addons">Tap here to sign in</a></div>
+
+<main id="app" class="wrap" hidden>
+  <div class="head">
+    <div class="eyebrow">Client toolkit</div>
+    <h1>AI add-ons</h1>
+    <p>What each add-on does and what comes with it. Pick a client to switch add-ons on or off for them. No prices are set yet: check your costs before quoting.</p>
+  </div>
+
+  <section class="card pick" aria-label="Choose a client">
+    <label class="lb" for="client">Client</label>
+    <select class="in" id="client"><option value="">Loading…</option></select>
+    <p class="hint" id="pickHint">Pick a client to attach add-ons. New clients are added on the <a href="/desk/launch.html">Launch checklist</a> page.</p>
+  </section>
+
+  <div class="cards" id="cards" aria-live="polite"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="toolkit/tk.js?v=1"></script>
+<script src="toolkit/addons.js?v=1"></script>
+<script>
+(function(){
+  var $ = TK.$, esc = TK.esc;
+  if (!TK.gate()) return;
+  var ADDONS = window.TK_ADDONS || [], projects = [], cur = null, busy = false;
+  var LAST = 'tkAddonsLast';
+
+  function fill(want){
+    var s = $('client');
+    s.innerHTML = projects.length ? '<option value="">Choose a client…</option>' : '<option value="">No clients yet</option>';
+    projects.forEach(function(p){ s.insertAdjacentHTML('beforeend', '<option value="' + esc(p.id) + '">' + esc(p.name + (p.business ? ' · ' + p.business : '')) + '</option>'); });
+    s.value = projects.some(function(p){ return p.id === want; }) ? want : '';
+  }
+  function pick(){
+    var id = $('client').value; cur = null;
+    projects.forEach(function(p){ if (p.id === id) cur = p; });
+    if (cur) TK.store.set(LAST, cur.id);
+    render();
+  }
+  function render(){
+    $('cards').innerHTML = ADDONS.map(function(a){
+      var on = !!(cur && cur.addons.indexOf(a.id) >= 0);
+      var who = projects.filter(function(p){ return p.addons.indexOf(a.id) >= 0; }).map(function(p){ return p.name; });
+      return '<article class="ad' + (on ? ' on' : '') + '" data-id="' + esc(a.id) + '" aria-labelledby="h-' + esc(a.id) + '">' +
+        '<h2 id="h-' + esc(a.id) + '">' + esc(a.name) + '</h2>' +
+        '<p>' + esc(a.blurb) + '</p>' +
+        '<h3>What is included</h3><ul>' + a.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<div class="price"><b>Pricing check</b>' + esc(a.pricing_note) + '</div>' +
+        '<div class="who"><b>Clients with this add-on (' + who.length + ')</b>' + (who.length ? esc(who.join(', ')) : 'None yet') + '</div>' +
+        '<button class="tog" type="button" role="switch" aria-checked="' + on + '"' + (cur ? '' : ' disabled') + ' data-id="' + esc(a.id) + '">' +
+          '<span class="sw" aria-hidden="true"></span><span class="t">' + (cur ? (on ? 'On for ' : 'Off for ') + esc(cur.name) : 'Pick a client first') + '</span>' +
+          '<span class="sr"> ' + esc(a.name) + '</span></button>' +
+        '</article>';
+    }).join('');
+  }
+  $('cards').addEventListener('click', function(e){
+    var b = e.target.closest('.tog'); if (!b || !cur || busy) return;
+    var id = b.dataset.id, list = cur.addons.slice(), i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.push(id);
+    busy = true; b.disabled = true;
+    TK.api('addons', { json: { id: cur.id, addons: list } }).then(function(j){
+      for (var k = 0; k < projects.length; k++) if (projects[k].id === j.project.id) projects[k] = j.project;
+      cur = j.project; render();
+      var nb = document.querySelector('.tog[data-id="' + id + '"]'); if (nb) nb.focus();
+      TK.toast((i >= 0 ? 'Removed from ' : 'Added for ') + cur.name + '.');
+    }).catch(function(err){ b.disabled = false; TK.toast(err.message); }).then(function(){ busy = false; });
+  });
+  $('client').addEventListener('change', pick);
+
+  render();
+  TK.api('list').then(function(j){
+    projects = j.projects || [];
+    fill(new URLSearchParams(location.search).get('p') || TK.store.get(LAST, ''));
+    pick();
+  }).catch(function(e){ $('client').innerHTML = '<option value="">Could not load clients</option>'; TK.toast(e.message); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3GS Messages · Command Center</title><meta name="robots" content="noindex">
+<style>
+:root{--navy:#142A4F;--gold:#C9A227;--ink:#16213a;--mute:#5d6a82;--line:#dfe4ec;--bg:#EEF1F6;--bad:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}body{font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header a{color:#cfd8e8;text-decoration:none;font-weight:700}header h1{font:700 22px Georgia,serif;flex:1}header h1 span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-radius:999px;padding:9px 16px;font:700 16px system-ui;color:var(--navy);cursor:pointer}nav button.on{background:var(--navy);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(20,42,79,.07);padding:20px;margin-bottom:16px}
+h2{font:700 24px Georgia,serif;color:var(--navy);margin-bottom:10px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:11px 18px;font:700 16px system-ui;cursor:pointer;min-height:46px}.btn.ghost{background:#fff;border:2px solid var(--gold)}.btn.sm{padding:7px 12px;font-size:14px;min-height:38px}
+.split{display:grid;grid-template-columns:340px 1fr;gap:16px;height:calc(100vh - 150px)}@media(max-width:820px){.split{grid-template-columns:1fr;height:auto}.split.reading .list{display:none}.split:not(.reading) .conv{display:none}}
+.list{background:#fff;border-radius:14px;overflow-y:auto;box-shadow:0 2px 12px rgba(20,42,79,.07)}
+.th{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;font:inherit;color:inherit}.th:hover{background:#f7f9fc}.th.sel{background:#FBF5E2;border-left:5px solid var(--gold)}
+.th b{display:flex;justify-content:space-between;gap:8px;color:var(--navy)}.th small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:var(--bad);color:#fff;border-radius:999px;padding:0 9px;font-size:13px;font-weight:800;line-height:22px}.closed{opacity:.6}
+.conv{background:#fff;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(20,42,79,.07);min-height:420px;overflow:hidden}
+.ch{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ch .who{flex:1;min-width:200px}.ch .who b{font:700 20px Georgia,serif;color:var(--navy)}.ch .who div{color:var(--mute);font-size:15px}
+.ch a{color:var(--navy);font-weight:700}
+.log{flex:1;overflow-y:auto;padding:16px;background:#F4F6FA;display:flex;flex-direction:column;gap:10px}
+.m{flex-shrink:0;max-width:75%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}.m time{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.v{align-self:flex-start;background:#fff;border:1px solid var(--line)}.o{align-self:flex-end;background:var(--navy);color:#fff}.a{align-self:center;background:none;color:var(--mute);font-size:14px;text-align:center}
+.rep{padding:12px 16px;border-top:1px solid var(--line)}.rep textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:10px;padding:11px;font:16px system-ui;resize:vertical}
+.rep .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}.tog{display:flex;gap:8px;align-items:center;font-weight:700}.tog input{width:22px;height:22px}
+.empty{padding:40px;text-align:center;color:var(--mute)}.mute{color:var(--mute)}
+label{display:block;font-weight:700;margin-top:12px}input[type=text],textarea.f{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px;font:16px system-ui;margin-top:5px}
+.code{font:14px ui-monospace,Menlo,monospace;background:#0d1d38;color:#e8edf6;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-all;margin-top:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;display:none;z-index:9}
+</style></head><body>
+<header><a href="./">← Command Center</a><h1>💬 3GS <span>Messages</span></h1><span id="tot"></span></header>
+<nav><button class="on" data-v="inbox">Inbox</button><button data-v="setup">Chat button</button></nav>
+<main id="app"><div class="empty">Loading…</div></main><div id="toast" role="status"></div>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(s){ return document.querySelector(s); }, app = $('#app'), L = null, CUR = location.hash.slice(1), VIEW = 'inbox', T = 0;
+  function api(a, body, q){ return fetch('../api/messages.php?a=' + a + (q || ''), {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function ago(t){ var s = Math.floor(Date.now() / 1000) - t; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' hr ago' : new Date(t * 1000).toLocaleDateString(); }
+  function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function(){ e.style.display = 'none'; }, 3500); }
+  if (!K) { app.innerHTML = '<div class="card"><h2>Locked</h2><p>Open Messages from the Command Center after you sign in.</p></div>'; return; }
+  function load(){ return api('list').then(function(r){ if (!r.ok) { app.innerHTML = '<div class="card"><h2>Locked</h2><p>' + esc(r.err) + '</p></div>'; return; } L = r; $('#tot').textContent = r.unread ? r.unread + ' new' : ''; document.title = (r.unread ? '(' + r.unread + ') ' : '') + '3GS Messages'; }); }
+  function inbox(){
+    if (!L.threads.length) { app.innerHTML = '<div class="card empty"><h2>No messages yet</h2><p>When someone taps <b>💬 Message us</b> on your sites, it lands here and in your Gmail.</p><button class="btn" data-v="setup">Set up the chat button</button></div>'; return; }
+    app.innerHTML = '<div class="split' + (CUR ? ' reading' : '') + '"><div class="list">' + L.threads.map(function(t){
+      return '<button class="th' + (t.id === CUR ? ' sel' : '') + (t.status === 'closed' ? ' closed' : '') + '" data-t="' + t.id + '"><b><span>' + esc(t.name || t.email || t.phone || 'Visitor') + '</span>' + (t.unread ? '<span class="badge">' + t.unread + '</span>' : '<small>' + ago(t.updated) + '</small>') + '</b>'
+        + '<small>' + (t.lastFrom === 'o' ? 'You: ' : '') + esc(t.last) + '</small><small>' + esc(t.site) + (t.status === 'closed' ? ' · closed' : '') + '</small></button>'; }).join('')
+      + '</div><div class="conv" id="conv"><div class="empty">Pick a conversation.</div></div></div>';
+    if (CUR) openT(CUR);
+  }
+  function openT(id){
+    CUR = id; history.replaceState(null, '', '#' + id);
+    [].forEach.call(document.querySelectorAll('.th'), function(b){ b.classList.toggle('sel', b.dataset.t === id); });
+    api('get', null, '&id=' + id).then(function(r){
+      var c = $('#conv'); if (!c) return; if (!r.ok) { c.innerHTML = '<div class="empty">' + esc(r.err) + '</div>'; return; }
+      var t = r.thread; $('.split').classList.add('reading');
+      c.innerHTML = '<div class="ch"><button class="btn sm ghost" id="back" aria-label="Back to list">←</button><div class="who"><b>' + esc(t.name || 'Visitor') + '</b><div>'
+        + (t.email ? '<a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a> · ' : '') + (t.phone ? '<a href="tel:' + esc(t.phone.replace(/[^\d+]/g, '')) + '">' + esc(t.phone) + '</a> · ' : '') + esc(t.site) + (t.page ? ' · <a href="' + esc(t.page) + '" target="_blank" rel="noopener">page</a>' : '') + (t.cart ? '<br>🛒 ' + esc(t.cart) : '') + '</div></div>'
+        + '<button class="btn sm ghost" id="st">' + (t.status === 'closed' ? 'Reopen' : '✓ Mark done') + '</button></div>'
+        + '<div class="log" id="log">' + t.msgs.map(function(m){ return '<div class="m ' + m.f + '">' + esc(m.x) + '<time>' + (m.f === 'a' ? 'auto-reply · ' : '') + ago(m.t) + '</time></div>'; }).join('') + '</div>'
+        + '<form class="rep" id="rep"><textarea id="rt" placeholder="Type your reply… (Enter sends, Shift+Enter for a new line)" aria-label="Reply"></textarea><div class="row"><button class="btn">Send reply</button>'
+        + (t.email ? '<label class="tog" style="margin:0"><input type="checkbox" id="em"> Also email this reply to ' + esc(t.email) + '</label>' : '<span class="mute">They left a phone, not an email. Your reply shows in their chat window, or call them.</span>') + '</div></form>';
+      var lg = $('#log'); lg.scrollTop = lg.scrollHeight;
+      $('#back').onclick = function(){ CUR = ''; history.replaceState(null, '', location.pathname); refresh(); };
+      $('#st').onclick = function(){ api('status', {id: id, status: t.status === 'closed' ? 'open' : 'closed'}).then(refresh); };
+      $('#rt').onkeydown = function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#rep').requestSubmit(); } };
+      $('#rep').onsubmit = function(e){ e.preventDefault(); var x = $('#rt').value.trim(); if (!x) return; var em = $('#em') && $('#em').checked;
+        api('reply', {id: id, text: x, email: em}).then(function(r){ if (!r.ok) return toast(r.err); toast(em ? (r.mailed ? 'Sent, and emailed.' : 'Sent in chat. The email did not go out.') : 'Sent.'); refresh(); }); };
+      load().then(function(){ var b = document.querySelector('.th[data-t="' + id + '"] .badge'); if (b) b.remove(); $('#tot').textContent = L.unread ? L.unread + ' new' : ''; });
+    });
+  }
+  function setup(){
+    var s = L.settings, src = location.origin + '/pay/chat.js?v=2';
+    app.innerHTML = '<div class="card"><h2>Chat button</h2><p class="mute">These words show in the chat window on every site.</p>'
+      + '<label class="tog"><input type="checkbox" id="on"' + (s.on ? ' checked' : '') + '> Chat button is ON</label>'
+      + '<label>Button and window title<input type="text" id="ti" maxlength="40" value="' + esc(s.title) + '"></label>'
+      + '<label>Greeting<textarea class="f" id="gr" rows="2">' + esc(s.greeting) + '</textarea></label>'
+      + '<label>Auto-reply after their first message<textarea class="f" id="aw" rows="2">' + esc(s.away) + '</textarea></label>'
+      + '<p style="margin-top:14px"><button class="btn" id="sv">Save</button></p></div>'
+      + '<div class="card"><h2>Add it to a website</h2><p>Paste this one line before <code>&lt;/body&gt;</code>. It works on any site, including Motion Cards and Site Factory pages.</p>'
+      + '<div class="code" id="snip">' + esc('<script src="' + src + '" async><\/script>') + '</div><p style="margin-top:10px"><button class="btn ghost sm" id="cp">Copy</button></p>'
+      + '<p class="mute" style="margin-top:10px">Options: <b>data-side="left"</b> puts it on the left. <b>data-bottom="90"</b> lifts it above a sticky bar.</p></div>';
+    $('#sv').onclick = function(){ api('settings', {on: $('#on').checked, title: $('#ti').value, greeting: $('#gr').value, away: $('#aw').value}).then(function(r){ if (r.ok) { L.settings = r.settings; toast('Saved.'); } else toast(r.err); }); };
+    $('#cp').onclick = function(){ navigator.clipboard.writeText($('#snip').textContent).then(function(){ toast('Copied.'); }); };
+  }
+  function render(){ [].forEach.call(document.querySelectorAll('nav button'), function(b){ b.classList.toggle('on', b.dataset.v === VIEW); }); VIEW === 'setup' ? setup() : inbox(); }
+  function refresh(){ return load().then(function(){ if (L) render(); }); }
+  document.addEventListener('click', function(e){ var v = e.target.closest('[data-v]'), t = e.target.closest('[data-t]'); if (v) { VIEW = v.dataset.v; render(); } else if (t) openT(t.dataset.t); });
+  window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if (h && h !== CUR) { CUR = h; VIEW = 'inbox'; render(); } });
+  refresh();
+  // new messages arrive while the inbox is open: check every 20 seconds, redraw only when something changed and you are not typing
+  setInterval(function(){ var before = L ? JSON.stringify(L.threads) : ''; load().then(function(){ if (VIEW === 'inbox' && L && JSON.stringify(L.threads) !== before && !($('#rt') && $('#rt').value)) render(); }); }, 20000);
+})();
+</script></body></html>

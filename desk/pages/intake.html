@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Client Intake · Command Center</title>
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#0D1F2D; --gold:#D4AF37; --cream:#F9F5EF; --card:#FFFFFF; --ink:#0D1F2D;
+  --mute:#4A5561; --line:#CFC6B6; --red:#B3261E; --gold-soft:#F4E9C8; --r:14px; --pill:999px;
+  --serif:"Fraunces","Noto Serif",Georgia,serif; --sans:"Public Sans","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:var(--cream);border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.top a.back{color:#fff;font-weight:700;text-decoration:none;font-size:18px;min-height:48px;display:inline-flex;align-items:center;padding:0 4px}
+.top a.back:hover{text-decoration:underline}
+.top .sp{flex:1}
+.top img{width:42px;height:42px;border-radius:50%;background:var(--cream);display:block}
+.head{padding:24px 0 10px}
+.head h1{font:600 clamp(30px,6vw,42px)/1.1 var(--serif);margin:0 0 6px}
+.head p{margin:0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:var(--pill);border:2px solid var(--gold);background:var(--gold);color:var(--navy);font:700 17px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:#C9A42F;border-color:#C9A42F}
+.btn--line{background:#fff}
+.btn--line:hover{background:var(--gold-soft)}
+.btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.gate{background:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:22px;margin:28px 0;font-size:19px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.msg{margin:12px 0;font-weight:700}
+.msg.bad{color:var(--red)}
+.layout{display:grid;gap:22px;grid-template-columns:1fr;padding:8px 0 60px}
+@media (min-width:960px){.layout{grid-template-columns:360px minmax(0,1fr)}}
+.layout>*{min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters .btn{min-height:44px;padding:8px 16px;font-size:16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;display:grid;gap:4px;min-height:48px}
+.item:hover{border-color:var(--gold)}
+.item[aria-current=true]{border-color:var(--navy);box-shadow:inset 6px 0 0 var(--gold)}
+.item b{font-size:19px;overflow-wrap:anywhere}
+.item .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:16px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;border-radius:var(--pill);padding:2px 12px;font:700 15px var(--sans);border:2px solid transparent}
+.chip.new{background:var(--gold);color:var(--navy)}
+.chip.reviewed{background:var(--navy);color:#fff}
+.chip.archived{background:#fff;color:var(--mute);border-color:#9A9385}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.detail{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+@media (min-width:600px){.detail{padding:28px}}
+.detail h2{font:600 clamp(28px,5vw,36px)/1.15 var(--serif);margin:0 0 6px;overflow-wrap:anywhere}
+.dmeta{color:var(--mute);margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.actions .lbl{font-weight:700;align-self:center;margin-right:4px}
+.block{margin:22px 0 0}
+.block h3{font:600 22px/1.2 var(--serif);margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--gold);display:inline-block}
+dl.qa{margin:0}
+dl.qa dt{font-weight:700;font-size:16px;color:var(--mute);text-transform:none}
+dl.qa dd{margin:2px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.none{color:var(--mute);font-style:italic}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.photos a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--cream);aspect-ratio:1}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos .ph{display:flex;align-items:center;justify-content:center;height:100%;font-size:15px;color:var(--mute)}
+.sws{display:flex;flex-wrap:wrap;gap:14px}
+.swc{display:flex;align-items:center;gap:10px;font-weight:700}
+.swc i{width:56px;height:56px;border-radius:12px;border:2px solid var(--navy);display:block}
+.links a{overflow-wrap:anywhere}
+.warn{background:#FCEDEC;border:2px solid var(--red);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:var(--pill);font-weight:700;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.back-list{display:none}
+@media (max-width:959px){.back-list{display:inline-flex;margin-bottom:12px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/desk/">← Command Center</a>
+  <span class="sp"></span>
+  <img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="42" height="42">
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Client intake</h1>
+    <p>Answers from the form at /intake/. Newest first.</p>
+  </div>
+  <div id="gate" class="gate" hidden><b>Sign in first.</b><a class="btn" href="/desk/?go=intake">Tap here to sign in</a></div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <div class="layout" id="app" hidden>
+    <section aria-labelledby="listHead" id="listCol">
+      <h2 id="listHead" style="position:absolute;left:-9999px">Submissions</h2>
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" class="btn btn--line" data-f="open" aria-pressed="true">Open</button>
+        <button type="button" class="btn btn--line" data-f="new" aria-pressed="false">New</button>
+        <button type="button" class="btn btn--line" data-f="reviewed" aria-pressed="false">Reviewed</button>
+        <button type="button" class="btn btn--line" data-f="archived" aria-pressed="false">Archived</button>
+        <button type="button" class="btn btn--line" data-f="all" aria-pressed="false">All</button>
+      </div>
+      <ul class="list" id="list"></ul>
+    </section>
+    <section id="detailCol" aria-live="polite">
+      <div class="empty" id="pick">Pick a submission to see all the answers.</div>
+      <article class="detail" id="detail" hidden tabindex="-1"></article>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/intake.php';
+  var KEY = ''; try { KEY = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  if (!KEY) { $('gate').hidden = false; return; }
+
+  var items = [], filter = 'open', current = null, labels = {}, blobUrls = [];
+  var ST = { new: 'New', reviewed: 'Reviewed', archived: 'Archived' };
+  var PW = { me: 'I answer', staff: 'Staff answers', voicemail: 'Goes to voicemail' };
+  var TM = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(t) { try { return new Date(t * 1000).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function msg(t, bad) { $('msg').textContent = t || ''; $('msg').classList.toggle('bad', !!bad); }
+  function toast(t) { var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 2600); }
+  function api(q, opts) {
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', headers: { 'X-TT-Key': KEY } };
+    if (opts.body) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opts.body); }
+    return fetch(API + q, init).then(function (r) {
+      if (opts.blob) { if (!r.ok) throw new Error('Photo did not load.'); return r.blob(); }
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 403 || r.status === 503) { $('gate').hidden = false; $('app').hidden = true; throw new Error(j.error || 'Sign in first.'); }
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+        return j;
+      });
+    });
+  }
+  function chip(s) { return '<span class="chip ' + esc(s) + '">' + esc(ST[s] || s) + '</span>'; }
+  function shown() {
+    return items.filter(function (x) { return filter === 'all' ? true : filter === 'open' ? x.status !== 'archived' : x.status === filter; });
+  }
+  function renderList() {
+    var ul = $('list'), list = shown();
+    if (!list.length) { ul.innerHTML = '<li class="empty">' + (items.length ? 'Nothing here with this filter.' : 'No forms yet. Share the link /intake/ with a client.') + '</li>'; return; }
+    ul.innerHTML = list.map(function (x) {
+      return '<li><button type="button" class="item" data-id="' + esc(x.id) + '"' + (current && current.id === x.id ? ' aria-current="true"' : '') + '>' +
+        '<b>' + esc(x.business || '(no name)') + '</b>' +
+        '<span class="meta">' + chip(x.status) + '<span>' + esc(when(x.created)) + '</span>' + (x.photos ? '<span>' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') + '</span>' : '') + '</span>' +
+        '<span class="meta">' + esc(x.name) + '</span></button></li>';
+    }).join('');
+  }
+  $('list').addEventListener('click', function (e) { var b = e.target.closest('.item'); if (b) open(b.getAttribute('data-id'), true); });
+  document.querySelectorAll('[data-f]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f');
+      document.querySelectorAll('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderList();
+    });
+  });
+
+  function load() {
+    msg('Loading…');
+    return api('?a=list').then(function (j) {
+      items = j.items || []; msg(''); $('app').hidden = false; renderList();
+      var want = (new URLSearchParams(location.search)).get('id');
+      if (want && /^[a-f0-9]{12}$/.test(want)) open(want, false);
+    }).catch(function (e) { msg(e.message, true); });
+  }
+
+  function qa(label, val) {
+    var v = (val == null || val === '') ? '<span class="none">Not answered</span>' : esc(val);
+    return '<dt>' + esc(label) + '</dt><dd>' + v + '</dd>';
+  }
+  function link(u) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>' : ''; }
+
+  function open(id, focus) {
+    blobUrls.forEach(function (u) { URL.revokeObjectURL(u); }); blobUrls = [];
+    msg('Opening…');
+    api('?a=get&id=' + encodeURIComponent(id)).then(function (j) {
+      msg('');
+      current = j.item; labels = j.labels || {};
+      renderDetail();
+      renderList();
+      try { history.replaceState(null, '', '?id=' + current.id); } catch (e) {}
+      if (focus) { $('detail').focus({ preventScroll: true }); if (window.innerWidth < 960) $('detail').scrollIntoView({ block: 'start' }); }
+    }).catch(function (e) { msg(e.message, true); });
+  }
+
+  function renderDetail() {
+    var r = current, h = [];
+    var pw = (labels.phoneWho || PW), tm = (labels.times || TM);
+    h.push('<button type="button" class="btn btn--line back-list" id="toList">← Back to the list</button>');
+    h.push('<h2>' + esc(r.business) + '</h2>');
+    h.push('<p class="dmeta">' + chip(r.status) + '<span>Sent ' + esc(when(r.created)) + '</span></p>');
+    if (r.mailFailed) h.push('<p class="warn">The email alert for this form did not go out. Everything is saved here.</p>');
+    h.push('<div class="actions"><span class="lbl">Mark as:</span>' +
+      ['new', 'reviewed', 'archived'].map(function (s) { return '<button type="button" class="btn btn--line" data-st="' + s + '" aria-pressed="' + (r.status === s) + '">' + ST[s] + '</button>'; }).join('') +
+      '<button type="button" class="btn" id="copy">Copy as project brief</button></div>');
+
+    h.push('<div class="block"><h3>Contact</h3><dl class="qa">' +
+      qa('Name', r.name) +
+      '<dt>Phone</dt><dd><a href="tel:' + esc(String(r.phone).replace(/[^0-9+]/g, '')) + '">' + esc(r.phone) + '</a></dd>' +
+      '<dt>Email</dt><dd><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></dd>' +
+      qa('Best time to reach', (r.bestTime || []).map(function (t) { return tm[t] || t; }).join(', ') + (r.bestNote ? ((r.bestTime || []).length ? ' · ' : '') + r.bestNote : '')) +
+      '</dl></div>');
+
+    h.push('<div class="block"><h3>Business</h3><dl class="qa">' +
+      qa('What they do', r.what) + qa('Best customer', r.customer) +
+      '<dt>Top services</dt><dd>' + ((r.services || []).length ? '<ol style="margin:0;padding-left:22px">' + r.services.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<span class="none">Not answered</span>') + '</dd>' +
+      qa('Service area', r.area) + qa('Why people pick them', r.why) + '</dl></div>');
+
+    h.push('<div class="block"><h3>Competitors</h3>' + ((r.competitors || []).length
+      ? '<ul class="links" style="margin:0;padding-left:22px">' + r.competitors.map(function (c) { return '<li><b>' + esc(c.name || '(no name)') + '</b>' + (c.url ? ' · ' + link(c.url) : '') + '</li>'; }).join('') + '</ul>'
+      : '<p class="none">None given</p>') + '</div>');
+
+    h.push('<div class="block"><h3>Photos</h3>' + (r.photos
+      ? '<div class="photos" id="photos">' + Array.apply(null, Array(r.photos)).map(function (_, i) { return '<a href="#" data-n="' + (i + 1) + '" aria-label="Open photo ' + (i + 1) + ' full size"><span class="ph">Loading…</span></a>'; }).join('') + '</div>'
+      : '<p class="none">No photos sent</p>') + '</div>');
+
+    h.push('<div class="block"><h3>Brand colors</h3>' + (r.colorsNotSure ? '<p>Not sure yet. Wants help picking.</p>'
+      : (r.colors || []).length ? '<div class="sws">' + r.colors.map(function (c) { return '<span class="swc"><i style="background:' + esc(c) + '"></i>' + esc(c) + '</span>'; }).join('') + '</div>'
+      : '<p class="none">None picked</p>') + '</div>');
+
+    h.push('<div class="block"><h3>Reviews and calls</h3><dl class="qa">' +
+      '<dt>Reviews on</dt><dd>' + ((r.reviews || []).length ? '<ul class="links" style="margin:0;padding-left:22px">' + r.reviews.map(function (x) { return '<li><b>' + esc(x.label) + (x.name ? ' (' + esc(x.name) + ')' : '') + '</b>' + (x.url ? ' · ' + link(x.url) : '') + '</li>'; }).join('') + '</ul>' : '<span class="none">Not answered</span>') + '</dd>' +
+      qa('Who answers calls', pw[r.phoneWho] || '') + qa('Call hours', r.phoneHours) + '</dl></div>');
+
+    var d = $('detail'); d.innerHTML = h.join(''); d.hidden = false; $('pick').hidden = true;
+    d.querySelectorAll('[data-st]').forEach(function (b) { b.addEventListener('click', function () { setStatus(b.getAttribute('data-st')); }); });
+    $('copy').addEventListener('click', copyBrief);
+    $('toList').addEventListener('click', function () { $('listCol').scrollIntoView({ block: 'start' }); var b = document.querySelector('.item[aria-current=true]'); if (b) b.focus(); });
+    loadPhotos(r);
+  }
+
+  function loadPhotos(r) {
+    var box = $('photos'); if (!box) return;
+    box.querySelectorAll('a[data-n]').forEach(function (a) {
+      var n = a.getAttribute('data-n');
+      api('?a=img&id=' + r.id + '&n=' + n, { blob: true }).then(function (b) {
+        if (!current || current.id !== r.id) return;
+        var u = URL.createObjectURL(b); blobUrls.push(u);
+        a.href = u; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<img alt="Photo ' + n + ' from ' + esc(r.business) + '">';
+        a.querySelector('img').src = u;
+      }).catch(function () { a.innerHTML = '<span class="ph">Photo ' + n + ' did not load</span>'; a.removeAttribute('href'); });
+    });
+  }
+
+  function setStatus(s) {
+    if (!current || current.status === s) return;
+    var btns = document.querySelectorAll('[data-st]'); btns.forEach(function (b) { b.disabled = true; });
+    api('?a=status', { method: 'POST', body: { id: current.id, status: s } }).then(function (j) {
+      current.status = j.item.status;
+      items.forEach(function (x) { if (x.id === current.id) x.status = j.item.status; });
+      renderDetail(); renderList(); toast('Marked as ' + ST[s] + '.');
+      var b = document.querySelector('[data-st="' + s + '"]'); if (b) b.focus();
+    }).catch(function (e) { btns.forEach(function (b) { b.disabled = false; }); toast(e.message); });
+  }
+
+  function brief() {
+    var r = current, L = [], pw = (labels.phoneWho || PW), tm = (labels.times || TM);
+    L.push('PROJECT BRIEF: ' + r.business);
+    L.push('From the 3G\'s intake form, sent ' + when(r.created));
+    L.push('');
+    L.push('CONTACT');
+    L.push('Name: ' + r.name); L.push('Phone: ' + r.phone); L.push('Email: ' + r.email);
+    L.push('Best time: ' + (((r.bestTime || []).map(function (t) { return tm[t] || t; }).join(', ')) || '-') + (r.bestNote ? ' (' + r.bestNote + ')' : ''));
+    L.push('');
+    L.push('WHAT THEY DO'); L.push(r.what); L.push('');
+    L.push('BEST CUSTOMER'); L.push(r.customer); L.push('');
+    L.push('TOP SERVICES'); (r.services || []).forEach(function (s, i) { L.push((i + 1) + '. ' + s); }); L.push('');
+    L.push('SERVICE AREA: ' + r.area);
+    L.push('WHY PEOPLE PICK THEM: ' + r.why); L.push('');
+    L.push('COMPETITORS'); if ((r.competitors || []).length) r.competitors.forEach(function (c) { L.push('- ' + (c.name || '(no name)') + (c.url ? ' ' + c.url : '')); }); else L.push('- none given');
+    L.push('');
+    L.push('BRAND COLORS: ' + (r.colorsNotSure ? 'Not sure yet, wants help' : ((r.colors || []).join(', ') || 'none picked')));
+    L.push('PHOTOS: ' + (r.photos || 0) + ' (in the Command Center, Client intake)');
+    L.push('');
+    L.push('REVIEWS'); if ((r.reviews || []).length) r.reviews.forEach(function (x) { L.push('- ' + x.label + (x.name ? ' (' + x.name + ')' : '') + (x.url ? ' ' + x.url : '')); }); else L.push('- not answered');
+    L.push('');
+    L.push('PHONE CALLS: ' + (pw[r.phoneWho] || 'not answered') + (r.phoneHours ? '. Hours: ' + r.phoneHours : ''));
+    return L.join('\n');
+  }
+  function copyBrief() {
+    var t = brief();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); toast(ok ? 'Brief copied. Paste it anywhere.' : 'Could not copy. Try again.');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast('Brief copied. Paste it anywhere.'); }, fallback);
+    else fallback();
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

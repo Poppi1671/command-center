@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Prompt Library - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#0D1F2D;--gold:#D4AF37;--cream:#F9F5EF;--card:#FFFFFF;--line:#D9CFBF;--mute:#3E4C57;--green:#2E7D5E;--wash:#FBF3DC;
+  --serif:"Fraunces","Noto Serif",Georgia,serif;--sans:"Public Sans","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--navy);font:400 18px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+html.t-no #app{display:none}
+html.t-ok #gate{display:none}
+.gate{max-width:520px;margin:60px auto;padding:28px 20px;text-align:center;font-size:20px}
+.gate a{display:inline-flex;margin-top:14px}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.bar{background:var(--navy);color:var(--cream)}
+.bar .bar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar a{color:var(--cream);font-weight:700;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;padding:0 6px;border-radius:8px}
+.bar a:hover{text-decoration:underline}
+.bar a:focus-visible{outline-color:var(--gold)}
+.bar .brand{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:16px}
+.bar img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,6vw,46px);margin:8px 0 10px}
+.eb{font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lead{font-size:19px;max-width:760px;margin:0 0 14px}
+.rule{background:var(--wash);border-left:6px solid var(--gold);padding:12px 16px;border-radius:8px;margin:14px 0 20px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:var(--navy);font:700 17px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:#C9A42E}
+.btn--line{background:#fff}
+.btn--line:hover{background:var(--wash)}
+label.l{display:block;font-weight:700;font-size:17px;margin:0 0 6px}
+.hint{display:block;font-size:16px;color:var(--mute);font-weight:400}
+input.in,textarea.in{width:100%;min-height:48px;padding:10px 14px;border:2px solid #8A7D6B;border-radius:10px;background:#fff;color:var(--navy);font:400 17px/1.4 var(--sans)}
+textarea.in{min-height:96px;resize:vertical}
+.search{display:grid;gap:10px;grid-template-columns:1fr;align-items:end;margin:0 0 8px}
+@media (min-width:640px){.search{grid-template-columns:1fr auto}}
+.count{font-weight:700;margin:10px 0 16px}
+.list{display:grid;gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--gold);border-radius:14px;padding:18px 16px}
+.card h2{font-size:clamp(24px,4vw,30px)}
+.card .when{margin:8px 0 10px}
+.needs{margin:0 0 12px;font-size:17px}
+.needs b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--gold);background:var(--wash);border-radius:999px;padding:4px 12px;font-size:16px}
+details.fill{border:2px solid var(--line);border-radius:12px;margin:12px 0}
+details.fill>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:8px 16px;font-weight:700;font-size:18px;list-style:none}
+details.fill>summary::-webkit-details-marker{display:none}
+details.fill>summary::before{content:"+";display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:var(--gold);margin-right:10px;font-size:20px}
+details.fill[open]>summary::before{content:"\2212"}
+.fgrid{display:grid;gap:14px;padding:4px 16px 16px;grid-template-columns:1fr}
+@media (min-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .wide{grid-column:1/-1}}
+.out{width:100%;min-height:260px;font:400 16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#FFFDF8;color:var(--navy);white-space:pre-wrap;resize:vertical}
+.outl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.left{font-size:16px;font-weight:700}
+.left.ok{color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts .btn{flex:1 1 200px}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;font-size:19px}
+.foot{margin-top:28px;font-size:16px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:17px;max-width:calc(100% - 32px);text-align:center;z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><br><a class="btn" href="/desk/?go=prompts">Tap here to sign in</a></div>
+<div id="app">
+  <div class="bar"><div class="bar-in">
+    <a href="/desk/">&larr; Command Center</a>
+    <span class="brand"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="40" height="40">3G's Web Solutions</span>
+  </div></div>
+  <main class="wrap">
+    <div class="eb">Client toolkit</div>
+    <h1>Prompt library</h1>
+    <p class="lead">Ready-made instructions for Claude. Pick one, tap <b>Fill in</b>, type the client's details, then tap <b>Copy prompt</b> and paste it into Claude.</p>
+    <div class="rule"><b>Every prompt keeps our rules:</b> plain words, no made-up facts or reviews, real photos only, estimates labeled. 3G's phone is (877) 864-3748 and is used only for 3G's itself, never on a client's page. Always read what Claude writes before it goes anywhere.</div>
+
+    <form class="search" role="search" onsubmit="return false">
+      <div><label class="l" for="q">Search prompts</label><input class="in" id="q" type="search" placeholder="Try: review, proposal, city" autocomplete="off"></div>
+      <button class="btn btn--line" type="button" id="clearq">Clear search</button>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>No prompts match that search. <button class="btn" type="button" id="clearq2">Show all prompts</button></div>
+    <p class="foot">Details you type are saved only on this device, so the business name you type once fills in on every card. Tap "Clear my typing" on a card to wipe them. These prompts are original 3G's writing.</p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="toolkit/prompts.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var D = document, P = window.TK_PROMPTS || [], KEY = 'tkPromptVals';
+  var vals = {};
+  try { vals = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { vals = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(vals)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fill(p) {
+    return p.prompt.replace(/\{\{(\w+)\}\}/g, function (m, k) { var v = (vals[k] || '').trim(); return v ? v : m; });
+  }
+  function missing(p) {
+    var n = 0; p.inputs.forEach(function (i) { if (!(vals[i.key] || '').trim()) n++; }); return n;
+  }
+  var toastT;
+  function toast(msg) { var t = D.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+
+  function card(p) {
+    var el = D.createElement('article');
+    el.className = 'card'; el.id = 'p-' + p.id; el.setAttribute('aria-labelledby', 'h-' + p.id);
+    var fields = p.inputs.map(function (i) {
+      var long = /notes|facts|text|questions|side|problem/.test(i.key);
+      var id = 'f-' + p.id + '-' + i.key;
+      return '<div class="' + (long ? 'wide' : '') + '"><label class="l" for="' + id + '">' + esc(i.label) + '<span class="hint">' + esc(i.hint) + '</span></label>' +
+        (long ? '<textarea class="in" id="' + id + '" data-k="' + i.key + '"></textarea>' : '<input class="in" id="' + id + '" data-k="' + i.key + '" autocomplete="off">') + '</div>';
+    }).join('');
+    el.innerHTML =
+      '<h2 id="h-' + p.id + '">' + esc(p.title) + '</h2>' +
+      '<p class="when"><b>When to use it:</b> ' + esc(p.when) + '</p>' +
+      '<div class="needs"><b>It needs:</b><ul class="chips">' + p.inputs.map(function (i) { return '<li>' + esc(i.label.replace(/ \(.*\)$/, '')) + '</li>'; }).join('') + '</ul></div>' +
+      '<details class="fill"><summary>Fill in the client details</summary><div class="fgrid">' + fields + '</div></details>' +
+      '<div class="outl"><label class="l" for="o-' + p.id + '" style="margin:0">The prompt</label><span class="left" aria-live="polite"></span></div>' +
+      '<textarea class="out" id="o-' + p.id + '" readonly spellcheck="false"></textarea>' +
+      '<div class="acts"><button class="btn" type="button" data-act="copy">Copy prompt</button><button class="btn btn--line" type="button" data-act="clear">Clear my typing</button></div>';
+    var out = el.querySelector('.out'), left = el.querySelector('.left');
+    function render() {
+      out.value = fill(p);
+      var n = missing(p);
+      left.textContent = n ? n + ' detail' + (n > 1 ? 's' : '') + ' still blank (shown as {{...}})' : 'All details filled in';
+      left.className = 'left' + (n ? '' : ' ok');
+    }
+    el._render = function () {
+      el.querySelectorAll('[data-k]').forEach(function (f) { if (D.activeElement !== f) f.value = vals[f.getAttribute('data-k')] || ''; });
+      render();
+    };
+    el.addEventListener('input', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return;
+      vals[k] = e.target.value; save(); renderAll(el);
+    });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-act]'); if (!b) return;
+      if (b.getAttribute('data-act') === 'copy') copy(out, missing(p));
+      else { p.inputs.forEach(function (i) { delete vals[i.key]; }); save(); renderAll(); toast('Cleared. Shared details on other cards were cleared too.'); }
+    });
+    return el;
+  }
+  function copy(out, n) {
+    var text = out.value, warn = n ? ' Note: ' + n + ' detail' + (n > 1 ? 's are' : ' is') + ' still blank.' : '';
+    function fallback() {
+      try { out.focus(); out.select(); out.setSelectionRange(0, text.length); var ok = D.execCommand && D.execCommand('copy'); toast(ok ? 'Copied.' + warn : 'The text is selected. Press Ctrl+C (or long-press and Copy).'); }
+      catch (e) { toast('The text is selected. Press Ctrl+C (or long-press and Copy).'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('Copied. Paste it into Claude.' + warn); }, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+  var list = D.getElementById('list'), cards = P.map(function (p) { var c = card(p); list.appendChild(c); return c; });
+  function renderAll(except) { cards.forEach(function (c) { if (c === except) { c.querySelector('.out').value = fill(P[cards.indexOf(c)]); } c._render(); }); }
+  function search() {
+    var q = D.getElementById('q').value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c, i) {
+      var p = P[i], hay = (p.title + ' ' + p.when + ' ' + p.id.replace(/-/g, ' ') + ' ' + p.inputs.map(function (x) { return x.label; }).join(' ')).toLowerCase();
+      var show = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+      c.hidden = !show; if (show) n++;
+    });
+    D.getElementById('count').textContent = n + ' of ' + P.length + ' prompts';
+    D.getElementById('empty').hidden = n > 0;
+  }
+  function clearQ() { D.getElementById('q').value = ''; search(); D.getElementById('q').focus(); }
+  D.getElementById('q').addEventListener('input', search);
+  D.getElementById('clearq').addEventListener('click', clearQ);
+  D.getElementById('clearq2').addEventListener('click', clearQ);
+  renderAll(); search();
+})();
+</script>
+</body>
+</html>

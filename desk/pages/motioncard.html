@@ -1,0 +1,558 @@
+<!doctype html><html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script><meta charset="utf-8"><script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>3G's Motion Card Builder - Command Center</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--g:#C9A24E;--i:#14110D;--c:#F5EBDA;--gr:#1B7F3B}
+*{box-sizing:border-box}body{margin:0;background:var(--i);color:var(--c);font:18px/1.45 system-ui,-apple-system,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #3a3022;padding-bottom:12px;margin-bottom:14px}
+.top a{color:var(--g);font-weight:700;text-decoration:none}
+h1{font-size:32px;margin:4px 0}h2{font-size:21px;margin:0 0 8px;color:var(--g)}
+.cols{display:grid;grid-template-columns:480px 1fr;gap:18px;align-items:start}@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.card{background:#1d1812;border:1px solid #3a3022;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:16px}
+label small{font-weight:500;opacity:.75}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3d2a;background:#0f0c08;color:var(--c);font:inherit;font-size:16px}
+input[type=checkbox]{width:auto;transform:scale(1.4);margin-right:10px}
+input[type=color]{height:48px;padding:4px}
+textarea{min-height:96px}
+button{padding:14px 18px;border:0;border-radius:12px;background:var(--g);color:var(--i);font:800 17px system-ui;cursor:pointer;margin:8px 8px 0 0}
+button.green{background:var(--gr);color:#fff}button.ghost{background:transparent;border:2px solid var(--g);color:var(--g)}
+button:disabled{opacity:.5;cursor:wait}
+.pvwrap{position:sticky;top:10px}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pvbar button{margin:0;padding:10px 14px;font-size:15px}
+.pvbar button[aria-pressed=true]{background:var(--c)}
+iframe{display:block;margin:0 auto;width:400px;max-width:100%;height:84vh;border:2px solid var(--g);border-radius:22px;background:#fff;transition:width .2s}
+.note{font-size:15px;opacity:.85;margin:4px 0}.msg{font-weight:800;min-height:26px;margin-top:10px}
+.msg a{color:#8be28b}
+.gate{display:none;text-align:center;padding:60px 10px}
+.gate a{display:inline-block;margin-top:12px;padding:16px 26px;background:var(--g);color:var(--i);border-radius:12px;font-weight:800;text-decoration:none;font-size:20px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.steps span{background:#2a2218;border:1px solid #3a3022;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.leadbox{background:#0f0c08;border:1px solid #3a3022;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;display:none}
+.leadbox b{color:var(--g)}
+details.more{border-top:1px solid #3a3022;margin-top:12px;padding-top:4px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--g);padding:8px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;font-weight:700;margin-top:14px}
+.badge{display:inline-block;background:var(--g);color:var(--i);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<div id="gate" class="gate"><b style="font-size:24px">Sign in first.</b><br><a href="/desk/?go=motioncard">Tap here to sign in</a></div>
+<div id="app">
+<div class="top"><a href="/desk/factory.html">&larr; Site Factory</a><a href="/desk/">Command Center</a><a href="https://3gswebsolutions.com/motion-cards/velvet-paws/" target="_blank" rel="noopener">Sample: Velvet Paws</a><a href="https://3gswebsolutions.com/motion-cards/halcyon-grid/" target="_blank" rel="noopener">Sample: Halcyon Grid</a></div>
+<h1>3G's Motion Card Builder <span class="badge">NEW</span></h1>
+<div class="note" style="font-size:17px">A <b>Motion Card</b> is the business's website in a moving digital card: tap to call, book, pay, save contact and scan.</div>
+<div class="note">Pick a lead, pick the trade, check the words, then tap <b>Publish card</b>. The link goes straight into that lead's card in the Command Center.</div>
+<div class="steps"><span>1. Pick a lead</span><span>2. Pick the trade</span><span>3. Check words &amp; prices</span><span>4. Publish card</span></div>
+<div class="cols"><div>
+
+<div class="card" style="border-color:var(--g)"><h2>⚡ Import a store <span class="badge">NEW</span></h2>
+<div class="note">Paste a Shopify store link. We pull the products, photos, prices and one-tap checkout links, then build a Shoppable Motion Card.</div>
+<label for="stUrl">Store link</label><input id="stUrl" placeholder="mystore.com or mystore.myshopify.com" autocomplete="off">
+<button class="green" type="button" id="stGo" style="background:var(--g);color:var(--i)">⚡ Import products</button>
+<div id="stOut"></div>
+</div>
+
+<div class="card"><h2>1. Lead &amp; trade</h2>
+<label for="lead">Lead <small>(web leads)</small></label><select id="lead"><option value="">Loading leads…</option></select>
+<div id="leadbox" class="leadbox"></div>
+<label for="saved">Or open a saved card</label><select id="saved"><option value="">Loading…</option></select>
+<label for="preset">Trade</label><select id="preset"></select>
+<button class="ghost" type="button" id="fill">Fill starter words for this trade</button>
+<div class="row2"><div><label for="theme">Look</label><select id="theme"><option value="light">Light &amp; warm</option><option value="dark">Dark &amp; cinematic</option></select></div>
+<div><label for="font">Headline font</label><select id="font"><option value="classic">Classic (Fraunces)</option><option value="future">Future (Michroma)</option><option value="clean">Clean (Outfit)</option></select></div></div>
+<label for="color">Brand color <small>(gold by default)</small></label><input id="color" type="color" value="#B8862F">
+<label class="chk"><input type="checkbox" id="sample">Sample card (red SAMPLE stamp + "Get yours" panel)</label>
+</div>
+
+<div class="card"><h2>2. Business</h2>
+<label for="name">Business name</label><input id="name">
+<div class="row3"><div><label for="short">Short name</label><input id="short"></div><div><label for="initials">Initials</label><input id="initials" maxlength="3"></div><div><label for="slug">Web ending</label><input id="slug" placeholder="velvet-paws"></div></div>
+<div class="row2"><div><label for="kind">What they do</label><input id="kind"></div><div><label for="city">City</label><input id="city" placeholder="Orlando, FL"></div></div>
+<div class="row2"><div><label for="tel">Phone</label><input id="tel" inputmode="tel"></div><div><label for="sms">Text number <small>(if different)</small></label><input id="sms" inputmode="tel"></div></div>
+<label for="email">Email</label><input id="email" inputmode="email">
+<label for="website">Website</label><input id="website" placeholder="https://">
+<div class="row2"><div><label for="book">Book / start link</label><input id="book" placeholder="https://"></div><div><label for="bookw">Button word</label><input id="bookw" placeholder="Book"></div></div>
+<label for="address">Address <small>(blank = no Directions button)</small></label><input id="address">
+<label for="area">Location line</label><input id="area" placeholder="Serving all of Central Florida">
+</div>
+
+<div class="card"><h2>3. Words, prices &amp; pay</h2>
+<label for="headline">Headline <small>(first part | gold part)</small></label><input id="headline">
+<label for="leadtxt">Intro</label><textarea id="leadtxt" style="min-height:70px"></textarea>
+<label for="trust">Checkmarks <small>(one per line)</small></label><textarea id="trust"></textarea>
+<label for="services">Services <small>(icon | name | price | details)</small></label><textarea id="services" style="min-height:170px"></textarea>
+<label for="pay">Pay &amp; book buttons <small>(button | small words | Stripe or booking link)</small></label><textarea id="pay" style="min-height:70px"></textarea>
+<label for="hours">Hours <small>(like: Mon-Fri 8-6, Sat 9-2)</small></label><input id="hours">
+<details class="more"><summary>More words (ticker, stats, why us, FAQ, form)</summary>
+<label for="tagline">Share line <small>(shows when the link is texted)</small></label><input id="tagline">
+<label for="badge">Corner badge</label><input id="badge">
+<label for="ticker">Moving ticker <small>(one per line)</small></label><textarea id="ticker"></textarea>
+<label for="stats">3 proof numbers <small>(big | small)</small></label><textarea id="stats" style="min-height:76px"></textarea>
+<div class="row2"><div><label for="svct">Services title</label><input id="svct"></div><div><label for="pnote">Price note</label><input id="pnote"></div></div>
+<div class="row2"><div><label for="payt">Pay title</label><input id="payt"></div><div><label for="pays">Pay line</label><input id="pays"></div></div>
+<label for="payn">Pay safety note</label><input id="payn">
+<div class="row2"><div><label for="whyt">Why-us title</label><input id="whyt"></div><div><label for="whys">Why-us line</label><input id="whys"></div></div>
+<label for="why">Why us <small>(title | words)</small></label><textarea id="why"></textarea>
+<label for="hxtra">Extra hours rows <small>(label | words)</small></label><textarea id="hxtra" style="min-height:60px"></textarea>
+<div class="row2"><div><label for="tz">Time zone</label><select id="tz"><option>America/New_York</option><option>America/Chicago</option><option>America/Denver</option><option>America/Phoenix</option><option>America/Los_Angeles</option></select></div><div><label for="closed">Closed badge</label><input id="closed"></div></div>
+<label for="formt">Form title</label><input id="formt"><label for="forms">Form line</label><input id="forms"><label for="formb">Form button</label><input id="formb">
+<label for="faq">FAQ <small>(question | answer)</small></label><textarea id="faq"></textarea>
+</details>
+</div>
+
+<div class="card"><h2>4. Moving photos</h2>
+<div class="note">Real photos only. Pick a set, or paste the client's own photo links.</div>
+<select id="tier" hidden aria-hidden="true"><option value="basic">basic</option><option value="top">top</option><option value="store">store</option></select><label for="photoset">Photo set</label><select id="photoset"></select>
+<button class="ghost" type="button" id="usephotos">Use this photo set</button>
+<label for="scenes">Scenes <small>(caption | photo link | tall phone photo link)</small></label><textarea id="scenes" style="min-height:130px"></textarea>
+</div>
+
+<div class="card"><h2>5. Publish</h2>
+<div class="note">Publishing puts the card live at <b id="urlhint">3gswebsolutions.com/motion-cards/…</b> (hidden from Google) and adds the link to the lead.</div>
+<button class="green" type="button" id="publish">🚀 Publish card</button><button class="ghost" type="button" id="copyhtml">Copy card code</button>
+<div id="msg" class="msg" role="status"></div>
+</div>
+
+</div><div class="pvwrap">
+<div class="pvbar"><b>Live preview</b><button type="button" class="ghost" id="vphone" aria-pressed="true">📱 Phone</button><button type="button" class="ghost" id="vdesk" aria-pressed="false">🖥️ Desktop</button><button type="button" class="ghost" id="vtv" aria-pressed="false">📺 TV / Lobby</button><button type="button" id="refresh">↻ Refresh preview</button></div>
+<div class="note">This preview is a safe copy. Nothing is live until you tap Publish card.</div>
+<iframe id="pv" title="Motion Card preview"></iframe></div></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+var K='';try{K=sessionStorage.getItem('ttDesk')||''}catch(e){}
+function $(i){return document.getElementById(i)}
+if(!K){$('gate').style.display='block';$('app').style.display='none';return}
+var W='https://3gswebsolutions.com',SIG=W+'/factory/sig/',IMG=W+'/factory/img/';
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function J(x){return JSON.stringify(x).replace(/<\//g,'<\\/').replace(/\u2028|\u2029/g,'')}
+function lines(id){return $(id).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function parts(x,n){var p=x.split('|').map(function(y){return y.trim()});while(p.length<n)p.push('');return p}
+function digits(s){return String(s||'').replace(/[^0-9]/g,'').replace(/^1(?=\d{10}$)/,'')}
+function e164(s){var d=digits(s);return d.length===10?'+1'+d:(d?'+'+d:'')}
+function pretty(s){var d=digits(s);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):String(s||'')}
+function slugify(s){return String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)}
+function say(t,bad){var m=$('msg');m.textContent=t;m.style.color=bad?'#ff8a80':'#8be28b'}
+function call(a,b){return fetch('/api/motioncard.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K},body:JSON.stringify(b||{})}).then(function(r){return r.json().catch(function(){return{ok:false,err:'Server said '+r.status}})})}
+function sf(a,b){return fetch('/api/sitefactory.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+
+/* ---------- photo sets (real photos already on 3gswebsolutions.com) ---------- */
+function sig(names,caps){return names.map(function(n,i){return (caps[i]||'')+' | '+SIG+n+'/s-m.webp | '+SIG+n+'/tall.webp'}).join('\n')}
+function trade(t,caps){var f=(t==='roof'?['band-m','visit','s1','s2','s3']:['hero-m','band-m','visit','s1','s2']);return f.map(function(n,i){var u=IMG+t+'/'+n+'.webp';return (caps[i]||'')+' | '+u+' | '+u}).join('\n')}
+var PH={
+ 'Pet spa photos':function(){return sig(['custom-pet-salon','custom-pet-golden','custom-pet-cut','custom-pet-cat','custom-pet-reveal'],['The Spa','The Bath','The Cut','Cats welcome','The Reveal'])},
+ 'Future city (tech)':function(){return sig(['neon-city','portal','spire-city','star-ship','reactor'],['Connected','Secure','Cloud','On call','Backed up'])},
+ 'Spaceship & sky':function(){return sig(['star-ship','sky-islands','moon-ship','ice-city','ocean-city'],['Launch','Rise','Explore','Build','Arrive'])},
+ 'Gold city (premium)':function(){return sig(['gold-city','spire-city','red-fleet','neon-city','portal'],['Premium','Built to last','Fleet ready','Always on','Next level'])},
+ 'Dental office':function(){return trade('dentist',['Gentle care','Kind team','Bright office','Healthy smiles','On time'])},
+ 'Chiropractic':function(){return trade('chiro',['Feel better','Move better','Calm visits','Clear plan','Pain relief'])},
+ 'Plumbing & trades':function(){return trade('trades',['On time','Upfront price','Done right','Clean work','Same day'])},
+ 'HVAC':function(){return trade('hvac',['Cool again','Fast repair','Honest price','Tune-ups','Same day'])},
+ 'Restaurant':function(){return trade('restaurant',['Made fresh','Come hungry','Family table','Order ahead','Catering'])},
+ 'Roofing':function(){return trade('roof',['Strong roofs','Free inspection','Storm help','Done right','Clean job'])}
+};
+
+/* ---------- starter words per trade (general and true; Robert sets the prices) ---------- */
+var P={
+pet:{kind:'Pet grooming spa',photos:'Pet spa photos',headline:'Pampered pets. | Happy owners.',lead:'Gentle, stress-free grooming for dogs and cats. Your pet comes home looking and smelling amazing.',
+ trust:'One pet at a time, never rushed\nCalm, clean grooming stations\nA photo text when your pet is ready',badge:'Book online',
+ ticker:'Dogs & cats welcome\nGentle handling\nPhoto text when ready\nBook in a minute\nLocal & family run',stats:'1 | pet at a time\n5★ | care goal\n0 | rush, ever',
+ services:'🛁 | Bath & Brush | Ask | Warm bath, blow-dry, brush-out, nails and ears.\n✂️ | Full Groom | Ask | Bath plus a breed or custom haircut, nails and ears.\n🐈 | Cat Grooming | Ask | A calm, quiet groom for cats.\n🐶 | Puppy Intro | Ask | A gentle first visit to make grooming fun.\n💅 | Nail Trim | Ask | Quick nail trim and file.',
+ why:'Low-stress handling | We go slow, take breaks and keep pets calm.\nClean and calm | Fresh towels and gentle dryers for every pet.\nYou always know | We text you a photo when your pet is ready.',
+ whyt:'Gentle hands. Calm pets.',formt:'Text me my price',forms:'Tell us about your pet. We text back a price.',formb:'Text me my price',bookw:'Book',
+ faq:'How long does a groom take? | Most grooms take 2 to 3 hours. We text you when your pet is ready.\nDo you groom cats? | Yes. Call or text to set a time.\nWhat if my dog is nervous? | Tell us. We go slow and can do a shorter first visit.',hours:'Mon-Sat 8-6'},
+dentist:{kind:'Family dentistry',photos:'Dental office',headline:'Kind, gentle, | on time.',lead:'Gentle care for the whole family. We get you in on time and see emergencies fast.',
+ trust:'New patients welcome\nEmergencies seen fast\nWe explain every step',badge:'New patients welcome',
+ ticker:'New patients welcome\nEmergency visits\nFamily dentistry\nGentle cleanings\nWhitening',stats:'Same | week visits\nAll | ages welcome\n1 | office for it all',
+ services:'🦷 | Cleanings & checkups | Ask | Gentle cleanings, exams and X-rays for the whole family.\n✨ | Whitening | Ask | A brighter smile, done safely.\n👑 | Crowns & fillings | Ask | Tooth-colored repairs that look natural.\n🚨 | Emergency visit | Call | Toothache or broken tooth? Call and we get you in fast.\n👶 | Kids’ visits | Ask | Friendly first visits for little ones.',
+ why:'Appointments on time | Your time matters. We start when we say we will.\nEmergencies first | Pain relief first. Questions after.\nNo surprises | We explain the plan and the price before we start.',
+ whyt:'Treated with kindness.',formt:'Request a visit',forms:'Leave a number. We call to set your time.',formb:'Request my visit',bookw:'Book',
+ faq:'Do you take my insurance? | Call with your plan and we check your benefits before your visit.\nAre you taking new patients? | Yes. Request a visit and we call you.\nWhat if I’m nervous? | Tell us. We go slow and explain every step.',hours:'Mon-Thu 9-5, Fri 9-2'},
+chiro:{kind:'Chiropractic care',photos:'Chiropractic',headline:'Move better. | Feel better.',lead:'Gentle chiropractic care with a clear plan and no pressure.',
+ trust:'New patients welcome\nA clear plan on visit one\nAuto accident care',badge:'Same-week visits',
+ ticker:'New patients welcome\nAuto accident care\nNeck & back pain\nHeadaches\nSports injuries',stats:'1st | visit plan\nAll | ages\n0 | pressure',
+ services:'🦴 | Adjustments | Ask | Gentle, hands-on care for neck and back pain.\n🚗 | Auto accident care | Call | Help after a car accident, paperwork handled.\n🧠 | Headaches | Ask | Find the cause, not just the symptom.\n🏃 | Sports & work injuries | Ask | Get back to the game and back to work.',
+ why:'A plan that makes sense | What is wrong, what we do, and how long it takes.\nGentle care | Explained step by step.\nFits your day | Visits that fit your schedule.',
+ whyt:'Real relief. Close to home.',formt:'Request a visit',forms:'Tell us what hurts. We call to set a time.',formb:'Request my visit',bookw:'Book',
+ faq:'Do I need a referral? | Usually not. Call and we check your plan.\nDoes an adjustment hurt? | Most people feel relief. We go gently.\nDo you treat car accident injuries? | Yes. Call as soon as you can.',hours:'Mon-Thu 9-6, Fri 9-1'},
+plumbing:{kind:'Plumbing',photos:'Plumbing & trades',headline:'Fast, honest | plumbing.',lead:'We show up on time, give you the price before the work starts, and clean up after.',
+ trust:'Upfront price before we start\nOn time, or we call ahead\nClean work area when we leave',badge:'Same-day service',
+ ticker:'Same-day service\nUpfront prices\nLeaks & drains\nWater heaters\nLicensed & insured',stats:'Same | day service\nUpfront | pricing\n0 | surprise bills',
+ services:'💧 | Leaks & repairs | Free quote | Leaky faucets, pipes and toilets fixed fast.\n🔥 | Water heaters | Free quote | Repair and replacement, tank or tankless.\n🚿 | Drain cleaning | Ask | Clogged sinks, tubs and main lines cleared.\n🚨 | Emergency service | Call | Burst pipe or no water? Call right away.',
+ why:'The price before the work | No surprise bills. You say yes, then we fix it.\nOn time | We show up when we say, or we call.\nClean job | We leave it cleaner than we found it.',
+ whyt:'Honest work. Fair price.',formt:'Get my free quote',forms:'Leave a number. We text you back fast.',formb:'Text me a quote',bookw:'Quote',
+ faq:'Do you charge to come out? | Ask when you call. You get the price before any work starts.\nDo you do emergencies? | Yes. Call right away.\nAre you licensed? | Yes, licensed and insured.',hours:'Mon-Fri 7-6, Sat 8-12'},
+hvac:{kind:'Heating & air',photos:'HVAC',headline:'Cool again, | fast.',lead:'AC repair, tune-ups and new systems with upfront prices and on-time service.',
+ trust:'Upfront price before we start\nSame-day repair when we can\nTune-ups that prevent breakdowns',badge:'Same-day repair',
+ ticker:'AC repair\nTune-ups\nNew systems\nUpfront prices\nLicensed & insured',stats:'Same | day repair\nUpfront | pricing\n0 | surprise bills',
+ services:'❄️ | AC repair | Free quote | No cold air? We find it and fix it.\n🛠️ | Tune-up | Ask | Clean, check and catch problems early.\n🏠 | New system | Free quote | Right-sized, efficient systems installed clean.\n🌬️ | Air quality | Ask | Filters, ducts and cleaner air.',
+ why:'Honest diagnosis | We show you the problem before we fix it.\nOn time | We show up when we say, or we call.\nDone right | Clean install, tested before we leave.',
+ whyt:'Comfort you can count on.',formt:'Get my free quote',forms:'Leave a number. We text you back fast.',formb:'Text me a quote',bookw:'Quote',
+ faq:'Do you do same-day repair? | Often, yes. Call early in the day.\nDo you offer maintenance plans? | Ask us about yearly tune-ups.\nAre you licensed? | Yes, licensed and insured.',hours:'Mon-Fri 7-6, Sat 8-2'},
+roof:{kind:'Roofing',photos:'Roofing',headline:'Strong roofs. | Honest work.',lead:'Free inspections, storm repair and new roofs, with the price before the work.',
+ trust:'Free roof inspection\nStorm and insurance help\nClean job site',badge:'Free inspection',
+ ticker:'Free inspections\nStorm repair\nNew roofs\nInsurance help\nLicensed & insured',stats:'Free | inspection\nUpfront | pricing\n0 | mess left',
+ services:'🔍 | Roof inspection | Free | A full check with photos and a plain-English report.\n🌪️ | Storm repair | Free quote | Fast help after wind, hail and leaks.\n🏠 | New roof | Free quote | Shingle, metal and tile roofs installed right.\n🧾 | Insurance help | Ask | We walk you through the claim.',
+ why:'Photos, not guesses | You see what we see.\nFair price | The price before the work.\nClean site | Nails and debris picked up.',
+ whyt:'A roof done right.',formt:'Get my free inspection',forms:'Leave a number. We text you to set a time.',formb:'Book my inspection',bookw:'Inspect',
+ faq:'Is the inspection really free? | Yes. No obligation.\nDo you help with insurance? | Yes. We walk you through it.\nAre you licensed? | Yes, licensed and insured.',hours:'Mon-Sat 8-6'},
+restaurant:{kind:'Restaurant',photos:'Restaurant',headline:'Made fresh. | Come hungry.',lead:'Fresh food, friendly service and a table waiting for you.',
+ trust:'Made fresh daily\nOrder ahead for pickup\nCatering for any size group',badge:'Order ahead',
+ ticker:'Made fresh daily\nOrder ahead\nCatering\nFamily friendly\nLocal favorite',stats:'Fresh | daily\nPickup | & dine in\nCatering | any size',
+ services:'🍽️ | Dine in | Menu | A warm table and friendly service.\n🥡 | Order ahead | Menu | Call or order online, ready when you arrive.\n🎉 | Catering | Ask | Parties, offices and events of any size.\n🎁 | Gift cards | Ask | The easy gift everyone loves.',
+ why:'Made fresh | Cooked to order every day.\nFriendly | Like eating with family.\nEasy | Order ahead and skip the wait.',
+ whyt:'Good food. Good people.',formt:'Ask about catering',forms:'Leave a number. We text you back.',formb:'Text me about catering',bookw:'Order',
+ faq:'Do you take reservations? | Call us and we hold a table.\nDo you cater? | Yes, any size group.\nDo you have kids’ meals? | Yes.',hours:'Tue-Sun 11-9'},
+tech:{kind:'Managed IT & cybersecurity',photos:'Future city (tech)',headline:'IT that runs | like the future.',lead:'Managed IT, cybersecurity and cloud for local businesses, with an engineer who picks up the phone.',
+ trust:'Flat monthly pricing\nLocal engineers\nNo long contracts',badge:'Free IT review',
+ ticker:'Free IT review\nManaged IT\nCybersecurity\nCloud & email\nLocal engineers',stats:'Local | engineers\nFlat | monthly price\n0 | long contracts',
+ services:'🖥️ | Managed IT | Ask | Help desk, updates and device care for your whole team.\n🛡️ | Cybersecurity | Ask | Email filtering, protection and staff training.\n💾 | Backups | Ask | Daily backups with tested restores.\n☁️ | Cloud move | Ask | Move email and files to Microsoft 365 or Google.\n🔍 | IT review | Free | A 30-minute check with a plain-English report.',
+ why:'A team that knows you | The same small team every time.\nOn-site when it matters | Remote fixes fast, hands on when needed.\nMonthly report | Updates, backups and security, shown to you.',
+ whyt:'No tickets lost in a queue.',formt:'Get my free IT review',forms:'Leave a number. An engineer texts you.',formb:'Book my free review',bookw:'Review',
+ faq:'Do we sign a long contract? | No. Ask about month to month.\nCan you work with our IT person? | Yes.\nHow fast do you answer? | Call us and see.',hours:'Mon-Fri 8-6'},
+other:{kind:'Local business',photos:'Gold city (premium)',headline:'Local. Trusted. | Ready for you.',lead:'Friendly service, fair prices and fast answers from a local team.',
+ trust:'Local and family run\nFast answers by text\nFair, upfront prices',badge:'Call or text',
+ ticker:'Local & trusted\nFast answers\nFair prices\nCall or text\nBook online',stats:'Local | team\nFast | answers\nFair | prices',
+ services:'⭐ | Main service | Ask | What it is and who it helps.\n✅ | Second service | Ask | What it is and who it helps.\n📞 | Free consult | Free | A quick call to see how we can help.',
+ why:'Local | We live and work here.\nFast | We text back quickly.\nFair | The price before the work.',
+ whyt:'Why people choose us.',formt:'Get a fast answer',forms:'Leave a number. We text you back.',formb:'Text me back',bookw:'Book',
+ faq:'How fast do you answer? | Usually the same day.\nWhat areas do you serve? | Call or text and ask.',hours:'Mon-Fri 9-5'}
+};
+var PN={pet:'Pet grooming',dentist:'Dentist',chiro:'Chiropractor',plumbing:'Plumbing',hvac:'HVAC',roof:'Roofing',restaurant:'Restaurant',tech:'IT / tech',other:'Other business'};
+Object.keys(PN).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PN[k];$('preset').appendChild(o)});
+Object.keys(PH).forEach(function(k){var o=document.createElement('option');o.textContent=k;$('photoset').appendChild(o)});
+
+var FIELDS=['preset','theme','font','color','name','short','initials','slug','kind','city','tel','sms','email','website','book','bookw','address','area','headline','leadtxt','trust','services','pay','hours','tagline','badge','ticker','stats','svct','pnote','payt','pays','payn','whyt','whys','why','hxtra','tz','closed','formt','forms','formb','faq','scenes','photoset','tier'];
+function spec(){var o={sample:$('sample').checked};FIELDS.forEach(function(f){o[f]=$(f).value});return o}
+function load(o){$('tier').value=o.tier||(/shop|store/i.test(o.svct||'')?'store':'basic');FIELDS.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('tier').dispatchEvent(new Event('change'));$('sample').checked=!!o.sample;render()}
+
+function fillTrade(){var k=$('preset').value,p=P[k],city=$('city').value.split(',')[0]||'your area',site=$('website').value||'',book=$('book').value||site;
+ $('kind').value=p.kind;$('headline').value=p.headline;$('leadtxt').value=p.lead;$('trust').value=p.trust;$('badge').value=p.badge;$('ticker').value=p.ticker;$('stats').value=p.stats;
+ $('services').value=p.services;$('why').value=p.why;$('whyt').value=p.whyt;$('whys').value='Why '+city+' chooses us.';$('formt').value=p.formt;$('forms').value=p.forms;$('formb').value=p.formb;
+ $('bookw').value=p.bookw;$('faq').value=p.faq;$('hours').value=p.hours;$('svct').value='Services & prices';$('pnote').value='Your price is confirmed before we start.';
+ $('payt').value='Book & pay';$('pays').value='Book online, or pay a bill in seconds.';$('payn').value='Secure checkout by Stripe. Card, Apple Pay or Google Pay.';
+ $('pay').value='🗓️ '+p.bookw+' now | pick a time | '+(book||'https://')+'\n💳 Pay a bill | card or Apple Pay | https://buy.stripe.com/';
+ $('closed').value='Closed now · text us anytime';$('photoset').value=p.photos;$('scenes').value=PH[p.photos]();
+ $('tagline').value=p.lead;render()}
+
+/* ---------- hours: "Mon-Fri 8-6, Sat 9-2" -> open-now table + rows ---------- */
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dayIx(s){s=s.slice(0,3).toLowerCase();for(var i=0;i<7;i++)if(DN[i].toLowerCase()===s)return i;return -1}
+function tm(s){var m=String(s).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?$/);if(!m)return null;var h=+m[1]+(m[2]?+m[2]/60:0);if(m[3]&&m[3][0]==='p'&&h<12)h+=12;if(m[3]&&m[3][0]==='a'&&h>=12)h-=12;return{h:h,ap:!!m[3]}}
+function fmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return((hh%12)||12)+(mm?':'+(mm<10?'0':'')+mm:'')+(hh>=12&&hh<24?' pm':' am')}
+function parseHours(txt){var H=[null,null,null,null,null,null,null],rows=[],seen=[0,0,0,0,0,0,0];
+ String(txt||'').split(/[,;\n]+/).forEach(function(tok){tok=tok.trim();if(!tok)return;var m=tok.match(/^([a-z]{3,9})(?:\s*[-–to]+\s*([a-z]{3,9}))?\s+(.+)$/i);if(!m)return;
+  var a=dayIx(m[1]),b=m[2]?dayIx(m[2]):a;if(a<0||b<0)return;var ds=[];for(var i=a;;i=(i+1)%7){ds.push(i);if(i===b)break}
+  var lab=m[2]?DN[a]+' – '+DN[b]:DN[a],rest=m[3].trim();
+  if(/closed/i.test(rest)){ds.forEach(function(d){seen[d]=1});rows.push([lab,'Closed']);return}
+  if(/24/.test(rest)&&/hour|7/.test(rest)){ds.forEach(function(d){H[d]=[0,24];seen[d]=1});rows.push([lab,'Open 24 hours']);return}
+  var t=rest.split(/\s*[-–]\s*|\s+to\s+/i);if(t.length<2)return;var o=tm(t[0]),c=tm(t[1]);if(!o||!c)return;var oh=o.h,ch=c.h;
+  if(!c.ap&&ch<=oh)ch+=12;if(!o.ap&&oh<6)oh+=12;
+  ds.forEach(function(d){H[d]=[oh,ch];seen[d]=1});rows.push([lab,fmt(oh)+' – '+fmt(ch)])});
+ var off=[];for(var d=1;d<=7;d++){var x=d%7;if(!seen[x])off.push(DN[x])}if(off.length)rows.push([off.join(', '),'Closed']);
+ return{H:H,rows:rows}}
+
+/* ---------- color helpers ---------- */
+function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mix(h,t,a){var c=hex(h),w=hex(t);return '#'+c.map(function(v,i){return('0'+Math.round(v+(w[i]-v)*a).toString(16)).slice(-2)}).join('')}
+function lum(h){var c=hex(h);return(.299*c[0]+.587*c[1]+.114*c[2])/255}
+
+var TH={light:{bg:'#F6EFE4',panel:'rgba(255,252,246,.86)',panel2:'rgba(255,252,246,.94)',ink:'#231A12',mute:'#5E5247',line:'rgba(150,115,60,.28)',accent:'#B8862F',accent2:'#8E6420',price:'#B23A2A',go:'#2E7D5E',
+ veil:'linear-gradient(180deg,rgba(246,239,228,.35) 0%,rgba(246,239,228,.55) 45%,rgba(246,239,228,.9) 100%)',chip:'rgba(255,252,246,.7)',scheme:'light',bar:'rgba(255,252,246,.82)',onaccent:'#1E150B'},
+ dark:{bg:'#05060E',panel:'rgba(10,12,30,.62)',panel2:'rgba(10,12,30,.82)',ink:'#EEF1FF',mute:'#B3B9D6',line:'rgba(190,160,255,.28)',accent:'#D7B25C',accent2:'#F0D58C',price:'#FF6A6A',go:'#2E8F68',
+ veil:'radial-gradient(ellipse at 50% 20%,rgba(5,6,14,.1) 0%,rgba(5,6,14,.55) 55%,rgba(5,6,14,.9) 100%)',chip:'rgba(10,12,30,.55)',scheme:'dark',bar:'rgba(5,6,14,.72)',onaccent:'#160F02'}};
+var FONTS={classic:['family=Fraunces:ital,wght@0,700;1,600&family=Manrope:wght@500;700;800','Fraunces,Georgia,serif'],
+ future:['family=Michroma&family=Manrope:wght@500;700;800','Michroma,"Arial Black",sans-serif'],
+ clean:['family=Outfit:wght@600;800&family=Manrope:wght@500;700;800','Outfit,system-ui,sans-serif']};
+
+function qsvg(t){try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];var q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return '<p style="color:#000;text-align:center">QR</p>'}}
+
+/* ---------- gather everything the card needs ---------- */
+function data(){var s=spec(),c={};c.sample=s.sample;c.theme=s.theme;c.name=s.name||'Your Business';c.short=s.short||c.name;c.initials=(s.initials||c.name.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2)).toUpperCase();
+ c.slug=slugify(s.slug||c.name);c.kind=s.kind;c.city=s.city;c.tel=e164(s.tel);c.telD=pretty(s.tel);c.sms=e164(s.sms)||c.tel;c.email=s.email.trim();
+ c.url=W+'/motion-cards/'+c.slug+'/';c.website=s.website.trim()||c.url;c.book=s.book.trim()||c.website;c.bookw=s.bookw||'Book';
+ c.maps=s.address.trim()?'https://maps.google.com/?q='+encodeURIComponent(s.address.trim()):'';c.address=s.address.trim();c.area=s.area.trim()||c.address||c.city;
+ var hl=parts(s.headline,2);c.h1=hl[0];c.h2=hl[1];c.lead=s.leadtxt;c.tag=s.tagline||s.leadtxt;c.badge=s.badge;
+ c.trust=lines('trust');c.ticker=lines('ticker');c.stats=lines('stats').slice(0,3).map(function(x){return parts(x,2)});
+ c.services=lines('services').map(function(x){var p=parts(x,6);return{icon:p[0]||'⭐',name:p[1],price:p[2],desc:p[3],url:/^https:\/\/\S+$/.test(p[4])?p[4]:'',img:/^https:\/\/\S+$/.test(p[5])?p[5]:''}}).filter(function(v){return v.name});
+ c.pay=lines('pay').map(function(x){return parts(x,3)}).filter(function(p){return p[0]&&/^https:\/\//.test(p[2])});
+ c.why=lines('why').map(function(x){return parts(x,2)});c.faq=lines('faq').map(function(x){return parts(x,2)});
+ var hp=parseHours(s.hours);c.H=hp.H;c.hrows=hp.rows.concat(lines('hxtra').map(function(x){return parts(x,2)}));c.tz=s.tz;c.closed=s.closed||'Closed now · text us anytime';
+ c.svct=s.svct||'Services & prices';c.pnote=s.pnote;c.payt=s.payt||'Book & pay';c.pays=s.pays;c.payn=s.payn;c.whyt=s.whyt||'Why choose us';c.whys=s.whys;
+ c.formt=s.formt||'Get a fast answer';c.forms=s.forms;c.formb=s.formb||'Send';
+ c.scenes=lines('scenes').map(function(x){var p=parts(x,3);return{cap:p[0],win:p[1],tall:p[2]||p[1]}}).filter(function(v){return /^https:\/\//.test(v.win)});
+ if(!c.scenes.length)c.scenes=[{cap:'',win:SIG+'gold-city/s-m.webp',tall:SIG+'gold-city/tall.webp'}];
+ var T=JSON.parse(JSON.stringify(TH[c.theme])),col=s.color;if(/^#[0-9a-f]{6}$/i.test(col)&&col.toLowerCase()!=='#b8862f'){T.accent=col;T.accent2=c.theme==='dark'?mix(col,'#ffffff',.35):mix(col,'#000000',.25);T.onaccent=lum(col)>.55?'#1A1206':'#ffffff'}
+ c.T=T;c.F=FONTS[s.font]||FONTS.classic;
+ var v=['BEGIN:VCARD','VERSION:3.0','N:;'+c.name+';;;','FN:'+c.name,'ORG:'+c.name,'TITLE:'+c.kind];if(c.tel)v.push('TEL;TYPE=WORK,VOICE:'+c.tel);if(c.sms&&c.sms!==c.tel)v.push('TEL;TYPE=CELL:'+c.sms);
+ if(c.email)v.push('EMAIL:'+c.email);v.push('URL:'+c.website);if(c.address)v.push('ADR;TYPE=WORK:;;'+c.address.replace(/;/g,',')+';;;;');v.push('NOTE:'+String(c.tag).replace(/[\r\n]+/g,' '),'END:VCARD');
+ c.vcf=v.join('\r\n')+'\r\n';return c}
+
+/* ---------- the Motion Card (same design as the approved samples) ---------- */
+function card(c){var SHOP=c.services.filter(function(s){return s.url&&s.img}),pcar=SHOP.length?'<div class="pc" id="pcar" aria-label="Shop these products"><div class="pt">'+SHOP.map(function(s){return '<a class="pi" href="'+E(s.url)+'" target="_blank" rel="noopener"><img src="'+E(s.img)+'" alt="'+E(s.name)+'" width="240" height="240" loading="lazy"><span class="pn">'+E(s.name)+'</span><span class="pp">'+E(s.price)+'</span><span class="pb">🛒 Buy now</span></a>'}).join('')+'</div></div>':'';var T=c.T,vname=c.slug+'.vcf',bw=E(c.bookw),bi=/shop|buy|order/i.test(c.bookw)?'🛍️':'🗓️',bm=/\s/.test(c.bookw.trim())?E(c.bookw.trim())+' →':bw+' this →';
+ var tick=c.ticker.map(function(t){return '<span>'+E(t)+'</span><i>✦</i>'}).join('');
+ var trust=c.trust.map(function(t){return '<li>'+E(t)+'</li>'}).join('');
+ var stats=c.stats.map(function(x){return '<div><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span></div>'}).join('');
+ var svc=c.services.map(function(s){return '<details><summary><span class="si">'+E(s.icon)+'</span><span class="sn">'+E(s.name)+'</span><b class="sp">'+E(s.price)+'</b></summary><div class="sd"><p>'+E(s.desc)+'</p>'+(s.url?'<a class="act go buy" href="'+E(s.url)+'" target="_blank" rel="noopener"><b>🛒</b>Buy now'+(s.price?' · '+E(s.price):'')+'</a>':'<a class="mini" href="'+E(c.book)+'" target="_blank" rel="noopener">'+bm+'</a>')+'</div></details>'}).join('');
+ var why=c.why.map(function(x){return '<li><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span></li>'}).join('');
+ var faq=c.faq.map(function(x){return '<details class="fq"><summary>'+E(x[0])+'</summary><p>'+E(x[1])+'</p></details>'}).join('');
+ var hours=c.hrows.map(function(x){return '<div><dt>'+E(x[0])+'</dt><dd>'+E(x[1])+'</dd></div>'}).join('');
+ var gal=c.scenes.map(function(s){return '<img src="'+E(s.win)+'" alt="" width="160" height="160" loading="lazy">'}).join('');gal=gal+gal.replace(/loading="lazy">/g,'loading="lazy" aria-hidden="true">');
+ var dots=c.scenes.map(function(s,i){return '<i data-i="'+i+'"></i>'}).join('');
+ var acts=(c.tel?'<a class="act go" href="tel:'+c.tel+'"><b>📞</b>Call</a><a class="act" href="sms:'+c.sms+'"><b>💬</b>Text</a>':'')+
+  '<a class="act go" href="'+E(c.book)+'" target="_blank" rel="noopener"><b>'+bi+'</b>'+bw+'</a>'+
+  (c.maps?'<a class="act" href="'+E(c.maps)+'" target="_blank" rel="noopener"><b>📍</b>Directions</a>':'<a class="act" href="'+E(c.website)+'" target="_blank" rel="noopener"><b>🌐</b>Website</a>');
+ var pays=c.pay.map(function(p){return '<a class="pay" href="'+E(p[2])+'" target="_blank" rel="noopener"><span>'+E(p[0])+'</span><em>'+E(p[1])+'</em></a>'}).join('');
+ var Q={contact:qsvg(c.vcf),card:qsvg(c.url+'?src=qr-card'),site:qsvg(c.website)};
+ var opts=c.services.map(function(s){return '<option>'+E(s.name)+'</option>'}).join('');
+ var S=c.sample;
+ var css=':root{--bg:'+T.bg+';--panel:'+T.panel+';--panel2:'+T.panel2+';--ink:'+T.ink+';--mute:'+T.mute+';--line:'+T.line+';--ac:'+T.accent+';--ac2:'+T.accent2+';--price:'+T.price+';--go:'+T.go+';--chip:'+T.chip+';--bar:'+T.bar+';--onac:'+T.onaccent+';--disp:'+c.F[1]+';--body:Manrope,system-ui,-apple-system,sans-serif;color-scheme:'+T.scheme+'}'+
+ '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}a{color:inherit}'+
+ '#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}#bg .s{position:absolute;inset:-7%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:opacity,transform}#bg .s.on{opacity:1;animation:kb 9s ease-out forwards}#bg .s:nth-child(2n).on{animation-name:kb2}'+
+ '@keyframes kb{from{transform:scale(1.02) translate3d(1.5%,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}@keyframes kb2{from{transform:scale(1.13) translate3d(-2%,1%,0)}to{transform:scale(1.03) translate3d(1.5%,-1%,0)}}'+
+ '#bg::after{content:"";position:absolute;inset:0;background:'+T.veil+'}.glint{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);background-size:250% 100%;animation:glint 7s ease-in-out infinite}@keyframes glint{from{background-position:120% 0}to{background-position:-120% 0}}'+
+ 'header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;background:var(--bar);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}'+
+ '.mark{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--ac);color:var(--onac);font:700 15px var(--disp);box-shadow:0 0 0 2px var(--panel2),0 0 0 3.5px var(--ac)}.bn{min-width:0;margin-right:auto}.bn b{display:block;font:700 14.5px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bn small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ 'header nav{display:flex;gap:4px}header nav a{white-space:nowrap;font-weight:800;font-size:13px;text-decoration:none;padding:8px 10px;border-radius:999px;color:var(--ink)}header nav a.hot{background:var(--go);color:#fff}'+
+ '.tick{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:var(--chip);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.tt{display:inline-flex;align-items:center;width:max-content;animation:slide 36s linear infinite;padding:8px 0}.tt span{font:800 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:0 12px}.tt i{font-style:normal;color:var(--ac)}@keyframes slide{to{transform:translateX(-50%)}}'+
+ 'main{position:relative;z-index:2;max-width:480px;margin:0 auto;display:grid;gap:14px;padding-block:16px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}'+
+ '.glass{background:var(--panel);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:0 22px 50px -24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}'+
+ '.hero{overflow:hidden;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}'+
+ '.win.haspc{aspect-ratio:4/5.1}.win.haspc .cap{bottom:auto;top:62px;left:16px}.win.haspc .dots{bottom:auto;top:84px}'+
+ '.pc{position:absolute;left:0;right:0;bottom:14px;z-index:4;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 14px 8px;scroll-padding:0 14px}.pc::-webkit-scrollbar{display:none}'+
+ '.pt{display:flex;gap:10px;width:max-content}.pi{scroll-snap-align:start;flex:none;width:138px;display:grid;gap:3px;padding:7px 7px 8px;border-radius:18px;text-decoration:none;color:#14110D;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 28px -10px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.7);animation:pin .7s cubic-bezier(.2,.7,.2,1) both}'+
+ '.pi:nth-child(2){animation-delay:.08s}.pi:nth-child(3){animation-delay:.16s}.pi:nth-child(4){animation-delay:.24s}.pi:nth-child(5){animation-delay:.32s}@keyframes pin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}'+
+ '.pi img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}.pi .pn{font:800 12px/1.2 var(--body);height:2.4em;overflow:hidden}.pi .pp{font:700 16px/1.1 var(--disp);color:var(--price)}.pi .pb{display:block;text-align:center;background:var(--go);color:#fff;border-radius:999px;font:800 12.5px var(--body);padding:7px 6px}'+
+ '.win{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:#000}.win .w{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}.win .w.on{opacity:1;animation:kb 7s ease-out forwards}.win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 40%,rgba(0,0,0,.7) 100%)}'+
+ '.cap{position:absolute;left:16px;bottom:44px;z-index:2;color:#fff;font:800 12px var(--body);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}.dots{position:absolute;left:16px;bottom:22px;z-index:2;display:flex;gap:6px}.dots i{display:block;width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}.dots i.on::after{content:"";position:absolute;inset:0;background:#fff;animation:fill 6s linear forwards;transform-origin:left}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}'+
+ '.open{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.55);color:#fff;font:800 12px var(--body);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px)}.open i{width:8px;height:8px;border-radius:50%;background:#9AA3AE}.open.yes i{background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:ping 1.6s infinite}@keyframes ping{to{box-shadow:0 0 0 10px rgba(61,220,132,0)}}'+
+ '.badge{position:absolute;top:14px;right:14px;z-index:2;background:var(--ac);color:var(--onac);font:800 11px var(--body);letter-spacing:.08em;padding:7px 10px;border-radius:999px;text-transform:uppercase;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '.hi{padding:18px 18px 20px}.kind{margin:0;color:var(--ac);font:800 11.5px var(--body);letter-spacing:.2em;text-transform:uppercase}h1{font:700 clamp(30px,8.4vw,38px)/1.06 var(--disp);margin:8px 0 8px;letter-spacing:-.01em;text-wrap:balance}h1 em{font-style:italic;color:var(--ac)}.lead{margin:0;color:var(--mute)}'+
+ '.trust{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.trust li{display:flex;gap:9px;align-items:baseline;font-weight:700;font-size:14.5px}.trust li::before{content:"✓";color:var(--go);font-weight:900}'+
+ '.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;border-radius:16px;text-decoration:none;font-weight:800;font-size:16.5px;background:var(--panel2);border:1.5px solid var(--ac);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.act b{font-size:20px}.act.go{background:var(--go);border-color:var(--go);color:#fff;box-shadow:0 12px 26px -12px rgba(46,125,94,.8)}'+
+ '.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font:800 15.5px var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--ac);background:var(--chip);color:var(--ink)}.btn.solid{background:linear-gradient(180deg,var(--ac2),var(--ac));color:var(--onac);border:0;animation:pulse 2.6s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,160,70,.55)}100%{box-shadow:0 0 0 14px rgba(200,160,70,0)}}'+
+ '.num{text-align:center;margin:-2px 0 0;font-size:14px;color:var(--mute)}.num a{color:var(--price);font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em;font-variant-numeric:tabular-nums}'+
+ '.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{text-align:center;padding:12px 6px;min-width:0}.stats b{display:block;font:700 22px/1.1 var(--disp);color:var(--ac);overflow-wrap:anywhere}.stats span{display:block;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.25}'+
+ '.sec{padding:18px 16px}h2{font:700 22px/1.15 var(--disp);margin:0 0 4px;text-align:center}.sub{margin:0 0 12px;text-align:center;color:var(--mute);font-size:14px}'+
+ '.svc{display:grid;gap:8px}.svc details{border:1px solid var(--line);border-radius:14px;background:var(--chip);overflow:hidden}.svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 12px;font-weight:800}.svc summary::-webkit-details-marker{display:none}.si{font-size:20px;width:26px;text-align:center;flex:none}.sn{min-width:0;flex:1;font-size:15.5px}.sp{color:var(--price);font:700 18px var(--disp);white-space:nowrap}'+
+ '.svc summary::after{content:"+";font-size:22px;line-height:1;color:var(--ac);transition:transform .25s;margin-left:4px}.svc details[open]{border-color:var(--ac)}.svc details[open] summary::after{transform:rotate(45deg)}.sd{padding:0 14px 14px 48px}.sd p{margin:0 0 8px;color:var(--mute);font-size:14.5px}.sd .buy{min-height:50px;font-size:15.5px;margin-top:4px}.mini{font-weight:800;font-size:14px;color:var(--go);text-decoration:none}'+
+ '.pays{display:grid;gap:8px}.pay{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border-radius:16px;background:var(--go);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 12px 26px -14px rgba(46,125,94,.9)}.pay em{font-style:normal;font-weight:700;font-size:13px;opacity:.9;white-space:nowrap}.secure{text-align:center;font-size:12.5px;color:var(--mute);margin:8px 0 0;font-weight:700}'+
+ '.strip{overflow:hidden;border-radius:16px}.st{display:flex;gap:8px;width:max-content;animation:slide 32s linear infinite}.st img{width:128px;height:128px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}'+
+ '.why{list-style:none;margin:0;padding:0;display:grid;gap:10px}.why li{display:grid;gap:2px;padding-left:14px;border-left:3px solid var(--ac)}.why b{font-size:15.5px}.why span{color:var(--mute);font-size:14px}'+
+ 'dl{margin:0;display:grid;gap:6px}dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}dl div:last-child{border:0}dt{color:var(--mute)}dd{margin:0;font-weight:800;text-align:right}.addr{margin:10px 0 0;text-align:center;font-weight:700}'+
+ '.fq{border-bottom:1px solid var(--line)}.fq summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";color:var(--ac);font-size:20px;line-height:1}.fq[open] summary::after{content:"–"}.fq p{margin:0 0 12px;color:var(--mute);font-size:14.5px}'+
+ 'form{display:grid;gap:8px}input,select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);width:100%}input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(200,160,70,.25)}button.send{min-height:54px;border:0;border-radius:14px;background:var(--go);color:#fff;font:800 16.5px var(--body);cursor:pointer}.msg{margin:4px 0 0;text-align:center;font-weight:700;color:var(--go);font-size:14px}'+
+ '.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1.5px solid var(--ac);background:transparent;color:var(--ink);border-radius:999px;padding:8px 13px;font:800 13.5px var(--body);cursor:pointer}.tabs button[aria-pressed="true"]{background:var(--ac);color:var(--onac)}'+
+ '#qr{width:224px;max-width:100%;margin:0 auto;background:#fff;padding:12px;border-radius:16px;border:3px solid var(--ac)}#qr svg{display:block;width:100%;height:auto}.qurl{text-align:center;font-weight:800;color:var(--ac);margin:10px 0 0;font-size:14px;word-break:break-all}'+
+ '.foot{position:relative;z-index:2;text-align:center;padding:4px 16px 36px;font-size:12.5px;color:var(--mute)}.foot a{color:var(--ac);font-weight:800;text-decoration:none}'+
+ '.by3{display:grid;gap:2px;justify-items:center;max-width:360px;margin:0 auto;padding:14px 18px;border-radius:18px;text-decoration:none;background:linear-gradient(180deg,#F6D58E,#D4AF37);color:#1A1206!important;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}.by3 span{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase}.by3 b{font:800 20px var(--disp)}.by3 em{font-style:normal;font-weight:800;font-size:14px;text-decoration:underline}'+
+ '.sample{display:inline-block;margin-bottom:8px;padding:5px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-weight:800;letter-spacing:.06em}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}'+
+ '.wm small{display:block;font:900 clamp(11px,3.3vw,15px)/1.2 var(--body);letter-spacing:.3em;margin-top:6px;text-align:center;color:rgba(226,32,40,.5)}.cta3{border:1.5px solid #C81E28!important;text-align:center}.cta3 .tg{display:inline-block;background:#C81E28;color:#fff;font:800 11px var(--body);letter-spacing:.14em;padding:5px 10px;border-radius:999px;margin-bottom:10px}.cta3 h2{margin-bottom:6px}.cta3 .b3{display:grid;gap:8px;margin-top:12px}.cta3 .tel3{display:block;font-weight:900;font-size:22px;color:#C81E28;text-decoration:none;letter-spacing:.02em;margin-top:4px}'+
+ '.wm{position:absolute;left:50%;top:46%;z-index:3;transform:translate(-50%,-50%) rotate(-18deg);font:900 clamp(44px,14vw,70px)/1 var(--body);letter-spacing:.1em;color:rgba(226,32,40,.34);border:5px solid rgba(226,32,40,.34);border-radius:14px;padding:6px 18px 10px;text-decoration:none;white-space:nowrap}.sbar{display:block;text-decoration:none;position:relative;z-index:3;background:#C81E28;color:#fff;text-align:center;font:800 11px var(--body);letter-spacing:.12em;padding:6px 10px}'+
+ '#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);z-index:9;background:var(--ac);color:var(--onac);font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .3s}#toast.on{transform:translate(-50%,0)}'+
+ '@media (prefers-reduced-motion:reduce){#bg .s.on,.win .w.on,.tt,.st,.glint,.btn.solid,.hero,.dots i.on::after,.open.yes i,.pi{animation:none!important}}';
+ var SC=c.scenes.map(function(s){return{w:s.win,t:s.tall}}),caps=c.scenes.map(function(s){return s.cap});
+ var js='(function(){var D=document,$=function(s){return D.querySelector(s)};var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;var phone=matchMedia("(max-width:700px)").matches;'+
+ 'var SC='+J(SC)+',CAPS='+J(caps)+',N=SC.length;var bg=$("#bg"),sl=[];for(var i=0;i<N;i++){var d=D.createElement("div");d.className="s";bg.appendChild(d);sl.push(d)}'+
+ 'function lb(i){if(!sl[i].style.backgroundImage)sl[i].style.backgroundImage="url(\\""+(phone?SC[i].t:SC[i].w)+"\\")"}'+
+ 'var win=$("#win"),ws=[];for(var j=0;j<N;j++){var w=D.createElement("div");w.className="w";win.insertBefore(w,win.firstChild);ws.push(w)}'+
+ 'function lw(i){if(!ws[i].style.backgroundImage)ws[i].style.backgroundImage="url(\\""+SC[i].w+"\\")"}'+
+ 'var dots=[].slice.call(D.querySelectorAll("#dots i")),cur=-1;function show(n){lb(n);lw(n);lb((n+1)%N);lw((n+1)%N);if(cur>=0){sl[cur].classList.remove("on");ws[cur].classList.remove("on");dots[cur].classList.remove("on")}void sl[n].offsetWidth;sl[n].classList.add("on");ws[n].classList.add("on");dots[n].classList.add("on");$("#cap").textContent=CAPS[n];cur=n}'+
+ 'show(0);if(!calm&&N>1)setInterval(function(){show((cur+1)%N)},6000);'+
+ 'var pc=$("#pcar");if(pc&&!calm){var hold=0,stop=function(){hold=Date.now()+7000};pc.addEventListener("touchstart",stop,{passive:true});pc.addEventListener("pointerdown",stop);pc.addEventListener("wheel",stop,{passive:true});setInterval(function(){if(Date.now()<hold||document.hidden)return;var t=pc.querySelector(".pi");if(!t)return;var step=t.offsetWidth+10;if(pc.scrollLeft+pc.clientWidth>=pc.scrollWidth-4)pc.scrollTo({left:0,behavior:"smooth"});else pc.scrollBy({left:step,behavior:"smooth"})},2600)}'+
+ ''+
+ 'var H='+J(c.H)+',TZ='+J(c.tz)+';try{var p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});'+
+ 'var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute),h=H[day],ob=$("#open");function f(x){var a=Math.floor(x),b=Math.round((x-a)*60);return((a%12)||12)+(b?":"+(b<10?"0":"")+b:"")+(a>=12&&a<24?" pm":" am")}'+
+ 'if(h&&h[1]>=24&&h[0]===0){ob.classList.add("yes");ob.lastChild.textContent="Open 24 hours"}else if(h&&m>=h[0]*60&&m<h[1]*60){ob.classList.add("yes");ob.lastChild.textContent="Open now · until "+f(h[1])}else{ob.lastChild.textContent='+J(c.closed)+'}}catch(e){$("#open").hidden=true}'+
+ 'var Q='+J(Q)+',L={contact:"Scan → save contact (works offline)",card:'+J(c.url.replace('https://',''))+',site:'+J(c.website.replace('https://',''))+'};function qr(k){$("#qr").innerHTML=Q[k];$("#qurl").textContent=L[k]}'+
+ 'var tb=[].slice.call(D.querySelectorAll(".tabs button"));tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});qr(b.dataset.k)}});qr("contact");'+
+ 'function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},2400)}var U='+J(c.url)+';'+
+ '$("#share").onclick=function(){if(navigator.share){navigator.share({title:'+J(c.name)+',text:'+J(c.tag)+',url:U}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(U).then(function(){toast("Card link copied")},function(){toast(U)})}else toast(U)};'+
+ 'var SAMPLE='+(S?'true':'false')+',SMS='+J(c.sms)+',NM='+J(c.short)+';$("#lead").addEventListener("submit",function(e){e.preventDefault();var f=e.target;'+
+ 'if(SAMPLE||!SMS){$("#msg").textContent="Demo card: on a live card, this goes straight to the owner\\u2019s phone.";f.reset();return}'+
+ 'var src=(location.search.match(/[?&]src=([^&]+)/)||[])[1]||"card";var body="Hi "+NM+", this is "+f.name.value+" ("+f.phone.value+"). I need: "+f.need.value+". (from your Motion Card"+(src!=="card"?", "+decodeURIComponent(src):"")+")";'+
+ '$("#msg").textContent="Opening your texts. Tap send and we\\u2019ll text you back.";location.href="sms:"+SMS+"?&body="+encodeURIComponent(body)});})();';
+ var og=c.scenes[0].win;
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><!--motioncard-->\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>'+E(c.name)+' · Motion Card</title>'+
+ '<meta name="description" content="'+E(c.tag)+'"><meta name="robots" content="noindex"><meta name="theme-color" content="'+T.bg+'"><meta name="generator" content="3G’s Motion Card Builder">'+
+ '<meta property="og:title" content="'+E(c.name)+'"><meta property="og:description" content="'+E(c.tag)+'"><meta property="og:image" content="'+E(og)+'"><meta property="og:url" content="'+E(c.url)+'">'+
+ '<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="'+E(c.short)+'">'+
+ '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'+c.F[0]+'&display=swap">\n<style>'+css+'</style></head><body>\n'+
+ '<div id="bg" aria-hidden="true"></div><div class="glint" aria-hidden="true"></div>'+
+ '<header><span class="mark" aria-hidden="true">'+E(c.initials)+'</span><span class="bn"><b>'+E(c.name)+'</b><small>'+E(c.kind)+'</small></span><nav aria-label="Card sections"><a href="#services">Services</a><a class="hot" href="'+E(c.book)+'" target="_blank" rel="noopener">'+bw+'</a></nav></header>'+
+ (S?'<a class="sbar" href="https://3gswebsolutions.com/" target="_blank" rel="noopener">SAMPLE BY 3G’S WEB SOLUTIONS · <u>GET YOURS</u></a>':'')+
+ (tick?'<div class="tick" aria-hidden="true"><div class="tt">'+tick+tick+'</div></div>':'')+
+ '\n<main><section class="glass hero"><div class="win'+(pcar?' haspc':'')+'" id="win">'+(S?'<a class="wm" href="https://3gswebsolutions.com/" target="_blank" rel="noopener" aria-label="Sample card by 3G’s Web Solutions, open 3gswebsolutions.com">SAMPLE<small>3G’S WEB SOLUTIONS</small></a>':'')+
+ '<span class="open" id="open"><i></i><span>Checking hours…</span></span>'+(c.badge?'<span class="badge">'+E(c.badge)+'</span>':'')+'<span class="cap" id="cap"></span><div class="dots" id="dots">'+dots+'</div>'+pcar+'</div>'+
+ '<div class="hi"><p class="kind">'+E(c.kind)+(c.city?' · '+E(c.city):'')+'</p><h1>'+E(c.h1)+(c.h2?' <em>'+E(c.h2)+'</em>':'')+'</h1><p class="lead">'+E(c.lead)+'</p>'+(trust?'<ul class="trust">'+trust+'</ul>':'')+'</div></section>'+
+ '<section class="acts">'+acts+'</section>'+(c.tel?'<p class="num">Call or text <a href="tel:'+c.tel+'">'+E(c.telD)+'</a></p>':'')+
+ '<section class="row2"><a class="btn solid" href="'+vname+'" download>👤 Save contact</a><button class="btn" type="button" id="share">📤 Share</button></section>'+
+ (stats?'<section class="glass stats">'+stats+'</section>':'')+
+ (svc?'<section class="glass sec" id="services"><h2>'+E(c.svct)+'</h2><p class="sub">Tap any '+(c.services.some(function(s){return s.url})?'gift':'service')+' for details. '+E(c.pnote)+'</p><div class="svc">'+svc+'</div></section>':'')+
+ (pays?'<section class="glass sec" id="pay"><h2>'+E(c.payt)+'</h2><p class="sub">'+E(c.pays)+'</p><div class="pays">'+pays+'</div><p class="secure">🔒 '+E(S?'Sample card: on a live card, these open secure Stripe checkout.':c.payn)+'</p></section>':'')+
+ '<section class="strip" aria-label="Photos"><div class="st">'+gal+'</div></section>'+
+ (why?'<section class="glass sec"><h2>'+E(c.whyt)+'</h2><p class="sub">'+E(c.whys)+'</p><ul class="why">'+why+'</ul></section>':'')+
+ '<section class="glass sec" id="hours"><h2>Hours &amp; location</h2><dl>'+hours+'</dl><p class="addr">'+E(c.area)+'</p></section>'+
+ '<section class="glass sec" id="quote"><h2>'+E(c.formt)+'</h2><p class="sub">'+E(c.forms)+'</p><form id="lead"><input name="name" autocomplete="name" placeholder="Your name" required><input name="phone" type="tel" autocomplete="tel" placeholder="Mobile number" required>'+
+ '<select name="need" aria-label="What do you need?">'+opts+'<option>Something else</option></select><button class="send" type="submit">'+E(c.formb)+'</button><p class="msg" id="msg" role="status"></p></form></section>'+
+ (faq?'<section class="glass sec"><h2>Questions</h2><div>'+faq+'</div></section>':'')+
+ '<section class="glass sec" id="scan"><h2>Scan me</h2><p class="sub">Hold your phone up to a friend’s camera.</p><div class="tabs" role="group" aria-label="QR destination"><button type="button" data-k="contact" aria-pressed="true">Save contact</button><button type="button" data-k="card" aria-pressed="false">This card</button><button type="button" data-k="site" aria-pressed="false">Website</button></div><div id="qr"></div><p class="qurl" id="qurl"></p></section>'+
+ (S?'<section class="glass sec cta3"><span class="tg">3G’S WEB SOLUTIONS</span><h2>Want a Motion Card like this?</h2><p class="sub" style="margin:0">Your business, your colors, moving on every phone that scans it. Built for you in days.</p><a class="tel3" href="tel:+18778643748">(877) 864-3748</a><div class="b3"><a class="act go" href="https://3gswebsolutions.com/3gs-card/" target="_blank" rel="noopener"><b>🚀</b>Get my Motion Card</a><a class="act" href="https://3gswebsolutions.com/" target="_blank" rel="noopener"><b>🌐</b>See 3gswebsolutions.com</a></div></section>':'')+
+ '</main>\n<p class="foot">'+(S?'<span class="sample">SAMPLE BUSINESS · DEMO CARD</span><br>':'')+'Tap your browser menu → <b>Add to Home Screen</b> to keep this card.</p><p class="foot" style="padding-top:0"><a class="by3" href="https://3gswebsolutions.com/" target="_blank" rel="noopener"><span>Motion Card by</span><b>3G’s Web Solutions</b><em>3gswebsolutions.com →</em></a></p>'+
+ '<div id="toast" role="status" aria-live="polite"></div>\n<script>'+js+'<\/script><script src="https://3gswebsolutions.com/motion-cards/track.js" defer><\/script></body></html>'}
+
+/* ---------- Desktop Motion Card: wide lobby-TV / front-desk tablet / website screen (11/24/2026) ---------- */
+function tv(c){var SHOP=c.services.filter(function(s){return s.url&&s.img}),tiles=SHOP.map(function(s){return '<a class="ti" href="'+E(s.url)+'" target="_blank" rel="noopener"><img src="'+E(s.img)+'" alt="'+E(s.name)+'" width="240" height="240"><span><b>'+E(s.name)+'</b><em>'+E(s.price)+'</em><i>Buy</i></span></a>'}).join(''),tstrip=SHOP.length?'<div class="tcar" aria-label="Shop these products"><div class="tt2">'+tiles+tiles.replace(/<a class="ti"/g,'<a class="ti" aria-hidden="true" tabindex="-1"')+'</div></div>':'';var T=c.T,bw=E(c.bookw),S=c.sample,bi=/shop|buy|order/i.test(c.bookw)?'🛍️':'🗓️';
+ var tick=c.ticker.map(function(t){return '<span>'+E(t)+'</span><i>✦</i>'}).join('');
+ var trust=c.trust.slice(0,4).map(function(t){return '<li>'+E(t)+'</li>'}).join('');
+ var stats=c.stats.map(function(x){return '<div><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span></div>'}).join('');
+ var P=[];
+ if(c.services.length)P.push(['svc',E(c.svct),'<ul class="sv'+(c.services.length>4?' many':'')+'">'+c.services.slice(0,8).map(function(s){var r='<span class="si">'+E(s.icon)+'</span><span class="sn"><b>'+E(s.name)+'</b><small>'+E(s.desc)+'</small></span><em>'+E(s.price)+'</em>'+(s.url?'<i class="go">Buy</i>':'');return '<li>'+(s.url?'<a class="svl" href="'+E(s.url)+'" target="_blank" rel="noopener">'+r+'</a>':r)+'</li>'}).join('')+'</ul>'+(c.pnote?'<p class="pn">'+E(c.pnote)+'</p>':'')]);
+ if(c.why.length)P.push(['why',E(c.whyt),'<ul class="wy">'+c.why.slice(0,5).map(function(x){return '<li><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span></li>'}).join('')+'</ul>']);
+ if(c.pay.length)P.push(['pay',E(c.payt),'<div class="py">'+c.pay.slice(0,4).map(function(p){return '<a href="'+E(p[2])+'" target="_blank" rel="noopener"><span>'+E(p[0])+'</span><em>'+E(p[1])+'</em></a>'}).join('')+'</div><p class="pn">🔒 '+E(S?'Sample card: on a live card, these open secure Stripe checkout.':(c.payn||'Secure checkout by Stripe'))+'</p>']);
+ if(c.hrows.length)P.push(['hrs','Hours &amp; location','<dl>'+c.hrows.map(function(x){return '<div><dt>'+E(x[0])+'</dt><dd>'+E(x[1])+'</dd></div>'}).join('')+'</dl><p class="pn">📍 '+E(c.area)+'</p>']);
+ if(c.faq.length)P.push(['faq','Questions','<ul class="wy">'+c.faq.slice(0,4).map(function(x){return '<li><b>'+E(x[0])+'</b><span>'+E(x[1])+'</span></li>'}).join('')+'</ul>']);
+ var SH={svc:c.svct.length<=14?E(c.svct):'Services',why:'Why us',pay:c.payt.length<=12?E(c.payt):'Pay',hrs:'Hours',faq:'FAQ'};var tabs=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i?'false':'true')+'">'+SH[p[0]]+'</button>'}).join('');
+ var panes=P.map(function(p,i){return '<div class="pane'+(i?'':' on')+'" data-i="'+i+'"><h2>'+p[1]+'</h2>'+p[2]+'</div>'}).join('');
+ var dots=c.scenes.map(function(){return '<i></i>'}).join('');
+ var acts=(c.tel?'<a class="act go" href="tel:'+c.tel+'">📞 Call</a>':'')+'<a class="act go" href="'+E(c.book)+'" target="_blank" rel="noopener">'+bi+' '+bw+'</a>'+(c.tel?'<a class="act" href="sms:'+c.sms+'">💬 Text</a>':'')+'<a class="act" href="'+E(c.website)+'" target="_blank" rel="noopener">🌐 Website</a>';
+ var qr=qsvg(c.url+'?src=tv');
+ var css=':root{--bg:'+T.bg+';--panel:'+T.panel+';--panel2:'+T.panel2+';--ink:'+T.ink+';--mute:'+T.mute+';--line:'+T.line+';--ac:'+T.accent+';--ac2:'+T.accent2+';--price:'+T.price+';--go:'+T.go+';--chip:'+T.chip+';--bar:'+T.bar+';--onac:'+T.onaccent+';--disp:'+c.F[1]+';--body:Manrope,system-ui,-apple-system,sans-serif;color-scheme:'+T.scheme+';--u:min(1vw,1.7778vh)}'+
+ '*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:calc(var(--u)*1.15)/1.45 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}a{color:inherit}body.idle,body.idle *{cursor:none!important}'+
+ '#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}#bg .s{position:absolute;inset:-7%;background-size:cover;background-position:center;opacity:0;transition:opacity 2s ease;will-change:opacity,transform}#bg .s.on{opacity:1;animation:kb 12s ease-out forwards}#bg .s:nth-child(2n).on{animation-name:kb2}'+
+ '@keyframes kb{from{transform:scale(1.02) translate3d(1.5%,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}@keyframes kb2{from{transform:scale(1.13) translate3d(-2%,1%,0)}to{transform:scale(1.03) translate3d(1.5%,-1%,0)}}'+
+ '#bg::after{content:"";position:absolute;inset:0;background:'+T.veil+'}.glint{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);background-size:250% 100%;animation:glint 9s ease-in-out infinite}@keyframes glint{from{background-position:120% 0}to{background-position:-120% 0}}'+
+ '.stage{position:relative;z-index:2;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.6) calc(var(--u)*2.2) 0}'+
+ '.glass{background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*1.6);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 30px 70px -30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}'+
+ 'header{display:flex;align-items:center;gap:calc(var(--u)*1.1);padding:calc(var(--u)*.9) calc(var(--u)*1.4)}.mark{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;flex:none;display:grid;place-items:center;background:var(--ac);color:var(--onac);font:700 calc(var(--u)*1.4) var(--disp);box-shadow:0 0 0 3px var(--panel2),0 0 0 5px var(--ac)}'+
+ '.bn{margin-right:auto;min-width:0}.bn b{display:block;font:700 calc(var(--u)*1.7)/1.1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bn small{display:block;color:var(--mute);font-size:calc(var(--u)*1)}'+
+ '.open{display:inline-flex;align-items:center;gap:calc(var(--u)*.6);background:rgba(0,0,0,.55);color:#fff;font:800 calc(var(--u)*1) var(--body);padding:calc(var(--u)*.6) calc(var(--u)*1.1);border-radius:999px}.open i{width:calc(var(--u)*.75);height:calc(var(--u)*.75);border-radius:50%;background:#9AA3AE}.open.yes i{background:#3DDC84;animation:ping 1.6s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,132,.7)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}'+
+ '.clock{font:800 calc(var(--u)*1.5) var(--body);font-variant-numeric:tabular-nums;color:var(--ac);min-width:calc(var(--u)*8);text-align:right}'+
+ '.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,.82fr);gap:calc(var(--u)*1.4);min-height:0}'+
+ '.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*2.2);min-height:0;position:relative;overflow:hidden;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}.hero.glass{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 22%,var(--panel) 52%,var(--panel2) 100%);backdrop-filter:none;-webkit-backdrop-filter:none}'+
+ '.badge+.kind{margin-top:calc(var(--u)*1.2)}.badge{align-self:flex-start;margin-bottom:auto;background:var(--ac);color:var(--onac);font:800 calc(var(--u)*.9) var(--body);letter-spacing:.1em;padding:calc(var(--u)*.5) calc(var(--u)*1);border-radius:999px;text-transform:uppercase}'+
+ '.kind{margin:0;color:var(--ac);font:800 calc(var(--u)*1) var(--body);letter-spacing:.22em;text-transform:uppercase}h1{font:700 calc(var(--u)*3.9)/1.04 var(--disp);margin:calc(var(--u)*.8) 0;letter-spacing:-.01em;text-wrap:balance}h1 em{font-style:italic;color:var(--ac)}.lead{margin:0;color:var(--mute);font-size:calc(var(--u)*1.35);max-width:40ch}'+
+ '.hero.long h1{font-size:calc(var(--u)*3.05)}.hero.longl .lead{font-size:calc(var(--u)*1.12)}.hero.long.longl .trust li{font-size:calc(var(--u)*1)}'+
+ '.trust{list-style:none;margin:calc(var(--u)*1.4) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.5) calc(var(--u)*1.2)}.trust li{display:flex;gap:calc(var(--u)*.6);font-weight:700;font-size:calc(var(--u)*1.1)}.trust li::before{content:"✓";color:var(--go);font-weight:900}'+
+ '.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.8);margin-top:calc(var(--u)*1.6)}.stats div{padding:calc(var(--u)*1) calc(var(--u)*.6);text-align:center;border-radius:calc(var(--u)*1);background:var(--chip);border:1px solid var(--line)}.stats b{display:block;font:700 calc(var(--u)*2.1)/1.1 var(--disp);color:var(--ac)}.stats span{display:block;font-size:calc(var(--u)*.9);color:var(--mute)}'+
+ '.dots{display:flex;gap:6px;margin-top:calc(var(--u)*1.4)}.dots i{display:block;width:calc(var(--u)*2.4);height:4px;border-radius:4px;background:rgba(127,127,127,.35);overflow:hidden;position:relative}.dots i.on::after{content:"";position:absolute;inset:0;background:var(--ac);animation:fill 8s linear forwards;transform-origin:left}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}'+
+ '.rot{display:flex;flex-direction:column;padding:calc(var(--u)*1.6) calc(var(--u)*1.8);min-height:0;overflow:hidden}.tabs{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;margin-bottom:calc(var(--u)*1)}.tabs button{border:1.5px solid var(--ac);background:transparent;color:var(--ink);border-radius:999px;padding:calc(var(--u)*.45) calc(var(--u)*1);font:800 calc(var(--u)*.95) var(--body);cursor:pointer;min-height:36px}.tabs button[aria-pressed="true"]{background:var(--ac);color:var(--onac)}'+
+ '.panes{position:relative;flex:1;min-height:0}.pane{position:absolute;inset:0;opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;overflow:hidden}.pane.on{opacity:1;transform:none;pointer-events:auto}.pane h2{font:700 calc(var(--u)*2.2)/1.1 var(--disp);margin:0 0 calc(var(--u)*1)}'+
+ '.sv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*.6)}.sv.many{gap:calc(var(--u)*.4)}.sv.many li{padding:calc(var(--u)*.45) calc(var(--u)*1)}.sv.many .sn small{display:none}.sv.many .si{font-size:calc(var(--u)*1.4)}'+'.sv li{display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1);border-radius:calc(var(--u)*1);background:var(--chip);border:1px solid var(--line)}.si{font-size:calc(var(--u)*1.7);width:calc(var(--u)*2.4);text-align:center;flex:none}.sn{flex:1;min-width:0}.sn b{display:block;font-size:calc(var(--u)*1.15)}.sn small{display:block;color:var(--mute);font-size:calc(var(--u)*.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv em{font:700 calc(var(--u)*1.5) var(--disp);font-style:normal;color:var(--price);white-space:nowrap}'+
+ '.hero.glass:has(.tcar){background:var(--panel2);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}.hero:has(.tcar) .badge{display:none}.hero:has(.tcar) .trust li:nth-child(n+3){display:none}.hero:has(.tcar) .lead{font-size:calc(var(--u)*1.1)}.hero:has(.tcar) h1{font-size:calc(var(--u)*3.4)}.hero:has(.tcar) .trust{margin-top:calc(var(--u)*.9)}.hero:has(.tcar) .trust li{font-size:calc(var(--u)*.95)}.tcar{flex:none;margin-top:calc(var(--u)*1.1);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.tt2{display:flex;gap:calc(var(--u)*.9);width:max-content;animation:slide 30s linear infinite}.tcar:hover .tt2{animation-play-state:paused}.ti{flex:none;width:calc(var(--u)*8.4);display:grid;gap:calc(var(--u)*.3);padding:calc(var(--u)*.5);border-radius:calc(var(--u)*1.1);background:rgba(255,255,255,.94);color:#14110D;text-decoration:none;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}.ti img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:calc(var(--u)*.8)}.ti span{display:grid;gap:2px}.ti b{font:800 calc(var(--u)*.85)/1.2 var(--body);height:2.4em;overflow:hidden}.ti em{font:700 calc(var(--u)*1.2) var(--disp);font-style:normal;color:var(--price)}.ti i{font-style:normal;text-align:center;background:var(--go);color:#fff;border-radius:999px;font:800 calc(var(--u)*.85) var(--body);padding:calc(var(--u)*.3)}.sv .svl{display:flex;align-items:center;gap:calc(var(--u)*.9);width:100%;color:inherit;text-decoration:none}.sv i.go{font-style:normal;margin-left:calc(var(--u)*.6);background:var(--go);color:#fff;font:800 calc(var(--u)*.9) var(--body);padding:calc(var(--u)*.35) calc(var(--u)*.8);border-radius:999px}.pn{margin:calc(var(--u)*1) 0 0;color:var(--mute);font-size:calc(var(--u)*.95);font-weight:700}.wy{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*1)}.wy li{display:grid;gap:2px;padding-left:calc(var(--u)*1.1);border-left:4px solid var(--ac)}.wy b{font-size:calc(var(--u)*1.2)}.wy span{color:var(--mute);font-size:calc(var(--u)*1)}'+
+ '.py{display:grid;gap:calc(var(--u)*.7)}.py a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:calc(var(--u)*4);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);background:var(--go);color:#fff;text-decoration:none;font-weight:800;font-size:calc(var(--u)*1.2)}.py em{font-style:normal;font-size:calc(var(--u)*1);opacity:.92}'+
+ 'dl{margin:0;display:grid;gap:calc(var(--u)*.3)}dl div{display:flex;justify-content:space-between;gap:12px;padding:calc(var(--u)*.55) 0;border-bottom:1px dashed var(--line);font-size:calc(var(--u)*1.1)}dt{color:var(--mute)}dd{margin:0;font-weight:800}'+
+ '.side{display:flex;flex-direction:column;gap:calc(var(--u)*1);padding:calc(var(--u)*1.6);min-height:0;text-align:center}.side h3{margin:0;font:700 calc(var(--u)*1.6)/1.15 var(--disp)}.side p{margin:0;color:var(--mute);font-size:calc(var(--u)*.95)}'+
+ '#qr{background:#fff;padding:calc(var(--u)*.9);border-radius:calc(var(--u)*1.2);border:4px solid var(--ac);width:100%;max-width:min(calc(var(--u)*15),26vh);margin:0 auto;animation:glow 3s ease-in-out infinite}#qr svg{display:block;width:100%;height:auto}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,160,70,.0)}50%{box-shadow:0 0 0 10px rgba(200,160,70,.28)}}'+
+ '.tel{display:block;font:900 calc(var(--u)*2.1) var(--body);color:var(--price);text-decoration:none;letter-spacing:.02em;font-variant-numeric:tabular-nums}'+
+ '.acts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.6);margin-top:auto}.act{display:flex;align-items:center;justify-content:center;min-height:max(44px,calc(var(--u)*3.4));border-radius:calc(var(--u)*.9);text-decoration:none;font-weight:800;font-size:calc(var(--u)*1.05);background:var(--panel2);border:1.5px solid var(--ac)}.act.go{background:var(--go);border-color:var(--go);color:#fff}'+
+ '.side .g3gb{min-height:max(44px,calc(var(--u)*3.2))!important;margin:0!important;padding:4px 10px!important;font-size:max(13px,calc(var(--u)*1))!important;flex:none}.side .g3gb small{display:none}.side{gap:calc(var(--u)*.8)!important}'+
+ '.tick{overflow:hidden;max-width:100vw;white-space:nowrap;margin:0 calc(var(--u)*-2.2);background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.tt{display:inline-flex;align-items:center;width:max-content;animation:slide 48s linear infinite;padding:calc(var(--u)*.8) 0}.tt span{font:800 calc(var(--u)*1) var(--body);letter-spacing:.16em;text-transform:uppercase;padding:0 calc(var(--u)*1.2)}.tt i{font-style:normal;color:var(--ac)}@keyframes slide{to{transform:translateX(-50%)}}'+
+ '.by{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:calc(var(--u)*.85);color:var(--mute);padding:calc(var(--u)*.5) 0 calc(var(--u)*.7)}.by a{color:var(--ac);font-weight:800;text-decoration:none}'+
+ '.wm{position:fixed;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) rotate(-14deg);font:900 calc(var(--u)*9)/1 var(--body);letter-spacing:.1em;color:rgba(226,32,40,.28);border:6px solid rgba(226,32,40,.28);border-radius:18px;padding:6px 30px 12px;text-decoration:none;white-space:nowrap;pointer-events:none}.wm small{display:block;font-size:calc(var(--u)*1.6);letter-spacing:.3em;text-align:center}'+
+ 'a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}'+
+ '@media (max-aspect-ratio:4/3){body{overflow:auto;--u:1.6vw}.stage{height:auto;min-height:100vh}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero{grid-column:1/-1;min-height:46vh}.rot{min-height:60vh}}'+
+ '@media (max-width:700px){body{--u:3.2vw}.grid{grid-template-columns:minmax(0,1fr)}.rot{min-height:80vh}h1{font-size:calc(var(--u)*3.6)}.clock{display:none}}'+
+ '@media (prefers-reduced-motion:reduce){#bg .s.on,.tt,.glint,.hero,.dots i.on::after,.open.yes i,#qr{animation:none!important}.pane{transition:none}}';
+ var SC=c.scenes.map(function(s){return s.win});
+ var js='(function(){var D=document,$=function(s){return D.querySelector(s)};var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;'+
+ 'var SC='+J(SC)+',N=SC.length,bg=$("#bg"),sl=[],dt=[].slice.call(D.querySelectorAll("#dots i")),cur=-1;for(var i=0;i<N;i++){var d=D.createElement("div");d.className="s";bg.appendChild(d);sl.push(d)}'+
+ 'function lb(i){if(!sl[i].style.backgroundImage)sl[i].style.backgroundImage="url(\\""+SC[i]+"\\")"}function show(n){lb(n);lb((n+1)%N);if(cur>=0){sl[cur].classList.remove("on");dt[cur]&&dt[cur].classList.remove("on")}void sl[n].offsetWidth;sl[n].classList.add("on");dt[n]&&dt[n].classList.add("on");cur=n}'+
+ 'show(0);if(!calm&&N>1)setInterval(function(){show((cur+1)%N)},8000);'+
+ 'var tb=[].slice.call(D.querySelectorAll(".tabs button")),pn=[].slice.call(D.querySelectorAll(".pane")),pc=0,hold=0;function pane(n){pc=n;pn.forEach(function(p,i){p.classList.toggle("on",i===n)});tb.forEach(function(b,i){b.setAttribute("aria-pressed",i===n?"true":"false")})}'+
+ 'tb.forEach(function(b,i){b.onclick=function(){pane(i);hold=Date.now()+45000}});if(pn.length>1)setInterval(function(){if(Date.now()>hold)pane((pc+1)%pn.length)},10000);'+
+ 'var H='+J(c.H)+',TZ='+J(c.tz)+';function f(x){var a=Math.floor(x),b=Math.round((x-a)*60);return((a%12)||12)+(b?":"+(b<10?"0":"")+b:"")+(a>=12&&a<24?" pm":" am")}'+
+ 'function tickT(){try{var p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});'+
+ 'var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),hh=+o.hour%24,m=hh*60+(+o.minute),h=H[day],ob=$("#open");ob.classList.remove("yes");'+
+ '$("#clock").textContent=((hh%12)||12)+":"+o.minute+(hh>=12?" PM":" AM");'+
+ 'if(h&&h[1]>=24&&h[0]===0){ob.classList.add("yes");ob.lastChild.textContent="Open 24 hours"}else if(h&&m>=h[0]*60&&m<h[1]*60){ob.classList.add("yes");ob.lastChild.textContent="Open now · until "+f(h[1])}else{ob.lastChild.textContent='+J(c.closed)+'}}catch(e){$("#open").hidden=true}}tickT();setInterval(tickT,30000);'+
+ 'var it;function wake(){D.body.classList.remove("idle");clearTimeout(it);it=setTimeout(function(){D.body.classList.add("idle")},4000)}D.addEventListener("mousemove",wake);wake();'+
+ 'try{if(navigator.wakeLock){var wl=function(){navigator.wakeLock.request("screen").catch(function(){})};wl();D.addEventListener("visibilitychange",function(){if(D.visibilityState==="visible")wl()})}}catch(e){}'+
+ 'if(top===self&&/[?&]tv=1/.test(location.search))setTimeout(function(){location.reload()},6*3600*1000);})();';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><!--motioncard-->\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>'+E(c.name)+' · Motion Card</title>'+
+ '<meta name="description" content="'+E(c.tag)+'"><meta name="robots" content="noindex"><meta name="theme-color" content="'+T.bg+'"><meta name="generator" content="3G’s Motion Card Builder · Desktop">'+
+ '<link rel="icon" href="../icon-192.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'+c.F[0]+'&display=swap">\n<style>'+css+'</style></head><body>\n'+
+ '<div id="bg" aria-hidden="true"></div><div class="glint" aria-hidden="true"></div>'+(S?'<span class="wm" aria-hidden="true">SAMPLE<small>3G’S WEB SOLUTIONS</small></span>':'')+
+ '<div class="stage"><header class="glass"><span class="mark" aria-hidden="true">'+E(c.initials)+'</span><span class="bn"><b>'+E(c.name)+'</b><small>'+E(c.kind)+(c.city?' · '+E(c.city):'')+'</small></span>'+
+ '<span class="open" id="open"><i></i><span>Checking hours…</span></span><span class="clock" id="clock" aria-hidden="true"></span></header>'+
+ '<div class="grid"><section class="glass hero'+((c.h1+c.h2).length>30?' long':'')+((c.lead||'').length>140?' longl':'')+'">'+(c.badge?'<span class="badge">'+E(c.badge)+'</span>':'')+'<p class="kind">'+E(c.kind)+'</p><h1>'+E(c.h1)+(c.h2?' <em>'+E(c.h2)+'</em>':'')+'</h1><p class="lead">'+E(c.lead)+'</p>'+
+ (trust?'<ul class="trust">'+trust+'</ul>':'')+(tstrip||(stats?'<div class="stats">'+stats+'</div>':''))+'<div class="dots" id="dots" aria-hidden="true">'+dots+'</div></section>'+
+ '<section class="glass rot" aria-label="Details">'+(P.length>1?'<div class="tabs" role="group" aria-label="Show">'+tabs+'</div>':'')+'<div class="panes" aria-live="off">'+panes+'</div></section>'+
+ '<aside class="glass side" id="scan"><h3>Scan with your phone</h3><p>Point your camera here to book, call or save us.</p><div id="qr">'+qr+'</div>'+
+ (c.tel?'<a class="tel" href="tel:'+c.tel+'">'+E(c.telD)+'</a>':'')+'<section class="acts">'+acts+'</section></aside></div>'+
+ '<div>'+(tick?'<div class="tick" aria-hidden="true"><div class="tt">'+tick+tick+'</div></div>':'')+'<div class="by"><span>'+E(c.url.replace('https://',''))+'</span><span>Motion Card by <a href="https://3gswebsolutions.com/" target="_blank" rel="noopener">3G’s Web Solutions</a></span></div></div></div>'+
+ '\n<script>'+js+'<\/script><script src="https://3gswebsolutions.com/motion-cards/track.js" defer><\/script></body></html>'}
+
+/* ---------- home-screen icon from the initials ---------- */
+function icon(c){var cv=document.createElement('canvas');cv.width=cv.height=192;var x=cv.getContext('2d');var bgc=c.theme==='dark'?'#0C0A22':c.T.accent,fg=c.theme==='dark'?c.T.accent:'#FFFCF6';
+ x.fillStyle=bgc;x.fillRect(0,0,192,192);x.strokeStyle=fg;x.lineWidth=7;x.beginPath();x.arc(96,96,84,0,Math.PI*2);x.stroke();
+ x.fillStyle=fg;x.font='bold '+(c.initials.length>2?58:76)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.initials,96,100);return cv.toDataURL('image/png')}
+
+/* ---------- preview ---------- */
+var tmr=0,MODE='phone';function render(){clearTimeout(tmr);tmr=setTimeout(function(){var c=data();$('pv').srcdoc=MODE==='tv'?tv(c):card(c);$('urlhint').textContent=c.url.replace('https://','');if(!$('slug').value)$('slug').placeholder=c.slug},250)}
+document.querySelector('.cols').addEventListener('input',function(e){if(e.target.id!=='lead'&&e.target.id!=='saved')render()});
+$('sample').addEventListener('change',render);
+$('refresh').onclick=render;
+function fitTV(){var f=$('pv');if(MODE!=='tv'){f.style.transform=f.style.marginBottom=f.style.marginRight=f.style.maxWidth=f.style.height=f.style.borderRadius='';return}var k=Math.min(1,f.parentNode.clientWidth/1920);f.style.width='1920px';f.style.height='1080px';f.style.maxWidth='none';f.style.borderRadius='16px';f.style.transformOrigin='0 0';f.style.transform='scale('+k+')';f.style.marginBottom=(-1080*(1-k))+'px';f.style.marginRight=(-1920*(1-k))+'px';f.style.marginLeft='0'}
+window.addEventListener('resize',fitTV);
+function view(m){var was=MODE;MODE=m;var f=$('pv');f.style.marginLeft='';f.style.width=m==='phone'?'400px':'100%';fitTV();
+ ['phone','desk','tv'].forEach(function(k){$('v'+k).setAttribute('aria-pressed',k===m?'true':'false')});if((was==='tv')!==(m==='tv'))render()}
+$('vphone').onclick=function(){view('phone')};$('vdesk').onclick=function(){view('desk')};$('vtv').onclick=function(){view('tv')};
+$('fill').onclick=fillTrade;
+$('usephotos').onclick=function(){$('scenes').value=PH[$('photoset').value]();render()};
+$('name').addEventListener('change',function(){if(!$('short').value)$('short').value=$('name').value.split(/\s+/).slice(0,2).join(' ');if(!$('slug').value)$('slug').value=slugify($('name').value);render()});
+
+/* ---------- leads ---------- */
+var LEADS={},SEGMAP=[[/pet|groom|dog|cat|vet/i,'pet'],[/dent/i,'dentist'],[/chiro/i,'chiro'],[/plumb|drain/i,'plumbing'],[/hvac|air|heat|cool/i,'hvac'],[/roof/i,'roof'],[/restaur|food|cafe|grill|bbq|pizza|kitchen/i,'restaurant'],[/\bit\b|tech|cyber|computer|software/i,'tech']];
+sf('leads').then(function(r){var s=$('lead');s.innerHTML='<option value="">— No lead (sample or walk-in) —</option>';(r.leads||[]).forEach(function(l){LEADS[l.id]=l;var o=document.createElement('option');o.value=l.id;o.textContent=(l.org||l.contact||l.id)+(l.city?' · '+l.city:'')+(l.demo?' ✓ site':'');s.appendChild(o)})}).catch(function(){$('lead').innerHTML='<option value="">Could not load leads</option>'});
+$('lead').onchange=function(){var l=LEADS[this.value],b=$('leadbox');if(!l){b.style.display='none';return}
+ b.style.display='block';b.innerHTML='<b>'+E(l.org)+'</b> · '+E(l.contact)+' · '+E(l.phone)+'<br>'+E(l.seg)+(l.demo?'<br>Preview site: <a style="color:#8be28b" target="_blank" rel="noopener" href="'+E(l.demo)+'">'+E(l.demo)+'</a>':'');
+ $('name').value=l.org||'';$('short').value=(l.org||'').split(/\s+/).slice(0,2).join(' ');$('slug').value=slugify(l.org||'');$('initials').value='';$('city').value=l.city||'';$('tel').value=l.phone||'';$('email').value=l.email||'';
+ $('website').value=l.web&&/^https?:/.test(l.web)?l.web:(l.web?'https://'+l.web.replace(/^\/+/,''):(l.demo||''));$('book').value=l.demo?l.demo.replace(/#.*$/,'')+'#quote':$('website').value;
+ var k='other';SEGMAP.some(function(m){if(m[0].test((l.seg||'')+' '+(l.org||''))){k=m[1];return true}});$('preset').value=k;$('sample').checked=false;fillTrade()};
+
+/* ---------- saved cards ---------- */
+function loadSaved(){call('list').then(function(r){var s=$('saved');s.innerHTML='<option value="">— Pick a saved card —</option>';(r.cards||[]).forEach(function(c){var o=document.createElement('option');o.value=c.slug;o.disabled=!c.builder;o.textContent=c.name+' · /'+c.slug+'/'+(c.builder?'':' (hand-built)');s.appendChild(o)})}).catch(function(){})}
+loadSaved();
+$('saved').onchange=function(){var v=this.value;if(!v)return;call('get',{slug:v}).then(function(r){if(r.spec&&r.spec.spec){load(r.spec.spec);if(r.spec.lead)$('lead').value=r.spec.lead;say('Loaded '+v+'. Change anything, then Publish card to update it.')}else say('No saved words for that card.',true)})};
+
+/* ---------- publish ---------- */
+$('publish').onclick=function(){var c=data(),b=this;if(!$('name').value.trim()){say('Add the business name first.',true);return}
+ if(!c.tel&&!c.sample){say('Add a phone number first.',true);return}
+ var badpay=lines('pay').filter(function(x){var p=parts(x,3);return p[0]&&!/^https:\/\/\S+\/\S+/.test(p[2])||/buy\.stripe\.com\/?$/.test(p[2])});
+ if(badpay.length&&!c.sample){say('A pay button still needs its real Stripe link: '+badpay[0].split('|')[0].trim(),true);return}
+ b.disabled=true;say('Publishing…');
+ call('save',{id:$('lead').value,slug:c.slug,html:card(c),tv:tv(c),vcf:c.vcf,icon:icon(c),name:c.name,short:c.short,bg:c.T.bg,spec:spec()}).then(function(r){b.disabled=false;
+  if(r.ok){var m=$('msg');m.style.color='#8be28b';m.innerHTML='✅ Live: <a href="'+E(r.url)+'" target="_blank" rel="noopener">'+E(r.url)+'</a>'+(r.tv?'<br>📺 TV / lobby screen: <a href="'+E(r.tv)+'" target="_blank" rel="noopener">'+E(r.tv)+'</a>':'')+($('lead').value?' · added to the lead':'');loadSaved()}else say(r.err||'Could not publish.',true)},function(){b.disabled=false;say('Could not reach the server.',true)})};
+$('copyhtml').onclick=function(){var d=data(),h=MODE==='tv'?tv(d):card(d);(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(function(){say('Card code copied.')},function(){say('Copy did not work on this device.',true)})};
+
+/* ---------- import a store (Shopify): products → Shoppable Motion Card (11/24/2026) ---------- */
+var STORE=null;
+$('stGo').onclick=function(){var u=$('stUrl').value.trim(),b=this;if(!u){say('Paste the store link first.',true);return}b.disabled=true;b.textContent='Importing…';
+ call('store',{url:u}).then(function(r){b.disabled=false;b.textContent='⚡ Import products';if(!r.ok){$('stOut').innerHTML='<p class="msg" style="color:#ff8a80">'+E(r.err||'Could not import.')+'</p>';return}STORE=r;
+  $('stOut').innerHTML='<p class="note" style="margin-top:10px"><b>'+E(r.store.name)+'</b> · '+r.products.length+' products for sale. Pick up to 8 (5 is the sweet spot).</p><div id="stList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:460px;overflow:auto">'+
+   r.products.map(function(p,i){return '<label style="display:grid;gap:4px;padding:8px;border:1px solid #3a3022;border-radius:12px;background:#14110d;cursor:pointer;font-weight:600"><input type="checkbox" value="'+i+'"'+(i<5?' checked':'')+' style="width:auto;margin:0"><img src="'+E(p.img)+'" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#fff" loading="lazy"><span style="font-size:13px;line-height:1.25">'+E(p.title)+'</span><b style="color:var(--g)">'+E(p.price)+(p.one?'':' · sizes')+'</b></label>'}).join('')+
+   '</div><button class="green" type="button" id="stBuild">🛍️ Build the Shoppable Motion Card</button>'; $('stBuild').onclick=storeBuild},function(){b.disabled=false;b.textContent='⚡ Import products';say('Could not reach the server.',true)})};
+function storeBuild(){var pick=[].map.call(document.querySelectorAll('#stList input:checked'),function(x){return STORE.products[+x.value]}).slice(0,8);if(!pick.length){say('Pick at least one product.',true);return}
+ var st=STORE.store,nm=st.name,U=st.url;$('preset').value='other';fillTrade();$('sample').checked=false;$('lead').value='';
+ $('name').value=nm;$('short').value=nm.split(/\s+/).slice(0,2).join(' ');$('slug').value=slugify(nm);$('initials').value='';$('website').value=U;$('book').value=U;$('bookw').value='Shop now';
+ $('kind').value='Online store';$('city').value='';$('address').value='';$('area').value='';$('theme').value='light';$('headline').value='Shop the best. | In one tap.';$('leadtxt').value=(st.tagline||'Hand-picked products, secure checkout and fast delivery.').slice(0,220);$('tagline').value=st.tagline||'';
+ $('badge').value='Shop in one tap';$('trust').value='Hand-picked products\nOne-tap secure checkout\nTracked delivery\nReal people answer';
+ $('ticker').value=['Shop in one tap'].concat(pick.map(function(p){return p.title.split(/[,(–-]/)[0].trim()})).join('\n');
+ $('stats').value=pick.length+' | hand-picked products\n1-tap | checkout\nSecure | Shopify checkout';
+ var IC=['🎁','✨','🛍️','⭐','💎','🔥','🎯','💫'];
+ $('services').value=pick.map(function(p,i){return IC[i%IC.length]+' | '+p.title.replace(/\|/g,'/')+' | '+p.price+' | '+(p.desc||'').replace(/\|/g,'/')+(p.one?'':' Pick your size.')+' | '+p.buy+' | '+(p.img?p.img+(p.img.indexOf('?')<0?'?':'&')+'width=480':'')}).join('\n');
+ $('pay').value=pick.slice(0,6).map(function(p){return p.title.split(/[,(]/)[0].trim().replace(/\|/g,'/')+' | '+p.price+(p.one?' · checkout':' · pick size')+' | '+p.buy}).join('\n');
+ $('svct').value='Shop the collection';$('pnote').value='Tap a product, then Buy now.';$('payt').value='Buy in one tap';$('pays').value='Straight to secure checkout. Sized items open the page so you can pick a size.';$('payn').value='Secure Shopify checkout.';
+ $('whyt').value='Why shop with us';$('whys').value='Only the good stuff.';$('why').value='Hand-picked | Only products worth buying.\nFast checkout | One tap to secure checkout.\nReal support | Message us anytime. A real person answers.';
+ $('hours').value='Mon-Sun 24 hours';$('hxtra').value='';$('closed').value='Shop online anytime';$('formt').value='Need a gift idea?';$('forms').value='Tell us who it is for. We text back the best pick.';$('formb').value='Text me a pick';
+ $('faq').value='How do I buy? | Tap Buy now. You go straight to secure checkout.\nIs checkout secure? | Yes. Checkout runs on Shopify.\nHow do I pick a size? | Sized items open the product page so you can choose.';
+ var sc=[];if(st.hero)sc.push(nm+' | '+st.hero+' | '+st.hero);pick.forEach(function(p){(p.imgs||[]).slice(0,2).forEach(function(im,k){sc.push((k?'':p.title.split(/[,(]/)[0].trim())+' | '+im+' | '+im)})});$('scenes').value=sc.slice(0,10).join('\n');
+ render();say('Built from '+nm+'. Check the words and add the phone number, then tap Publish card.');if(!$('tel').value)$('tel').focus()}
+
+/* start: a sample pet card so the preview is never empty */
+$('preset').value='pet';$('name').value='Velvet Paws Grooming Spa';$('short').value='Velvet Paws';$('city').value='Winter Park, FL';$('tel').value='(407) 555-0163';$('sample').checked=true;
+$('website').value='https://3gswebsolutions.com/preview/velvet-paws/';$('book').value='https://3gswebsolutions.com/preview/velvet-paws/#book';fillTrade();
+})();
+</script><script src="checkout-picker.js?v=1" defer></script><script src="mc-tiers.js?v=1" defer></script></body></html>

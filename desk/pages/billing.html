@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=3"><\/script>')}catch(e){}</script>
+<meta charset="utf-8">
+<script>/*remember-me 12h*/try{if(!sessionStorage.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())sessionStorage.setItem("ttDesk",r.k);else localStorage.removeItem("ttDeskR")}}catch(e){}</script>
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Paperwork - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#0D1F2D;--gold:#D4AF37;--cream:#F9F5EF;--card:#FFFFFF;--line:#D9CFBF;--mute:#3E4C57;--green:#2E7D5E;--wash:#FBF3DC;--red:#A61B1B;
+  --serif:"Fraunces","Noto Serif",Georgia,serif;--sans:"Public Sans","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--navy);font:400 18px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+html.t-no #app{display:none}
+html.t-ok #gate{display:none}
+.gate{max-width:520px;margin:60px auto;padding:28px 20px;text-align:center;font-size:20px}
+.gate a{margin-top:14px}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.bar{background:var(--navy);color:var(--cream)}
+.bar .bar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar a{color:var(--cream);font-weight:700;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;padding:0 6px;border-radius:8px}
+.bar a:hover{text-decoration:underline}
+.bar a:focus-visible{outline-color:var(--gold)}
+.bar .brand{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:16px}
+.bar img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,6vw,46px);margin:8px 0 10px}
+.eb{font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lead{font-size:19px;max-width:800px;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:var(--navy);font:700 17px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:#C9A42E}
+.btn--line{background:#fff}
+.btn--line:hover{background:var(--wash)}
+.btn--sm{min-height:48px;padding:8px 16px;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px;border-bottom:3px solid var(--gold);padding-bottom:10px}
+.tab{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:#fff;color:var(--navy);font:700 17px var(--sans);cursor:pointer;flex:1 1 150px}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab[aria-selected="true"]:focus-visible{outline-color:var(--gold)}
+.note{border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:17px;border:2px solid}
+.note--law{background:#FDECEC;border-color:var(--red)}
+.note--draft{background:var(--wash);border-color:var(--gold)}
+.note b{font-size:18px}
+.split{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.split{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}.split .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.side{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px}
+.side h2{font-size:24px;margin-bottom:10px}
+.f{margin:0 0 14px}
+label.l{display:block;font-weight:700;font-size:17px;margin:0 0 6px}
+.hint{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.in{width:100%;min-height:48px;padding:10px 14px;border:2px solid #8A7D6B;border-radius:10px;background:#fff;color:var(--navy);font:400 17px/1.4 var(--sans)}
+textarea.in{min-height:110px;resize:vertical}
+.row2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row2>*{min-width:0}
+input[type=date].in,input[type=month].in{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+.chk{display:flex;gap:10px;align-items:center;min-height:48px;font-size:17px;cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--navy)}
+.err{color:var(--red);font-weight:700;font-size:16px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.acts .btn{flex:1 1 180px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets .btn{flex:1 1 100%}
+.line{border:2px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:#FFFDF8}
+.line .g{display:grid;gap:10px;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);align-items:end}
+.line .tot{font-weight:700;min-height:48px;display:flex;align-items:center}
+.line .rm{margin-top:10px;width:100%}
+.mute{color:var(--mute)}
+.paperwrap{overflow:hidden}
+.paperlabel{font-weight:700;margin:0 0 8px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:17px;max-width:calc(100% - 32px);text-align:center;z-index:9}
+@media print{
+  @page{size:letter;margin:0.5in}
+  body{background:#fff}
+  .bar,.tabs,.side,.note,.noprint,.page-head,.toast,.paperlabel{display:none !important}
+  .wrap{padding:0;max-width:none}
+  .split{display:block}
+  .doc{border:0 !important;box-shadow:none !important;padding:0 !important;max-width:none !important;font-size:10.5pt !important}
+}
+</style>
+<style id="doccss">
+.doc{--navy:#0D1F2D;--gold:#D4AF37;--wash:#FBF3DC;--mute:#3E4C57;background:#fff;color:#0D1F2D;border:2px solid #D9CFBF;border-radius:6px;padding:28px 24px;max-width:816px;font:400 16px/1.5 "Public Sans","Manrope",system-ui,sans-serif;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc h2,.doc h3{font-family:"Fraunces","Noto Serif",Georgia,serif;font-weight:600;line-height:1.2;margin:0;color:#0D1F2D}
+.doc .dh{display:flex;align-items:center;gap:12px;border-bottom:4px solid #D4AF37;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.doc .dh img{width:56px;height:56px;border-radius:50%;border:2px solid #D4AF37}
+.doc .dh .who{flex:1 1 200px}
+.doc .dh .who b{display:block;font:600 20px/1.2 "Fraunces","Noto Serif",Georgia,serif}
+.doc .dh .who span{font-size:.9em;color:#3E4C57}
+.doc .dh .kind{font:600 1.6em/1.1 "Fraunces","Noto Serif",Georgia,serif;text-align:right}
+.doc h3{font-size:1.15em;margin:14px 0 4px;padding-top:6px;border-top:1px solid #E7DDCF}
+.doc p{margin:0 0 6px}
+.doc ul{margin:0 0 6px;padding-left:20px}
+.doc li{margin:0 0 2px}
+.doc .ph{background:#FBF3DC;border-bottom:2px solid #D4AF37;padding:0 3px;font-weight:700}
+.doc .todo{background:#FDECEC;border:1px solid #A61B1B;border-radius:4px;padding:0 4px;font-weight:700;color:#7A1212;white-space:nowrap}
+.doc .stamp{border:3px solid #A61B1B;color:#7A1212;font-weight:800;text-align:center;padding:6px;border-radius:6px;margin:0 0 12px;letter-spacing:.03em}
+.doc .lawnote{border:2px dashed #A61B1B;color:#7A1212;padding:6px 10px;border-radius:6px;margin:0 0 12px;font-weight:700;font-size:.92em}
+.doc .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;margin:0 0 12px}
+.doc .meta div b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;color:#3E4C57}
+.doc table{width:100%;border-collapse:collapse;margin:8px 0 10px;table-layout:fixed}
+.doc th,.doc td{text-align:left;padding:7px 6px;border-bottom:1px solid #E7DDCF;vertical-align:top}
+.doc th{font-size:.82em;text-transform:uppercase;letter-spacing:.04em;color:#3E4C57;border-bottom:2px solid #0D1F2D}
+.doc .num{text-align:right;white-space:nowrap}
+.doc col.c-q{width:12%}.doc col.c-p{width:22%}.doc col.c-t{width:22%}
+.doc .total td{font-weight:800;font-size:1.15em;border-top:3px solid #0D1F2D;border-bottom:0}
+.doc .pay{background:#FBF3DC;border-left:6px solid #D4AF37;padding:8px 12px;margin:8px 0}
+.doc .sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:12px}
+.doc .sig div{border-top:2px solid #0D1F2D;padding-top:4px;margin-top:34px;font-size:.95em}
+.doc .ft{margin-top:14px;padding-top:8px;border-top:2px solid #D4AF37;font-size:.85em;color:#3E4C57;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.doc .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 12px}
+.doc .tile{border:2px solid #E7DDCF;border-top:5px solid #D4AF37;border-radius:8px;padding:8px 10px}
+.doc .tile b{display:block;font:600 1.7em/1.1 "Fraunces","Noto Serif",Georgia,serif}
+.doc .tile span{font-size:.85em;color:#3E4C57}
+.doc .tile .sm{font-size:.9em;font-weight:700;color:#0D1F2D}
+.doc .chart svg{width:100%;height:auto;display:block}
+.doc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px}
+@media print{.doc{font-size:10.5pt}.doc .dh img{width:48px;height:48px}.doc h3{break-after:avoid}.doc .sig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><br><a class="btn" href="/desk/?go=billing">Tap here to sign in</a></div>
+<div id="app">
+  <div class="bar"><div class="bar-in">
+    <a href="/desk/">&larr; Command Center</a>
+    <span class="brand"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="40" height="40">3G's Web Solutions</span>
+  </div></div>
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eb">Client toolkit · Onboarding and billing</div>
+      <h1>Client paperwork</h1>
+      <p class="lead">Three printable papers: the contract, the first invoice and the monthly report. Type on the left, check the paper, then <b>Print / Save PDF</b> or <b>Download</b>. Nothing here is sent, charged or saved online. Your typing is kept only on this device.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Choose a paper">
+      <button class="tab" role="tab" id="t-contract" aria-controls="p-contract" aria-selected="true">1. Contract</button>
+      <button class="tab" role="tab" id="t-invoice" aria-controls="p-invoice" aria-selected="false" tabindex="-1">2. First invoice</button>
+      <button class="tab" role="tab" id="t-report" aria-controls="p-report" aria-selected="false" tabindex="-1">3. Monthly report</button>
+    </div>
+
+    <!-- CONTRACT -->
+    <section id="p-contract" role="tabpanel" aria-labelledby="t-contract" tabindex="-1">
+      <div class="note note--law" role="note"><b>Template only. Have a lawyer review before first use.</b> Items marked in red need Robert's answer or a lawyer's wording before any client signs.</div>
+      <div class="split">
+        <form class="side" id="fContract" onsubmit="return false" aria-label="Contract details">
+          <h2>Contract details</h2>
+          <div class="f"><label class="l" for="c_name">Client's full name</label><input class="in" id="c_name" name="name" placeholder="Example: Maria Lopez" autocomplete="off"></div>
+          <div class="f"><label class="l" for="c_biz">Business name</label><input class="in" id="c_biz" name="biz" placeholder="Example: Lopez Lawn Care LLC" autocomplete="off"></div>
+          <div class="f"><label class="l" for="c_site">Website address<span class="hint">The domain, like lopezlawn.com</span></label><input class="in" id="c_site" name="site" placeholder="Example: lopezlawn.com" autocomplete="off"></div>
+          <div class="f"><label class="l" for="c_start">Start date</label><input class="in" type="date" id="c_start" name="start"></div>
+          <div class="f"><label class="l" for="c_fee">Setup fee</label>
+            <select class="in" id="c_fee" name="fee"><option value="full">$997 paid at once</option><option value="three">3 monthly payments of $349</option><option value="custom">Other amount (type below)</option></select></div>
+          <div class="f" id="c_customWrap" hidden><label class="l" for="c_custom">Other setup fee amount ($)</label><input class="in" id="c_custom" name="custom" inputmode="decimal" placeholder="Example: 997"><div class="err" id="c_customErr" hidden>Use numbers only, like 997 or 997.50</div></div>
+          <div class="f"><label class="l" for="c_care">Care plan per month ($)</label><input class="in" id="c_care" name="care" inputmode="decimal" value="97"><div class="err" id="c_careErr" hidden>Use numbers only, like 97</div></div>
+          <label class="chk"><input type="checkbox" id="c_note" name="note" checked> Show the "template" warning on the paper</label>
+          <div class="acts noprint"><button class="btn btn--line btn--sm" type="button" data-clear="contract">Clear form</button></div>
+        </form>
+        <div class="paperwrap">
+          <div class="acts noprint"><button class="btn" type="button" data-print="contract">Print / Save PDF</button><button class="btn btn--line" type="button" data-dl="contract">Download HTML</button></div>
+          <p class="paperlabel">Preview (this is what prints)</p>
+          <article class="doc" id="d-contract" aria-label="Contract preview"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVOICE -->
+    <section id="p-invoice" role="tabpanel" aria-labelledby="t-invoice" tabindex="-1" hidden>
+      <div class="note note--draft" role="note"><b>Not sent. Not charged.</b> This only makes a printable invoice. Nothing is created in Stripe, 3GS Checkout or any billing system. Send it yourself only after Robert says yes.</div>
+      <div class="split">
+        <form class="side" id="fInvoice" onsubmit="return false" aria-label="Invoice details">
+          <h2>Invoice details</h2>
+          <div class="f"><label class="l" for="i_num">Invoice number</label><input class="in" id="i_num" name="num" autocomplete="off"><button class="btn btn--line btn--sm" type="button" id="i_suggest" style="margin-top:8px">Use today's number</button></div>
+          <div class="row2">
+            <div class="f"><label class="l" for="i_date">Date</label><input class="in" type="date" id="i_date" name="date"></div>
+            <div class="f"><label class="l" for="i_due">Due date</label><input class="in" type="date" id="i_due" name="due"></div>
+          </div>
+          <div class="f"><label class="l" for="i_client">Bill to (name and business)</label><input class="in" id="i_client" name="client" placeholder="Example: Maria Lopez, Lopez Lawn Care" autocomplete="off"></div>
+          <div class="f"><label class="l" for="i_addr">Client email or address (optional)</label><input class="in" id="i_addr" name="addr" placeholder="Example: maria@example.com" autocomplete="off"></div>
+          <h2 style="font-size:20px;margin-top:6px">Line items</h2>
+          <p class="mute" style="font-size:16px;margin:4px 0 0">Tap a price to add it, or add your own line.</p>
+          <div class="presets">
+            <button class="btn btn--sm" type="button" data-preset="full">+ Website, paid at once: $997</button>
+            <button class="btn btn--sm" type="button" data-preset="pay1">+ Website, payment 1 of 3: $349</button>
+            <button class="btn btn--sm" type="button" data-preset="care">+ Care plan, first month: $97</button>
+            <button class="btn btn--sm" type="button" data-preset="bk_full">+ Booking Buildout: $1,497</button>
+            <button class="btn btn--sm" type="button" data-preset="bk_pay1">+ Booking, payment 1 of 3: $499</button>
+            <button class="btn btn--sm" type="button" data-preset="bk_care">+ Booking care plan: $147</button>
+            <button class="btn btn--sm" type="button" data-preset="tr_full">+ Trades Command Center: $2,497</button>
+            <button class="btn btn--sm" type="button" data-preset="tr_pay1">+ Trades, payment 1 of 3: $833</button>
+            <button class="btn btn--sm" type="button" data-preset="tr_care">+ Trades care plan: $197</button>
+            <button class="btn btn--line btn--sm" type="button" data-preset="custom">+ Add my own line</button>
+          </div>
+          <div id="i_lines"></div>
+          <p class="mute" id="i_nolines" style="font-size:16px">No lines yet.</p>
+          <div class="f"><label class="l" for="i_link">Payment link (optional)<span class="hint">Paste the link you made yourself. We do not make one.</span></label><input class="in" id="i_link" name="link" placeholder="Paste a payment link" autocomplete="off"></div>
+          <div class="f"><label class="l" for="i_notes">Notes (optional)</label><textarea class="in" id="i_notes" name="notes" placeholder="Example: Thank you! Your care plan renews monthly. Cancel any time."></textarea></div>
+          <label class="chk"><input type="checkbox" id="i_stamp" name="stamp" checked> Show "DRAFT - Not sent. Not charged." on the paper</label>
+          <div class="acts noprint"><button class="btn btn--line btn--sm" type="button" data-clear="invoice">Clear form</button></div>
+        </form>
+        <div class="paperwrap">
+          <div class="acts noprint"><button class="btn" type="button" data-print="invoice">Print / Save PDF</button><button class="btn btn--line" type="button" data-dl="invoice">Download HTML</button></div>
+          <p class="paperlabel">Preview (this is what prints)</p>
+          <article class="doc" id="d-invoice" aria-label="Invoice preview"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="p-report" role="tabpanel" aria-labelledby="t-report" tabindex="-1" hidden>
+      <div class="note note--draft" role="note"><b>Type in real numbers only.</b> Take them from the call log, Google profile and hosting page. Leave a box empty if you do not know it; the report will leave it out.</div>
+      <div class="split">
+        <form class="side" id="fReport" onsubmit="return false" aria-label="Report details">
+          <h2>Report details</h2>
+          <div class="f"><label class="l" for="r_client">Client business</label><input class="in" id="r_client" name="client" placeholder="Example: Lopez Lawn Care" autocomplete="off"></div>
+          <div class="f"><label class="l" for="r_month">Month</label><input class="in" type="month" id="r_month" name="month"></div>
+          <div class="row2">
+            <div class="f"><label class="l" for="r_calls">Calls this month</label><input class="in" id="r_calls" name="calls" inputmode="numeric" placeholder="e.g. 42"></div>
+            <div class="f"><label class="l" for="r_callsLast">Calls last month</label><input class="in" id="r_callsLast" name="callsLast" inputmode="numeric" placeholder="e.g. 35"></div>
+          </div>
+          <div class="row2">
+            <div class="f"><label class="l" for="r_reviews">New reviews</label><input class="in" id="r_reviews" name="reviews" inputmode="numeric" placeholder="e.g. 3"></div>
+            <div class="f"><label class="l" for="r_rating">Average rating (out of 5)</label><input class="in" id="r_rating" name="rating" inputmode="decimal" placeholder="e.g. 4.8"></div>
+          </div>
+          <div class="f"><label class="l" for="r_uptime">Website uptime %</label><input class="in" id="r_uptime" name="uptime" inputmode="decimal" placeholder="e.g. 99.9"></div>
+          <div class="row2">
+            <div class="f"><label class="l" for="r_visits">Site visits this month (optional)</label><input class="in" id="r_visits" name="visits" inputmode="numeric" placeholder="e.g. 610"></div>
+            <div class="f"><label class="l" for="r_visitsLast">Site visits last month (optional)</label><input class="in" id="r_visitsLast" name="visitsLast" inputmode="numeric" placeholder="e.g. 540"></div>
+          </div>
+          <div class="err" id="r_err" hidden></div>
+          <div class="f"><label class="l" for="r_wins">Wins this month<span class="hint">One per line</span></label><textarea class="in" id="r_wins" name="wins" placeholder="e.g. Added the spring cleanup page&#10;Fixed the map on the contact page"></textarea></div>
+          <div class="f"><label class="l" for="r_plan">Plan for next month<span class="hint">One per line</span></label><textarea class="in" id="r_plan" name="plan" placeholder="e.g. Add 4 new job photos&#10;Ask 5 happy customers for a review"></textarea></div>
+          <div class="acts noprint"><button class="btn btn--line btn--sm" type="button" data-clear="report">Clear form</button></div>
+        </form>
+        <div class="paperwrap">
+          <div class="acts noprint"><button class="btn" type="button" data-print="report">Print / Save PDF</button><button class="btn btn--line" type="button" data-dl="report">Download HTML</button></div>
+          <p class="paperlabel">Preview (this is what prints)</p>
+          <article class="doc" id="d-report" aria-label="Report preview"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document, $ = function (id) { return D.getElementById(id); };
+  var LOGO = 'https://3gswebsolutions.com/img/logo-sm.webp', PHONE = '(877) 864-3748';
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function ph(v, label) { v = String(v || '').trim(); return v ? esc(v) : '<span class="ph">[' + esc(label) + ']</span>'; }
+  function todo(t) { return ' <span class="todo">[' + t + ']</span>'; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(iso, n) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function nice(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
+  /* money: integer cents only */
+  function toCents(s) {
+    s = String(s == null ? '' : s).replace(/[$,\s]/g, '');
+    if (s === '') return null;
+    var m = /^(\d+)(?:\.(\d{0,2}))?$/.exec(s); if (!m) return NaN;
+    return parseInt(m[1], 10) * 100 + parseInt(((m[2] || '') + '00').slice(0, 2), 10);
+  }
+  function money(c) { var neg = c < 0; c = Math.abs(c); var d = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (neg ? '-$' : '$') + d + '.' + pad(c % 100); }
+  function moneyShort(c) { return c % 100 ? money(c) : money(c).slice(0, -3); }
+  var toastT;
+  function toast(m) { var t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('tkBill_' + k) || 'null'); localStorage.setItem('tkBill_' + k, JSON.stringify(v)); } catch (e) { return null; } }
+  function formVals(f) { var o = {}; Array.prototype.forEach.call(f.elements, function (el) { if (!el.name) return; o[el.name] = el.type === 'checkbox' ? el.checked : el.value; }); return o; }
+  function setVals(f, o) { if (!o) return; Array.prototype.forEach.call(f.elements, function (el) { if (!el.name || !(el.name in o)) return; if (el.type === 'checkbox') el.checked = !!o[el.name]; else el.value = o[el.name]; }); }
+  function head(kind, sub) {
+    return '<div class="dh"><img src="' + LOGO + '" alt="3G\'s Web Solutions logo" width="56" height="56"><div class="who"><b>3G\'s Web Solutions</b><span>Dr. Robert D. Graham · ' + PHONE + '</span></div><div class="kind">' + kind + (sub ? '<div style="font:400 .55em/1.3 Public Sans,system-ui,sans-serif">' + sub + '</div>' : '') + '</div></div>';
+  }
+
+  /* ---------- CONTRACT ---------- */
+  var fC = $('fContract');
+  function contractFee(v) {
+    if (v.fee === 'three') return {txt: '3 monthly payments of $349 ($1,047 in total)', ok: true};
+    if (v.fee === 'custom') { var c = toCents(v.custom); return c == null || isNaN(c) ? {txt: '<span class="ph">[setup fee amount]</span>', ok: c == null} : {txt: money(c) + ', paid as agreed below', ok: true}; }
+    return {txt: '$997, paid at once', ok: true};
+  }
+  function renderContract() {
+    var v = formVals(fC), fee = contractFee(v);
+    $('c_customWrap').hidden = v.fee !== 'custom';
+    var cc = toCents(v.custom); $('c_customErr').hidden = !(v.fee === 'custom' && cc !== null && isNaN(cc));
+    var care = toCents(v.care); $('c_careErr').hidden = !(care !== null && isNaN(care));
+    var careTxt = care == null || isNaN(care) ? '<span class="ph">[care plan amount]</span>' : moneyShort(care);
+    var name = ph(v.name, 'Client name'), biz = ph(v.biz, 'Business name'), site = ph(v.site, 'website address');
+    var start = v.start ? esc(nice(v.start)) : '<span class="ph">[start date]</span>';
+    var h = head('Website Agreement', 'Start date: ' + start);
+    if (v.note) h += '<p class="lawnote">Template only. Have a lawyer review before first use. Remove this line once a lawyer has approved the wording.</p>';
+    h += '<p>This agreement is between <b>3G\'s Web Solutions</b> (owner Dr. Robert D. Graham, called "3G\'s" here) and <b>' + name + '</b> for <b>' + biz + '</b> (called "the Client"). It starts on ' + start + '.</p>';
+    h += '<h3>1. What 3G\'s will do</h3><ul>' +
+      '<li>Design and build a website for ' + biz + ' at ' + site + '.</li>' +
+      '<li>Build the site first. The Client sees the finished site before paying the setup fee.</li>' +
+      '<li>Put the site live within 48 hours after the Client says yes to the finished site.</li>' +
+      '<li>Include hosting and the domain while the care plan is active.</li>' +
+      '<li>Number of pages:' + todo('FILL') + ' Rounds of changes before launch:' + todo('FILL') + '</li>' +
+      '<li>60-day Phone-Ring Guarantee. Terms:' + todo('FILL') + '</li></ul>';
+    h += '<h3>2. What is not included</h3><p>Unless it is written into this agreement, these are extra and need a separate quote:' + todo('ROBERT TO CONFIRM') + '</p><ul>' +
+      '<li>Paid advertising and the money spent on ads.</li>' +
+      '<li>Paid outside services the Client signs up for (for example booking, payment or email software) and their fees.</li>' +
+      '<li>Writing, photos or videos beyond what the Client provides.</li>' +
+      '<li>New pages or features added after launch, beyond the care plan updates.</li></ul>';
+    h += '<h3>3. Who owns what</h3>' +
+      '<p><b>Content:</b> the words, photos, logos and other material the Client provides always belong to the Client.</p>' +
+      '<p><b>Domain:</b> ' + site + ' is registered in the name of' + todo('ROBERT TO CONFIRM: the Client or 3G\'s') + '. After the setup fee is paid in full, the Client may ask to move the domain to an account in the Client\'s own name.' + todo('ROBERT TO CONFIRM') + '</p>' +
+      '<p><b>Website code and design:</b> after the setup fee is paid in full, the Client owns the finished website made for ' + biz + '.' + todo('ROBERT TO CONFIRM') + ' 3G\'s keeps its own general tools, templates and know-how and may use them for other clients.' + todo('ROBERT TO CONFIRM') + '</p>' +
+      '<p><b>Before full payment:</b> the site and its code stay with 3G\'s until the setup fee is paid in full.' + todo('ROBERT TO CONFIRM') + '</p>' +
+      '<p><b>Showing the work:</b> 3G\'s may show the finished site as an example of its work unless the Client says no in writing.' + todo('ROBERT TO CONFIRM') + '</p>';
+    h += '<h3>4. Care plan</h3><ul>' +
+      '<li>' + careTxt + ' per month. It covers hosting, the domain, updates and a monthly call report.</li>' +
+      '<li>Month to month. No long contract. The Client can cancel any time.</li>' +
+      '<li>Billed on day' + todo('FILL') + ' of each month. Updates included each month:' + todo('FILL') + '</li></ul>';
+    h += '<h3>5. Cancelling</h3><ul>' +
+      '<li>The Client can cancel the care plan any time by calling ' + PHONE + ' or in writing. Notice needed:' + todo('FILL') + '</li>' +
+      '<li>What happens to the site, hosting and domain after cancelling:' + todo('ROBERT TO CONFIRM') + '</li>' +
+      '<li>If the Client decides not to go ahead after seeing the finished site, the setup fee owed is:' + todo('ROBERT TO CONFIRM') + '</li></ul>';
+    h += '<h3>6. Payments and late payments</h3><ul>' +
+      '<li>Setup fee: ' + fee.txt + '. Due:' + todo('FILL') + '</li>' +
+      '<li>How the Client pays:' + todo('FILL') + '</li>' +
+      '<li>Late payments:' + todo('FILL: grace days, any late fee, when work or hosting pauses') + '</li></ul>';
+    h += '<h3>7. What the Client will do</h3><ul>' +
+      '<li>Send the words, logo and business details needed for the site.</li>' +
+      '<li>Only send photos the Client took or has permission to use.</li>' +
+      '<li>Check drafts and answer questions within' + todo('FILL') + ' days, so the site is not held up.</li>' +
+      '<li>Tell 3G\'s when business details change (phone, hours, services).</li></ul>';
+    h += '<h3>8. Other terms</h3><p>Limits of responsibility, disputes and which state\'s law applies:' + todo('FILL: lawyer to write') + '</p>';
+    h += '<h3>9. Signatures</h3><p>By signing, both sides agree to this agreement.</p><div class="sig">' +
+      '<div><b>' + name + '</b>, for ' + biz + '<br>Signature and date</div>' +
+      '<div><b>Dr. Robert D. Graham</b>, 3G\'s Web Solutions<br>Signature and date</div></div>';
+    h += '<div class="ft"><span>3G\'s Web Solutions · ' + PHONE + ' · 3gswebsolutions.com</span><span>Client initials: ______</span></div>';
+    $('d-contract').innerHTML = h;
+    store('contract', v);
+  }
+
+  /* ---------- INVOICE ---------- */
+  var fI = $('fInvoice'), lines = [];
+  var PRESETS = {full: {d: 'New website, paid at once', p: '997'}, pay1: {d: 'New website, payment 1 of 3', p: '349'}, care: {d: 'Care plan, first month (hosting, domain, updates, monthly call report)', p: '97'},
+      bk_full: {d: 'Booking Buildout: website + online booking, paid at once', p: '1497'}, bk_pay1: {d: 'Booking Buildout, payment 1 of 3', p: '499'}, bk_care: {d: 'Booking Buildout care plan, first month', p: '147'},
+      tr_full: {d: 'Trades Command Center, paid at once', p: '2497'}, tr_pay1: {d: 'Trades Command Center, payment 1 of 3', p: '833'}, tr_care: {d: 'Trades Command Center care plan, first month', p: '197'}, custom: {d: '', p: ''}};
+  function suggestNum() { return 'INV-' + isoToday().replace(/-/g, '') + '-01'; }
+  function lineCents(l) { var p = toCents(l.p), q = /^\d+$/.test(String(l.q).trim()) ? parseInt(l.q, 10) : NaN; if (p == null) p = 0; return {c: isNaN(p) || isNaN(q) ? NaN : p * q, badP: isNaN(p), badQ: isNaN(q)}; }
+  function drawLines() {
+    var box = $('i_lines'); box.innerHTML = '';
+    lines.forEach(function (l, i) {
+      var d = D.createElement('div'); d.className = 'line'; d.setAttribute('data-i', i);
+      d.innerHTML = '<div class="f" style="margin-bottom:10px"><label class="l" for="il_d' + i + '">Line ' + (i + 1) + ': what it is for</label><input class="in" id="il_d' + i + '" data-f="d" placeholder="Example: Extra page" autocomplete="off"></div>' +
+        '<div class="g"><div><label class="l" for="il_q' + i + '">Qty</label><input class="in" id="il_q' + i + '" data-f="q" inputmode="numeric"></div>' +
+        '<div><label class="l" for="il_p' + i + '">Price ($)</label><input class="in" id="il_p' + i + '" data-f="p" inputmode="decimal" placeholder="0.00"></div>' +
+        '<div><span class="l" aria-hidden="true">Line total</span><span class="tot" aria-live="polite"></span></div></div>' +
+        '<div class="err" hidden></div>' +
+        '<button class="btn btn--line btn--sm rm" type="button" data-rm="' + i + '">Remove line ' + (i + 1) + '</button>';
+      d.querySelector('[data-f=d]').value = l.d; d.querySelector('[data-f=q]').value = l.q; d.querySelector('[data-f=p]').value = l.p;
+      box.appendChild(d);
+    });
+    $('i_nolines').hidden = lines.length > 0;
+  }
+  function renderInvoice() {
+    var v = formVals(fI), sub = 0, bad = false, rows = '';
+    Array.prototype.forEach.call($('i_lines').children, function (d) {
+      var i = +d.getAttribute('data-i'), l = lines[i], r = lineCents(l);
+      d.querySelector('.tot').textContent = isNaN(r.c) ? '-' : money(r.c);
+      var e = d.querySelector('.err'); e.hidden = !(r.badP || r.badQ);
+      e.textContent = r.badQ ? 'Qty must be a whole number, like 1 or 2.' : 'Price: use numbers only, like 97 or 97.50';
+      if (isNaN(r.c)) bad = true; else sub += r.c;
+      rows += '<tr><td>' + ph(l.d, 'description') + '</td><td class="num">' + esc(l.q) + '</td><td class="num">' + (r.badP ? '<span class="ph">[price]</span>' : money(toCents(l.p) || 0)) + '</td><td class="num">' + (isNaN(r.c) ? '<span class="ph">[check]</span>' : money(r.c)) + '</td></tr>';
+    });
+    if (!rows) rows = '<tr><td colspan="4"><span class="ph">[Add a line item]</span></td></tr>';
+    var h = '';
+    if (v.stamp) h += '<div class="stamp">DRAFT - Not sent. Not charged.</div>';
+    h += head('Invoice', esc(v.num || ''));
+    h += '<div class="meta"><div><b>Bill to</b>' + ph(v.client, 'Client name and business') + (v.addr ? '<br>' + esc(v.addr) : '') + '</div>' +
+      '<div><b>Invoice number</b>' + ph(v.num, 'invoice number') + '</div>' +
+      '<div><b>Date</b>' + (v.date ? esc(nice(v.date)) : '<span class="ph">[date]</span>') + '</div>' +
+      '<div><b>Due date</b>' + (v.due ? esc(nice(v.due)) : '<span class="ph">[due date]</span>') + '</div></div>';
+    h += '<table><colgroup><col><col class="c-q"><col class="c-p"><col class="c-t"></colgroup><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody>' +
+      '<tfoot><tr class="total"><td colspan="3">Total due</td><td class="num" id="inv-total">' + (bad ? '<span class="ph">[fix lines]</span>' : money(sub)) + '</td></tr></tfoot></table>';
+    if (v.link) h += '<div class="pay"><b>Pay online:</b> ' + esc(v.link) + '</div>';
+    if (v.notes) h += '<p><b>Notes:</b> ' + esc(v.notes).replace(/\n/g, '<br>') + '</p>';
+    h += '<p>Questions about this invoice? Call ' + PHONE + '.</p>';
+    h += '<div class="ft"><span>3G\'s Web Solutions · Dr. Robert D. Graham · ' + PHONE + ' · 3gswebsolutions.com</span><span>Thank you for your business.</span></div>';
+    $('d-invoice').innerHTML = h;
+    $('d-invoice').setAttribute('data-total-cents', bad ? '' : String(sub));
+    v.lines = lines; store('invoice', v);
+  }
+  $('i_lines').addEventListener('input', function (e) {
+    var f = e.target.getAttribute('data-f'), d = e.target.closest('.line'); if (!f || !d) return;
+    lines[+d.getAttribute('data-i')][f] = e.target.value; renderInvoice();
+  });
+  $('i_lines').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rm]'); if (!b) return;
+    lines.splice(+b.getAttribute('data-rm'), 1); drawLines(); renderInvoice(); toast('Line removed.');
+  });
+  D.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')]; lines.push({d: p.d, q: '1', p: p.p}); drawLines(); renderInvoice();
+      var inp = $('il_' + (p.p ? 'q' : 'd') + (lines.length - 1)); if (inp) inp.focus();
+    });
+  });
+  $('i_suggest').addEventListener('click', function () { $('i_num').value = suggestNum(); renderInvoice(); });
+
+  /* ---------- REPORT ---------- */
+  var fR = $('fReport');
+  function num(s, dec) { s = String(s || '').replace(/[,%\s]/g, ''); if (s === '') return null; return (dec ? /^\d+(\.\d+)?$/ : /^\d+$/).test(s) ? parseFloat(s) : NaN; }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function monthName(v, back) { var m = /^(\d{4})-(\d{2})$/.exec(v || ''); if (!m) return null; var y = +m[1], mo = +m[2] - 1 - (back || 0); if (mo < 0) { mo += 12; y--; } return MONTHS[mo] + ' ' + y; }
+  function bars(title, a, b, la, lb) {
+    var max = Math.max(a, b) || 1, W = 420, L = 140, R = 62, bw = W - L - R, y = 30;
+    function bar(label, val, fill, yy) {
+      var w = Math.max(val > 0 ? 3 : 0, Math.round(bw * val / max));
+      return '<text x="0" y="' + (yy + 22) + '" font-size="16" fill="#0D1F2D">' + esc(label) + '</text>' +
+        '<rect x="' + L + '" y="' + yy + '" width="' + w + '" height="32" rx="4" fill="' + fill + '"' + (fill === '#D4AF37' ? ' stroke="#8A6D12" stroke-width="1"' : '') + '></rect>' +
+        '<text x="' + (L + w + 8) + '" y="' + (yy + 22) + '" font-size="18" font-weight="700" fill="#0D1F2D">' + fmt(val) + '</text>';
+    }
+    return '<div class="chart" role="img" aria-label="' + esc(title + ': ' + lb + ' ' + b + ', ' + la + ' ' + a) + '"><svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" font-family="Public Sans, system-ui, sans-serif">' +
+      '<text x="0" y="18" font-size="18" font-weight="700" fill="#0D1F2D">' + esc(title) + '</text>' +
+      bar(lb, b, '#D4AF37', y) + bar(la, a, '#0D1F2D', y + 44) + '</svg></div>';
+  }
+  function change(a, b, unit) { var d = a - b; return d === 0 ? 'Same as last month' : (d > 0 ? 'Up ' : 'Down ') + fmt(Math.abs(d)) + ' ' + unit + ' from last month'; }
+  function renderReport() {
+    var v = formVals(fR), errs = [];
+    var n = {calls: num(v.calls), callsLast: num(v.callsLast), reviews: num(v.reviews), rating: num(v.rating, 1), uptime: num(v.uptime, 1), visits: num(v.visits), visitsLast: num(v.visitsLast)};
+    var labels = {calls: 'Calls this month', callsLast: 'Calls last month', reviews: 'New reviews', rating: 'Average rating', uptime: 'Uptime', visits: 'Visits this month', visitsLast: 'Visits last month'};
+    Object.keys(n).forEach(function (k) { if (isNaN(n[k]) && n[k] !== null) { errs.push(labels[k] + ': numbers only.'); n[k] = null; } });
+    if (n.rating !== null && n.rating > 5) { errs.push('Average rating must be 5 or less.'); n.rating = null; }
+    if (n.uptime !== null && n.uptime > 100) { errs.push('Uptime must be 100 or less.'); n.uptime = null; }
+    $('r_err').hidden = !errs.length; $('r_err').textContent = errs.join(' ');
+    var mThis = monthName(v.month) || 'This month', mLast = monthName(v.month, 1) || 'Last month';
+    var h = head('Monthly Report', v.month ? esc(mThis) : '<span class="ph">[month]</span>');
+    h += '<h2 style="font-size:1.5em;margin:0 0 8px">' + ph(v.client, 'Client business') + '</h2>';
+    var tiles = '';
+    function tile(val, label, extra) { tiles += '<div class="tile"><b>' + val + '</b><span>' + label + '</span>' + (extra ? '<div class="sm">' + extra + '</div>' : '') + '</div>'; }
+    if (n.calls !== null) tile(fmt(n.calls), 'Phone calls', n.callsLast !== null ? change(n.calls, n.callsLast, 'calls') : '');
+    if (n.reviews !== null) tile(fmt(n.reviews), 'New reviews');
+    if (n.rating !== null) tile(n.rating.toFixed(1) + ' / 5', 'Average rating');
+    if (n.uptime !== null) tile(n.uptime + '%', 'Website uptime');
+    if (n.visits !== null) tile(fmt(n.visits), 'Site visits', n.visitsLast !== null ? change(n.visits, n.visitsLast, 'visits') : '');
+    h += tiles ? '<div class="tiles">' + tiles + '</div>' : '<p><span class="ph">[Type the numbers on the left]</span></p>';
+    var charts = '';
+    if (n.calls !== null && n.callsLast !== null) charts += bars('Phone calls', n.calls, n.callsLast, mThis, mLast);
+    if (n.visits !== null && n.visitsLast !== null) charts += bars('Site visits', n.visits, n.visitsLast, mThis, mLast);
+    if (charts) h += '<div class="two">' + charts + '</div>';
+    function list(s, empty) { var a = String(s || '').split('\n').map(function (x) { return x.replace(/^\s*[-*•]\s*/, '').trim(); }).filter(Boolean); return a.length ? '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p><span class="ph">[' + empty + ']</span></p>'; }
+    h += '<div class="two"><div><h3>Wins this month</h3>' + list(v.wins, 'Add wins') + '</div><div><h3>Plan for next month</h3>' + list(v.plan, 'Add the plan') + '</div></div>';
+    h += '<div class="ft"><span>Prepared by 3G\'s Web Solutions · Dr. Robert D. Graham · ' + PHONE + '</span><span>Numbers from the call log, Google profile and hosting records.</span></div>';
+    $('d-report').innerHTML = h;
+    store('report', v);
+  }
+
+  /* ---------- shared: tabs, print, download, clear ---------- */
+  var R = {contract: renderContract, invoice: renderInvoice, report: renderReport};
+  var TITLES = {contract: 'Website Agreement', invoice: 'Invoice', report: 'Monthly Report'};
+  var tabs = Array.prototype.slice.call(D.querySelectorAll('[role=tab]'));
+  function show(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t.id === 't-' + name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus();
+    });
+    try { localStorage.setItem('tkBill_tab', name); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.id.slice(2)); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return; e.preventDefault(); j = (j + tabs.length) % tabs.length; show(tabs[j].id.slice(2), true);
+    });
+  });
+  D.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-print')); try { window.print(); } catch (e) { toast('Use your browser menu: Print.'); } }); });
+  function fileName(k) {
+    var base = k === 'invoice' ? ($('i_num').value || 'invoice') : k === 'report' ? ('report-' + ($('r_client').value || 'client') + '-' + ($('r_month').value || '')) : ('contract-' + ($('c_biz').value || $('c_name').value || 'client'));
+    return base.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') + '.html';
+  }
+  function docHtml(k) {
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + TITLES[k] + ' - 3G\'s Web Solutions</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700&display=swap">' +
+      '<style>body{margin:0;background:#F9F5EF;padding:16px}@page{size:letter;margin:0.5in}@media print{body{background:#fff;padding:0}.doc{border:0!important;padding:0!important;max-width:none!important}}' + $('doccss').textContent + '.doc{margin:0 auto}</style></head><body>' +
+      '<article class="doc">' + $('d-' + k).innerHTML + '</article></body></html>';
+  }
+  D.querySelectorAll('[data-dl]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-dl');
+      try {
+        var url = URL.createObjectURL(new Blob([docHtml(k)], {type: 'text/html'})), a = D.createElement('a');
+        a.href = url; a.download = fileName(k); D.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000); toast('Downloaded ' + a.download);
+      } catch (e) { toast('Download did not work in this browser. Use Print / Save PDF.'); }
+    });
+  });
+  var FORMS = {contract: fC, invoice: fI, report: fR};
+  D.querySelectorAll('[data-clear]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-clear'); if (!confirm('Clear this form? Your typing on this form will be erased.')) return;
+      FORMS[k].reset(); if (k === 'invoice') { lines = []; drawLines(); $('i_num').value = suggestNum(); $('i_date').value = isoToday(); }
+      if (k === 'contract') $('c_care').value = '97';
+      R[k](); toast('Form cleared.');
+    });
+  });
+  fC.addEventListener('input', renderContract); fC.addEventListener('change', renderContract);
+  fI.addEventListener('input', function (e) { if (!e.target.closest('#i_lines')) renderInvoice(); }); fI.addEventListener('change', function (e) { if (!e.target.closest('#i_lines')) renderInvoice(); });
+  fR.addEventListener('input', renderReport); fR.addEventListener('change', renderReport);
+
+  /* load drafts */
+  setVals(fC, store('contract'));
+  var iv = store('invoice'); setVals(fI, iv); if (iv && Array.isArray(iv.lines)) lines = iv.lines.filter(function (l) { return l && typeof l === 'object'; }).map(function (l) { return {d: String(l.d || ''), q: String(l.q == null ? '1' : l.q), p: String(l.p || '')}; });
+  if (!$('i_num').value) $('i_num').value = suggestNum();
+  if (!$('i_date').value) $('i_date').value = isoToday();
+  setVals(fR, store('report'));
+  drawLines(); renderContract(); renderInvoice(); renderReport();
+  var t0 = null; try { t0 = localStorage.getItem('tkBill_tab'); } catch (e) {}
+  var hashTab = (location.hash || '').slice(1);
+  show(R[hashTab] ? hashTab : (R[t0] ? t0 : 'contract'));
+})();
+</script>
+</body>
+</html>

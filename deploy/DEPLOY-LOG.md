@@ -260,3 +260,18 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Local: 20 tries answered normally, the 21st and 22nd got 429.
   - Live: empty cart → "Your cart is empty." (400). A real 1-item cart → Stripe checkout link (200). Stopped before the payment page; that session just expires.
 - **Undo:** restore `api/checkout.php.bak-20261207-cs`.
+
+## 12/07/2026 — Fix #26: sign-in carries into every desk page; demo mode works everywhere (27 desk pages, desk/demo.js, desk/index.html)
+- **Found:**
+  - Desk pages opened in a new tab lost the sign-in. Messages, Reach, 3GS Checkout and Content Studio had no remember-me startup, so they showed "Sign in first" even for the owner.
+  - Demo mode (`?demo=1`) never reached those pages.
+- **What:**
+  - **Startup line (`cc-boot`) on 27 pages:** addons, analyzer, app-maker, apps, billing, blocks, bookings, checkout, content-studio, gallery, headlines, heat, intake, kanban, launch, leads, messages, motioncard, og, organic, photos, prompts, proposals, reach, refs, tools, web-studio. It restores the sign-in from remember-me and loads demo mode only in a demo session. Normal use is otherwise unchanged.
+  - **`demo.js` v3:** links to other desk pages keep `?demo=1`. Unknown screens get valid empty replies (`{ok:true}`). Sell, Messages, Lead Hunter, Reach and Content Studio get real empty-shape samples captured from the server code. Copies in `desk/pages/`.
+- **Tested live:**
+  - All 27 pages in demo: 0 sign-in walls, 0 page errors.
+  - Remember-me restores the sign-in on 26 of 27. Photos clears a wrong key by design.
+  - Signed out: no key leaks.
+  - Main desk demo: 49 tabs clicked, 0 errors at 1366 and 390. The demo link keeps `?demo=1`.
+- **Security check:** old `_backup_*`, `_backups`, `_inst*`, `_cp*`, `_install`, `fix`, `tt-practice` folders all answer 403 from the web.
+- **Undo:** restore `desk/<page>.html.bak-20261207-cs`, `desk/demo.js.bak-20261207-cs`, `desk/index.html.bak-20261207-cs6`.
