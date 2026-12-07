@@ -185,3 +185,11 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - The Dec 11 goal in Companion and Site Factory is the live sprint goal. Set the next one after Dec 11.
   - `clients.php` accepts `?k=`. It may be used from another site, so it was not changed blindly.
   - `seen.php` trusts X-Forwarded-For. It only affects preview view counts.
+
+## 12/07/2026 — Fix #19: course, download and 3GS Checkout sales stay out of the print queue (api/money_lib.php)
+- **Found (was "NOT VERIFIED"):** `tts_load_orders()` pulls every paid Stripe checkout, so digital downloads, Academy memberships and 3GS Checkout sales showed in Orders as "New" shirts to print, under "Threaded Truths".
+- **What:** those sessions are tagged `kind` = digital / academy / 3gs and get a clear store name ("Digital store", "Blueprint Academy", "3GS Checkout"). Their default status is "archived" (done), so they never enter the print queue. They still count in money totals. Apparel orders are unchanged.
+- **Also:** removed a stray space before `<?php` on line 1 that sent a blank byte ahead of every money and orders response.
+- **Tested:** fake Stripe list. The shirt order stayed `new`, and the digital, academy and 3gs sales were labeled and `archived`.
+- **Live check:** sha1 matches. orders, money, stats, ship and analytics2 all answer the normal locked JSON (no errors).
+- **Undo:** restore `api/money_lib.php.bak-20261207-cs`.
