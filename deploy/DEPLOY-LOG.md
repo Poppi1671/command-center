@@ -233,3 +233,21 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Customer invoice page renders "PAID".
   - Live desk (demo), 1366 and 390 wide: Delivered filter and buttons show, and Invoice opens `/invoice/?id=…&t=…`. 0 errors.
 - **Undo:** restore `api/{orders,money_lib,analytics2,stock,invoices}.php.bak-20261207-cs4` and `desk/index.html.bak-20261207-cs4`.
+
+## 12/07/2026 — Fix #24: Shopify custom orders now land in the Order Desk (api/shopify_orders_lib.php, orders.php, money.php, desk/index.html)
+- **Found:** with the Shopify checkout switch on, custom apparel carts are paid in Shopify and never came back. No Order Desk card, print queue, stock deduction, profit or Ship-by reminder.
+- **What:** new `shopify_orders_lib.php` (read-only against Shopify) pulls PAID / partly refunded / refunded orders **tagged `custom-order`** from the last 60 days into `tt_data/orders/shopify-<id>.json`, in the same format the Stripe webhook writes. The cart ref ("Order ref") links the full design details.
+  - Gifts4us dropship sales (no `custom-order` tag) are never imported.
+  - Unpaid drafts are skipped.
+  - Refunds become `tt_data/refunds/shopify-<id>.json`, so profit and status follow.
+  - Cancelled orders are archived (only if not already being worked).
+- **When:** whenever Orders or Money loads (not the fast first load), at most every 10 minutes. `orders.php?sync=shopify` forces a run. Timeouts are 8 seconds, and errors are swallowed, so the desk never breaks. Not connected: does nothing.
+- **Desk:** Shopify order cards show a "Shopify" button (opens the order in Shopify admin) instead of "Stripe".
+- **Tested:** against a fake Shopify server with 5 orders:
+  - Paid with cart: in, with the right store, cart and profit.
+  - Partly refunded: in, $20 refunded.
+  - Unpaid: skipped. Dropship: skipped.
+  - Cancelled: in and archived.
+  - The 2nd load was throttled. Forced re-run made 0 duplicates.
+- **Live check:** hashes match. orders and money answer 403 without the password. The lib answers 404 to the web. Desk demo: 0 errors.
+- **Undo:** remove `api/shopify_orders_lib.php`. Restore `api/{orders,money}.php.bak-20261207-cs5` and `desk/index.html.bak-20261207-cs5`.

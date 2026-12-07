@@ -10,5 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   tt_update('order_status.json', function ($d) use ($id, $st) { $d[$id] = ['status' => $st, 'at' => time()]; return ['data' => $d]; });
   tt_json(['ok' => true]);
 }
+$sync = null;   // 12/07/2026: pull paid Shopify custom orders in first (at most every 10 min; ?sync=shopify forces)
+if (is_file(__DIR__ . '/shopify_orders_lib.php')) { require_once __DIR__ . '/shopify_orders_lib.php'; $sync = tt_shopify_import_orders(($_GET['sync'] ?? '') === 'shopify'); }
 $d = tts_load_orders(true);
-tt_json(['orders' => $d['orders'], 'stripe' => $d['stripe'], 'now' => time()]);
+tt_json(['orders' => $d['orders'], 'stripe' => $d['stripe'], 'shopify' => $sync, 'now' => time()]);

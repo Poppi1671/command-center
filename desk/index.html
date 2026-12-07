@@ -242,7 +242,7 @@ function itemTable(o){
   var c = items(o);
   if (c.length) return '<table>' + c.map(function(i){ return '<tr><td style="width:34px"><b>' + esc(i.qty || 1) + '×</b></td><td><b>' + esc(i.w || '') + '</b> ' + esc(i.r || '') + '<br><span class="mute">' + esc([GN[i.g] || i.g, i.color, i.size].filter(Boolean).join(' · ')) + '</span>' + (i.side ? '<span class="side">' + esc(TTSIDEL(i.side)) + ' PRINT</span>' : '') + (i.sl ? '<span class="side" style="background:#6D28D9">SLEEVE: ' + esc(i.sl) + '</span>' : '') + (i.nn ? '<span class="side" style="background:#0F766E">BACK: ' + esc(i.nn.n + ' #' + i.nn.num) + '</span>' : '') + (i.camp ? '<span class="pst">GROUP PAGE: ' + esc(i.camp) + '</span>' : '') + (i.g !== 'tum' ? '<span class="pst">' + ({std:'AS STORE',dist:'DISTRESSED',reg:'REGULAR (CLEAN)'})[i.ps || 'std'] + '</span>' : '') + (i.art ? '<span class="pst" style="background:#7C2D12;color:#fff">ART: ' + esc(({asis:'AS-IS $15',clean:'CLEANUP $35',text:'TEXT DESIGN $49',design:'DESIGN IT $125',detail:'DETAILED $250'})[i.art] || i.art) + (i.artrush ? ' · 24H PROOF' : '') + '</span>' : '') + (i.an ? '<br><span class="mute"><b>Customer notes:</b> ' + esc(i.an) + '</span>' : '') + (/^CUSTOM DESIGN (CD-[A-Z0-9-]+)/.test(i.w || '') ? '<br><button class="btn sm noprint" onclick="TTART.openUpload(\'' + esc(RegExp.$1) + '\',\'' + esc(i.g) + '\',\'' + esc(i.side || '') + '\',\'' + esc(i.size || '') + '\')">Open customer art</button>' : '<br><button class="btn sm noprint" data-mk="' + esc(JSON.stringify({w:i.w || '', r:i.r || '', g:i.g || '', color:i.color || '', size:i.size || '', side:i.side || '', ps:i.ps || 'std', camp:i.camp || ''})) + '" onclick="TT.mkPrint(this)">Make print file</button>') + '</td></tr>'; }).join('') + '</table>';
   if (o.lines && o.lines.length) return '<table>' + o.lines.map(function(l){ return '<tr><td><b>' + esc(l.qty) + '×</b></td><td>' + esc(l.desc) + '</td><td class="r">' + m(l.amount) + '</td></tr>'; }).join('') + '</table>';
-  return '<p class="mute">Item details are in Stripe for this order.</p>';
+  return '<p class="mute">Item details are in ' + (/^shopify_/.test(o.key || '') ? 'Shopify' : 'Stripe') + ' for this order.</p>';
 }
 function addr(a){ if (!a) return ''; var ad = a.address || a; return esc([a.name, ad.line1, ad.line2, [ad.city, ad.state, ad.postal_code].filter(Boolean).join(' ')].filter(Boolean).join(', ')); }
 function rOrders(){
@@ -262,7 +262,7 @@ function rOrders(){
       '<button class="btn sm ghost" onclick="TT.label(\'' + esc(o.key) + '\')">Real label cost</button>' +
       '<button class="btn sm ghost" onclick="TT.invo(\'' + esc(o.key) + '\')" title="Make (or open) a paid invoice for this order">🧾 Invoice</button>' +
       (o.email ? '<a class="btn sm ghost" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Urban Canvas order') + '">Email</a>' : '') +
-      '<a class="btn sm ghost" target="_blank" rel="noopener" href="https://dashboard.stripe.com/' + (o.payment_intent ? 'payments/' + esc(o.payment_intent) : 'checkout/sessions/' + esc(o.session || o.key)) + '">Stripe</a></div></div>';
+      (/^shopify_\d+$/.test(o.key) ? '<a class="btn sm ghost" target="_blank" rel="noopener" href="https://admin.shopify.com/orders/' + esc(o.key.slice(8)) + '">Shopify</a>' : '<a class="btn sm ghost" target="_blank" rel="noopener" href="https://dashboard.stripe.com/' + (o.payment_intent ? 'payments/' + esc(o.payment_intent) : 'checkout/sessions/' + esc(o.session || o.key)) + '">Stripe</a>') + '</div></div>';
   }).join('');
 }
 
