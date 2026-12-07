@@ -63,3 +63,9 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - **Tested:** local server with fixtures. The opted-out site subscriber and the unsubscribed oe contact were never added, the suppressed contact already in Reach was marked unsub, and the clean contacts were imported.
 - **Live check:** live sha1 matches the build (5d0a3c0c…). Desk actions still answer 401 without a key. The backup answers 403 publicly.
 - **Undo:** copy `api/reach.php.bak-20261207-cs` back over `api/reach.php`.
+
+## 12/07/2026 — Fix #4: automatic review and come-back emails respect opt-outs and carry an unsubscribe link (api/auto.php)
+- **What:** new `tta_optout()` checks every opt-out list (site subscribers, Reach contacts unsubscribed or bounced, `oe/suppress.json`). Opted-out people are never sent the review-request or come-back email. Both emails now end with a one-click unsubscribe link (the existing `unsubscribe.php`) and the Davenport mailing address, as CAN-SPAM requires.
+- **Tested:** unit run. 3 opted-out fixtures were blocked, a clean address passed, and both email bodies were printed with the footer.
+- **Live check:** live sha1 matches the build (53ef1947…). The page still answers 403 without the desk password.
+- **Undo:** copy `api/auto.php.bak-20261207-cs` back over `api/auto.php`.
