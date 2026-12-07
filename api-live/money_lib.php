@@ -147,15 +147,17 @@ function tts_profit($o, $set) {
   if (!empty($o['label_cost'])) $postage = (int)$o['label_cost'];
   $stripe = $total > 0 ? (int)round($total * $set['stripe_pct'] / 100 + $set['stripe_fixed'] * 100) : 0;
   $itemsRev = max(0, $total - $ship - $fee);
-  $tax = !empty($set['tax_absorbed']) ? (int)round($itemsRev * $set['sales_tax_pct'] / (100 + $set['sales_tax_pct'])) : 0;
+  // 12/07/2026: digital downloads, Academy memberships and 3GS web services are not taxed like apparel in Florida, so no sales tax on them
+  $taxable = empty($o['kind']) ? $itemsRev : 0;
+  $tax = !empty($set['tax_absorbed']) ? (int)round($taxable * $set['sales_tax_pct'] / (100 + $set['sales_tax_pct'])) : 0;
   $refunded = (int)($o['refunded'] ?? 0);
   $full = $refunded >= $total && $total > 0;
   $st = $o['status'] ?? 'new';
   $printed = in_array($st, ['printed', 'shipped', 'delivered', 'archived'], true);
   $shipped = in_array($st, ['shipped', 'delivered', 'archived'], true);
-  if ($full) { $tax = 0; if (!$printed) $cost = 0; if (!$shipped) $postage = 0; }
+  if ($full) { $tax = 0; $taxable = 0; if (!$printed) $cost = 0; if (!$shipped) $postage = 0; }
   $net = $total - $refunded;
   $profit = $net - $stripe - (int)round($cost) - $postage - $tax;
   return ['revenue' => $total, 'refunded' => $refunded, 'net' => $net, 'stripe' => $stripe, 'cost' => (int)round($cost), 'postage' => $postage,
-    'tax' => $tax, 'shipping_collected' => $ship, 'fee_collected' => $fee, 'profit' => $profit, 'weight_lb' => round($wt, 2), 'pieces' => $pieces];
+    'tax' => $tax, 'taxable' => $taxable, 'shipping_collected' => $ship, 'fee_collected' => $fee, 'profit' => $profit, 'weight_lb' => round($wt, 2), 'pieces' => $pieces];
 }

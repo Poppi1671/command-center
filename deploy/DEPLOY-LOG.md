@@ -287,3 +287,16 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Every one of the 64 desk pages is reachable. 30 tool pages open from the **All apps** page, which was buried inside a tab. It's now a permanent menu item: **Today → 🧩 All apps (every tool)** (65 tools).
 - **Tested live, 1366 and 390 wide:** the card is first with gold buttons, no sideways scroll, 0 errors. The All apps link is visible and opens. Main desk demo: 49 tabs, 0 errors. Today menu stays open on re-click.
 - **Undo:** restore `desk/navgroups.js.bak-20261207-cs3` and the previous `desk/index.html` backup.
+
+## 12/07/2026 — Fix #28: Tax & Ledger page + sales tax only on apparel (api/ledger.php, api/money_lib.php, desk/ledger.html, Money menu)
+- **Sales tax fix (`money_lib.php`):** the 7% absorbed Polk County tax was charged against every sale. Digital downloads, Academy memberships and 3GS web services are no longer taxed. Profit on those goes up by the tax that was wrongly taken out.
+- **New `ledger.php`** (desk password):
+  - `?a=summary&year=` gives month-by-month and quarter totals: orders, gross, refunds, net, shipping, taxable sales, FL sales tax, card fees, blanks, postage, profit.
+  - `?a=csv&year=` downloads the ledger (every paid order plus every paid invoice not made from an order). Test orders and draft invoices are left out.
+  - Partial refunds reduce tax in proportion. Spreadsheet formula text in customer names is neutralized.
+- **New page:** **Money → 🧾 Tax & Ledger** (`desk/ledger.html`). Year picker, yearly and quarterly sales-tax cards, a monthly table with quarter subtotals, a CSV download and Print. Demo mode shows sample numbers.
+- **Tested:**
+  - Local: $134.26 order = $123.28 taxable / $8.07 tax. A $107 order half refunded = $3.50 tax. A paid $535 invoice = $35 tax. The test order and draft invoice are left out. No password: 403.
+  - Live: menu link and page work at 1366 and 390 wide, 0 errors. The main desk still clicks through 49 tabs with 0 errors.
+- **Note on the page:** tax comes from Settings. Card fees and blanks are estimates. Confirm with your accountant before filing.
+- **Undo:** remove `api/ledger.php` and `desk/ledger.html`. Restore `api/money_lib.php.bak-20261207-cs6`, `desk/demo.js.bak-20261207-cs2`, `desk/index.html.bak-20261207-cs7`, `desk/navgroups.js.bak-20261207-cs4`.

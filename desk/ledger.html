@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><script>/*cc-boot 12/07/2026: keep sign-in in new tabs (remember-me) + demo mode on every desk page*/try{var S=sessionStorage,q=location.search;if(/[?&]demo=1/.test(q)){S.setItem("ccDemo","1");S.setItem("ttDesk","demo-mode-sample-data")}if(/[?&]demo=0/.test(q)){S.removeItem("ccDemo");if(S.getItem("ttDesk")==="demo-mode-sample-data")S.removeItem("ttDesk")}if(!S.getItem("ttDesk")){var r=JSON.parse(localStorage.getItem("ttDeskR")||"null");if(r&&r.k&&r.e>Date.now())S.setItem("ttDesk",r.k)}if(S.getItem("ccDemo")==="1")document.write('<script src="/desk/demo.js?v=4"><\/script>')}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Tax &amp; Ledger · 3G's Command Center</title>
+<style>
+:root{--ink:#1B1714;--gold:#C9A24E;--gold2:#E3C57F;--cream:#F3ECDF;--mut:#BDB3A3;--line:rgba(243,236,223,.14)}
+*{box-sizing:border-box}body{margin:0;background:#0F0D0B;color:var(--cream);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:#171310}
+header a.back{color:var(--gold2);text-decoration:none;font-weight:700}h1{margin:0;font-size:22px}h1 span{color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+select,button{font:700 16px system-ui,sans-serif;min-height:46px;border-radius:999px;padding:10px 18px;border:2px solid var(--gold);background:rgba(0,0,0,.3);color:var(--gold2);cursor:pointer}
+button.g{background:var(--gold);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.card{background:#1B1714;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.card h3{margin:0 0 6px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.big{font-size:26px;font-weight:800}.mut{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#1B1714}
+table{border-collapse:collapse;width:100%;min-width:860px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);position:sticky;top:0;background:#211C18}th:first-child,td:first-child{text-align:left}
+tr.q td{background:rgba(201,162,78,.10);font-weight:800}tr.t td{background:rgba(201,162,78,.2);font-weight:800}
+td.tax{color:#F3D27A;font-weight:800}.note{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(201,162,78,.08);border-radius:8px;color:var(--mut);font-size:14px}
+.err{padding:16px;border:1px solid #b44;border-radius:12px;background:#2a1212}
+</style></head><body>
+<header><a class="back" href="index.html">← Command Center</a><h1>🧾 Tax <span>&amp;</span> Ledger</h1><span class="mut" id="sub"></span></header>
+<main>
+<div class="bar"><label class="mut" for="yr">Year</label><select id="yr"></select><button class="g" id="csv" type="button">⬇ Download ledger (CSV)</button><button id="pr" type="button" onclick="window.print()">Print</button></div>
+<div id="app"><div class="card">Loading…</div></div>
+</main>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+  var $ = function(id){ return document.getElementById(id); };
+  var now = new Date().getFullYear(), yr = $('yr');
+  for (var y = now; y >= now - 3; y--) yr.innerHTML += '<option>' + y + '</option>';
+  function m(c){ return '$' + ((+c || 0) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var COLS = [['orders','Orders'],['gross','Gross sales'],['refunded','Refunds'],['net','Net sales'],['shipping','Shipping'],['taxable','Taxable sales'],['tax','FL sales tax'],['fees','Card fees'],['cogs','Blanks'],['postage','Postage'],['profit','Profit']];
+  function row(r, label, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + esc(label) + '</td>' + COLS.map(function(c){ return '<td' + (c[0] === 'tax' ? ' class="tax"' : '') + '>' + (c[0] === 'orders' ? (r.orders || 0) : m(r[c[0]])) + '</td>'; }).join('') + '</tr>'; }
+  function load(){
+    if (!K) { $('app').innerHTML = '<div class="err">Sign in on the <a href="index.html" style="color:#E3C57F">Command Center</a> first, then come back.</div>'; return; }
+    fetch('../api/ledger.php?a=summary&year=' + yr.value, {headers: {'X-TT-Key': K}, cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.months) { $('app').innerHTML = '<div class="err">' + esc((d && d.error) || (d && d.demo ? 'Demo mode: open with real data to see your ledger.' : 'Could not load the ledger.')) + '</div>'; return; }
+      $('sub').textContent = 'Sales tax ' + d.tax_pct + '% ' + (d.tax_included ? '(included in prices)' : '');
+      var t = d.total, qs = d.quarters;
+      var h = '<div class="cards">' +
+        '<div class="card"><h3>Net sales ' + d.year + '</h3><div class="big">' + m(t.net) + '</div><div class="mut">' + t.orders + ' orders &amp; paid invoices</div></div>' +
+        '<div class="card"><h3>FL sales tax ' + d.year + '</h3><div class="big" style="color:#F3D27A">' + m(t.tax) + '</div><div class="mut">on ' + m(t.taxable) + ' taxable sales</div></div>' +
+        '<div class="card"><h3>Profit ' + d.year + '</h3><div class="big">' + m(t.profit) + '</div><div class="mut">after fees, blanks, postage, tax</div></div>' +
+        qs.map(function(q){ return '<div class="card"><h3>' + q.quarter + ' sales tax</h3><div class="big">' + m(q.tax) + '</div><div class="mut">' + m(q.net) + ' net · ' + q.orders + ' orders</div></div>'; }).join('') + '</div>';
+      h += '<div class="tw"><table><thead><tr><th>Month</th>' + COLS.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
+      d.months.forEach(function(mo, i){ h += row(mo, mo.name); if (i % 3 === 2) h += row(qs[(i - 2) / 3], qs[(i - 2) / 3].quarter + ' total', 'q'); });
+      h += row(t, 'Year total', 't') + '</tbody></table></div><p class="note">' + esc(d.note) + '</p>';
+      $('app').innerHTML = h;
+    }).catch(function(){ $('app').innerHTML = '<div class="err">No connection to the server. Try again.</div>'; });
+  }
+  $('csv').onclick = function(){
+    if (!K) return;
+    fetch('../api/ledger.php?a=csv&year=' + yr.value, {headers: {'X-TT-Key': K}, cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ledger-' + yr.value + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }).catch(function(){ alert('Could not download the ledger.'); });
+  };
+  yr.onchange = load; load();
+})();
+</script>
+</body></html>
