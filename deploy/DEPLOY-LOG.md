@@ -319,5 +319,5 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 
 ## 12/08/2026 — Fix #30: phone fit for Reach and Social + full test sweep (desk/reach.html, desk/social.html, docs/TEST-REPORT-20261208.md)
 - Reach: on a phone, tables now scroll inside their box (the page was 587 wide on a 390 screen). Social: dropdowns are capped at screen width.
-- **Full live sweep:** 296 checks, all passing. See `docs/TEST-REPORT-20261208.md`.
+- **Full sweep:** 294 checks, all passing. See `docs/TEST-REPORT-20261208.md`.
 - **Undo:** restore `desk/reach.html.bak-20261208-cs30` and `desk/social.html.bak-20261208-cs30`.
