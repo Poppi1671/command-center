@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElevenLabs Studio · Command Center</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#14110D;--mute:#5E5648;--line:#E6DCC8;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A;--red:#B42318;--ok:#1E6B4F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:var(--gold2);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a{color:var(--gold2);text-decoration:none;font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:8px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:.04em}
+main{max-width:1080px;margin:0 auto;padding:26px 18px 130px}
+.hero h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 6px}.hero h2 i{color:var(--gold)}
+.hero p{margin:0 0 16px;color:var(--mute);max-width:720px}
+.plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0 0 16px}
+.plan b{font-size:18px}.meter{flex:1 1 220px;height:10px;border-radius:99px;background:rgba(120,110,95,.2);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#C9A24E,#F3D27A);width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tab{min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:800 15px system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--gold);color:#14110D}
+.panel{display:none;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.panel.on{display:block}
+.panel h3{margin:0 0 4px;font-size:22px}.panel .d{margin:0 0 14px;color:var(--mute)}
+label{display:block;font-weight:800;margin:14px 0 6px}
+textarea,input[type=text],input[type=number],select{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input[type=file]{font:inherit;width:100%;padding:12px;border:2px dashed var(--gold);border-radius:12px;background:transparent}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+input[type=range]{width:100%}
+.go{margin-top:16px;min-height:54px;padding:14px 26px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#14110D;font:800 17px system-ui,sans-serif;cursor:pointer}
+.go[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-weight:800}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.out{margin-top:14px}.out audio,.out video{width:100%;margin-top:8px;border-radius:12px}
+.out pre{white-space:pre-wrap;background:rgba(0,0,0,.05);padding:14px;border-radius:12px;max-height:340px;overflow:auto;font:15px/1.5 system-ui,sans-serif}
+.dl{display:inline-flex;margin-top:8px;font-weight:800;color:var(--gold)}
+.pv{display:grid;gap:10px;margin-top:12px}.pv div{padding:12px;border-radius:12px;border:1px solid var(--line)}.pv button{margin-top:6px}
+.rec{display:grid;gap:10px}.rec .it{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.rec .it b{flex:1 1 260px}.rec .k{font:800 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.sm{min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:inherit;font:800 14px system-ui,sans-serif;cursor:pointer}
+#gate{display:none;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+@media (max-width:700px){main{padding:20px 16px 130px}.tabs{flex-wrap:nowrap;overflow-x:auto}.tab{flex:0 0 auto}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Command Center</a><h1>🎙 ELEVENLABS STUDIO</h1><a href="connections.html#c=elevenlabs">🔌 Connector</a></header>
+<main>
+  <section class="hero"><h2>Every <i>ElevenLabs</i> tool, one studio</h2>
+    <p>Your voice, sound effects, music, voice changer, clean audio, transcripts, new voices and dubbing. Runs on the ElevenLabs plan you already pay for. Everything you make is saved under Recent.</p></section>
+  <div id="gate"></div>
+  <div class="plan" id="plan"><b>Plan: checking…</b><div class="meter"><i id="meterI"></i></div><span id="planTxt"></span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <section class="panel" data-p="voice"><h3>🎙 Voice</h3><p class="d">Type it, pick a voice (yours is first), and hear it. Great for ads, intros and the companion.</p>
+    <label for="vT">What to say</label><textarea id="vT" maxlength="5000" placeholder="Excellence is a habit. Welcome to 3G's."></textarea>
+    <div class="row"><div><label for="vV">Voice</label><select id="vV"></select></div>
+    <div><label for="vM">Quality</label><select id="vM"><option value="eleven_multilingual_v2">Best (Multilingual v2)</option><option value="eleven_v3">Most expressive (v3)</option><option value="eleven_flash_v2_5">Fastest, half the cost (Flash)</option></select></div></div>
+    <div class="row"><div><label for="vS">Steady ↔ Expressive</label><input id="vS" type="range" min="0" max="1" step=".05" value=".5"></div><div><label for="vY">Style</label><input id="vY" type="range" min="0" max="1" step=".05" value=".2"></div></div>
+    <button class="go" data-run="tts">Make it</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="sfx"><h3>🔊 Sound effects</h3><p class="d">Describe any sound. Crowd cheering, cash register, cinematic whoosh, rain on a tin roof.</p>
+    <label for="sT">Describe the sound</label><input id="sT" type="text" maxlength="450" placeholder="Deep cinematic whoosh into a heavy gold impact">
+    <div class="row"><div><label for="sD">Length in seconds (0 = auto)</label><input id="sD" type="number" min="0" max="22" step=".5" value="0"></div><div><label for="sI">Follow my words exactly</label><input id="sI" type="range" min="0" max="1" step=".05" value=".4"></div></div>
+    <button class="go" data-run="sfx">Make the sound</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="music"><h3>🎵 Music</h3><p class="d">Describe the song: mood, instruments, tempo, vocals or not. Use it under ads and videos.</p>
+    <label for="mT">Describe the music</label><textarea id="mT" maxlength="2000" placeholder="Triumphant gospel-inspired orchestral build, choir hums, big drums, no lyrics, 90 BPM"></textarea>
+    <label for="mD">Length in seconds</label><input id="mD" type="number" min="10" max="300" value="30">
+    <button class="go" data-run="music">Make the music</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="changer"><h3>🔁 Voice changer</h3><p class="d">Upload a recording. It comes back in another voice, keeping your timing and emotion.</p>
+    <label for="cF">Recording</label><input id="cF" type="file" accept="audio/*,video/*">
+    <label for="cV">Turn it into</label><select id="cV"></select>
+    <button class="go" data-run="changer">Change the voice</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="isolate"><h3>🧼 Clean audio</h3><p class="d">Removes background noise, music and echo so only the voice is left.</p>
+    <label for="iF">Recording</label><input id="iF" type="file" accept="audio/*,video/*">
+    <button class="go" data-run="isolate">Clean it</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="stt"><h3>📝 Speech to text</h3><p class="d">Upload a call, video or voice note. Get the words back, with who said what.</p>
+    <label for="tF">Audio or video</label><input id="tF" type="file" accept="audio/*,video/*">
+    <button class="go" data-run="stt">Get the words</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="design"><h3>✨ Design a voice</h3><p class="d">Describe a voice that does not exist yet. Hear 3 takes, keep the best one.</p>
+    <label for="dT">Describe the voice</label><textarea id="dT" maxlength="1000" placeholder="A warm, deep, confident Black man in his fifties, Southern pastor cadence, calm and wise, studio quality"></textarea>
+    <button class="go" data-run="design">Make 3 takes</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="dub"><h3>🌎 Dubbing</h3><p class="d">Upload a video or audio. Get it back in another language, in the same voices.</p>
+    <label for="bF">Video or audio</label><input id="bF" type="file" accept="audio/*,video/*">
+    <label for="bL">Into</label><select id="bL"><option value="es">Spanish</option><option value="fr">French</option><option value="pt">Portuguese</option><option value="de">German</option><option value="it">Italian</option><option value="ht">Haitian Creole</option><option value="zh">Chinese</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="en">English</option></select>
+    <button class="go" data-run="dub">Start dubbing</button><div class="msg"></div><div class="out"></div></section>
+
+  <section class="panel" data-p="recent"><h3>📼 Recent</h3><p class="d">Everything made here. Play, download or remove.</p><div class="rec" id="rec"></div></section>
+</main>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var API = '../api/eleven.php?a=';
+  function api(a, body){
+    var o = {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K}, cache: 'no-store'};
+    if (body instanceof FormData) o.body = body; else if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+    return fetch(API + a, o).then(function(r){ return r.json().catch(function(){ return {ok: false, err: 'The server sent a bad answer (' + r.status + ').'}; }); });
+  }
+  function blobUrl(id){ return fetch(API + 'file&id=' + encodeURIComponent(id), {headers: {'X-TT-Key': K}}).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ return URL.createObjectURL(b); }); }
+  var TABS = [['voice','🎙 Voice'],['sfx','🔊 Sound effects'],['music','🎵 Music'],['changer','🔁 Voice changer'],['isolate','🧼 Clean audio'],['stt','📝 Speech to text'],['design','✨ Design a voice'],['dub','🌎 Dubbing'],['recent','📼 Recent']];
+  $('tabs').innerHTML = TABS.map(function(t){ return '<button class="tab" role="tab" type="button" data-t="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join('');
+  function show(t){ [].forEach.call(document.querySelectorAll('.tab'), function(b){ b.setAttribute('aria-selected', b.getAttribute('data-t') === t ? 'true' : 'false'); }); [].forEach.call(document.querySelectorAll('.panel'), function(p){ p.classList.toggle('on', p.getAttribute('data-p') === t); }); try { history.replaceState(null, '', '#t=' + t); } catch (e) {} if (t === 'recent') recent(); }
+  $('tabs').onclick = function(e){ var b = e.target.closest('.tab'); if (b) show(b.getAttribute('data-t')); };
+  show((location.hash.match(/#t=([a-z]+)/) || [])[1] || 'voice');
+
+  function panelOf(btn){ return btn.closest('.panel'); }
+  function say(p, ok, m){ var x = p.querySelector('.msg'); x.className = 'msg ' + (ok ? 'good' : 'bad'); x.textContent = m; }
+  function play(p, item){
+    var o = p.querySelector('.out'); o.innerHTML = '<p>Loading…</p>';
+    blobUrl(item.id).then(function(u){
+      var media = item.mime.indexOf('video') === 0 ? '<video controls src="' + u + '"></video>' : item.mime.indexOf('audio') === 0 ? '<audio controls autoplay src="' + u + '"></audio>' : '';
+      o.innerHTML = media + '<a class="dl" href="' + u + '" download="3G-' + esc(item.id) + '">⬇ Download</a>';
+    }).catch(function(){ o.innerHTML = '<p>Made it, but could not load the file. Open Recent.</p>'; });
+  }
+  function fileForm(input, extra){ var f = input.files && input.files[0]; if (!f) return null; var fd = new FormData(); fd.append('file', f); Object.keys(extra || {}).forEach(function(k){ fd.append(k, extra[k]); }); return fd; }
+  function run(kind, btn){
+    var p = panelOf(btn), body;
+    if (kind === 'tts') body = {text: $('vT').value, voice: $('vV').value, model: $('vM').value, stability: 1 - $('vS').value, style: $('vY').value};
+    if (kind === 'sfx') body = {text: $('sT').value, seconds: $('sD').value, influence: $('sI').value};
+    if (kind === 'music') body = {text: $('mT').value, seconds: $('mD').value};
+    if (kind === 'changer') body = fileForm($('cF'), {voice: $('cV').value});
+    if (kind === 'isolate') body = fileForm($('iF'));
+    if (kind === 'stt') body = fileForm($('tF'));
+    if (kind === 'design') body = {desc: $('dT').value};
+    if (kind === 'dub') body = fileForm($('bF'), {to: $('bL').value});
+    if (body === null) { say(p, false, 'Pick a file first.'); return; }
+    btn.disabled = true; var t0 = btn.textContent; btn.textContent = 'Working… (this can take a minute)'; say(p, true, '');
+    api(kind, body).then(function(r){
+      btn.disabled = false; btn.textContent = t0;
+      if (r.demo) { say(p, true, 'Demo mode: nothing was sent to ElevenLabs.'); return; }
+      if (!r.ok) { say(p, false, r.err || 'That did not work.'); return; }
+      if (kind === 'stt') { say(p, true, 'Done.'); p.querySelector('.out').innerHTML = '<pre>' + esc(r.text) + '</pre>'; plan(); return; }
+      if (kind === 'design') { say(p, true, 'Listen to the 3 takes. Name the one you like and keep it.');
+        p.querySelector('.out').innerHTML = '<div class="pv">' + r.previews.map(function(v, i){ return '<div><b>Take ' + (i + 1) + '</b><audio controls src="' + v.audio + '"></audio><button class="sm" type="button" data-gid="' + esc(v.gid) + '">Keep this voice</button></div>'; }).join('') + '</div>'; return; }
+      if (kind === 'dub') { say(p, true, 'Dubbing started. About ' + Math.max(1, Math.round((r.eta || 120) / 60)) + ' min. Keep this page open.'); dubWait(p, r.id); return; }
+      say(p, true, 'Done.'); play(p, r.item); plan();
+    }).catch(function(){ btn.disabled = false; btn.textContent = t0; say(p, false, 'No internet answer. Try again.'); });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-run]'); if (b) { run(b.getAttribute('data-run'), b); return; }
+    var k = e.target.closest('[data-gid]'); if (k) { var nm = prompt('Name this voice:', 'Dr. Graham Studio Voice'); if (!nm) return;
+      api('design_save', {gid: k.getAttribute('data-gid'), name: nm, desc: $('dT').value}).then(function(r){ var p = panelOf(k); if (r.demo) { say(p, true, 'Demo mode: nothing was saved.'); return; } say(p, !!r.ok, r.ok ? 'Saved to your ElevenLabs voices. It is in the Voice list now.' : (r.err || 'Could not save.')); if (r.ok) voices(); }); }
+  });
+  function dubWait(p, id){ var n = 0; var iv = setInterval(function(){ n++; api('dub_check', {id: id}).then(function(r){ if (!r.ok) { clearInterval(iv); say(p, false, r.err); return; } if (r.done) { clearInterval(iv); say(p, true, 'Dubbed.'); play(p, r.item); plan(); } else say(p, true, 'Still dubbing… (' + (r.status || 'working') + ')'); }); if (n > 120) { clearInterval(iv); say(p, false, 'Taking too long. Check Recent later.'); } }, 15000); }
+
+  function recent(){
+    api('recent').then(function(r){
+      if (r.demo || !r.items) { $('rec').innerHTML = '<p>Nothing yet.</p>'; return; }
+      $('rec').innerHTML = r.items.map(function(it){ return '<div class="it"><span class="k">' + esc(it.kind) + '</span><b>' + esc(it.title) + '</b><span>' + new Date(it.t * 1000).toLocaleString() + '</span><button class="sm" type="button" data-play="' + esc(it.id) + '" data-mime="' + esc(it.mime) + '">▶ Open</button><button class="sm" type="button" data-rm="' + esc(it.id) + '">Remove</button><div class="out" style="flex-basis:100%"></div></div>'; }).join('') || '<p>Nothing yet. Make something and it shows here.</p>';
+    });
+  }
+  $('rec').onclick = function(e){
+    var b = e.target.closest('[data-play]'); if (b) { var row = b.closest('.it'); var o = row.querySelector('.out'); var mime = b.getAttribute('data-mime');
+      blobUrl(b.getAttribute('data-play')).then(function(u){ if (mime.indexOf('text') === 0) fetch(u).then(function(x){ return x.text(); }).then(function(t){ o.innerHTML = '<pre>' + esc(t) + '</pre><a class="dl" href="' + u + '" download>⬇ Download</a>'; });
+        else o.innerHTML = (mime.indexOf('video') === 0 ? '<video controls src="' + u + '"></video>' : '<audio controls autoplay src="' + u + '"></audio>') + '<a class="dl" href="' + u + '" download>⬇ Download</a>'; }); return; }
+    var x = e.target.closest('[data-rm]'); if (x && confirm('Remove this from Recent? The file is deleted.')) api('remove', {id: x.getAttribute('data-rm')}).then(recent);
+  };
+  function voices(){
+    api('voices').then(function(r){
+      var list = (r.voices && r.voices.length) ? r.voices : (r.demo ? [{id: 'demo1', name: 'Dr. Robert Graham', mine: true}, {id: 'demo2', name: 'Narrator, warm', mine: false}] : []);
+      var h = list.map(function(v){ return '<option value="' + esc(v.id) + '">' + (v.mine ? '⭐ ' : '') + esc(v.name) + (v.mine ? ' (your voice)' : '') + '</option>'; }).join('') || '<option value="">No voices found</option>';
+      $('vV').innerHTML = h; $('cV').innerHTML = h;
+      if (r.err) say($('vV').closest('.panel'), false, r.err);
+    });
+  }
+  function plan(){
+    api('status').then(function(r){
+      if (r.demo) { r = {ok: true, connected: true, plan: {tier: 'creator', used: 41250, limit: 100000, reset: Math.floor(Date.now() / 1000) + 9 * 86400}}; }
+      if (!r.connected) { $('plan').innerHTML = '<b>ElevenLabs is not connected.</b> <a href="connections.html#c=elevenlabs">Connect it →</a>'; return; }
+      var p = r.plan; if (!p) { $('plan').querySelector('b').textContent = 'Connected'; $('planTxt').textContent = 'Plan details hidden for this key.'; return; }
+      var left = Math.max(0, p.limit - p.used);
+      $('plan').querySelector('b').textContent = 'Plan: ' + (p.tier ? p.tier.charAt(0).toUpperCase() + p.tier.slice(1) : 'ElevenLabs');
+      $('meterI').style.width = (p.limit ? Math.min(100, p.used / p.limit * 100) : 0) + '%';
+      $('planTxt').textContent = left.toLocaleString() + ' of ' + p.limit.toLocaleString() + ' credits left' + (p.reset ? ' · resets ' + new Date(p.reset * 1000).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : '');
+    });
+  }
+  if (!K) { $('gate').style.display = 'block'; $('gate').innerHTML = 'Sign in first. Open the <a href="index.html">Command Center</a>, sign in, then come back here.'; return; }
+  plan(); voices();
+})();
+</script>
+</body>
+</html>

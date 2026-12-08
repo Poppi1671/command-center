@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Finder</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--cream:#F9F5EF;--card:#fff;--line:#e7dcc8;--ink:#2A241E;--navy:#1A3A5C;--gold:#C9A24E;--goldbg:#fef3c7;--green:#1F8A4C;--red:#B42318;--redbg:#fff1f3;--mute:#6b5d4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:0 0 4px;color:var(--navy)}
+h2{font-size:1.2rem;margin:0 0 10px;color:var(--navy)}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.steps div{background:#FBF6EE;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.f{display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:10px;align-items:end}
+.f2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#5b4d3a}
+input,select,textarea{font:inherit;font-size:16px;border:2px solid #e0d3c0;border-radius:11px;padding:11px 12px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:240px;line-height:1.5;font-size:15px}
+.b{appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);font:800 15px/1 system-ui;padding:12px 16px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.b.gold{background:var(--gold);border-color:var(--gold);color:#14110D}
+.b.go{background:var(--green);border-color:var(--green);color:#fff}
+.b.sm{font-size:13px;padding:8px 11px;border-width:1px}
+.b:disabled{opacity:.5;cursor:wait}
+.msg{background:var(--goldbg);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.msg.err{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.row.hot{border-color:var(--gold);background:#FFFCF4}
+.row.no{opacity:.6}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.org{font-weight:800;font-size:1.08rem}
+.sub{color:var(--mute);font-size:14px;word-break:break-all}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font:800 12px/1.5 system-ui;margin:2px 4px 2px 0}
+.c-hot{background:var(--goldbg);color:#7a5a12;border:1px solid var(--gold)}
+.c-ok{background:#e3f3ea;color:#14532d}
+.c-bad{background:var(--redbg);color:var(--red)}
+.c-grey{background:#f1ece2;color:#6b5d4a}
+.score{font:900 1.4rem/1 system-ui;color:var(--navy);text-align:right}
+.score small{display:block;font:700 11px/1.3 system-ui;color:var(--mute);text-transform:uppercase}
+ul.iss{margin:8px 0 0;padding-left:20px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mail{margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.tab{border:2px solid var(--line);background:#FBF6EE;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(max-width:760px){.f,.f2{grid-template-columns:1fr}.score{text-align:left}
+.heat{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;color:#fff;min-width:118px}
+.heat b{font:900 30px/1 system-ui}.heat span{font:800 13px/1.2 system-ui}.heat small{display:block;font:700 11px/1.3 system-ui;opacity:.95}
+.h-hot{background:#B91C1C}.h-warm{background:#C2410C}.h-luke{background:#A16207}.h-cold{background:#1E5A8A}.h-none{background:#6b5d4a}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>🔎 Lead Finder</h1>
+  <div class="mute">Any business type, any city. Every website gets a <b>Lead Heat score from 1 to 10</b> from the Site Analyzer (our 5 standards). Only small businesses with <b>heat 7+</b>, an email and a phone make the cut.</div>
+
+  <div class="card">
+    <h2>The daily routine</h2>
+    <div class="steps">
+      <div><b>1 · Find</b>Search a business type and a city, or paste a chamber directory page.</div>
+      <div><b>2 · Check</b>Tap "Check the websites." Every site gets a Lead Heat score, 1 to 10. The hottest rise to the top.</div>
+      <div><b>3 · Add</b>Gold ones (email + phone) go in as priority. Phone-only ones go in as call-only, low priority.</div>
+      <div><b>4 · Preview</b>Claude builds each one a new site and the old-vs-new picture.</div>
+      <div><b>5 · Email</b>Write the email here. Robert reads it and sends it.</div>
+      <div><b>6 · Call</b>Call at the right time. Log it in the Outreach Machine.</div>
+    </div>
+    <div class="mute" style="margin-top:10px">Goal: <b>5 websites sold → start ads.</b> <b>10 sold → hire the VA.</b> Until then, emails go out every day.</div>
+  </div>
+
+  <div class="card" id="hot">
+    <h2>🔥 Hot right now</h2>
+    <div class="mute">What customers are searching for this season. Busy trades + bad websites = owners losing calls. Tap one to search it.</div>
+    <div class="acts" id="season"></div>
+    <div class="mute" style="margin-top:12px">Live Google Trends (opens Google Trends):</div>
+    <div class="acts" id="trends"></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs"><span class="tab on" id="t1" onclick="LF.mode(1)">Search by business type</span><span class="tab" id="t2" onclick="LF.mode(2)">Paste a directory page</span></div>
+    <div id="m1" style="margin-top:12px">
+      <div class="f">
+        <label>Business type or job title<input id="q" list="types" placeholder="pain clinic, roofer, dentist, attorney…"><datalist id="types"></datalist></label>
+        <label>City<input id="city" placeholder="Lakeland, FL"></label>
+        <label>Miles<select id="km"><option value="8">5</option><option value="16" selected>10</option><option value="24">15</option><option value="40">25</option></select></label>
+        <button class="b gold" id="go1" onclick="LF.search()">Find businesses</button>
+      </div>
+      <div class="mute" style="margin-top:10px">The map search finds some businesses (it can take up to a minute). For the most leads, open one of these, then paste the page or the websites into <b>"Paste a directory page."</b></div>
+      <div class="acts" id="links"></div>
+    </div>
+    <div id="m2" style="margin-top:12px" hidden>
+      <div class="f2">
+        <label>Directory page (chamber of commerce, association, any list of businesses)<input id="dir" placeholder="https://web.lakelandchamber.com/Plumbing-Contractors"></label>
+        <button class="b gold" id="go2" onclick="LF.extract()">Pull the websites</button>
+      </div>
+      <label style="margin-top:10px">Or paste websites, one per line<textarea id="paste" style="min-height:90px" placeholder="marshallsllc.com&#10;finleyair.com"></textarea></label>
+      <div class="acts"><button class="b" onclick="LF.pasteList()">Use these websites</button></div>
+    </div>
+  </div>
+
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+var API='../api/leadfinder.php', AZ='../api/analyze.php', MACH='../api/machine.php', BIZ='web';
+var S={rows:[], label:'', seg:'business', city:'', scripts:[], busy:false, msg:'', err:false, have:{}, names:{}};
+function K(){ try{return sessionStorage.getItem('ttDesk')||'';}catch(e){return '';} }
+function api(u,body){ return fetch(u,{method:body?'POST':'GET',headers:Object.assign({'X-TT-Key':K()},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {error:'Could not reach the server.'};}); }
+function e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function $(i){ return document.getElementById(i); }
+function host(u){ try{ return new URL(/^https?:/i.test(u)?u:'http://'+u).hostname.replace(/^www\./,''); }catch(x){ return u; } }
+function say(m,err){ S.msg=m; S.err=!!err; draw(); }
+
+api('?a=types'.replace('?',API+'?')).then(function(d){ if(d.types) $('types').innerHTML=d.types.map(function(t){return '<option value="'+e(t.label)+'">';}).join(''); });
+api(MACH+'?a=all&b='+BIZ).then(function(d){ if(d.pack){ S.scripts=(d.pack.scripts||[]).filter(function(s){return s.kind==='send'&&/^ev\d/.test(s.k);}); }
+  (d.all||[]).forEach(function(l){ if(l.email) S.have[l.email.toLowerCase()]=1; if(l.org) S.have[l.org.toLowerCase()]=1; if(l.web){ S.have[host(l.web)]=1; S.names[host(l.web)]=l.org; } }); });
+
+function state(c){ c=(c||S.city||'').toUpperCase(); if(/\bMI\b|MICHIGAN/.test(c)) return 'MI'; if(/\bFL\b|FLORIDA/.test(c)) return 'FL'; return ''; }
+function nFor(seg){ return seg==='restaurant'?40:(seg==='dentist'||seg==='chiro'||seg==='medical')?15:20; }
+function who(seg){ return (seg==='dentist'||seg==='chiro'||seg==='medical')?'patients':'customers'; }
+function callOnly(r){ var em=(r.emails&&r.emails[0])||r.email||'', ph=r.phone||(r.phones&&r.phones[0])||''; return !!ph && !em && !r.chain && (r.checked ? ((r.heat||0)>=5) : !r.web); }
+function hc(n){return n>=9?'h-hot':(n>=7?'h-warm':(n>=5?'h-luke':(n>=1?'h-cold':'h-none')));}
+function qualified(r){ return r.checked && r.ok!==undefined && (r.emails&&r.emails.length || r.email) && (r.phone || (r.phones&&r.phones.length)) && (r.heat||0)>=7 && !r.chain; }
+
+function draw(){
+  var h='';
+  if(S.msg) h+='<div class="msg'+(S.err?' err':'')+'">'+e(S.msg)+'</div>';
+  if(!S.rows.length){ $('out').innerHTML=h; fit(); return; }
+  var checked=S.rows.filter(function(r){return r.checked;}).length, withWeb=S.rows.filter(function(r){return r.web;}).length, gold=S.rows.filter(qualified).length;
+  h+='<div class="card"><h2>'+e(S.label||'Businesses')+(S.city?' near '+e(S.city):'')+'</h2>'+
+     '<div class="mute">'+S.rows.length+' found · '+withWeb+' have a website · '+checked+' checked · <b>'+gold+' qualify</b></div>'+
+     '<div class="tools"><button class="b gold" id="chk" onclick="LF.checkAll()"'+(S.busy?' disabled':'')+'>'+(S.busy?'Checking…':'Check the websites')+'</button>'+
+     (gold?'<button class="b gold" onclick="LF.addAll()"'+(S.busy?' disabled':'')+'>Add all '+gold+' to the Outreach Machine</button>':'')+'</div></div>';
+  var rows=S.rows.slice().sort(function(a,b){ return ((b.heat||(b.checked?0:-1))-(a.heat||(a.checked?0:-1))) || (qualified(b)-qualified(a)) || ((b.web?1:0)-(a.web?1:0)); });
+  rows.forEach(function(r){
+    var i=S.rows.indexOf(r), q=qualified(r), em=(r.emails&&r.emails[0])||r.email||'', ph=r.phone||(r.phones&&r.phones[0])||'';
+    var dup=S.have[(em||'').toLowerCase()]||S.have[(r.org||'').toLowerCase()]||(r.web&&S.have[host(r.web)]);
+    h+='<div class="row'+(q?' hot':'')+((!r.web||r.chain)?' no':'')+'"><div class="rh"><div><div class="org">'+e(r.org||host(r.web))+'</div>'+
+      '<div class="sub">'+e([r.street,r.city].filter(Boolean).join(', '))+(r.web?' · <a href="'+e(r.web)+'" target="_blank" rel="noopener">'+e(host(r.web))+'</a>':'')+'</div>'+
+      '<div>'+(q?'<span class="chip c-hot">QUALIFIES</span>':'')+(dup?'<span class="chip c-grey">Already in the Outreach Machine</span>':'')+(r.chain?'<span class="chip c-grey">Chain, skip</span>':'')+(!r.web?'<span class="chip c-grey">No website listed</span>':'')+
+      (r.checked?(em?'<span class="chip c-ok">✉ '+e(em)+'</span>':'<span class="chip c-bad">No email found</span>')+(ph?'<span class="chip c-ok">☎ '+e(ph)+'</span>':'<span class="chip c-bad">No phone</span>'):(ph?'<span class="chip c-grey">☎ '+e(ph)+'</span>':''))+
+      (r.builder?'<span class="chip c-grey">'+e(r.builder)+'</span>':'')+'</div></div>'+
+      (r.checked?'<div class="heat '+hc(r.heat||0)+'" aria-label="Lead heat '+(r.heat||'not scored')+' out of 10"><b>'+(r.heat||'?')+'</b><span>/10 '+e(r.heat_label||'Check by hand')+'<small>'+e(r.verdict==='CHECK'?'Look by eye':(r.verdict||''))+(r.quality?' · site '+e(r.quality):'')+'</small></span></div>':'')+'</div>';
+    if(r.checked&&r.issues&&r.issues.length) h+='<ul class="iss">'+r.issues.map(function(x){return '<li>'+e(x)+'</li>';}).join('')+'</ul>';
+    if(r.checked&&r.ok&&(r.heat||0)<5) h+='<div class="mute" style="margin-top:6px">'+(r.chain?'Not a small business. Skip it.':'Cold lead: their website is in decent shape. Skip it.')+'</div>';
+    if(r.checked&&r.verdict==='CHECK') h+='<div class="mute" style="margin-top:6px">This site blocks automatic checks. Open it on your phone and judge it by eye.</div>';
+    h+='<div class="acts">'+(r.web&&r.checked?'<a class="b sm" href="analyzer.html?url='+encodeURIComponent(r.web)+'&name='+encodeURIComponent(r.org||'')+'" target="_blank" rel="noopener">Full report</a>':'')+(r.web&&!r.checked?'<button class="b sm" onclick="LF.checkOne('+i+')">Check this site</button>':'')+
+      (q&&!dup&&!r.added?'<button class="b gold sm" onclick="LF.add('+i+')">Add to the Outreach Machine</button>':'')+(callOnly(r)&&!dup&&!r.added?'<button class="b sm" onclick="LF.add('+i+',false,true)">Add as call-only (low priority)</button>':'')+(r.added?'<span class="chip c-ok">Added ✓</span>':'')+
+      (q?'<button class="b sm" onclick="LF.write('+i+')">'+(r.mailOpen?'Hide the email':'Write the email')+'</button>':'')+'</div>';
+    if(r.mailOpen) h+=mailBox(r,i);
+    h+='</div>';
+  });
+  $('out').innerHTML=h; fit();
+}
+function fit(){ try{ var f=window.frameElement; if(f) f.style.height=(document.documentElement.scrollHeight+30)+'px'; }catch(x){} }
+window.addEventListener('load',fit);
+function compose(r,k){
+  var s=S.scripts.filter(function(x){return x.k===k;})[0]||S.scripts[0]; if(!s) return {subject:'',body:'(The email scripts did not load. Refresh the page.)'};
+  var st=state(r.city), seg=r.seg||S.seg, local=st==='MI'?"I'm in Riverview":st==='FL'?"I'm in Davenport":'';
+  var org=r.org||host(r.web), whoName=r.contact?r.contact.split(' ')[0]:org+' team';
+  var prob=(r.issues||[]).slice(0,2).map(function(x){return x.replace(/^./,function(c){return c.toLowerCase();});}).join(', and ')||'[the problem you saw on their site]';
+  var map={'{who}':whoName,'{org}':org,'{city}':(r.city||S.city.split(',')[0]||''),'{why_now}':prob,'{doing_now}':'[preview link: ask Claude to build the preview and the old-vs-new picture]',
+    "[I'm in Riverview / I'm in Davenport]":local,'[20 / 15 / 40]':String(nFor(seg)),'[customers / patients]':who(seg),'[Customers / Patients]':who(seg).replace(/^./,function(c){return c.toUpperCase();}),
+    '[trade]':(S.label||'business').toLowerCase(),'[a visit / service]':who(seg)==='patients'?'a visit':'service','[Riverview / Davenport]':st==='MI'?'Riverview':'Davenport'};
+  function fill(t){ Object.keys(map).forEach(function(k){ t=t.split(k).join(map[k]); }); return t.replace(/ We're a small, local business too\. \./,' We\'re a small, local business too.').replace(/\.\s*\./g,'.'); }
+  return {subject:fill(s.subject||''), body:fill(s.body||'')};
+}
+function mailBox(r,i){
+  var k=r.ver||(S.scripts[0]&&S.scripts[0].k)||'', m=compose(r,k), em=(r.emails&&r.emails[0])||r.email||'';
+  return '<div class="mail"><div class="f2"><label>Which version<select onchange="LF.ver('+i+',this.value)">'+S.scripts.map(function(s){return '<option value="'+e(s.k)+'"'+(s.k===k?' selected':'')+'>'+e(s.name)+'</option>';}).join('')+'</select></label><div></div></div>'+
+    '<label style="margin-top:8px">Subject<input id="su'+i+'" value="'+e(m.subject)+'"></label>'+
+    '<label style="margin-top:8px">Email (edit anything before sending)<textarea id="bo'+i+'">'+e(m.body)+'</textarea></label>'+
+    '<div class="mute" style="margin-top:6px">Before it goes out: add the old-vs-new picture and the preview link. Robert reads it and presses send.</div>'+
+    '<div class="acts"><button class="b sm" onclick="LF.copy('+i+',this)">Copy the email</button>'+
+    (em?'<button class="b gold sm" onclick="LF.gmail('+i+')">Open it in Gmail to '+e(em)+'</button>':'')+'</div></div>';
+}
+function rowsFromWebs(list,label){ var c=($('city').value||'').trim(); S.rows=list.map(function(x){ var lb=x.label||''; if(/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+\/?$/i.test(lb)) lb=''; return {org:lb, web:x.web, phone:'', email:'', city:c, street:'', chain:0, seg:S.seg}; }); S.label=label||'Websites'; S.city=c; S.msg=''; draw(); }
+
+function links(){ var q=($('q').value||'').trim(), c=($('city').value||'').trim(), qc=encodeURIComponent((q+' '+c).trim()), st=state(c);
+  var L=[['Google Maps','https://www.google.com/maps/search/'+qc],['Yelp','https://www.yelp.com/search?find_desc='+encodeURIComponent(q)+'&find_loc='+encodeURIComponent(c)],
+    ['BBB','https://www.bbb.org/search?find_text='+encodeURIComponent(q)+'&find_loc='+encodeURIComponent(c)],['Chamber of Commerce','https://www.google.com/search?q='+encodeURIComponent(c+' chamber of commerce member directory '+q)]];
+  if(st==='FL') L.push(['Florida licenses (DBPR)','https://www.myfloridalicense.com/wl11.asp']);
+  if(st==='MI') L.push(['Michigan licenses (LARA)','https://aca-prod.accela.com/MILARA/']);
+  $('links').innerHTML=L.map(function(x){return '<a class="b sm" href="'+e(x[1])+'" target="_blank" rel="noopener">'+e(x[0])+' ↗</a>';}).join(''); fit(); }
+document.addEventListener('input',function(ev){ if(ev.target&&(ev.target.id==='q'||ev.target.id==='city')) links(); });
+setTimeout(links,0);
+var SEASON=[
+ {m:[11,12,1],t:'Nov to Jan',fl:['HVAC / air conditioning','Roofer','Accountant / CPA / tax','Pain clinic'],mi:['HVAC / air conditioning','Plumber','Accountant / CPA / tax','Auto repair']},
+ {m:[2,3,4],t:'Feb to Apr',fl:['Accountant / CPA / tax','Landscaping / lawn care','Pest control','Gym / fitness'],mi:['Accountant / CPA / tax','Roofer','Gym / fitness','Contractor / builder']},
+ {m:[5,6,7,8],t:'May to Aug',fl:['HVAC / air conditioning','Pest control','Roofer','Med spa / aesthetics'],mi:['Landscaping / lawn care','Roofer','Contractor / builder','HVAC / air conditioning']},
+ {m:[9,10],t:'Sep to Oct',fl:['Roofer','Contractor / builder','Dentist','Daycare'],mi:['HVAC / air conditioning','Roofer','Dentist','Auto repair']}];
+function season(){ var mo=new Date().getMonth()+1, S0=SEASON.filter(function(x){return x.m.indexOf(mo)>=0;})[0]||SEASON[0];
+  var h='<span class="chip c-hot">'+e(S0.t)+'</span> ';
+  h+=S0.fl.map(function(t){return '<button class="b sm" onclick="LF.pick(\''+t.replace(/'/g,"\\'")+'\',\'Lakeland, FL\')">Florida: '+e(t)+'</button>';}).join('');
+  h+=S0.mi.map(function(t){return '<button class="b sm" onclick="LF.pick(\''+t.replace(/'/g,"\\'")+'\',\'Taylor, MI\')">Michigan: '+e(t)+'</button>';}).join('');
+  $('season').innerHTML=h;
+  var T=[['Florida: home services','US-FL','roof repair,ac repair,plumber,pest control,electrician'],['Florida: health','US-FL','dentist,chiropractor,pain management,med spa,urgent care'],
+    ['Michigan: home services','US-MI','furnace repair,plumber,roofing,electrician,snow removal'],['Michigan: health','US-MI','dentist,chiropractor,pain management,med spa,urgent care'],
+    ['Florida: other','US-FL','lawyer,tax preparer,auto repair,hair salon,daycare'],['Michigan: other','US-MI','lawyer,tax preparer,auto repair,hair salon,daycare']];
+  $('trends').innerHTML=T.map(function(x){return '<a class="b sm" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?date=today%203-m&geo='+x[1]+'&q='+encodeURIComponent(x[2])+'">'+e(x[0])+' ↗</a>';}).join(''); fit(); }
+setTimeout(season,0);
+window.LF={
+  pick:function(t,c){ LF.mode(1); $('q').value=t; $('city').value=c; links(); window.scrollTo(0,$('m1').getBoundingClientRect().top+window.scrollY-120); $('city').focus(); },
+  mode:function(n){ $('m1').hidden=n!==1; $('m2').hidden=n!==2; $('t1').className='tab'+(n===1?' on':''); $('t2').className='tab'+(n===2?' on':''); fit(); },
+  search:function(){ var q=$('q').value.trim(), c=$('city').value.trim(); if(!q||!c) return say('Type a business type and a city.',true);
+    $('go1').disabled=true; say('Looking for '+q+' near '+c+'…');
+    api(API,{a:'search',q:q,city:c,km:+$('km').value}).then(function(d){ $('go1').disabled=false;
+      if(d.error) return say(d.error,true);
+      S.rows=d.rows.map(function(r){ r.seg=d.seg; r.city=r.city||c; return r; }); S.label=d.label; S.seg=d.seg; S.city=c;
+      say(d.rows.length?'Found '+d.total+'. Now tap "Check the websites."':'Nothing found on the map for that. Try a nearby bigger city, more miles, or paste a directory page.', !d.rows.length); });
+  },
+  extract:function(){ var u=$('dir').value.trim(); if(!u) return say('Paste the directory page address.',true); $('go2').disabled=true; say('Reading that page…');
+    api(API,{a:'extract',url:u}).then(function(d){ $('go2').disabled=false; if(d.error) return say(d.error,true); rowsFromWebs(d.rows,d.page||'Directory'); say('Pulled '+d.rows.length+' websites. Now tap "Check the websites."'); }); },
+  pasteList:function(){ var L=$('paste').value.split(/\s+/).map(function(s){return s.trim();}).filter(function(s){return /\.[a-z]{2,}/i.test(s);}); if(!L.length) return say('Paste at least one website.',true);
+    rowsFromWebs(L.map(function(w){return {web:w,label:''};}),'Your list'); },
+  checkOne:function(i){ LF._check([i]); },
+  checkAll:function(){ var idx=[]; S.rows.forEach(function(r,i){ if(r.web&&!r.checked&&!r.chain) idx.push(i); }); if(!idx.length) return say('Nothing left to check.'); LF._check(idx); },
+  _check:function(idx){ if(S.busy) return; S.busy=true; draw(); var q=idx.slice(), done=0, live=0;
+    var NM={outdated:1,flaws:1,broken:1,slow:1,basics:1};
+    function apply(r,x){ var c=x.categories||{}, why=[]; Object.keys(NM).map(function(k){var x=c[k]||{score:0,why:[]};return {score:k==='basics'?x.score*0.6:x.score,why:x.why||[]};}).sort(function(a,b){return b.score-a.score;}).forEach(function(k){ why=why.concat(k.why||[]); });
+      if(!why.length&&x.verdict_text) why=[x.verdict_text];
+      Object.assign(r,{checked:1,ok:x.verdict!=='CHECK',heat:x.heat||0,heat_label:x.heat_label||'',quality:x.quality||'',verdict:x.verdict||'CHECK',score:(x.heat||0)*10,issues:why.slice(0,6),emails:x.emails||[],phones:x.phones||[],builder:(x.facts&&x.facts.builder)||'',year:(x.facts&&x.facts.footer_year)||''});
+      if(x.small===false) r.chain=1;
+      if(!r.org) r.org=S.names[host(r.web)]||((x.down||x.verdict==='CHECK')?host(r.web):'')||(x.title||'').split(/[|\-–]/)[0].trim()||host(r.web); }
+    function worker(){ if(!q.length){ if(--live===0){ S.busy=false; say('Checked '+done+' websites with the Site Analyzer. Hottest leads are on top.'); } return; }
+      var i=q.shift(), r=S.rows[i]; say('Checking websites with the Site Analyzer… '+done+' of '+idx.length+' done (about 15 seconds each).');
+      api(AZ,{a:'analyze',url:r.web,name:r.org||''}).then(function(d){ if(d&&d.result) apply(r,d.result); else Object.assign(r,{checked:1,ok:false,heat:0,verdict:'CHECK',score:0,issues:[(d&&d.error)||'Could not check this site. Try it again.']}); },function(){ Object.assign(r,{checked:1,ok:false,heat:0,verdict:'CHECK',score:0,issues:['Could not check this site. Try it again.']}); })
+        .then(function(){ done++; draw(); worker(); }); }
+    var n=Math.min(2,q.length); live=n; for(var w=0;w<n;w++) worker();
+  },
+  add:function(i,silent,low){ var r=S.rows[i], em=(r.emails&&r.emails[0])||r.email||'', ph=r.phone||(r.phones&&r.phones[0])||'';
+    var city=r.city||S.city, why=(r.issues||[]).slice(0,3).join('; ');
+    return api(MACH,{a:'save',biz:BIZ,org:r.org||host(r.web),phone:ph,email:em,city:city,seg:r.seg||S.seg,source:'Lead Finder '+new Date().toISOString().slice(0,10),web:r.web,why_now:why,
+      next:low?'':new Date().toISOString().slice(0,10),stage:'new',note:low?'CALL ONLY, low priority: no email, so we cannot send the old-vs-new comparison. Ask for the owner\'s email on the call. Found with the Lead Finder ('+(S.label||'')+').':'Found with the Lead Finder ('+(S.label||'')+'). Lead heat '+(r.heat||0)+'/10 ('+(r.verdict||'')+', website '+(r.quality||'')+'). Next: build the preview and the old-vs-new picture, then email.'}).then(function(d){
+      if(d.error){ if(!silent) say(d.error,true); return false; } r.added=1; S.have[(em||'').toLowerCase()]=1; if(!silent) say('Added '+(r.org||host(r.web))+(low?' to the low-priority call list.':' to the Outreach Machine as a priority lead.')); else draw(); return true; }); },
+  addAll:function(){ var L=[]; S.rows.forEach(function(r,i){ var em=(r.emails&&r.emails[0])||r.email||''; if(qualified(r)&&!r.added&&!S.have[em.toLowerCase()]) L.push(i); }); if(!L.length) return say('All the qualifying ones are already in.');
+    S.busy=true; draw(); var n=0; (function next(){ if(!L.length){ S.busy=false; say('Added '+n+' leads to the Outreach Machine.'); return; } LF.add(L.shift(),true).then(function(ok){ if(ok) n++; next(); }); })(); },
+  write:function(i){ S.rows[i].mailOpen=!S.rows[i].mailOpen; draw(); },
+  ver:function(i,k){ S.rows[i].ver=k; draw(); },
+  copy:function(i,btn){ var t='Subject: '+$('su'+i).value+'\n\n'+$('bo'+i).value; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ btn.textContent='Copied ✓'; },function(){ window.prompt('Copy this:',t); }); },
+  gmail:function(i){ var r=S.rows[i], em=(r.emails&&r.emails[0])||r.email||''; window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(em)+'&su='+encodeURIComponent($('su'+i).value)+'&body='+encodeURIComponent($('bo'+i).value),'_blank','noopener'); }
+};
+})();
+</script>
+</body>
+</html>

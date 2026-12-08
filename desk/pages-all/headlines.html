@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Headline Bank - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<link rel="stylesheet" href="sb/sb-tools.css?v=1">
+<style>
+.filters{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}
+.filters .search{grid-column:1/-1}
+.fbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:16px 0 14px}
+.count{font-weight:700;font-size:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hl{display:grid;gap:12px;grid-template-columns:1fr;align-items:center;padding:16px 18px}
+.hl .txt{font:400 clamp(22px,3vw,28px)/1.25 var(--lq-serif);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.hl .txt em{color:var(--t-text-gold)}
+.hl .chips{margin-top:8px}
+.hl .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hl .acts .btn{flex:1 1 auto}
+@media (min-width:860px){.hl{grid-template-columns:1fr auto}.hl .acts .btn{flex:0 0 auto}}
+.plain{width:100%;font:500 17px var(--lq-sans);margin-top:8px}
+.empty{padding:28px;text-align:center;font-size:19px}
+.tips{margin:0;padding-left:22px}
+.tips li{margin:4px 0}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><a href="/desk/?go=headlines">Tap here to sign in</a></div>
+<div id="app">
+<div class="wrap">
+  <nav class="top" aria-label="Command Center"><a href="/desk/">&larr; Command Center</a><a href="/desk/blocks.html">Section Builder</a><a href="/desk/gallery.html">Templates</a><a href="/desk/headlines.html" aria-current="page">Headlines</a><a href="/desk/og.html">Link images</a></nav>
+  <header class="page-head">
+    <div class="eb">3G's Web Solutions · Section Builder</div>
+    <h1>Headline *bank*</h1>
+    <p>Plain, specific headlines for each section of a client page. Copy one, or send it straight to the Section Builder. Words in gold show in italic gold on the page. Change [Town] and [Client name] to the real thing.</p>
+  </header>
+
+  <form class="panel filters" role="search" onsubmit="return false">
+    <div class="search"><label class="l" for="q">Search headlines</label><input class="in" id="q" type="search" placeholder="Try: price, family, call" autocomplete="off"></div>
+    <div><label class="l" for="fInd">Industry</label><select class="in" id="fInd"></select></div>
+    <div><label class="l" for="fKind">Section</label><select class="in" id="fKind"></select></div>
+  </form>
+  <div class="fbar"><span class="count" id="count" aria-live="polite"></span><button class="btn btn--line btn--sm" type="button" id="clear">Clear search and filters</button></div>
+  <ul class="list" id="list"></ul>
+  <div class="empty panel" id="empty" hidden>No headlines match. <button class="btn btn--sm" type="button" id="clear2">Show all headlines</button></div>
+
+  <details class="panel" style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center">How to write your own</summary>
+    <ul class="tips">
+      <li>Say what the customer gets, in their words.</li>
+      <li>Be specific: a time, a place, a thing you really do.</li>
+      <li>No promises you cannot keep: no results, health or money claims.</li>
+      <li>Put *stars* around the two or three words to show in gold.</li>
+    </ul>
+  </details>
+  <p class="foot">Every headline here is original 3G's writing. Check each one fits what the client really offers.</p>
+</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sb/sb-headlines.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var D = document, H = window.SBH || [];
+  var IND = {any: 'Any business', dentist: 'Dentist', chiropractor: 'Chiropractor', plumbing: 'Plumber / HVAC', restaurant: 'Restaurant', salon: 'Salon / barber', pet: 'Pet grooming', church: 'Church / nonprofit', realestate: 'Real estate', fitness: 'Fitness', law: 'Law / accounting', apparel: 'Ecommerce / apparel', casestudy: 'Case study'};
+  var KIND = {hero: 'Hero (top of page)', features: 'Features', pricing: 'Pricing', testimonials: 'Reviews', faq: 'FAQ', cta: 'Call to action', booking: 'Booking'};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function emph(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  function plain(s) { return String(s).replace(/\*/g, ''); }
+  var h1 = D.querySelector('.page-head h1'); h1.innerHTML = emph(h1.textContent);
+  var toastEl = D.getElementById('toast');
+  function toast(t) { toastEl.textContent = t; toastEl.hidden = false; clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.hidden = true; }, 2200); }
+
+  function opts(id, all, map) { D.getElementById(id).innerHTML = '<option value="">' + all + '</option>' + Object.keys(map).map(function (k) { var n = H.filter(function (h) { return h.industry === k || h.kind === k; }).length; return '<option value="' + k + '">' + esc(map[k]) + ' (' + n + ')</option>'; }).join(''); }
+  opts('fInd', 'All industries', IND); opts('fKind', 'All sections', KIND);
+
+  var list = D.getElementById('list');
+  list.innerHTML = H.map(function (h) {
+    return '<li class="card hl" data-id="' + esc(h.id) + '"><div><p class="txt">' + emph(h.text) + '</p><div class="chips"><span class="chip chip--gold">' + esc(IND[h.industry] || h.industry) + '</span><span class="chip">' + esc(KIND[h.kind] || h.kind) + '</span></div></div>' +
+      '<div class="acts"><button class="btn btn--line btn--sm" type="button" data-copy="' + esc(h.id) + '" aria-label="Copy headline: ' + esc(plain(h.text)) + '">Copy</button><a class="btn btn--sm" href="/desk/blocks.html#h=' + encodeURIComponent(h.id) + '">Use in builder</a></div></li>';
+  }).join('');
+  var byId = {}; H.forEach(function (h) { byId[h.id] = h; });
+
+  var q = D.getElementById('q'), fi = D.getElementById('fInd'), fk = D.getElementById('fKind');
+  function apply() {
+    var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n = 0;
+    H.forEach(function (h) {
+      var hay = (plain(h.text) + ' ' + (IND[h.industry] || '') + ' ' + (KIND[h.kind] || '') + ' ' + h.kind).toLowerCase();
+      var ok = (!fi.value || h.industry === fi.value) && (!fk.value || h.kind === fk.value) && words.every(function (w) { return hay.indexOf(w) > -1; });
+      list.querySelector('[data-id="' + h.id + '"]').hidden = !ok; if (ok) n++;
+    });
+    var active = words.length || fi.value || fk.value;
+    D.getElementById('count').textContent = active ? 'Showing ' + n + ' of ' + H.length + ' headlines' : 'All ' + H.length + ' headlines';
+    D.getElementById('empty').hidden = n > 0; D.getElementById('clear').hidden = !active;
+  }
+  q.addEventListener('input', apply); fi.addEventListener('change', apply); fk.addEventListener('change', apply);
+  function clearAll() { q.value = ''; fi.value = ''; fk.value = ''; apply(); q.focus(); }
+  D.getElementById('clear').addEventListener('click', clearAll); D.getElementById('clear2').addEventListener('click', clearAll);
+  apply();
+
+  /* Copy: clipboard first, then a select-the-text fallback the owner can copy by hand */
+  function fallback(li, text) {
+    var box = li.querySelector('.plain');
+    if (!box) { box = D.createElement('input'); box.className = 'in plain'; box.readOnly = true; box.setAttribute('aria-label', 'Headline text, selected. Press Control C or Command C to copy.'); li.firstChild.appendChild(box); }
+    box.value = text; box.focus(); box.select();
+    var ok = false; try { ok = D.execCommand && D.execCommand('copy'); } catch (e) {}
+    toast(ok ? 'Copied' : 'Text selected. Press Ctrl+C (or Cmd+C) to copy.');
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy]'); if (!b) return;
+    var h = byId[b.getAttribute('data-copy')], li = b.closest('li'), text = plain(h.text);
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied: ' + text); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }, function () { fallback(li, text); });
+    } catch (err) { fallback(li, text); }
+  });
+})();
+</script>
+</body>
+</html>

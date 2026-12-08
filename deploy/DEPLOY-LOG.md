@@ -300,3 +300,19 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Live: menu link and page work at 1366 and 390 wide, 0 errors. The main desk still clicks through 49 tabs with 0 errors.
 - **Note on the page:** tax comes from Settings. Card fees and blanks are estimates. Confirm with your accountant before filing.
 - **Undo:** remove `api/ledger.php` and `desk/ledger.html`. Restore `api/money_lib.php.bak-20261207-cs6`, `desk/demo.js.bak-20261207-cs2`, `desk/index.html.bak-20261207-cs7`, `desk/navgroups.js.bak-20261207-cs4`.
+
+## 12/08/2026 — Fix #29: Remember-me uses a cancelable device pass, not the desk password (api/device.php, desk/cc-boot.js, desk/factory-link.js, 60 desk pages, desk/demo.js)
+- **Before:** "Remember me" kept the real desk password in the browser for 30 days. 4 different copies of the start-up code were spread over the pages. The "12h" copy erased the save on some pages.
+- **Now:**
+  - After sign-in, the desk asks `api/device.php?a=issue` for a **device pass** (`dvt_…`, random, 30 days) and keeps only that. The password is no longer stored on the device.
+  - A new tab swaps the pass for that tab's sign-in (`?a=redeem`). The sign-in lives only in that tab.
+  - **Lock** cancels the pass on the server (`?a=revoke`). `?a=list` and `?a=revoke_all` (desk password) show or cancel every device.
+  - Passes are stored only as hashes (`tt_data/device_passes.json`). Wrong passes: 30 tries per 10 minutes per device, then 429.
+  - Old saves still work once and are upgraded to a pass automatically. Team keys (`tm_`) keep their own save. Demo mode never gets a pass.
+  - One shared start-up file, `desk/cc-boot.js`, now runs first on all 60 desk pages (and the Studio). It replaces the 4 old copies and the inline demo code. On pages that load demo mode themselves, it runs right after it, so demo never loads twice.
+- **Demo mode fixes (`demo.js`):** sample answers for Companion, Voices, Replicate, Page Maker, Grace and the Studio. These 6 pages crashed in demo before. Sample answers now win even for POST reads. Helper files use absolute paths, so the Studio subfolder doesn't 404.
+- **Tested:**
+  - Local, 12 of 12 pass: signed out, pass saved with no password, new tab signs in, old save upgraded, Lock cancels on the server (403), cancelled pass shows sign-in, demo loads once, demo never saves a pass, 0 errors.
+  - Live: all 60 pages signed out (a fake pass is cleared, no key) and in demo (demo.js once, 0 errors, 0 missing files). That's 120 of 120.
+  - The API answers locked without a password (403). A bad pass gets 403. GET redeem gets 405.
+- **Undo:** restore `desk/<page>.html.bak-20261208-cs29`, `desk/factory-link.js.bak-20261208-cs29`, `desk/demo.js.bak-20261208-cs29`. Delete `api/device.php` and `desk/cc-boot.js` only after the pages are restored.

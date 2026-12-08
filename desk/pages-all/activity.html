@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Activity log · Command Center</title>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<style>
+:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#14110D;--mute:#5E5648;--line:#E6DCC8;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:var(--gold2);padding:14px 20px;display:flex;align-items:center;gap:14px}
+header a{color:var(--gold2);text-decoration:none;font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:8px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:.04em}
+main{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin:0 0 14px}
+select{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:46px}
+table{width:100%;border-collapse:collapse}td{padding:12px 6px;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}
+.mute{color:var(--mute)}.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;background:#EFE6D2}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Command Center</a><h1>📜 ACTIVITY LOG</h1></header>
+<main>
+  <div id="gate" class="card" hidden><p><b>Sign in first.</b> Open the <a href="index.html">Command Center</a>, sign in with the desk password, then come back here.</p></div>
+  <div id="app" hidden>
+    <p class="mute">Every change made in the Command Center: who, where, and when. Viewing is not logged. Only the owner sees this page.</p>
+    <p><label for="who"><b>Show</b></label> <select id="who"><option value="">Everyone</option></select></p>
+    <div class="card"><table id="list"><tr><td class="mute">Loading…</td></tr></table></div>
+  </div>
+</main>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var AREA = {'money.php':'Orders & money','orders.php':'Orders','stock.php':'Blank stock','ship.php':'Shipping','library.php':'Library','reviews.php':'Reviews','contact.php':'Inbox','chat.php':'Live chat','groups.php':'Group orders','invoices.php':'Invoices','crm.php':'CRM','leads.php':'Group leads','clients.php':'Clients','team.php':'Team','keys.php':'Connections','costs.php':'Costs & settings','calendar.php':'Calendar','callcal.php':'Call calendar','storebuilder.php':'Store Builder','sitefactory.php':'Site Factory','machine.php':'Outreach Machine','wall.php':'The Wall','ambassadors.php':'Ambassadors','lab.php':'Product Lab','publish.php':'Crown Publish','academy_admin.php':'Academy','auto.php':'Automations','profile.php':'Setup','companion.php':'Companion','narrator.php':'Narrator','voices.php':'Voices','replicate.php':'Images','ai_image.php':'Images','save_design.php':'Designs','oe.php':'Outreach Engine','outreach.php':'Outreach'};
+  var ALL = [];
+  function draw(){
+    var w = $('who').value, list = ALL.filter(function(x){ return !w || x.who === w; });
+    $('list').innerHTML = !list.length ? '<tr><td class="mute">No changes yet.</td></tr>' : list.map(function(x){
+      return '<tr><td style="width:190px" class="mute">' + new Date(x.t * 1000).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + '</td><td><b>' + esc(x.who) + '</b> <span class="pill">' + esc(x.role) + '</span><br>' + esc(AREA[x.page] || x.page.replace('.php', '')) + (x.act ? ' · ' + esc(x.act) : '') + '</td></tr>'; }).join('');
+  }
+  if (!K) { $('gate').hidden = false; return; }
+  fetch('../api/activity.php', {headers: {'X-TT-Key': K}, cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if (d.error) { $('gate').hidden = false; $('gate').innerHTML = '<p><b>' + esc(d.error) + '</b></p>'; return; }
+    $('app').hidden = false; ALL = d.items || [];
+    var names = {}; ALL.forEach(function(x){ names[x.who] = 1; });
+    $('who').innerHTML = '<option value="">Everyone</option>' + Object.keys(names).sort().map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('');
+    $('who').onchange = draw; draw();
+  }).catch(function(){ $('gate').hidden = false; $('gate').innerHTML = '<p><b>Could not reach the server.</b></p>'; });
+})();
+</script>
+</body>
+</html>

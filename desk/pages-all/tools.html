@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>3G's Tools &amp; Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{--lk:#7A5A17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lk:#F3D27A}}
+:root[data-theme="dark"]{--lk:#F3D27A}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.6 var(--lq-sans);overflow-x:hidden}
+.wrap{max-width:var(--lq-max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-bottom:var(--lq-hair)}
+.top a{color:var(--lk);font-weight:700;text-decoration:none;font-size:17px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+.top .sp{flex:1}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--lq-gold);outline-offset:3px}
+.lq-eyebrow{font-size:14px;color:var(--lk)}
+.lq-chip--gold{color:var(--lk)}
+h1.lq-h{font-size:clamp(36px,6vw,var(--lq-fs-h1));line-height:1.08;margin:18px 0 8px}
+h2.lq-h{font-size:clamp(28px,4.4vw,var(--lq-fs-h2));line-height:1.15;margin:6px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--lq-mute)}
+section{padding-block:var(--lq-section-s);border-bottom:var(--lq-hair);scroll-margin-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.toc a,.fil button{display:inline-flex;align-items:center;min-height:44px;font:700 16px var(--lq-sans);color:var(--lq-ink);text-decoration:none;border:var(--lq-hair);border-radius:var(--lq-pill);padding:8px 16px;background:var(--lq-card);cursor:pointer}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.fil button[aria-pressed="true"]{background:var(--lq-gold);border-color:var(--lq-gold);color:#1B1714}
+.grid{display:grid;gap:var(--lq-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.grid>*{min-width:0}
+.tool{display:flex;gap:14px;align-items:flex-start;background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:18px;color:var(--lq-ink);text-decoration:none;min-height:100%;transition:border-color var(--lq-t-color) var(--lq-ease)}
+.tool:hover{border-color:var(--lq-gold)}
+.mono{flex:none;width:52px;height:52px;border-radius:var(--lq-r);border:1px solid var(--lq-gold);background:var(--lq-w-gold);color:var(--lk);display:grid;place-items:center;font:800 18px var(--lq-sans);letter-spacing:-.02em}
+.tool b{display:block;font-size:19px;line-height:1.3}
+.tool p{margin:4px 0 10px;font-size:16px;color:var(--lq-ink)}
+.tool .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--lq-mute)}
+.lq-chip{font-size:14px}
+.res{display:grid;gap:14px}
+details.rc{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r)}
+details.rc>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:16px 18px;min-height:60px}
+details.rc>summary::-webkit-details-marker{display:none}
+details.rc>summary::before{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--lq-gold);display:grid;place-items:center;font:800 20px/1 var(--lq-sans);color:var(--lk)}
+details.rc[open]>summary::before{content:"\2212"}
+details.rc>summary b{font:400 23px/1.25 var(--lq-serif);letter-spacing:-.02em;flex:1;min-width:180px}
+.prog{font-size:15px;font-weight:700;color:var(--lq-mute);font-variant-numeric:tabular-nums}
+.prog.done{color:var(--lq-buy)}
+.rc .in{padding:0 18px 18px;border-top:var(--lq-hair)}
+.rc .in>p{margin:14px 0 6px;font-size:16px}
+.cl{list-style:none;margin:8px 0 14px;padding:0}
+.cl li{border-bottom:var(--lq-hair)}
+.cl li:last-child{border-bottom:0}
+.cl label{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;min-height:48px;cursor:pointer;font-size:17px}
+.cl input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--lq-mark)}
+.cl small{display:block;color:var(--lq-mute);font-size:15px}
+.cl input:checked+span{color:var(--lq-mute)}
+.cl input:checked+span>strong{text-decoration:line-through}
+.lq-btn{font-size:17px;min-height:48px}
+.note{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gate{text-align:center;padding:60px 16px}
+.gate b{font:400 32px var(--lq-serif)}
+.gate a{display:inline-flex;margin-top:16px}
+footer{font-size:15px;padding-block:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/desk/">&larr; Command Center</a><a href="/desk/kanban.html">Leads board</a><span class="sp"></span><span class="mute" style="font-size:15px">3G's Web Solutions · Tools &amp; Resources</span></div>
+</div>
+
+<main class="wrap">
+<div id="gate" class="gate" hidden><b>Sign in first.</b><br><a class="lq-btn" href="/desk/?go=tools">Sign in to the Command Center</a></div>
+
+<div id="app" hidden>
+  <div class="lq-eyebrow" style="margin-top:22px">3G's Web Solutions · Command Center</div>
+  <h1 class="lq-h">Tools &amp; Resources</h1>
+  <p class="mute">The outside tools we build with, our own Command Center tools, and the checklists we follow on every job.</p>
+  <nav class="toc" aria-label="On this page"><a href="#tools">Outside tools</a><a href="#ours">3G's tools</a><a href="#resources">Guides and checklists</a></nav>
+
+  <section id="tools" aria-labelledby="h-tools">
+    <div class="lq-eyebrow">Outside tools</div>
+    <h2 class="lq-h" id="h-tools">What we build with</h2>
+    <p class="mute">Each card opens the official site in a new tab.</p>
+    <div class="fil" role="group" aria-label="Show tools by category" id="fil">
+      <button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="Design">Design</button><button type="button" aria-pressed="false" data-f="Code">Code</button><button type="button" aria-pressed="false" data-f="Ship">Ship</button><button type="button" aria-pressed="false" data-f="Animate">Animate</button>
+    </div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section id="ours" aria-labelledby="h-ours">
+    <div class="lq-eyebrow">Inside the Command Center</div>
+    <h2 class="lq-h" id="h-ours">3G's tools</h2>
+    <p class="mute">Our own pages. They open right here.</p>
+    <div class="grid" id="ourGrid"></div>
+  </section>
+
+  <section id="resources" aria-labelledby="h-res">
+    <div class="lq-eyebrow">Guides and checklists</div>
+    <h2 class="lq-h" id="h-res">How we do the work</h2>
+    <p class="mute">Tap a card to open it. Your check marks stay on this device until you press Reset.</p>
+    <div class="res" id="resList"></div>
+  </section>
+</div>
+
+<footer class="mute">3G's Web Solutions · (877) 864-3748</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var D = document, $ = function(id){ return D.getElementById(id); };
+var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+if (!K){ $('gate').hidden = false; return; }
+$('app').hidden = false;
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var TOOLS = [
+  ['Fi','Figma','https://www.figma.com/','Design','Sketch page layouts and mockups so the client can see the site before we build it.'],
+  ['VS','VS Code','https://code.visualstudio.com/','Code','The code editor where we write and clean up every page.'],
+  ['GH','GitHub','https://github.com/','Ship','Keeps every version of a site safe, so we can undo a mistake or hand the code over.'],
+  ['DT','Chrome DevTools','https://developer.chrome.com/docs/devtools','Code','Built into Chrome. We check phone layouts, find errors and test speed here.'],
+  ['Re','React','https://react.dev/','Code','For sites that need moving parts, like booking forms or live menus.'],
+  ['Nx','Next.js','https://nextjs.org/','Code','Built on React. Fast pages that search engines can read well.'],
+  ['Tw','Tailwind CSS','https://tailwindcss.com/','Design','Quick styling with set spacing and colors, so pages look consistent.'],
+  ['Ve','Vercel','https://vercel.com/','Ship','Puts Next.js sites online with a preview link for every change.'],
+  ['Mo','Motion','https://motion.dev/','Animate','Smooth movement on scroll and hover, used lightly so pages stay calm.']
+];
+var CHIP = {Design:'lq-chip--gold', Code:'lq-chip--gold', Ship:'lq-chip--gold', Animate:'lq-chip--gold'};
+var OURS = [
+  ['SF','Site Factory','/desk/factory.html','Build a client preview site from a lead, then send it live after approval.'],
+  ['LQ','Liquid Design Kit','/desk/liquid.html','The colors, type, buttons and rules for the Liquid style.'],
+  ['SB','Section Builder','/desk/blocks.html','Put a page together from ready-made sections.'],
+  ['TG','Template Gallery','/desk/gallery.html','Browse finished site designs to start from.'],
+  ['HB','Headline Bank','/desk/headlines.html','Proven headlines sorted by trade. Copy one and make it fit.'],
+  ['OG','OG Image Maker','/desk/og.html','Make the picture that shows when a link is shared in a text or on social.'],
+  ['RF','References','/desk/refs.html','Sites and styles we like and want to learn from.'],
+  ['LB','Leads board','/desk/kanban.html','Every lead by stage, in one view. View only for now.']
+];
+
+function toolCard(t){
+  return '<a class="tool" href="' + t[2] + '" target="_blank" rel="noopener" data-cat="' + t[3] + '"><span class="mono" aria-hidden="true">' + t[0] + '</span><span><b>' + esc(t[1]) + '</b><p>' + esc(t[4]) + '</p><span class="meta"><span class="lq-chip ' + CHIP[t[3]] + '">' + t[3] + '</span><span>Opens in a new tab</span></span></span></a>';
+}
+$('toolGrid').innerHTML = TOOLS.map(toolCard).join('');
+$('ourGrid').innerHTML = OURS.map(function(t){
+  return '<a class="tool" href="' + t[2] + '"><span class="mono" aria-hidden="true">' + t[0] + '</span><span><b>' + esc(t[1]) + '</b><p>' + esc(t[3]) + '</p><span class="meta"><span>' + esc(t[2]) + '</span></span></span></a>';
+}).join('');
+$('fil').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var f = b.getAttribute('data-f');
+  [].forEach.call(this.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  [].forEach.call($('toolGrid').children, function(c){ c.hidden = !!f && c.getAttribute('data-cat') !== f; });
+});
+
+/* Guides. Items: [main text, small helper text]. Written for 3G's, in plain words. */
+var RES = [
+  {id:'launch', title:'Site launch checklist', intro:'Go through this the day a site goes live. Do not skip a line because it worked last time.', items:[
+    ['Domain points to the new site','Type the address with and without www. Both should land on the same page.'],
+    ['SSL is on','The address starts with https and the browser shows no warning.'],
+    ['Checked on a real phone','Scroll every page on a phone. No sideways scrolling, nothing cut off, text easy to read.'],
+    ['Every form tested','Send a real test from each form and confirm the client gets the email.'],
+    ['Phone numbers tap to call','Tap each number on a phone. It should open the dialer with the right number.'],
+    ['Speed is good','Run a speed test. Shrink any big photos that slow the page down.'],
+    ['SEO title and description set','Each page has its own title and a one-sentence description that says what and where.'],
+    ['OG image set','Share the link in a text to yourself. A clean picture and title should show.'],
+    ['Analytics working','Visit the site and confirm the visit shows up in the analytics dashboard.'],
+    ['Backup saved','Save a full copy of the files and note the date, before anyone else makes changes.']]},
+  {id:'disc', title:'Client discovery questions', intro:'Ask these on the first call. Write down their exact words; they make the best copy.', items:[
+    ['What do you do, and who do you do it for?',''],
+    ['What town or area do you serve?','Get the real list of towns, not just "the area".'],
+    ['What is the one job you want more of?','The site should push that service first.'],
+    ['How do customers find you today?','Word of mouth, Google, Facebook, signs, a truck wrap.'],
+    ['What should a visitor do first: call, book, or fill a form?',''],
+    ['Who are two competitors you respect, and why?',''],
+    ['What makes you different from them?','Years in business, warranty, same-day service, family owned.'],
+    ['Do you have real photos of your work, team and place?','If not, plan a photo day before launch.'],
+    ['Who will answer calls and form messages?','Make sure leads reach a person who picks up.'],
+    ['When do you need it live, and what is your budget?','']]},
+  {id:'handoff', title:'Before you hand off a site', intro:'Do this before you tell the client the site is theirs.', items:[
+    ['Client approved the final version in writing','An email or text that says "approved" is enough.'],
+    ['All placeholder text and test content removed',''],
+    ['Logins written down and shared safely','Domain, hosting, email and analytics. Never in a plain group text.'],
+    ['Client owns the domain in their name',''],
+    ['Contact info matches everywhere','Phone, address and hours are the same on the site, Google and social.'],
+    ['Short "how to" sent','How to change hours, swap a photo, and who to call for help.'],
+    ['Final backup saved and dated',''],
+    ['Invoice paid and follow-up set','Put a 30-day check-in on the calendar.']]},
+  {id:'head', title:'Writing a strong headline', intro:'Check your headline against these five rules.', items:[
+    ['Say what you do and where','"Roof repair in Fayetteville" beats "Excellence in every project".'],
+    ['Write for the customer, not the company','Talk about their problem getting fixed, not about how great we are.'],
+    ['Keep it short','Ten words or fewer. It should read in one glance on a phone.'],
+    ['Use plain words','If a neighbor would not say it out loud, change it.'],
+    ['Be specific and true','Real numbers and real promises only, like "Same-day service" if they truly do it.']]},
+  {id:'photo', title:'Photo rules', intro:'Photos sell the job. These rules keep them honest and fast.', items:[
+    ['Real photos only','The client\'s own work, team and place. No fake stock people posing as staff.'],
+    ['Permission for every photo','Get a yes from the client, and from anyone clearly shown in the picture.'],
+    ['Alt text on every image','A short plain description, like "New metal roof on a brick ranch house".'],
+    ['Right size before upload','Wide photos about 1600px across, cards about 800px. Save as WebP or JPG.'],
+    ['Sharp, bright and straight','Skip blurry, dark or tilted shots. Fewer good photos beat many weak ones.']]}
+];
+
+var KEY = 'ttToolsChecks', ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ ST = {}; }
+function store(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} }
+var OPEN = {}; try { OPEN = JSON.parse(localStorage.getItem('ttToolsOpen') || '{}') || {}; } catch(e){ OPEN = {}; }
+
+$('resList').innerHTML = RES.map(function(r){
+  var lis = r.items.map(function(it, i){
+    var id = 'c-' + r.id + '-' + i;
+    return '<li><label for="' + id + '"><input type="checkbox" id="' + id + '" data-g="' + r.id + '" data-i="' + i + '"><span><strong style="font-weight:600">' + esc(it[0]) + '</strong>' + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</span></label></li>';
+  }).join('');
+  return '<details class="rc" id="r-' + r.id + '"' + (OPEN[r.id] ? ' open' : '') + '><summary><b>' + esc(r.title) + '</b><span class="prog" id="p-' + r.id + '"></span></summary><div class="in"><p class="mute">' + esc(r.intro) + '</p><ul class="cl">' + lis + '</ul>' +
+    '<button class="lq-btn lq-btn--line" type="button" data-reset="' + r.id + '">Reset this checklist</button></div></details>';
+}).join('');
+
+function prog(id){
+  var r = RES.filter(function(x){ return x.id === id; })[0], done = 0;
+  r.items.forEach(function(_, i){ if ((ST[id] || {})[i]) done++; });
+  var el = $('p-' + id); el.textContent = done + ' of ' + r.items.length + ' done'; el.className = 'prog' + (done === r.items.length ? ' done' : '');
+}
+RES.forEach(function(r){
+  r.items.forEach(function(_, i){ var c = $('c-' + r.id + '-' + i); c.checked = !!(ST[r.id] || {})[i]; });
+  prog(r.id);
+  $('r-' + r.id).addEventListener('toggle', function(){ OPEN[r.id] = this.open; try { localStorage.setItem('ttToolsOpen', JSON.stringify(OPEN)); } catch(e){} });
+});
+$('resList').addEventListener('change', function(e){
+  var c = e.target; if (!c.matches('input[type=checkbox]')) return;
+  var g = c.getAttribute('data-g'); ST[g] = ST[g] || {}; if (c.checked) ST[g][c.getAttribute('data-i')] = 1; else delete ST[g][c.getAttribute('data-i')];
+  store(); prog(g);
+});
+$('resList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-reset]'); if (!b) return;
+  var g = b.getAttribute('data-reset'); delete ST[g]; store();
+  [].forEach.call(D.querySelectorAll('input[data-g="' + g + '"]'), function(c){ c.checked = false; });
+  prog(g);
+});
+})();
+</script>
+</body>
+</html>

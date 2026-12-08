@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connectors · Command Center</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#14110D;--mute:#5E5648;--line:#E6DCC8;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A;--red:#B42318;--ok:#1E6B4F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:var(--gold2);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a{color:var(--gold2);text-decoration:none;font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:8px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:.04em}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 120px}
+.hero h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.hero h2 i{color:var(--gold);font-style:italic}
+.hero p{margin:0 0 18px;color:var(--mute);max-width:720px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.bar input{flex:1 1 280px;min-height:48px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 15px system-ui,sans-serif;cursor:pointer}
+.chip.on{background:var(--gold);color:#14110D}
+.sum{margin:0 0 14px;font-weight:700;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cn{position:relative;text-align:left;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:inherit;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.cn:hover,.cn:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18px 40px -20px rgba(0,0,0,.45);outline:none}
+.cn .hd{display:flex;align-items:center;gap:12px}
+.ic{width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.cn b{font-size:18px;line-height:1.2}
+.cn .d{margin:0;color:var(--mute);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:800 13px system-ui,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.on{background:rgba(30,107,79,.14);color:#1E8A5F}.pill.off{background:rgba(120,110,95,.14);color:var(--mute)}.pill.lock{background:rgba(99,91,255,.14);color:#6B63FF}
+.cn .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;font-size:14px;color:var(--mute)}
+.cn .go{font-weight:800;color:var(--gold)}
+h3.sec{margin:34px 0 6px;font-size:22px}
+p.secd{margin:0 0 14px;color:var(--mute)}
+.soon .cn{cursor:default;opacity:.82}.soon .cn:hover{transform:none;box-shadow:none;border-color:var(--line)}
+/* side sheet */
+.veil{position:fixed;inset:0;background:rgba(5,8,15,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99993}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#0E1524;color:#F3EEE4;z-index:99994;transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:26px 24px 120px;border-left:1px solid rgba(212,175,55,.5);box-shadow:-30px 0 80px rgba(0,0,0,.45)}
+.sheet.on{transform:none}
+.sheet .x{position:absolute;top:14px;right:16px;background:none;border:0;color:#F3EEE4;font-size:28px;cursor:pointer;min-width:44px;min-height:44px}
+.sheet h4{margin:14px 0 4px;font-size:26px}
+.sheet .d{color:#CFC6B6;margin:0 0 12px}
+.sheet .lb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E8C473;margin:18px 0 8px}
+.sheet ul{margin:0;padding-left:20px;color:#E6DED0}
+.sheet li{margin:3px 0}
+.sheet label{display:block;font-weight:700;margin:12px 0 6px}
+.sheet input{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#F3EEE4;font:inherit}
+.sheet input:focus{outline:2px solid var(--gold);border-color:transparent}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:50px;padding:12px 20px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#14110D;font:800 16px system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:#F3D27A}
+.btn[disabled]{opacity:.6;cursor:wait}
+.res{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:none}
+.res.on{display:block}.res.good{border-color:rgba(46,180,120,.55)}.res.bad{border-color:rgba(230,90,80,.6)}
+.res b{display:block;margin-bottom:4px}
+.res ul{padding-left:18px;margin:6px 0 0}
+.keyget{color:#F3D27A;font-weight:700}
+.note{font-size:14px;color:#BDB3A2;margin-top:14px}
+.adv{margin-top:40px;padding:16px 18px;border-radius:16px;border:1px dashed var(--line);background:var(--card)}
+.adv a{color:var(--gold);font-weight:800}
+#gate{display:none;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+@media (max-width:700px){main{padding:20px 16px 120px}.grid{grid-template-columns:1fr}.sheet{padding:22px 16px 140px}}
+@media (prefers-reduced-motion:reduce){.cn,.sheet,.veil{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Command Center</a><h1>🔌 CONNECTORS</h1></header>
+<main>
+  <section class="hero">
+    <h2>Your <i>connectors</i></h2>
+    <p>Every outside service your Command Center runs on, in one place. Tap a card to connect it, test it, or turn it off. Each tool uses the connection the moment you save it. Keys are never shown again.</p>
+  </section>
+  <div id="gate">Sign in first. Open the <a href="index.html">Command Center</a>, sign in with the desk password, then come back here.</div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search connectors" aria-label="Search connectors">
+    <div class="chips" id="chips"></div>
+  </div>
+  <p class="sum" id="sum"></p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <h3 class="sec">Coming next</h3>
+  <p class="secd">These are on the build list. They show up above with a Connect button the day each one is wired into a tool.</p>
+  <div class="grid soon" id="soon"></div>
+
+  <div class="adv">Desk password and website address live on the <a href="connections-classic.html">advanced settings page</a>.</div>
+</main>
+
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <button class="x" type="button" id="shX" aria-label="Close">×</button>
+  <div id="shBody"></div>
+</aside>
+
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var DEMO = /[?&]demo=1/.test(location.search) || (function(){ try { return localStorage.getItem('ccDemo') === '1'; } catch (e) { return false; } })();
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function api(a, body){
+    return fetch('../api/connectors.php?a=' + a, {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'})
+      .then(function(r){ return r.json().catch(function(){ return {error: 'The server sent a bad answer (' + r.status + ').'}; }); });
+  }
+  var CATS = [['all','All'],['on','Connected'],['ai','AI'],['voice','Voice & video'],['email','Email'],['research','Research'],['pay','Payments']];
+  var SOON = [
+    ['Shopify','🛒','#5E8E3E','Sync products and orders from your Shopify stores.'],
+    ['Printify','🖨','#39B75D','Send print jobs straight to Printify.'],
+    ['Canva','🎨','#00C4CC','Pull your Canva designs into the Art Vault.'],
+    ['Metricool','📅','#2B66F6','Schedule posts to every social account.'],
+    ['Google Drive','📁','#1FA463','Save files and backups to Drive.'],
+    ['Gmail & Calendar','📆','#EA4335','Calls and meetings on your calendar.']
+  ];
+  var list = [], cat = 'all', open = null;
+
+  $('chips').innerHTML = CATS.map(function(c){ return '<button class="chip' + (c[0] === 'all' ? ' on' : '') + '" type="button" data-c="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+  $('chips').onclick = function(e){ var b = e.target.closest('.chip'); if (!b) return; cat = b.getAttribute('data-c'); [].forEach.call(this.children, function(x){ x.classList.toggle('on', x === b); }); draw(); };
+  $('q').oninput = draw;
+  $('soon').innerHTML = SOON.map(function(s){ return '<div class="cn" aria-disabled="true"><div class="hd"><span class="ic" style="background:' + s[2] + '">' + s[1] + '</span><b>' + esc(s[0]) + '</b></div><p class="d">' + esc(s[3]) + '</p><div class="ft"><span class="pill off">Coming next</span></div></div>'; }).join('');
+
+  function pill(c){ return c.locked ? (c.on ? '<span class="pill lock">Connected · managed</span>' : '<span class="pill off">Not set</span>') : (c.on ? '<span class="pill on">Connected</span>' : '<span class="pill off">Not connected</span>'); }
+  function draw(){
+    var q = $('q').value.trim().toLowerCase();
+    var show = list.filter(function(c){ return (cat === 'all' || (cat === 'on' ? c.on : c.cat === cat)) && (!q || (c.name + ' ' + c.desc + ' ' + c.used.join(' ')).toLowerCase().indexOf(q) >= 0); });
+    var on = list.filter(function(c){ return c.on; }).length;
+    $('sum').textContent = list.length ? (on + ' of ' + list.length + ' connected' + (on < list.length ? '. Tap any grey one to connect it.' : '. Everything is connected.')) : '';
+    $('grid').innerHTML = show.map(function(c){
+      return '<button class="cn" type="button" data-id="' + c.id + '"><div class="hd"><span class="ic" style="background:' + esc(c.color) + '">' + c.icon + '</span><div><b>' + esc(c.name) + '</b><br>' + pill(c) + '</div></div>' +
+        '<p class="d">' + esc(c.desc) + '</p><div class="ft"><span>' + esc(c.hint || '') + '</span><span class="go">' + (c.locked ? 'Check →' : c.on ? 'Manage →' : 'Connect →') + '</span></div></button>';
+    }).join('') || '<p>No connectors match.</p>';
+  }
+  $('grid').onclick = function(e){ var b = e.target.closest('.cn'); if (b) sheet(b.getAttribute('data-id')); };
+
+  function sheet(id){
+    var c = list.filter(function(x){ return x.id === id; })[0]; if (!c) return; open = c;
+    var ex = c.extra || {};
+    var h = '<span class="ic" style="background:' + esc(c.color) + '">' + c.icon + '</span><h4 id="shName">' + esc(c.name) + '</h4>' + pill(c) +
+      '<p class="d" style="margin-top:10px">' + esc(c.desc) + '</p>' +
+      '<div class="lb">Powers</div><ul>' + c.used.map(function(u){ return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>';
+    if (c.id === 'elevenlabs') h += '<div class="lb">Your voice</div><ul><li>Cloned voice: ' + (ex.cloned ? 'made' : 'not made yet') + '</li><li>Dr. Graham speaks in your voice: ' + (ex.voice_on ? 'on' : 'off') + '</li></ul>';
+    if (c.locked) {
+      h += '<p class="note">Stripe runs checkout on every store, so its key stays with your web host (api/config.php). Here you can safely check that it works.</p>';
+    } else {
+      h += '<div class="lb">' + (c.on ? 'Replace the key' : 'Connect') + '</div><form id="shF" autocomplete="off">' +
+        c.fields.map(function(f){ return '<label for="f_' + f.name + '">' + esc(f.label) + '</label><input id="f_' + f.name + '" name="' + f.name + '" type="' + (f.secret ? 'password' : 'text') + '" ' + (f.secret ? 'autocomplete="new-password" spellcheck="false"' : '') + ' placeholder="' + (c.on && f.secret ? 'Saved. Paste a new one to replace it.' : '') + '">'; }).join('') +
+        '<p class="note">Get it here: <a class="keyget" href="' + esc(c.get) + '" target="_blank" rel="noopener">' + esc(c.get.replace(/^https?:\/\//, '').split('/')[0]) + ' ↗</a></p></form>';
+    }
+    h += '<div class="btns">' + (c.locked ? '' : '<button class="btn" type="button" id="shSave">' + (c.on ? 'Save new key' : 'Connect') + '</button>') +
+      '<button class="btn ghost" type="button" id="shTest">Test connection</button>' +
+      (c.on && !c.locked ? '<button class="btn ghost" type="button" id="shOff">Disconnect</button>' : '') + '</div><div class="res" id="shRes"></div>';
+    $('shBody').innerHTML = h;
+    $('sheet').classList.add('on'); $('veil').classList.add('on');
+    setTimeout(function(){ var f = $('sheet').querySelector('input'); (f || $('shX')).focus(); }, 60);
+    var s = $('shSave'), t = $('shTest'), o = $('shOff');
+    if (s) s.onclick = function(){ save(c); };
+    if ($('shF')) $('shF').onsubmit = function(e){ e.preventDefault(); save(c); };
+    t.onclick = function(){ test(c); };
+    if (o) o.onclick = function(){ if (confirm('Disconnect ' + c.name + '? The tools that use it stop until you connect it again.')) off(c); };
+  }
+  function close(){ $('sheet').classList.remove('on'); $('veil').classList.remove('on'); open = null; }
+  $('shX').onclick = close; $('veil').onclick = close;
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && open) close(); });
+
+  function res(ok, msg, info){ var r = $('shRes'); r.className = 'res on ' + (ok ? 'good' : 'bad'); r.innerHTML = '<b>' + (ok ? '✅ ' : '⚠️ ') + esc(msg) + '</b>' + (info && info.length ? '<ul>' + info.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : ''); }
+  function busy(b, on, txt){ if (!b) return; b.disabled = on; if (txt) { b.setAttribute('data-t', b.getAttribute('data-t') || b.textContent); b.textContent = on ? txt : b.getAttribute('data-t'); } }
+  function save(c){
+    var f = {}, any = false; [].forEach.call($('shF').querySelectorAll('input'), function(i){ var v = i.value.trim(); if (v) { f[i.name] = v; any = true; } });
+    if (!any) { res(false, 'Paste the key first.'); return; }
+    var b = $('shSave'); busy(b, true, 'Checking with ' + c.name + '…');
+    api('connect', {id: c.id, fields: f}).then(function(r){
+      busy(b, false, 'x');
+      if (r.demo) { res(true, 'Demo mode: nothing was saved.'); return; }
+      if (!r.ok) { res(false, r.error || 'That did not work.'); return; }
+      c.on = r.status.on; c.hint = r.status.hint; c.extra = r.status.extra || c.extra; draw(); sheet(c.id);
+      res(r.test && r.test.ok, r.test ? r.test.msg : 'Connected.', r.test && r.test.info);
+    }).catch(function(){ busy(b, false, 'x'); res(false, 'No internet answer. Try again.'); });
+  }
+  function test(c){
+    var b = $('shTest'); busy(b, true, 'Testing…');
+    api('test', {id: c.id}).then(function(r){ busy(b, false, 'x'); if (r.demo) { res(true, 'Demo mode: sample connector, nothing is called.'); return; } res(!!r.ok, r.msg || r.error || 'No answer.', r.info); })
+      .catch(function(){ busy(b, false, 'x'); res(false, 'No internet answer. Try again.'); });
+  }
+  function off(c){
+    api('disconnect', {id: c.id}).then(function(r){ if (r.demo) { res(true, 'Demo mode: nothing was changed.'); return; } if (!r.ok) { res(false, r.error || 'That did not work.'); return; } c.on = r.status.on; c.hint = r.status.hint; draw(); sheet(c.id); res(true, c.name + ' is disconnected.'); });
+  }
+
+  if (!K && !DEMO) { $('gate').style.display = 'block'; return; }
+  api('list').then(function(r){
+    if (r.error) { $('gate').style.display = 'block'; $('gate').textContent = r.error; return; }
+    list = r.connectors || []; draw();
+    var want = (location.hash.match(/#c=([a-z]+)/) || [])[1]; if (want) sheet(want);
+  }).catch(function(){ $('sum').textContent = 'Could not load connectors. Check the internet and refresh.'; });
+})();
+</script>
+</body>
+</html>

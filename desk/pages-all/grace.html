@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grace · AI Receptionist · Command Center</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#14110D;--mute:#5E5648;--line:#E6DCC8;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A;--green:#2E7D5E;--red:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:var(--gold2);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a{color:var(--gold2);text-decoration:none;font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:8px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:.04em}
+main{max-width:1080px;margin:0 auto;padding:26px 18px 120px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#14110D;font:900 34px system-ui;box-shadow:0 0 0 4px rgba(201,162,78,.3)}
+h2.t{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0}h2.t i{color:var(--gold)}
+.sub{margin:4px 0 0;color:var(--mute)}
+.sw{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800}
+.sw button{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:inherit;font:800 16px system-ui,sans-serif;cursor:pointer}
+.sw button.on{background:var(--gold);color:#14110D}
+.dot{width:12px;height:12px;border-radius:50%;background:#2E9D6A;box-shadow:0 0 0 4px rgba(46,157,106,.25)}.dot.off{background:var(--red);box-shadow:0 0 0 4px rgba(180,35,24,.25)}
+.range{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.range button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:inherit;font:800 15px system-ui,sans-serif;cursor:pointer}
+.range button[aria-pressed="true"]{background:var(--gold);color:#14110D}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.kpi{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.kpi b{display:block;font-size:32px;line-height:1.1}.kpi span{color:var(--mute);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:0 0 16px}
+.panel h3{margin:0 0 10px;font-size:20px}
+.ch{list-style:none;margin:0;padding:0}.ch li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ch li b{white-space:nowrap}
+details.cv{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:rgba(255,255,255,.03)}
+details.cv summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.cv summary::-webkit-details-marker{display:none}
+details.cv summary b{flex:1 1 220px}
+.pill{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}.pill.lead{background:rgba(46,125,94,.18);color:#2E9D6A;border-color:transparent}.pill.smp{background:rgba(180,35,24,.15);color:var(--red);border-color:transparent}
+.tr{padding:0 14px 12px}.tr p{margin:6px 0;padding:8px 12px;border-radius:12px;max-width:90%}.tr .q{margin-left:auto;background:var(--gold);color:#14110D;font-weight:600}.tr .a{background:rgba(0,0,0,.05)}
+.phone{border:2px dashed var(--gold)}
+.phone ol{margin:8px 0 0;padding-left:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#14110D;font:800 15px system-ui,sans-serif;text-decoration:none}
+.empty{color:var(--mute)}
+#gate{display:none;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.sw{margin-left:0}}
+.gv{width:100%;border-collapse:collapse;font-size:15px}.gv th,.gv td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}.gv th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.gv td b{color:var(--navy)}
+.gl{display:block;font-weight:700;margin:10px 0 0}.gl small{font-weight:400;color:var(--mute)}.gl input:not([type=checkbox]),.gl select,.gl textarea{display:block;width:100%;margin-top:5px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:16px system-ui,sans-serif;background:#fff;color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:700px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Command Center</a><h1>💬 GRACE · AI RECEPTIONIST</h1><a href="cards.html">🎴 Card Scans &amp; Leads</a></header>
+<main>
+  <div class="top"><div class="av" aria-hidden="true">G</div><div><h2 class="t">Grace, your <i>receptionist</i></h2><p class="sub">Answers customers on every Motion Card, 24/7, from each card's own details. Leads go to the CRM with a cha-ching.</p></div>
+    <div class="sw"><span class="dot" id="dot"></span><span id="stTxt">Checking…</span><button type="button" id="tog">…</button></div></div>
+  <div id="gate"></div>
+  <div class="range" id="range"><button type="button" data-d="1">Today</button><button type="button" data-d="7" aria-pressed="true">7 days</button><button type="button" data-d="30">30 days</button></div>
+  <div class="kpis"><div class="kpi"><b id="kC">0</b><span>Conversations</span></div><div class="kpi"><b id="kM">0</b><span>Messages</span></div><div class="kpi"><b id="kL">0</b><span>Leads taken</span></div><div class="kpi"><b id="kT">0</b><span>Today · of 600 cap</span></div></div>
+  <div class="grid2">
+    <section class="panel"><h3>❓ What people ask most</h3><ul class="ch" id="top"><li class="empty">Loading…</li></ul></section>
+    <section class="panel phone"><h3>📞 Phone line</h3><p><b>Not connected yet.</b> Grace answers on your cards today. To have her answer real phone calls 24/7 (like Smith.ai and Rosie):</p>
+      <ol><li>Sign up at <b>twilio.com</b> and buy one local number (about $1.15/month).</li><li>Tell Claude <b>"Twilio is ready."</b></li><li>Paste the two Twilio keys into the secure form Claude shows you. Never in chat.</li></ol>
+      <p style="margin:12px 0 0"><a class="btn" href="https://3gswebsolutions.com/3gs-card/" target="_blank" rel="noopener">💬 Try Grace on your card ↗</a></p></section>
+  </div>
+  <section class="panel" id="callsP"><h3>📞 Calls driven · last 30 days</h3><p class="sub" style="margin:0 0 10px">Every tap on a Call or Text button, plus callbacks Grace booked. Show this to clients: it is the proof they pay for.</p>
+    <div class="kpis"><div class="kpi"><b id="cCalls">0</b><span>Call taps</span></div><div class="kpi"><b id="cGrace">0</b><span>Calls from Grace</span></div><div class="kpi"><b id="cCb">0</b><span>Callbacks booked</span></div><div class="kpi"><b id="cViews">0</b><span>Visits</span></div></div>
+    <div style="overflow-x:auto"><table class="gv"><thead><tr><th>Business</th><th>Visits</th><th>Calls</th><th>Via Grace</th><th>Texts</th><th>Callbacks</th><th>Grace chats</th><th></th></tr></thead><tbody id="callsT"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody></table></div></section>
+  <section class="panel" id="vaultP"><h3>🧠 Knowledge Vault</h3><p class="sub" style="margin:0 0 10px">Grace already reads each business's whole website. Add what the site doesn't say, and she will use it first. She never guesses: anything she doesn't know becomes a callback.</p>
+    <label class="gl">Business<select id="vK"></select></label>
+    <div class="g2"><label class="gl">Business name<input id="vName" maxlength="120"></label><label class="gl">Phone for the Call now button<input id="vPhone" maxlength="30" inputmode="tel"></label>
+    <label class="gl">Client's email for callback alerts <small>(you always get them)</small><input id="vEmail" type="email" maxlength="160"></label><label class="gl">Booking link<input id="vBook" type="url" maxlength="300" placeholder="https://"></label></div>
+    <label class="gl">Hours<textarea id="vHours" rows="2" maxlength="600" placeholder="Mon–Fri 8am–6pm, Sat 9am–2pm, closed Sunday"></textarea></label>
+    <label class="gl">Service area<textarea id="vArea" rows="2" maxlength="600" placeholder="Davenport, Kissimmee, Orlando, Lakeland"></textarea></label>
+    <label class="gl">Prices and packages<textarea id="vPrices" rows="4" maxlength="6000"></textarea></label>
+    <label class="gl">Owner notes and FAQ <small>(policies, what makes you different, common questions)</small><textarea id="vNotes" rows="6" maxlength="6000"></textarea></label>
+    <label class="gl" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="vOff" style="width:22px;height:22px"> Turn Grace OFF for this business only</label>
+    <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="vSave">Save to Grace</button><button type="button" class="btn" id="vRe" style="background:transparent">↻ Re-read website now</button><span id="vMsg" class="sub" role="status"></span></p></section>
+  <section class="panel"><h3>🗂 Conversations</h3><div id="chats" class="empty">Loading…</div></section>
+  <section class="panel"><h3>🎴 By card</h3><ul class="ch" id="cards"><li class="empty">Loading…</li></ul></section>
+</main>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); }, DAYS = 7, OFF = false;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function when(t){ var d = new Date(t * 1000); return d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) + ' ' + d.toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'}); }
+  function api(a, body){ return fetch('../api/grace_admin.php?a=' + a + (body ? '' : '&days=' + DAYS), {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }); }
+  function state(off){ OFF = off; $('dot').className = 'dot' + (off ? ' off' : ''); $('stTxt').textContent = off ? 'Grace is OFF' : 'Grace is ON'; $('tog').textContent = off ? 'Turn Grace on' : 'Turn Grace off'; $('tog').className = off ? 'on' : ''; }
+  function load(){
+    api('report').then(function(j){
+      if (!j || !j.ok) { $('gate').style.display = 'block'; $('gate').textContent = (j && j.err === 'locked') ? 'Sign in first: open the Command Center, sign in, then come back.' : 'Could not load Grace.'; return; }
+      state(!!j.off);
+      $('kC').textContent = j.totals.chats; $('kM').textContent = j.totals.messages; $('kL').textContent = j.totals.leads; $('kT').textContent = j.totals.today;
+      $('top').innerHTML = j.top.length ? j.top.map(function(t){ return '<li><span>' + esc(t.q) + '</span><b>' + t.n + '×</b></li>'; }).join('') : '<li class="empty">No questions yet in this time range.</li>';
+      $('cards').innerHTML = j.cards.length ? j.cards.map(function(c){ return '<li><span>' + esc(c.biz || c.card) + (c.sample ? ' <span class="pill smp">SAMPLE</span>' : '') + '</span><b>' + c.msgs + ' messages</b></li>'; }).join('') : '<li class="empty">No messages yet.</li>';
+      $('chats').className = j.chats.length ? '' : 'empty';
+      $('chats').innerHTML = j.chats.length ? j.chats.map(function(c){
+        return '<details class="cv"><summary><b>' + esc(c.turns[0].q) + '</b><span class="pill">' + esc(c.biz || c.card) + '</span>' + (c.lead ? '<span class="pill lead">LEAD</span>' : '') + (c.sample ? '<span class="pill smp">SAMPLE</span>' : '') + '<span>' + c.turns.length + ' msg · ' + when(c.end) + '</span></summary><div class="tr">' +
+          c.turns.map(function(t){ return '<p class="q">' + esc(t.q) + '</p><p class="a">💬 ' + esc(t.a) + '</p>'; }).join('') + '</div></details>';
+      }).join('') : 'No conversations yet. Open your card and tap "Talk to Grace" to test her.';
+    }).catch(function(){ $('gate').style.display = 'block'; $('gate').textContent = 'No internet answer. Refresh to try again.'; });
+  }
+  $('tog').onclick = function(){ var want = !OFF; if (want && !confirm('Turn Grace off on every card? Customers will be asked to call or text instead.')) return;
+    api('set', {off: want}).then(function(r){ if (r && r.demo) { state(want); return; } if (r && r.ok) state(!!r.off); }); };
+  $('range').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; DAYS = +b.getAttribute('data-d'); [].forEach.call(this.children, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); load(); };
+  if (!K) { $('gate').style.display = 'block'; $('gate').innerHTML = 'Sign in first. Open the <a href="index.html">Command Center</a>, sign in, then come back here.'; return; }
+  load(); setInterval(load, 60000);
+})();
+</script>
+<script>
+/* Grace Call Engine panels (11/28/2026): calls report + Knowledge Vault */
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); }, F = ['name', 'phone', 'email', 'book', 'hours', 'area', 'prices', 'notes'], LIST = [];
+  function api(a, q, body){ return fetch('../api/grace_admin.php?a=' + a + (q || ''), {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function cap(k){ return k.replace(/\/$/, '').replace(/^www\./, ''); }
+  function calls(){ return api('calls', '&days=30').then(function(r){ if (!r.ok) return;
+    $('cCalls').textContent = r.totals.calls; $('cGrace').textContent = r.totals.grace_calls; $('cCb').textContent = r.totals.callbacks; $('cViews').textContent = r.totals.views; LIST = r.biz;
+    $('callsT').innerHTML = r.biz.length ? r.biz.map(function(b){ return '<tr><td><b>' + esc(b.name || cap(b.key)) + '</b><br><small class="sub">' + esc(cap(b.key)) + '</small></td><td>' + b.views + '</td><td><b>' + b.calls + '</b></td><td>' + b.grace_calls + '</td><td>' + b.texts + '</td><td><b>' + b.callbacks + '</b></td><td>' + b.chats + '</td><td><button type="button" class="btn" style="min-height:38px;padding:6px 12px;background:transparent" data-vk="' + esc(b.key) + '">' + (b.vault ? '🧠 Edit' : '🧠 Teach') + '</button></td></tr>'; }).join('') : '<tr><td colspan="8" class="empty">No visits yet.</td></tr>';
+    var cur = $('vK').value; $('vK').innerHTML = '<option value="">Pick a business…</option>' + r.biz.map(function(b){ return '<option value="' + esc(b.key) + '">' + esc((b.name || cap(b.key)) + (b.vault ? ' 🧠' : '')) + '</option>'; }).join('') + '<option value="+">➕ Another site (type its address)…</option>';
+    if (cur) $('vK').value = cur; }); }
+  function pick(k){ if (k === '+') { k = (prompt('Website or card address, for example 3gswebsolutions.com/motion-cards/acme/') || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/index\.html?$/, ''); if (!k) { $('vK').value = ''; return; } if (!/\/$/.test(k)) k += '/';
+      if (![].some.call($('vK').options, function(o){ return o.value === k; })) $('vK').insertAdjacentHTML('afterbegin', '<option value="' + esc(k) + '">' + esc(cap(k)) + '</option>'); $('vK').value = k; }
+    $('vMsg').textContent = ''; F.forEach(function(f){ $('v' + f[0].toUpperCase() + f.slice(1)).value = ''; }); $('vOff').checked = false; if (!k) return;
+    api('vault', '&key=' + encodeURIComponent(k)).then(function(r){ var e = r.entry || {}; F.forEach(function(f){ $('v' + f[0].toUpperCase() + f.slice(1)).value = e[f] || ''; }); $('vOff').checked = !!e.off; }); }
+  $('vK').onchange = function(){ pick($('vK').value); };
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-vk]'); if (!b) return; $('vK').value = b.dataset.vk; pick(b.dataset.vk); $('vaultP').scrollIntoView({behavior: 'smooth'}); });
+  $('vSave').onclick = function(){ var k = $('vK').value; if (!k || k === '+') { $('vMsg').textContent = 'Pick a business first.'; return; } var body = {key: k, off: $('vOff').checked};
+    F.forEach(function(f){ body[f] = $('v' + f[0].toUpperCase() + f.slice(1)).value; });
+    api('save_vault', '', body).then(function(r){ $('vMsg').textContent = r.ok ? '✓ Saved. Grace uses it on her next answer.' : (r.err || 'Could not save.'); if (r.ok) calls(); }); };
+  $('vRe').onclick = function(){ var k = $('vK').value; if (!k || k === '+') { $('vMsg').textContent = 'Pick a business first.'; return; } api('refresh', '', {key: k}).then(function(r){ $('vMsg').textContent = r.ok ? '✓ Grace will re-read the website on her next answer.' : (r.err || 'Could not refresh.'); }); };
+  if (K) calls();
+})();
+</script>
+</body>
+</html>

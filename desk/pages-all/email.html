@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr. Graham · Email Setup</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--cream:#F9F5EF;--paper:#FFFDF9;--navy:#1A3A5C;--ink:#0D1F2D;--muted:#4F5B66;--gold:#D4AF37;--goldd:#A9831F;--green:#2E7D5E;--line:#E6DCC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+header{position:sticky;top:0;background:var(--navy);color:#fff;z-index:2}
+header .w{display:flex;align-items:center;gap:12px;height:58px}
+header b{font-size:19px}header b i{color:var(--gold);font-style:normal}
+header a{margin-left:auto;color:#1b1405;background:var(--gold);text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px;font-size:15px}
+.w{width:min(680px,100%);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main{padding-block:22px 60px}
+h1{font-size:28px;color:var(--navy);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h2{font-size:20px;color:var(--navy);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--gold);color:#1b1405;display:grid;place-items:center;font-weight:800}
+ol{padding-left:22px}li{margin:6px 0}
+input,textarea{width:100%;font:16px system-ui,sans-serif;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
+textarea{min-height:200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;margin-top:12px}
+.gold{background:var(--gold);color:#1b1405}.green{background:var(--green);color:#fff}.out{background:transparent;border:2px solid var(--gold);color:var(--goldd)}
+.msg{margin-top:10px;font-weight:700}
+.ok{color:var(--green)}.bad{color:#a33}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:800;font-size:15px}
+.on{background:#E7F2EC;color:var(--green)}.off{background:#F6EDE0;color:var(--goldd)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Dr. Graham · <i>Email</i></b><a href="/desk/">← Command Center</a></div></header>
+<main class="w">
+<h1>Let Dr. Graham send your emails</h1>
+<p class="sub">He writes the email, shows it to you, and sends it from robert@3gswebsolutions.com only when you say <b>"send"</b>.</p>
+
+<div class="card"><h2>Status</h2><p id="st"><span class="pill off">Checking…</span></p></div>
+
+<div class="card">
+ <h2><span class="n">1</span>Make your mail key</h2>
+ <ol>
+  <li>Open <b>hPanel</b>, then <b>Emails</b>, then <b>3gswebsolutions.com</b>.</li>
+  <li>Click <b>Agentic Mail</b>, then <b>API access</b>.</li>
+  <li>Click <b>Create token</b>. Give it access to <b>robert@3gswebsolutions.com</b>.</li>
+  <li>Copy the token. Hostinger shows it only once.</li>
+ </ol>
+</div>
+
+<div class="card">
+ <h2><span class="n">2</span>Paste it here yourself</h2>
+ <input id="key" type="text" name="mail-api-token" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Paste your mail key">
+ <button class="btn gold" id="save" type="button">Save key</button>
+ <div class="msg" id="kmsg"></div>
+</div>
+
+<div class="card" id="pcard" hidden>
+ <h2><span class="n">3</span>Email waiting for your OK</h2>
+ <p id="pto"></p>
+ <textarea id="pbody" readonly></textarea>
+ <div class="row"><button class="btn green" id="psend" type="button">Send it</button><button class="btn out" id="pcancel" type="button">Cancel</button></div>
+ <div class="msg" id="pmsg"></div>
+</div>
+
+<div class="card">
+ <h2>How to use it</h2>
+ <p>Tell Dr. Graham: <b>"Email Riverview Dental at name@office.com, thank them for the call and send the preview."</b> He shows you the draft. Say <b>"send"</b> or <b>"cancel"</b>.</p>
+</div>
+</main>
+<script>
+(function(){
+ function K(){try{var s=sessionStorage.getItem('ttDesk');if(s)return s;var r=JSON.parse(localStorage.getItem('ttDeskR')||'null');if(r&&r.k&&r.e>Date.now()){sessionStorage.setItem('ttDesk',r.k);return r.k}}catch(e){}return''}
+ function call(a,b){return fetch('/api/companion.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K()},body:JSON.stringify(b||{})}).then(function(r){return r.json()}).catch(function(){return{ok:false,err:'Could not reach the server.'}})}
+ var $=function(i){return document.getElementById(i)};
+ function status(){call('mailstatus').then(function(r){
+  if(!r.ok){$('st').innerHTML='<span class="pill off">Sign in to the Command Center first, then come back.</span>';return}
+  $('st').innerHTML=r.connected?'<span class="pill on">Connected: '+r.addr+'</span>':'<span class="pill off">Not connected yet</span>';
+  if(r.pending){$('pcard').hidden=false;$('pto').textContent='To: '+r.pending.to+' · Subject: '+r.pending.subject;$('pbody').value=r.pending.body}else{$('pcard').hidden=true}
+ })}
+ $('save').onclick=function(){var k=$('key').value.trim();if(!k){$('kmsg').textContent='Paste the key first.';$('kmsg').className='msg bad';return}
+  $('kmsg').textContent='Checking with Hostinger…';$('kmsg').className='msg';
+  call('mailkey',{key:k}).then(function(r){$('key').value='';if(r.ok){$('kmsg').textContent='Connected. Dr. Graham can send from '+r.addr+'.';$('kmsg').className='msg ok'}else{$('kmsg').textContent=r.err||'That did not work.';$('kmsg').className='msg bad'}status()})};
+ $('psend').onclick=function(){$('pmsg').textContent='Sending…';call('mailsend').then(function(r){$('pmsg').textContent=r.msg||r.err||'';$('pmsg').className='msg '+(r.ok?'ok':'bad');status()})};
+ $('pcancel').onclick=function(){call('mailcancel').then(function(){$('pmsg').textContent='Canceled. Nothing was sent.';$('pmsg').className='msg';status()})};
+ try{$("key").value=""}catch(e){}
+ status();
+})();
+</script>
+</body>
+</html>

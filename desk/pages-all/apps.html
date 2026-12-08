@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3G Apps · Dr. Robert D. Graham</title><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/desk/apps.webmanifest"><meta name="theme-color" content="#0B1626">
+<link rel="apple-touch-icon" href="/desk/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="3G Apps">
+<style>
+:root{--bg:#0B1626;--card:#122238;--line:#24395A;--ink:#F5EBDA;--mute:#AEB9CC;--gold:#D4AF37;--gold2:#F3D27A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:rgba(11,22,38,.96);backdrop-filter:blur(8px);padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px}.top img{width:46px;height:46px;border-radius:12px;border:1px solid var(--gold)}
+h1{font:700 22px Georgia,serif;color:var(--gold2);line-height:1.1}h1 small{display:block;font:600 13px system-ui;color:var(--mute);letter-spacing:.04em}
+.search{margin-top:12px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:#0E1C30;color:var(--ink);font:17px system-ui;padding:12px 14px}
+.search:focus{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font:700 15px system-ui;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#14110D}
+main{max-width:1100px;margin:0 auto;padding:6px 16px}
+section{margin-top:22px}h2{font:700 19px Georgia,serif;color:var(--gold2);margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 span{font:600 13px system-ui;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+a.app{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+a.app:hover,a.app:focus-visible{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+a.app i{flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5)}
+a.app b{display:block;font-size:17px}a.app small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
+a.app .go{margin-left:auto;color:var(--gold);font-size:20px;flex:0 0 auto}
+.lock{display:inline-block;font:700 11px system-ui;color:#14110D;background:var(--gold2);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tip{margin:18px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--gold);background:rgba(212,175,55,.08);font-size:16px}
+.tip b{color:var(--gold2)}#none{display:none;color:var(--mute);margin-top:20px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="top"><img src="/desk/app/icon-192.png" alt=""><h1>3G Apps<small>EVERY APP · CARD · STORE · ONE TAP</small></h1></div>
+<input class="search" id="q" type="search" placeholder="Search: cards, GPTS, checkout…" aria-label="Search your apps" autocomplete="off">
+<div class="chips" id="chips" role="toolbar" aria-label="Show"></div></header>
+<main id="m"></main><p id="none">Nothing matches. Try another word.</p>
+<div class="tip" id="tip" hidden></div>
+<footer>Excellence Proven Since 1/6/1971 · Built By Faith</footer>
+<script>
+/* 3G Apps (11/29/2026): Robert's phone launcher. One tap to every app, card, store and site. 🔒 = needs the desk password. */
+var D = 'https://urbancanvasapparelco.com/desk/';
+var G = [
+ ['studio', "🧱 3G's Web Studio · build and run client sites", [
+  ['🏠', 'Web Studio home', 'Every site-builder tool, explained', D + 'web-studio.html', 1],
+  ['🔬', 'Site Analyzer', 'GO / MAYBE / SKIP on any website', D + 'analyzer.html', 1], ['🏭', 'Site Factory', 'Build a client website', D + 'factory.html', 1], ['🧱', 'Section Builder', 'Drag blocks into a page', D + 'blocks.html', 1],
+  ['🖼️', 'Template Gallery', 'Ready-made site starts', D + 'gallery.html', 1], ['✍️', 'Headline Bank', 'Headlines by industry', D + 'headlines.html', 1],
+  ['🪧', 'OG Image Maker', 'Share pictures for links', D + 'og.html', 1], ['📲', 'App Maker', 'Turn any site into a phone app', D + 'app-maker.html', 1], ['📷', 'Photo Finder', 'Free real photos for sites', D + 'photos.html', 1], ['💧', 'Liquid Design Kit', 'Styles for client sites', D + 'liquid.html', 1],
+  ['📝', 'Client Intake', 'New client forms', D + 'intake.html', 1], ['📄', 'Proposals', 'One-page quotes', D + 'proposals.html', 1],
+  ['📅', 'Bookings', 'Booking requests and setup', D + 'bookings.html', 1], ['🚀', 'Launch Checklist', 'Go-live checks per site', D + 'launch.html', 1],
+  ['🤖', 'AI Add-ons', 'Extras for clients', D + 'addons.html', 1], ['🧾', 'Contracts & Billing', 'Contract, invoice, report', D + 'billing.html', 1],
+  ['🗂️', 'Leads Board', 'Leads by stage', D + 'kanban.html', 1], ['💬', 'Prompt Library', 'Claude prompts', D + 'prompts.html', 1],
+  ['📌', 'References', 'Saved inspiration', D + 'refs.html', 1], ['🧰', 'Tools & Resources', 'Dev tools and checklists', D + 'tools.html', 1],
+  ['📅', 'Booking demo (public)', 'Show prospects online booking', 'https://3gswebsolutions.com/preview/booking-demo/', 0]]],
+ ['apps', '📱 Command Center apps', [
+  ['🏠', 'Command Center', 'Everything in one place', D, 1], ['📞', "Today's Calls", 'Who to call next', D + 'today.html', 1],
+  ['💬', '3GS Messages', 'Website chats and store chats', D + 'messages.html', 1], ['💳', '3GS Checkout', 'Products, orders, courses', D + 'checkout.html', 1],
+  ['📨', '3GS Reach', 'Email and text marketing', D + 'reach.html', 1], ['🎨', '3GS Content Studio', 'Ebooks, decks, social posts', D + 'content-studio.html', 1],
+  ['📣', 'Organic Engine', 'Today\'s post, captions, Sunday score', D + 'organic.html', 1],
+  ['🚀', 'Start Here funnel', 'Link-in-bio: free gift → $6.99 → shop', 'https://urbancanvasapparelco.com/start/', 0],
+  ['🔐', 'DigiVault store', '8 programs + The Complete Vault', 'https://urbancanvasapparelco.com/digivault/', 0],
+  ['🤖', 'Grace · AI Receptionist', 'Calls report + Knowledge Vault', D + 'grace.html', 1], ['🎴', 'Card Scans & Leads', 'Who scanned your cards', D + 'cards.html', 1],
+  ['🎴', 'Motion Card Builder', 'Build a client card', D + 'motioncard.html', 1],
+  ['🗓', 'Call Calendar', 'Your call schedule', D + 'callcal.html', 1], ['🚗', 'GPTS Ride requests', 'New ride bookings', D + 'rides.html', 1],
+  ['🔥', 'Airport Heat', 'Driver radar for MCO', D + 'heat.html', 1], ['📦', 'Post Bank', 'Ready-made posts', D + 'bank.html', 1],
+  ['🚀', 'Viral Studio', 'Hooks, scripts, planner', D + 'viral.html', 1], ['🛒', 'Shopify', 'Store at a glance', D + 'shopify.html', 1]]],
+ ['more', '🛠 More Command Center tools', [
+  ['📧', 'Email Setup', 'Business email settings', D + 'email.html', 1],
+  ['🖼', 'Images', 'Image tools', D + 'replicate.html', 1],
+  ['🎙', 'My Voice', 'Your voice settings', D + 'voice.html', 1],
+  ['📜', 'Activity Log', 'What happened and when', D + 'activity.html', 1],
+  ['📣', 'Outreach', 'Outreach lists and sends', D + 'outreach.html', 1],
+  ['🚀', 'Crown Outreach Engine', 'Outreach machine', D + 'outreach-engine.html', 1],
+  ['🔎', 'Lead Hunter', 'Find new leads', D + 'leads.html', 1],
+  ['🧭', 'Lead Finder', 'Search for businesses', D + 'leadfinder.html', 1],
+  ['🔌', 'Connectors', 'Connected services', D + 'connections.html', 1],
+  ['⚙️', 'Advanced Settings', 'Classic settings page', D + 'connections-classic.html', 1],
+  ['👥', 'Team', 'Team members and access', D + 'team.html', 1],
+  ['🤖', 'AI Team', 'Your AI helpers', D + 'ai-team.html', 1],
+  ['🧑‍🎤', 'Companion Studio', 'Your AI companion', D + 'companion.html', 1],
+  ['🗣', 'Voices', 'Voice library', D + 'voices.html', 1],
+  ['🎧', 'ElevenLabs Studio', 'Voice generation', D + 'eleven.html', 1],
+  ['🙂', 'Daily Avatar', 'Daily avatar video', D + 'daily-avatar.html', 1],
+  ['🎬', 'Video Studio', 'Make videos', D + 'video-studio.html', 1],
+  ['📱', 'Social', 'Social media tools', D + 'social.html', 1],
+  ['📄', 'Landing Pages', 'Build landing pages', D + 'pages.html', 1],
+  ['📚', 'Crown Publish', 'Publish ebooks and products', D + 'publish.html', 1],
+  ['🏪', 'Store Builder (digital)', 'Build digital stores', D + 'dstore.html', 1],
+  ['🎓', 'Blueprint Academy Desk', 'Courses and School', D + 'academy.html', 1],
+  ['🎨', 'Design Studio', 'Design shirts and art', D + 'studio.html', 1],
+  ['🖌', 'Art Studio Editor', 'Edit artwork', D + 'art-editor.html', 1],
+  ['🗄', 'Art Vault', 'Saved designs', D + 'vault.html', 1],
+  ['🖨', 'Print File Maker', 'Print-ready files', D + 'print-files.html', 1],
+  ['🔤', 'Word & Quote Print Files', 'Text shirt files', D + 'word-quote-files.html', 1],
+  ['🧾', 'Gang Sheet', 'Print Studio gang sheet', D + 'gang.html', 1],
+  ['❤️', 'Vitals', 'Site health', D + 'vitals.html', 1]]],
+ ['public', '🌐 Public pages and forms', [
+  ['📝', 'Client Intake Form (public)', 'Link to send new clients', 'https://urbancanvasapparelco.com/intake/', 0],
+  ['🔍', 'Free AI & Website Audit', 'Public audit offer', 'https://urbancanvasapparelco.com/web-audit/', 0],
+  ['📬', 'Join Our List', 'Email signup page', 'https://urbancanvasapparelco.com/join/', 0],
+  ['💳', 'Pay / Checkout page', 'Public checkout', 'https://urbancanvasapparelco.com/pay/', 0],
+  ['🧾', 'Invoice page', 'Public invoice page', 'https://urbancanvasapparelco.com/invoice/', 0],
+  ['✅', 'Approve Your Design', 'Customer proof approval', 'https://urbancanvasapparelco.com/proof/', 0],
+  ['👕', 'Design Your Own Shirt', 'Customer designer', 'https://urbancanvasapparelco.com/design/', 0],
+  ['🖨', 'Print Your Own Design', 'Upload-your-art page', 'https://urbancanvasapparelco.com/custom/', 0],
+  ['👥', 'Group Orders (Urban Canvas)', 'Free custom group shirts', 'https://urbancanvasapparelco.com/group-orders/', 0],
+  ['👥', 'Group Order (3G’s Apparel)', 'Group order page', 'https://urbancanvasapparelco.com/group/', 0],
+  ['🎉', 'Fundraiser Group Order', 'GGFG group order', 'https://urbancanvasapparelco.com/fundraiser/', 0],
+  ['💛', 'Zero-Risk Fundraisers', 'GGFG fundraising page', 'https://urbancanvasapparelco.com/fundraising/', 0],
+  ['🤝', 'Become an Ambassador', 'Ambassador signup', 'https://urbancanvasapparelco.com/share/', 0],
+  ['🧱', 'The Wall', 'Community wall', 'https://urbancanvasapparelco.com/wall/', 0],
+  ['🎤', 'Narrated Presentation', 'Narrated pitch', 'https://urbancanvasapparelco.com/narrate/', 0],
+  ['🏛', 'The Command Center (public)', 'Command Center sales page', 'https://urbancanvasapparelco.com/command-center/', 0],
+  ['💬', 'Quotomatic', 'Quote shirts by Dr. Graham', 'https://urbancanvasapparelco.com/quotomatic/', 0],
+  ['🎓', 'Blueprint Academy (public)', 'Courses for students', 'https://urbancanvasapparelco.com/academy/', 0],
+  ['✈️', 'Airport Transfers', 'GPTS flat-rate airport page', 'https://urbancanvasapparelco.com/airport-transfers/', 0],
+  ['👕', 'Urban Canvas preview store', 'Preview copy of the store', 'https://urbancanvasapparelco.com/preview-blank/', 0]]],
+ ['previews', '🖥 Client site previews (Site Factory)', [
+  ['🖥', 'Airport Plumbing', 'Brownstown Township Plumber · Open 24/7', 'https://3gswebsolutions.com/preview/airport-plumbing/', 0],
+  ['🖥', 'BAO Dentistry', 'Haines City FL Dentist · Walk-ins Welcom', 'https://3gswebsolutions.com/preview/bao-dentistry/', 0],
+  ['🖥', 'CAMS A/C & Plumbing', 'Lakeland FL · A/C, heating and plumbing', 'https://3gswebsolutions.com/preview/cams-hvac/', 0],
+  ['🖥', 'Centflo Plumbing', 'Haines City FL Plumber · Weekends 24/7', 'https://3gswebsolutions.com/preview/centflo/', 0],
+  ['🖥', 'Cypress Plumbing', 'Winter Haven FL Plumber · Open 24/7', 'https://3gswebsolutions.com/preview/cypress-plumbing/', 0],
+  ['🖥', 'DigiVault Creatives', 'Digital programs by Dr. Robert D. Graham', 'https://3gswebsolutions.com/preview/digivault/', 0],
+  ['🖥', 'Dupuis Dental', 'Dentist in Taylor, MI (preview)', 'https://3gswebsolutions.com/preview/dupuis-dental/', 0],
+  ['🖥', 'Eureka Family Dental', 'Dentist in Southgate, MI (preview)', 'https://3gswebsolutions.com/preview/eureka-family-dental/', 0],
+  ['🖥', 'Finley Air Conditioning & Heating', 'Lakeland FL · Air conditioni', 'https://3gswebsolutions.com/preview/finley-air/', 0],
+  ['🖥', 'Forever Dental Care', 'Trenton MI Dentist · New Patients Welcom', 'https://3gswebsolutions.com/preview/forever-dental/', 0],
+  ['🖥', 'Gifts4us', '6 Looks', 'https://3gswebsolutions.com/preview/gifts4us/', 0],
+  ['🖥', 'Grahams Rainbows Blessing Hands (grbh)', 'We Got the Whole Community in Our H', 'https://3gswebsolutions.com/preview/grbh/', 0],
+  ['🖥', 'Grahams Rainbows Blessing Hands (grbh-regular)', 'Helping People Help Themselves', 'https://3gswebsolutions.com/preview/grbh-regular/', 0],
+  ['🖥', 'Haines City Dental', 'Family Dentist · New Patients Welcome', 'https://3gswebsolutions.com/preview/haines-city-dental/', 0],
+  ['🖥', 'Halcyon Grid (halcyon-grid)', 'Managed IT & Cybersecurity in San Diego ', 'https://3gswebsolutions.com/preview/halcyon-grid/', 0],
+  ['🖥', 'Halcyon Grid (halcyon-grid-future)', 'Managed IT & Cybersecurity in San Diego ', 'https://3gswebsolutions.com/preview/halcyon-grid-future/', 0],
+  ['🖥', 'Halcyon Grid (halcyon-grid-regular)', 'San Diego CA · Managed IT and cybersecur', 'https://3gswebsolutions.com/preview/halcyon-grid-regular/', 0],
+  ['🖥', 'Halcyon Grid (halcyon-grid-video)', 'San Diego CA · Managed IT and cybersecur', 'https://3gswebsolutions.com/preview/halcyon-grid-video/', 0],
+  ['🖥', 'JR Champions Plumbing', 'Davenport FL Plumber · Open 7 Days', 'https://3gswebsolutions.com/preview/jr-champions/', 0],
+  ['🖥', 'Kakaris Family Dentistry', 'Dentist in Woodhaven, MI (preview)', 'https://3gswebsolutions.com/preview/kakaris-family-dentistry/', 0],
+  ['🖥', 'Kingfield Burger & Coney', 'Burgers, Coney Dogs & Chili Fries in Wya', 'https://3gswebsolutions.com/preview/kingfield/', 0],
+  ['🖥', 'Lilley Air Conditioning, Inc.', 'Lakeland FL · Air conditioning and h', 'https://3gswebsolutions.com/preview/lilley-air/', 0],
+  ['🖥', 'Marshalls LLC A/C and Roofing', 'Lakeland FL · A/C and roofing', 'https://3gswebsolutions.com/preview/marshalls/', 0],
+  ['🖥', 'Northline Dental', 'Dentist in Southgate, MI (preview)', 'https://3gswebsolutions.com/preview/northline-dental/', 0],
+  ['🖥', 'Online Booking Demo', 'Preview site', 'https://3gswebsolutions.com/preview/booking-demo/', 0],
+  ['⭐', 'Atelier Rivière sample (Editorial Mono)', 'Sample built with all CC tools · black-and-white look', 'https://3gswebsolutions.com/preview/atelier-riviere/', 0],
+  ['⭐', 'Atelier Rivière sample (Liquid)', 'Same sample site · 3G\'s Liquid look', 'https://3gswebsolutions.com/preview/atelier-riviere-liquid/', 0],
+  ['🖥', 'Polk Comfort Air & Heating', 'Lakeland FL · Air conditioning and ', 'https://3gswebsolutions.com/preview/sample-polk-comfort-air/', 0],
+  ['🖥', 'Riverview Dental Center', 'Dentist in Riverview, MI (preview)', 'https://3gswebsolutions.com/preview/riverview-dental-center/', 0],
+  ['🖥', "Alan's Cyber Sec", 'Daven port · Restaurant', 'https://3gswebsolutions.com/preview/alan-s-cyber-sec/', 0],
+  ['🖥', "3G's Liquid Demo (liquid-demo-dark)", 'Managed IT and cybersecurity', 'https://3gswebsolutions.com/preview/liquid-demo-dark/', 0],
+  ['🖥', "3G's Liquid Demo (liquid-demo-light)", 'Family dentistry', 'https://3gswebsolutions.com/preview/liquid-demo-light/', 0],
+  ['🖥', "3G's Plumber Websites", 'Built to make your phone ring', 'https://3gswebsolutions.com/preview/trades/', 0],
+  ['🖥', "3G's Web Solutions", 'Riverview · Managed IT and cybersecurity', 'https://3gswebsolutions.com/preview/3g-s-web-solutions/', 0],
+  ['🖥', 'Southgate Family Dental', 'Dentist in Southgate, MI (preview)', 'https://3gswebsolutions.com/preview/southgate-family-dental/', 0],
+  ['🖥', 'Sunline Roofing & Air', 'Lakeland FL · A/C and roofing', 'https://3gswebsolutions.com/preview/sample-sunline-roofing-air/', 0],
+  ['🖥', 'Taylor Smiles', 'Family & Cosmetic Dentist in Taylor, MI', 'https://3gswebsolutions.com/preview/taylor-smiles/', 0],
+  ['🖥', 'The Blueprint Vault', 'Dr. Robert D. Graham', 'https://3gswebsolutions.com/preview/blueprint-vault/', 0],
+  ['🖥', 'Trenton Dental Care', 'Dentist in Trenton, MI (preview)', 'https://3gswebsolutions.com/preview/trenton-dental-care/', 0],
+  ['🖥', 'Velvet Paws Grooming Spa (velvet-paws)', 'Winter Park · Pet grooming spa', 'https://3gswebsolutions.com/preview/velvet-paws/', 0],
+  ['🖥', 'Velvet Paws Grooming Spa (velvet-paws-regular)', 'Winter Park FL · Pet grooming spa', 'https://3gswebsolutions.com/preview/velvet-paws-regular/', 0],
+  ['🖥', 'Winter Haven Air Conditioning, Inc.', 'Winter Haven FL · Plumbing and', 'https://3gswebsolutions.com/preview/winter-haven-air-conditioning-inc/', 0],
+  ['🖥', 'Woodhaven Dental', 'Dentist in Woodhaven, MI (preview)', 'https://3gswebsolutions.com/preview/woodhaven-dental/', 0]]],
+ ['cards', '🎴 Motion Cards', [
+  ['👑', 'Dr. Robert D. Graham', 'Your personal digital card', 'https://3gswebsolutions.com/card/'], ['💻', "3G's Web Solutions Card", '3G’s digital business card', 'https://3gswebsolutions.com/3gs-card/'],
+  ['🚘', 'Pristine Drive Card', 'GPTS rides · (877) 864-3748', 'https://pristinedrive.online/card/'], ['🎉', 'GGFG Card', "Grahams Global Fundraising Group", 'https://3gswebsolutions.com/motion-cards/ggfg/'],
+  ['🎁', 'Gifts4us Card', 'Gift shop card', 'https://3gswebsolutions.com/motion-cards/gifts4us/'], ['👕', 'Urban Canvas Card', 'Faith apparel card', 'https://3gswebsolutions.com/motion-cards/urban-canvas/'],
+  ['🌿', 'TH-THEE Card', 'Client card', 'https://card.ththeecannabiscompany.online/'],
+  ['🗣', 'Say What You Want Card', 'Custom tees card', 'https://3gswebsolutions.com/motion-cards/say-what-you-want/', 0],
+  ['🐾', 'Velvet Paws Card (sample)', 'Sample client card', 'https://3gswebsolutions.com/motion-cards/velvet-paws/', 0],
+  ['🛰', 'Halcyon Grid Card (sample)', 'Sample client card', 'https://3gswebsolutions.com/motion-cards/halcyon-grid/', 0],
+  ['🌿', 'TH-THEE website', 'Client website', 'https://urbancanvasapparelco.com/thd/', 0],
+  ['🌿', 'TH-THEE drop preview', 'Preview for client approval', 'https://urbancanvasapparelco.com/drop/', 0]]],
+ ['stores', '🛍 Stores', [
+  ['👕', 'Urban Canvas Co.', 'Custom faith apparel', 'https://urbancanvasapparelco.com/'], ['🎁', 'Gifts4us Shopping Center', 'All Gifts4us stores', 'https://gifts4us.site/'],
+  ['🎁', 'Gifts4us .shop', 'Store', 'https://gifts4us.shop/'], ['🎁', 'Gifts4us .store', 'Store', 'https://gifts4us.store/'], ['🎁', 'Gifts4us .online', 'Store', 'https://gifts4us.online/'],
+  ['✨', 'Gifts4us .space', 'Store', 'https://gifts4us.space/'], ['🎈', 'Gifts4us .fun', 'Store', 'https://gifts4us.fun/'],
+  ['👚', 'Tees R 4 Us', 'Tee store', 'https://teesr4us.com/'], ['🗣', 'Say What You Want', 'Custom tees', 'https://saywhatyouwantcustomtees.com/'], ['💧', 'Gods of Drip', 'Streetwear', 'https://godsofdrip.com/'],
+  ['👑', 'Queendoms Royal', 'Luxury store', 'https://queendomsroyalopulencemercado.com/'], ['📘', 'DigiVault Creatives', 'Digital products', 'https://digivault-creatives.com/'],
+  ['🌿', 'TH-THEE Store', 'Client store', 'https://store.ththeecannabiscompany.online/']]],
+ ['3gs', "💻 3G's Web Solutions", [
+  ['🌐', "3G's Web Solutions", 'Main website', 'https://3gswebsolutions.com/'], ['🌐', "3G's .shop site", 'Second website', 'https://3gswebsolutions.shop/'],
+  ['💲', 'Pricing', 'Plans and prices', 'https://3gswebsolutions.com/pricing/'], ['👑', 'Signature showcase', 'Top tier sites', 'https://3gswebsolutions.com/signature/'],
+  ['🗂', 'Sample sites', 'Show prospects', 'https://3gswebsolutions.com/samples/'], ['🔧', 'Plumbers page', 'Trade landing page', 'https://3gswebsolutions.com/plumbers/'],
+  ['🚗', 'Riding with Robert', 'Rider landing page', 'https://3gswebsolutions.com/ride/'], ['🔥', 'Airport Heat (public)', 'Driver app landing page', 'https://3gswebsolutions.com/airport-heat/'],
+  ['✏️', '3G’s Sketch landing page', 'Sketched-by-hand page', 'https://3gswebsolutions.com/lp/', 0],
+  ['🏠', '3G’s homepage preview', 'Preview of homepage', 'https://3gswebsolutions.com/preview-home/', 0],
+  ['🔐', 'DigiVault Signature site', 'Motion website', 'https://3gswebsolutions.com/sites/digivault/', 0]]],
+ ['gpts', '🚗 GPTS · Transportation', [
+  ['🚘', 'Pristine Drive', 'Everyday rides, elevated', 'https://pristinedrive.online/'], ['🚙', 'Transportation Services', 'One fleet, every occasion', 'https://transportationservices.online/'],
+  ['✈️', 'Airport Transportation', '$99 flat MCO rides', 'https://airporttransportationservices.online/'], ['✈️', 'Executive Airport', 'The executive standard', 'https://executiveairporttransportationservices.online/']]],
+ ['give', '🙏 Fundraising · Community · Academy', [
+  ['🎉', 'GGFG Fundraising', 'Free fundraisers for groups', 'https://grahamsglobalfundraisinggroup.com/'], ['🌈', 'Grahams Rainbows Blessing Hands', 'GRBH .com', 'https://grahamsrainbowsblessinghands.com/'],
+  ['🤲', 'GRBH .online', 'Helping people help themselves', 'https://grahamsrainbowsblessinghands.online/'], ['🎓', 'The Blueprint Academy', 'Courses and programs', 'https://urbancanvasapparelco.com/academy/']]],
+ ['ai', '🧠 AI helpers', [
+  ['💬', "ChatGPT · 3G's Command", 'Your ChatGPT project', 'https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project'], ['🧠', 'Manus', 'Research helper', 'https://manus.im/app'],
+  ['📝', 'Call Scripts', 'Your call scripts', 'https://claude.ai/artifact/Cwnh1UM9SCB6rStpSs9HCc']]]
+];
+(function(){
+  var $ = function(s){ return document.querySelector(s); }, F = 'all';
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  $('#chips').innerHTML = '<button aria-pressed="true" data-f="all">All</button>' + G.map(function(g){ return '<button aria-pressed="false" data-f="' + g[0] + '">' + esc(g[1]) + '</button>'; }).join('');
+  function draw(){ var q = $('#q').value.trim().toLowerCase(), n = 0;
+    $('#m').innerHTML = G.filter(function(g){ return F === 'all' || F === g[0]; }).map(function(g){
+      var items = g[2].filter(function(a){ return !q || (a[1] + ' ' + a[2] + ' ' + a[3] + ' ' + g[1]).toLowerCase().indexOf(q) >= 0; }); n += items.length; if (!items.length) return '';
+      return '<section><h2>' + esc(g[1]) + ' <span>' + items.length + '</span></h2><div class="grid">' + items.map(function(a){
+        var ext = a[3].indexOf('urbancanvasapparelco.com/desk/') < 0;
+        return '<a class="app" href="' + esc(a[3]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><i aria-hidden="true">' + a[0] + '</i><span><b>' + esc(a[1]) + (a[4] ? '<span class="lock" title="Needs the desk password">🔒</span>' : '') + '</b><small>' + esc(a[2]) + '</small></span><span class="go" aria-hidden="true">›</span></a>'; }).join('') + '</div></section>'; }).join('');
+    $('#none').style.display = n ? 'none' : 'block'; }
+  try { var P = new URLSearchParams(location.search); if (P.get('q')) $('#q').value = P.get('q'); if (P.get('g') && G.some(function(g){ return g[0] === P.get('g'); })) { F = P.get('g'); [].forEach.call($('#chips').children, function(x){ x.setAttribute('aria-pressed', x.dataset.f === F ? 'true' : 'false'); }); } } catch (e) {} /* 12/6/2026: home page App Center box opens here pre-searched */
+  $('#q').oninput = draw;
+  $('#chips').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; F = b.dataset.f; [].forEach.call($('#chips').children, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); };
+  draw();
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iphone|ipad/i.test(navigator.userAgent);
+  if (!standalone) { var t = $('#tip'); t.hidden = false; t.innerHTML = '<b>📲 Put this on your phone:</b> ' + (ios ? 'tap the <b>Share</b> button, then <b>Add to Home Screen</b>.' : 'tap the <b>⋮ menu</b>, then <b>Add to Home screen</b> (or <b>Install app</b>).') + ' Every app, card and store is one tap away. 🔒 apps ask for your desk password.'; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/desk/sw.js', {scope: '/desk/'}).catch(function(){});
+})();
+</script></body></html>

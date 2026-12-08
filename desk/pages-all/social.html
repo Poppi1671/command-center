@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social - 3G's Command Center</title>
+<style>
+:root{--gold:#C9A24E;--ink:#14110D;--ink2:#1d1812;--cream:#F5EBDA;--line:#3a3022;--green:#1B7F3B;--mut:#b9ab92}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font:18px/1.5 Georgia,serif;padding:18px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+a{color:var(--gold)}h1{font-size:30px;margin:6px 0;color:var(--gold)}h2{font-size:22px;color:var(--gold);margin:0 0 6px}.sub{color:var(--mut);margin:0 0 14px}
+.back{display:inline-block;margin-bottom:8px;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:8px 14px;border-radius:10px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs button{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:12px 16px;border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--gold);color:var(--ink);font-weight:700}
+.btn{background:var(--gold);color:var(--ink);border:0;padding:12px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:14px;border:1px solid var(--gold);color:var(--gold)}.pill.ok{border-color:#4aa86a;color:#7fd39c}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);font-weight:400}
+.wrap{overflow-x:auto}textarea{width:100%;min-height:120px;background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.panel{display:none}.panel.on{display:block}
+.gate{text-align:center;padding:60px 10px}.big{font-size:44px;font-weight:700;color:var(--gold)}
+select{background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.note{font-size:15px;color:var(--mut)}
+</style></head><body>
+<div id="gate" class="gate" hidden><h1>Social</h1><p class="sub">Sign in to open your Social tab.</p><a class="btn" href="/desk/?go=social">Tap here to sign in</a></div>
+<div id="app" hidden>
+<a class="back" href="/desk/">← Command Center</a>
+<h1>Social</h1><p class="sub">Organic only. You see every post before it goes live. Nothing posts by itself.</p>
+<div class="tabs" id="tabs"></div>
+
+<section class="panel" id="p-today">
+<div class="card"><h2>Post now</h2><p class="sub">Pick the Page. Copy the post. Open Business Suite. Paste. Done.</p>
+<div class="row"><select id="pg"><option value="U">Urban Canvas Co.</option><option value="S">Say What You Want</option><option value="D">DigiVault Creatives</option></select>
+<select id="pk"></select></div>
+<div class="card" style="background:var(--ink)"><div class="pill" id="pimg">Image text</div><p id="pcap" style="font-size:20px"></p></div>
+<div class="row"><button class="btn" id="cp">Copy caption</button><button class="btn o" id="cpi">Copy image text</button><a class="btn o" target="_blank" rel="noopener" href="https://business.facebook.com/latest/composer">Open Business Suite</a></div>
+<p class="note" id="msg"></p></div></section>
+
+<section class="panel" id="p-amb">
+<div class="card"><h2>Ambassador push</h2><p class="sub">One post that recruits. Link goes to /share.</p>
+<textarea id="at" readonly></textarea>
+<div class="row"><button class="btn" id="cpa">Copy ambassador post</button><a class="btn o" href="/desk/#ambassadors">See ambassadors</a></div>
+<p class="note">Tiers: Crew  per order · Creators 5,000+ followers 15% ( min) · Royalty 10,000 followers 20%. Paid on final sales only.</p></div></section>
+
+<section class="panel" id="p-fol">
+<div class="card"><h2>Daily follows</h2><p class="sub">25–30 a day per account. Like-minded accounts with 10K+ followers. Spread through the day.</p>
+<div id="fol"></div><p class="note">Counts save on this device. They reset each day.</p></div></section>
+
+<section class="panel" id="p-board">
+<div class="card"><h2>Post board</h2><p class="sub">Scheduled in Meta Business Suite, 3 per Page per day.</p>
+<div class="wrap"><table><thead><tr><th>Page</th><th>Times (ET)</th><th>Scheduled through</th></tr></thead><tbody>
+<tr><td>Urban Canvas Co.</td><td>8 AM · 12 PM · 8 PM</td><td>Oct 30 <span class="pill">Nov 1–7 ready</span></td></tr>
+<tr><td>Say What You Want</td><td>8 AM · 12 PM · 8 PM</td><td>Oct 30 <span class="pill">Nov 1–7 ready</span></td></tr>
+<tr><td>DigiVault Creatives</td><td>8 AM · 12 PM · 8 PM</td><td>Oct 30 <span class="pill">Nov 1–7 ready</span></td></tr>
+</tbody></table></div><p class="note">Saturday is 2 posts. Nov 1–7 graphics still to make.</p></div></section>
+
+<section class="panel" id="p-acc">
+<div class="card"><h2>Accounts</h2><div class="wrap"><table><thead><tr><th>Account</th><th>Platform</th><th>Status</th></tr></thead><tbody>
+<tr><td>Say What You Want Custom Tees</td><td>Facebook Page</td><td><span class="pill ok">Live</span></td></tr>
+<tr><td>Urban Canvas Co.</td><td>Facebook Page</td><td><span class="pill ok">Live</span></td></tr>
+<tr><td>DigiVault Creatives</td><td>Facebook Page</td><td><span class="pill ok">Live</span></td></tr>
+<tr><td>Blueprint Academy</td><td>Facebook Page</td><td><span class="pill">Create Page</span></td></tr>
+<tr><td>threadedtruthsapparelco</td><td>Instagram</td><td><span class="pill">Link to Page</span></td></tr>
+<tr><td>saywhatyouwantcustomtees</td><td>Instagram</td><td><span class="pill">Link to Page</span></td></tr>
+<tr><td>digivaultcreatives</td><td>Instagram</td><td><span class="pill">Link to Page</span></td></tr>
+<tr><td>TikTok · Pinterest · YouTube</td><td>Business profiles</td><td><span class="pill">Needs your sign-in</span></td></tr>
+</tbody></table></div></div></section>
+</div>
+<script>
+(function(){
+var P={U:[["WALK LIKE ROYALTY","Sunday fit check. Faith on the front, discipline on the inside. Shop the collection: urbancanvasapparelco.com"],["GET PAID TO SHARE WHAT YOU LOVE","You already post. Now get paid for it. Join the Urban Canvas ambassador crew. $5 per order, no cost to start. Join: urbancanvasapparelco.com/share. Earnings not guaranteed. Paid on final sales only. Under 18 needs a parent OK."],["REDEEMED","One word. Pressed by hand in Davenport, FL. Same-day print on most orders. urbancanvasapparelco.com"],["DISCIPLINE WINS","Monday. No motivation needed, just a plan. Wear the reminder. urbancanvasapparelco.com"],["YOUR VERSE. YOUR HOODIE.","Pick the verse that holds you up. We press it. Hoodie season is here. urbancanvasapparelco.com"],["GIFT SEASON STARTS NOW","Christmas cutoff is Dec 12. Order early, press early, no stress. urbancanvasapparelco.com"]],
+S:[["SAY WHAT YOU WANT","Your words. Your design. Pressed by hand in Davenport, FL. urbancanvasapparelco.com/say-what-you-want/"],["CHURCH & MINISTRY SHIRTS","Choirs, outreach days, anniversaries. Group pricing at 12+. urbancanvasapparelco.com/say-what-you-want/"],["FUNDRAISE WITH SHIRTS, $0 UPFRONT","Your group sells, keeps a share, we print and ship. No risk. urbancanvasapparelco.com/say-what-you-want/"],["CHRISTMAS ORDERS OPEN","Cutoff Dec 12. Custom gifts people actually keep. urbancanvasapparelco.com/say-what-you-want/"]],
+D:[["STOP GUESSING. FOLLOW THE BLUEPRINT.","7 complete programs. Books, workbooks, 30-day challenges. Free sampler for everyone. urbancanvasapparelco.com/digivault/"],["FREE 18 PAGES. NO CARD.","The AI Income Quick Start. Download it tonight. urbancanvasapparelco.com/digivault/"],["ALL 7 FOR $97","The Complete Vault. $209 one by one. One payment, yours to keep. urbancanvasapparelco.com/digivault/"]]};
+var AMB="GET PAID TO SHARE WHAT YOU LOVE\n\nYou already post. Now get paid for it. Join the Urban Canvas ambassador crew. $5 per order, no cost to start.\n\nJoin: urbancanvasapparelco.com/share\n\nEarnings not guaranteed. Paid on final sales only. Under 18 needs a parent OK.\n\n#BuiltByFaith #Ambassador #SideHustle #KingsDontQuit";
+var FOL=[["Urban Canvas Co. (Instagram)","uc"],["Say What You Want (Instagram)","sw"],["DigiVault Creatives (Instagram)","dv"],["Blueprint Academy (Instagram)","ba"]];
+var $=function(i){return document.getElementById(i)};
+function ok(){try{return !!sessionStorage.getItem('ttDesk')}catch(e){return false}}
+if(!ok()){$('gate').hidden=false;return}
+$('app').hidden=false;
+var T=[["today","Post now"],["amb","Ambassador push"],["fol","Daily follows"],["board","Post board"],["acc","Accounts"]];
+T.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[1];b.onclick=function(){show(t[0])};b.id='t-'+t[0];$('tabs').appendChild(b)});
+function show(k){T.forEach(function(t){$('p-'+t[0]).classList.toggle('on',t[0]===k);$('t-'+t[0]).classList.toggle('on',t[0]===k)});try{location.hash=k}catch(e){}}
+function fillPk(){var a=P[$('pg').value];$('pk').innerHTML='';a.forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x[0];$('pk').appendChild(o)});showPost()}
+function cur(){return P[$('pg').value][+$('pk').value||0]}
+function showPost(){var c=cur();$('pimg').textContent=c[0];$('pcap').textContent=c[1]}
+function copy(t,m){var d=function(){$('msg').textContent=m||'Copied.'};if(navigator.clipboard){navigator.clipboard.writeText(t).then(d,function(){$('msg').textContent='Press and hold the text to copy.'})}else{$('msg').textContent='Press and hold the text to copy.'}}
+$('pg').onchange=fillPk;$('pk').onchange=showPost;
+$('cp').onclick=function(){copy(cur()[1],'Caption copied.')};$('cpi').onclick=function(){copy(cur()[0],'Image text copied.')};
+$('at').value=AMB;$('cpa').onclick=function(){copy(AMB);$('cpa').textContent='Copied'};
+var day=new Date().toISOString().slice(0,10);
+function get(k){try{var v=JSON.parse(localStorage.getItem('socF')||'{}');return v.d===day?(v[k]||0):0}catch(e){return 0}}
+function set(k,n){try{var v=JSON.parse(localStorage.getItem('socF')||'{}');if(v.d!==day)v={d:day};v[k]=n;localStorage.setItem('socF',JSON.stringify(v))}catch(e){}}
+function drawF(){var h='';FOL.forEach(function(f){var n=get(f[1]);h+='<div class="row"><b style="min-width:260px">'+f[0]+'</b><button class="btn o" data-k="'+f[1]+'" data-d="-1">−</button><span style="font-size:26px;min-width:90px;text-align:center">'+n+' / 30</span><button class="btn" data-k="'+f[1]+'" data-d="1">+1</button></div>'});$('fol').innerHTML=h;
+Array.prototype.forEach.call($('fol').querySelectorAll('button'),function(b){b.onclick=function(){var k=b.getAttribute('data-k');set(k,Math.max(0,get(k)+(+b.getAttribute('data-d'))));drawF()}})}
+fillPk();drawF();show((location.hash||'#today').slice(1)&&$('p-'+(location.hash||'#today').slice(1))?(location.hash||'#today').slice(1):'today');
+})();
+</script></body></html>

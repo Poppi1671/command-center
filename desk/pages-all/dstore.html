@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Store Builder · Digital stores</title>
+<style>
+:root{--ink:#1B1714;--cream:#F9F5EF;--card:#fff;--line:#E7DDCF;--gold:#C9A24E;--mute:#6B6156;--green:#22C55E;--red:#A81E25}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 10px}
+.mute{color:var(--mute)}.wrap{max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.btn{border:2px solid var(--ink);background:var(--gold);color:var(--ink);border-radius:999px;padding:10px 18px;font:800 15px system-ui;cursor:pointer;margin:4px 6px 4px 0;text-decoration:none;display:inline-block}
+.btn.dark{background:var(--ink);color:#E0BE6A}.btn:disabled{opacity:.5;cursor:wait}
+.grid2{display:grid;gap:12px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:.9rem;margin:0 0 4px}
+input[type=text],input[type=email],input:not([type]),textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cdbf9f;border-radius:10px;background:#FFFDF8}
+textarea{min-height:110px}
+.hint{font-size:.82rem;color:var(--mute);margin:3px 0 0}
+.stores{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.st{border:1px solid var(--line);border-radius:12px;padding:12px;background:#FFFDF8}.st b{display:block}
+.pill{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 9px;background:#F3EEDF;color:#7A5B12}.pill.live{background:#E3F4E6;color:#1E6B34}
+.prods{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.pr{border:2px solid var(--line);border-radius:12px;padding:8px;background:#fff;text-align:center;font-size:.85rem}
+.pr img{width:70%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;display:block;margin:0 auto 6px}
+.pr.on{border-color:var(--ink);background:#FCEFD0}.pr .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:.8rem}
+.imgs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.imgbox{border:1px dashed #cdbf9f;border-radius:12px;padding:10px;background:#FFFDF8}
+.imgbox img{display:block;max-width:100%;max-height:150px;margin:6px 0;border-radius:8px}
+.status{border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:600;line-height:1.5}
+.status.ok{background:#E3F4E6;color:#1E6B34}.status.bad{background:#FDECEA;color:var(--red)}.status.wait{background:#FFF4D6;color:#7A5B12}
+.big{font-size:1.05rem}
+.sticky{position:sticky;bottom:0;background:rgba(249,245,239,.97);border-top:2px solid var(--gold);padding:10px 0;margin-top:10px}
+iframe.shell{position:absolute;left:-10000px;top:0;width:1280px;height:900px;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" style="border:2px solid var(--gold)">
+    <h1>📚 Digital stores</h1>
+    <p class="mute" style="margin:0">Same store as your apparel stores: same header, hero, 3-step shop, cart, reviews, chat and footer. <b>Only the hero image and the products change.</b> Products come from Crown Publish › Digital store.</p>
+  </div>
+
+  <div class="card"><h2>Your digital stores</h2><div class="stores" id="stores"><p class="mute">Loading…</p></div>
+    <button class="btn" id="newBtn">+ New digital store</button></div>
+
+  <div id="ed" hidden>
+  <div class="card">
+    <h2>1 · Store details</h2>
+    <div class="grid2">
+      <div><label for="f-slug">Folder name</label><input id="f-slug" placeholder="digivault"><p class="hint">Lowercase letters, numbers and dashes. The store lives at <b id="urlHint">…/folder/</b></p></div>
+      <div><label for="f-name">Store name</label><input id="f-name" placeholder="DigiVault Creatives"></div>
+      <div><label for="f-tagline">Tagline</label><input id="f-tagline" placeholder="Real programs. Ready tonight."></div>
+      <div><label for="f-domain">Domain (optional)</label><input id="f-domain" placeholder="digivault-creatives.com"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Hero (the one thing that looks different)</h2>
+    <div class="grid2">
+      <div><label for="f-eyebrow">Small line above the title</label><input id="f-eyebrow" placeholder="Digital programs · Instant download"></div>
+      <div><label for="f-heroTitle">Hero title</label><input id="f-heroTitle" placeholder="Real programs."></div>
+      <div><label for="f-heroWord">Gold word under the title</label><input id="f-heroWord" placeholder="Ready tonight."></div>
+      <div><label for="f-heroLine">Hero sentence</label><input id="f-heroLine" placeholder="Books, workbooks and 30-day challenges by Dr. Robert D Graham."></div>
+    </div>
+    <div class="imgs" style="margin-top:12px">
+      <div class="imgbox"><label>Hero image</label><img id="i-hero" alt="" hidden><input type="file" id="u-hero" accept="image/png,image/jpeg,image/webp"><p class="hint">A real photo, wide (about 1600 px).</p></div>
+      <div class="imgbox"><label>Logo (optional)</label><img id="i-logo" alt="" hidden><input type="file" id="u-logo" accept="image/png,image/jpeg,image/webp"><p class="hint">Shows in the header instead of the cross mark.</p></div>
+      <div class="imgbox"><label>Trademark under Add to cart</label><img id="i-mark" alt="" hidden><input type="file" id="u-mark" accept="image/png,image/jpeg,image/webp"><p class="hint">Your 3G's Built By Faith mark.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Products (the other thing that changes)</h2>
+    <p class="mute" style="margin-top:0">Tap a product to add or remove it. Then pick the featured one, the bundle and the free download.</p>
+    <div class="prods" id="prods"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label for="f-bundle">Bundle (all-in-one product)</label><select id="f-bundle"></select></div>
+      <div><label for="f-free">Free download for every visitor</label><select id="f-free"></select></div>
+    </div>
+    <p style="margin:12px 0 0"><button class="btn dark" id="lookBtn" hidden>Copy the "Look inside" pages from the DigiVault site</button> <span class="mute" id="lookInfo"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>4 · Announcements &amp; contact</h2>
+    <div class="grid2">
+      <div><label for="f-ticker">Moving announcement bar (one line each)</label><textarea id="f-ticker"></textarea></div>
+      <div><label for="f-strip">Gold strip under the bar</label><input id="f-strip" placeholder="for every visitor: the AI Income Quick Start"><p class="hint">Starts with the word FREE and links to the free download.</p>
+        <label for="f-email" style="margin-top:12px">Contact email</label><input id="f-email" type="email" placeholder="support@threadedtruthsapparelco.com">
+        <label for="f-phone" style="margin-top:12px">Phone</label><input id="f-phone" placeholder="352-931-3768"></div>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div id="msg"></div>
+    <button class="btn" id="saveBtn">Save</button>
+    <button class="btn" id="prevBtn">Build preview</button>
+    <button class="btn dark" id="pubBtn">Publish live</button>
+    <a class="btn" id="openPrev" target="_blank" rel="noopener" hidden>Open preview ↗</a>
+    <a class="btn" id="openLive" target="_blank" rel="noopener" hidden>Open live store ↗</a>
+  </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+var $ = function(i){ return document.getElementById(i); };
+var PR = [], STORES = [], SITE = '', CUR = null, SEL = [], FEAT = '', LOOKS = {}, IMG = {hero:'', logo:'', mark:''};
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function money(c){ return '$' + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
+function api(a, body, raw){ var o = {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K}, cache: 'no-store'}; if (body && !raw){ o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); } else if (body) o.body = body;
+  return fetch('../api/dstorebuilder.php?a=' + a, o).then(function(r){ return r.json().catch(function(){ return {error: 'Server error (' + r.status + ')'}; }); }).catch(function(){ return {error: 'Could not reach the server.'}; }); }
+function say(kind, html){ $('msg').innerHTML = html ? '<div class="status ' + kind + '">' + html + '</div>' : ''; }
+if (!K){ document.body.innerHTML = '<div class="wrap"><div class="card"><h2>Please sign in to the Command Center first.</h2></div></div>'; return; }
+
+function load(){ return api('list').then(function(d){ if (d.error){ say('bad', esc(d.error)); return; } PR = d.products || []; STORES = d.stores || []; SITE = d.site || ''; $('lookBtn').hidden = !d.digivaultPages; drawStores(); }); }
+function drawStores(){
+  $('stores').innerHTML = STORES.length ? STORES.map(function(s){ return '<div class="st"><b>' + esc(s.name) + '</b><span class="pill ' + (s.status === 'live' ? 'live' : '') + '">' + (s.status === 'live' ? 'Live' : s.status === 'offline' ? 'Offline' : 'Draft') + '</span> <span class="mute">/' + esc(s.slug) + '/</span><div style="margin-top:6px"><button class="btn" data-ed="' + esc(s.slug) + '">Edit</button>' + (s.live ? '<a class="btn" target="_blank" rel="noopener" href="/' + esc(s.slug) + '/">Open ↗</a>' : '') + '</div></div>'; }).join('') : '<p class="mute">No digital stores yet. Tap New digital store.</p>';
+  [].forEach.call($('stores').querySelectorAll('[data-ed]'), function(b){ b.onclick = function(){ edit(b.dataset.ed); }; });
+}
+function fill(c){
+  CUR = c; $('ed').hidden = false;
+  ['slug','name','tagline','domain','eyebrow','heroTitle','heroWord','heroLine','strip'].forEach(function(k){ $('f-' + k).value = c[k] || ''; });
+  $('f-slug').disabled = !!c.slug && !!c.created;
+  $('f-ticker').value = (c.ticker || []).join('\n'); $('f-email').value = (c.contact || {}).email || ''; $('f-phone').value = (c.contact || {}).phone || '';
+  SEL = (c.products || []).slice(); FEAT = c.featured || ''; LOOKS = c.looks || {};
+  IMG = {hero: c.hero || '', logo: c.logo || '', mark: c.mark || ''};
+  ['hero','logo','mark'].forEach(showImg);
+  drawProds(); urlHint(); say('', '');
+  $('openPrev').hidden = true; $('openLive').hidden = !(c.slug && c.status === 'live'); if (c.slug) $('openLive').href = '/' + c.slug + '/';
+  $('ed').scrollIntoView({behavior: 'smooth'});
+}
+function showImg(k){ var s = (CUR && CUR.slug) || $('f-slug').value.trim(); var i = $('i-' + k); i.hidden = !IMG[k]; if (IMG[k]) i.src = '/' + s + '/' + IMG[k] + '?t=' + Date.now(); }
+function urlHint(){ $('urlHint').textContent = (SITE || '') + '/' + ($('f-slug').value.trim() || 'folder') + '/'; }
+$('f-slug').oninput = urlHint;
+function edit(slug){ api('get&slug=' + encodeURIComponent(slug)).then(function(d){ if (d.error){ say('bad', esc(d.error)); return; } fill(d.store); }); }
+$('newBtn').onclick = function(){
+  var act = PR.filter(function(p){ return p.active; }), dv = act.filter(function(p){ return p.biz === 'DV'; }), use = dv.length ? dv : act;
+  var free = use.filter(function(p){ return p.price <= 0; })[0], bund = use.filter(function(p){ return /vault|bundle|all \d/i.test(p.title); })[0];
+  fill({slug: dv.length ? 'digivault' : '', name: dv.length ? 'DigiVault Creatives' : '', tagline: 'Real programs. Ready tonight.', eyebrow: 'Digital programs · Instant download', heroTitle: 'Real programs.', heroWord: 'Ready tonight.',
+    heroLine: 'Complete books, workbooks, 30-day challenges and journals by Dr. Robert D Graham. Look inside first. Download the same day.',
+    ticker: ['Instant download after checkout', 'Look inside before you buy', free ? 'FREE for every visitor: ' + free.title.replace(/\s*\(FREE\)/i, '') : '', bund ? bund.title.replace(/:.*$/, '') + ': all programs for ' + money(bund.price) : '', 'Secure checkout by Stripe', 'Excellence Is A Habit'].filter(Boolean),
+    strip: free ? 'for every visitor: ' + free.title.replace(/\s*\(FREE\)/i, '') : '',
+    contact: {email: 'support@threadedtruthsapparelco.com', phone: '352-931-3768'}, domain: dv.length ? 'digivault-creatives.com' : '',
+    products: use.map(function(p){ return p.id; }), featured: (use.filter(function(p){ return p.price > 0 && p !== bund; })[0] || {}).id || '', bundle: bund ? bund.id : '', free: free ? free.id : '', looks: {}});
+  $('f-bundle').value = bund ? bund.id : ''; $('f-free').value = free ? free.id : '';
+};
+function drawProds(){
+  var act = PR.filter(function(p){ return p.active || SEL.indexOf(p.id) > -1; });
+  $('prods').innerHTML = act.map(function(p){ var on = SEL.indexOf(p.id) > -1; return '<div class="pr' + (on ? ' on' : '') + '" data-id="' + esc(p.id) + '"><img src="/api/digital.php?a=cover&p=' + esc(p.id) + '" alt=""><b>' + esc(p.title) + '</b><br>' + (p.price > 0 ? money(p.price) : 'Free') + (p.brand ? '<br><span class="mute">' + esc(p.brand) + '</span>' : '') +
+    '<div class="row">' + (on ? '✓ In store' : '+ Add') + (on && p.price > 0 ? ' · <label style="display:inline;font-weight:600"><input type="radio" name="feat" value="' + esc(p.id) + '"' + (FEAT === p.id ? ' checked' : '') + '> Featured</label>' : '') + (LOOKS[p.id] && LOOKS[p.id].length ? ' · 👀 ' + LOOKS[p.id].length + ' pages' : '') + '</div></div>'; }).join('') || '<p class="mute">No digital products yet. Add them in Crown Publish › Digital store.</p>';
+  [].forEach.call($('prods').querySelectorAll('.pr'), function(el){ el.onclick = function(e){ if (e.target.name === 'feat'){ FEAT = e.target.value; return; } if (e.target.closest('label')) return; var id = el.dataset.id, i = SEL.indexOf(id); if (i > -1) SEL.splice(i, 1); else SEL.push(id); drawProds(); }; });
+  var opts = function(cur, list){ return '<option value="">None</option>' + list.map(function(p){ return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.title) + '</option>'; }).join(''); };
+  var inStore = PR.filter(function(p){ return SEL.indexOf(p.id) > -1; });
+  var bv = $('f-bundle').value || (CUR && CUR.bundle) || '', fv = $('f-free').value || (CUR && CUR.free) || '';
+  $('f-bundle').innerHTML = opts(bv, inStore.filter(function(p){ return p.price > 0; })); $('f-free').innerHTML = opts(fv, inStore.filter(function(p){ return p.price <= 0; }));
+}
+function gather(){
+  return {slug: $('f-slug').value.trim().toLowerCase(), name: $('f-name').value.trim(), tagline: $('f-tagline').value.trim(), domain: $('f-domain').value.trim(), eyebrow: $('f-eyebrow').value.trim(),
+    heroTitle: $('f-heroTitle').value.trim(), heroWord: $('f-heroWord').value.trim(), heroLine: $('f-heroLine').value.trim(), strip: $('f-strip').value.trim(),
+    ticker: $('f-ticker').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean), contact: {email: $('f-email').value.trim(), phone: $('f-phone').value.trim()},
+    products: SEL.slice(), featured: FEAT, bundle: $('f-bundle').value, free: $('f-free').value, looks: LOOKS, hero: IMG.hero, logo: IMG.logo, mark: IMG.mark, master: (CUR && CUR.master) || '/'};
+}
+function save(){ say('wait', 'Saving…'); return api('save', gather()).then(function(d){ if (d.error){ say('bad', '✕ ' + esc(d.error)); return null; } CUR = d.store; $('f-slug').disabled = true; say('ok', '✓ Saved.'); load(); return d.store; }); }
+$('saveBtn').onclick = save;
+['hero','logo','mark'].forEach(function(k){ $('u-' + k).onchange = function(){ var f = this.files[0]; if (!f) return;
+  (CUR && CUR.created ? Promise.resolve(CUR) : save()).then(function(c){ if (!c) return; say('wait', 'Uploading…'); var fd = new FormData(); fd.append('slug', c.slug); fd.append('name', k + '-' + Date.now()); fd.append('f', f);
+    api('asset', fd, true).then(function(d){ if (d.error){ say('bad', '✕ ' + esc(d.error)); return; } IMG[k] = d.path; showImg(k); save(); }); }); }; });
+$('lookBtn').onclick = function(){ (CUR && CUR.created ? Promise.resolve(CUR) : save()).then(function(c){ if (!c) return; say('wait', 'Copying pages…'); api('importlooks', {slug: c.slug}).then(function(d){ if (d.error){ say('bad', '✕ ' + esc(d.error)); return; } CUR = d.store; LOOKS = d.store.looks || {}; IMG.mark = d.store.mark || IMG.mark; showImg('mark'); drawProds(); say('ok', '✓ Copied ' + d.copied + ' "Look inside" pages.'); }); }); };
+
+// ---------- build: copy the live master store's look, swap hero + products ----------
+function shell(master){
+  return new Promise(function(res, rej){
+    var f = document.createElement('iframe'); f.className = 'shell'; f.setAttribute('aria-hidden', 'true'); f.src = master + '?dvshell=' + Date.now(); document.body.appendChild(f);
+    var t0 = Date.now();
+    f.onload = function(){ (function wait(){ var d = f.contentDocument; if (d && d.querySelector('#help .s3tabs') && d.querySelector('.tt-seals')){ setTimeout(function(){ res(f); }, 1500); return; } if (Date.now() - t0 > 25000){ res(f); return; } setTimeout(wait, 400); })(); };
+    setTimeout(function(){ if (!f.contentDocument) rej(new Error('The master store did not load.')); }, 30000);
+  });
+}
+function absUrl(u, base){ try { var x = new URL(u, base); return x.origin === location.origin ? x.pathname + x.search : x.href; } catch(e){ return u; } }
+function build(which){
+  var c = CUR; if (!c || !c.slug) return Promise.reject(new Error('Save the store first.'));
+  var P = {}; PR.forEach(function(p){ P[p.id] = p; });
+  var prods = (c.products || []).map(function(id){ return P[id]; }).filter(Boolean);
+  if (!prods.length) return Promise.reject(new Error('Pick at least one product.'));
+  var B = c.bundle && P[c.bundle] ? P[c.bundle] : null, F = c.free && P[c.free] ? P[c.free] : null;
+  var LIST = prods.filter(function(p){ return p.price > 0 && (!B || p.id !== B.id); }), singles = LIST.reduce(function(a, p){ return a + p.price; }, 0);
+  var NAME = c.name, base = '/' + c.slug + '/', master = c.master || '/';
+  var cover = function(id){ return '/api/digital.php?a=cover&p=' + id; };
+  var short = function(t){ return String(t).replace(/:\s*Complete Program$/i, '').replace(/\s*\(FREE\)/i, ''); };
+  return Promise.all([shell(master), fetch('dstore-engine.js?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.text(); }), fetch('dstore-extra.css?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.text(); })]).then(function(r){
+    var fr = r[0], ENGINE = r[1], EXTRA = r[2], d = fr.contentDocument, mURL = fr.contentWindow.location.href;
+    if (!d || !d.querySelector('header.hdr')) throw new Error('Could not read the master store page.');
+    // styles: every rule the live store uses (including ones its scripts add), with links fixed for the new folder
+    var css = ''; [].forEach.call(d.styleSheets, function(sh){ try { if (sh.href && new URL(sh.href).origin !== location.origin) return; [].forEach.call(sh.cssRules, function(rule){ css += rule.cssText + '\n'; }); } catch(e){} });
+    css = css.replace(/url\((["']?)(?!data:|https?:|\/|#)([^"')]+)\1\)/g, function(m, q, u){ return 'url("' + absUrl(u, mURL) + '")'; });
+    var fonts = [].map.call(d.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"],link[rel=preconnect]'), function(l){ return l.outerHTML; }).join('\n');
+    function grab(sel){ var n = d.querySelector(sel); return n ? document.importNode(n, true) : null; }
+    var parts = {annc: grab('.annc'), strip: grab('.fs-strip'), hdr: grab('header.hdr'), hero: grab('section.hero'), cband: grab('#ttCustomBand'), help: grab('#help'), foot: grab('footer.tfoot'), mbar: grab('.mbar'),
+      chatBtn: grab('#chatBtn'), chatPanel: grab('#chatPanel'), drawer: grab('#cartDrawer'), done: grab('#orderDone'), toast: grab('#toast'), seals: grab('.tt-seals')};
+    var htmlCls = d.documentElement.className || '', bodyCls = d.body.className || '';
+    fr.remove();
+    if (!parts.hdr || !parts.hero || !parts.help || !parts.drawer) throw new Error('The master store is missing a section (header, hero, help or cart).');
+    var q = function(root, s){ return root ? root.querySelector(s) : null; }, qa = function(root, s){ return root ? [].slice.call(root.querySelectorAll(s)) : []; };
+    var del = function(el){ if (el && el.parentNode) el.parentNode.removeChild(el); };
+    var txt = function(el, t){ if (el) el.textContent = t; };
+    // clean every copied part: no embedded image data, absolute links, the new store name
+    var NAMES = [['Say What You Want', NAME], ['SAY WHAT YOU WANT', NAME.toUpperCase()], ['Urban Canvas Co.', NAME], ['URBAN CANVAS CO.', NAME.toUpperCase()], ['Urban Canvas', NAME], ['Threaded Truths', NAME]];
+    function clean(root){
+      if (!root) return;
+      qa(root, 'img').concat(root.tagName === 'IMG' ? [root] : []).forEach(function(i){ var s = i.getAttribute('src') || ''; if (/^(data:|blob:)/.test(s)) i.removeAttribute('src'); else if (s) i.setAttribute('src', absUrl(s, mURL)); i.removeAttribute('srcset'); i.removeAttribute('data-img'); });
+      qa(root, 'a[href]').forEach(function(a){ var h = a.getAttribute('href'); if (h && h.charAt(0) !== '#' && !/^(tel:|mailto:)/.test(h)) a.setAttribute('href', absUrl(h, mURL)); });
+      qa(root, '[onclick]').forEach(function(e){ if (e.id !== 'orderDone' && !(e.parentNode && e.parentNode.id === 'orderDone')) e.removeAttribute('onclick'); });
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) NAMES.forEach(function(p){ if (n.nodeValue.indexOf(p[0]) > -1) n.nodeValue = n.nodeValue.split(p[0]).join(p[1]); });
+      qa(root, '[aria-label],[alt],[placeholder],[title]').forEach(function(e){ ['aria-label','alt','placeholder','title'].forEach(function(a){ var v = e.getAttribute(a); if (v) NAMES.forEach(function(p){ v = v.split(p[0]).join(p[1]); }); if (v != null) e.setAttribute(a, v); }); });
+    }
+    Object.keys(parts).forEach(function(k){ clean(parts[k]); });
+    // announcement bar + gold strip
+    var tick = (c.ticker && c.ticker.length ? c.ticker : ['Instant download after checkout']).map(function(t, i){ return '<span' + (i === 0 ? ' class="fs"' : '') + '>' + esc(t) + '</span>'; }).join('');
+    qa(parts.annc, '.annc-in').forEach(function(x){ x.innerHTML = tick; });
+    if (parts.strip){ if (F){ parts.strip.setAttribute('href', '#free'); parts.strip.innerHTML = '<b>FREE</b> ' + esc(c.strip || ('for every visitor: ' + short(F.title))) + ' <span>Get it &rarr;</span>'; } else parts.strip = null; }
+    // header
+    var brand = q(parts.hdr, '.brand'); if (brand){ brand.setAttribute('aria-label', NAME + ', home'); txt(q(brand, 'span'), NAME); if (c.logo){ var sv = q(brand, 'svg'); var im = document.createElement('img'); im.src = base + c.logo; im.alt = ''; im.style.cssText = 'height:38px;width:auto;display:block'; if (sv) sv.parentNode.replaceChild(im, sv); else brand.insertBefore(im, brand.firstChild); } }
+    var links = '<a href="#dvShop">Programs</a>' + (B ? '<a href="#dvBundle">The Vault</a>' : '') + (F ? '<a href="#free">Free download</a>' : '') + '<a href="#help">Reviews &amp; help</a>';
+    var menu = q(parts.hdr, 'nav.menu'); if (menu) menu.innerHTML = links;
+    var mnav = q(parts.hdr, '#mnav'); if (mnav){ mnav.innerHTML = links + (c.contact && c.contact.phone ? '<a href="tel:' + esc(c.contact.phone.replace(/[^\d+]/g, '')) + '">Call ' + esc(c.contact.phone) + '</a>' : ''); mnav.hidden = true; }
+    var cc = q(parts.hdr, '#cartCount'); if (cc) cc.textContent = '0';
+    // hero: same section, new image + words; the right side shows the real covers
+    var hero = parts.hero;
+    var hp = q(hero, '.hero-photo img'); if (hp){ if (c.hero) hp.setAttribute('src', base + c.hero); else del(q(hero, '.hero-photo')); hp.setAttribute('alt', ''); }
+    txt(q(hero, '.eyebrow'), c.eyebrow || 'Digital programs · Instant download');
+    var h1 = q(hero, 'h1'); if (h1) h1.innerHTML = esc(c.heroTitle || NAME) + '<span class="cyc" id="cyc">' + esc(c.heroWord || '') + '</span>';
+    txt(q(hero, '.sub'), c.heroLine || '');
+    var ctas = q(hero, '.ctas'); if (ctas) ctas.innerHTML = '<a class="btn btn-gold" href="#dvShop">Shop the programs <span aria-hidden="true">→</span></a>' + (B ? '<a class="btn btn-ghost" href="#dvBundle" data-go-bundle>' + esc(short(B.title).replace(/:.*$/, '')) + (singles > B.price ? ' · save ' + money(singles - B.price) : '') + '</a>' : '');
+    var meta = q(hero, '.meta'); if (meta) meta.innerHTML = '<span>Instant download</span><span>Look inside first</span><span>Secure Stripe checkout</span>';
+    var film = q(hero, '#film'); if (film){ var fan = LIST.slice(0, 4); film.innerHTML = '<div class="dv-film">' + fan.map(function(p, i){ return '<img src="' + cover(p.id) + '" alt="' + esc(short(p.title)) + ' cover" style="--r:' + [-8, -2, 4, 9][i] + 'deg">'; }).join('') + '</div>'; }
+    ['.reel', '#heroSay', '.badge'].forEach(function(s){ del(q(hero, s)); });
+    // free download band (same band the apparel stores use for custom orders)
+    var band = '';
+    if (F){
+      var cb = parts.cband || document.createElement('section'); cb.className = 'tt-cband'; cb.id = 'free'; cb.setAttribute('aria-label', 'Free download');
+      cb.innerHTML = '<div class="in"><img src="' + cover(F.id) + '" alt="' + esc(short(F.title)) + ' cover"><div><div class="ey">Free for every visitor · no purchase needed</div><h2>' + esc(short(F.title)) + ' <em>free.</em></h2><p>' + esc(F.subtitle || '') + '</p><div class="chips"><span>Instant download</span><span>' + esc(F.format || 'PDF') + '</span><span>No card needed</span></div></div>' +
+        '<div><form class="dv-free" id="dvFree" novalidate><input id="dvFreeName" placeholder="First name" autocomplete="given-name" aria-label="First name"><input id="dvFreeEmail" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button type="submit" class="go2">Send me the free download →</button><p class="dv-fmsg" id="dvFreeMsg" role="status"></p></form></div></div>';
+      band = cb.outerHTML;
+    }
+    // the shop: same 3-step layout, cover on the left, steps + buy box on the right
+    var seals = parts.seals ? parts.seals.cloneNode(true) : null;
+    if (seals){ var caps = ['Problem with a file? Fixed free', 'Protected by Stripe', 'Instant download']; qa(seals, 'li small').forEach(function(s, i){ if (caps[i]) s.textContent = caps[i]; }); var lab = qa(seals, 'li svg'); if (lab[2]){ var tp = qa(lab[2], 'textPath'); if (tp[0]) tp[0].textContent = 'INSTANT'; if (tp[1]) tp[1].textContent = 'DOWNLOAD'; var kids = [].slice.call(lab[2].children), cut = -1; kids.forEach(function(k, i){ if (k.tagName.toLowerCase() === 'circle' && k.getAttribute('r') === '1.8') cut = i; }); if (cut > -1){ kids.slice(cut + 1).forEach(del); lab[2].insertAdjacentHTML('beforeend', '<path d="M50 36v16M42 46l8 9 8-9" fill="none" stroke="#E3C57F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 62h24" stroke="#E3C57F" stroke-width="5" stroke-linecap="round"/>'); } } }
+    var sealsHtml = seals ? seals.outerHTML : '';
+    var mark = c.mark ? '<div class="dv-mark"><img src="' + base + c.mark + '" alt="' + esc(NAME) + ' trademark"></div>' : '';
+    var shop = '<section id="dvShop" class="tgroup s2"><div class="wrap"><div class="s2grid">' +
+      '<aside class="s2win"><div class="s2wini"><div><div class="dv-win" id="dvWin"></div></div><div class="s2cap"><b id="s2capT"></b><span id="s2capS"></span></div></div></aside>' +
+      '<div class="s2ctl"><div class="tf-head"><h2>Get yours in 3 steps</h2><p>Pick a program, pick one or the whole Vault, then add it to your cart.</p><div class="tf-prog"><i></i><i></i><i></i></div></div>' +
+      '<section class="tf-step"><div class="tf-sh"><span class="tf-n">1</span><b>Pick your program</b></div><div class="dv-grid" id="dvGrid"></div></section>' +
+      '<section class="tf-step"><div class="tf-sh"><span class="tf-n">2</span><b>' + (B ? 'One program or the whole Vault' : "What's inside") + '</b></div><div class="dv-modes" id="dvModes" hidden></div><div class="dv-incl" id="dvIncl"></div></section>' +
+      '<section class="tf-step"><div class="tf-sh"><span class="tf-n">3</span><b>Add to cart</b></div><div class="tt-buybox"><div class="dv-sum" id="dvSum"></div><div class="dv-price" id="dvPrice"></div><button type="button" class="btn btn-gold" id="addcart">Add to cart</button>' + sealsHtml + mark + '<p class="dv-note">Your download link appears the minute you pay, and we email it to you too.</p></div></section>' +
+      '</div></div></div></section>';
+    // bundle feature (same dark feature band as the Exclusive collection)
+    var bund = '';
+    if (B){
+      var inB = LIST.slice(0, 7);
+      bund = '<section class="xfeat" id="dvBundle"><div class="xf-wrap"><div class="dv-bgrid"><div><div class="xf-head" style="text-align:left"><p class="xf-eye">Best value · ' + esc(NAME) + '</p><h2 class="xf-h">' + esc(short(B.title).replace(/:.*$/, '')) + '. <span>' + esc((short(B.title).split(':')[1] || ('All ' + inB.length + ' programs')).trim()) + '</span></h2><p class="xf-lede">' + esc(B.subtitle || '') + '</p></div>' +
+        '<div class="dv-bfan">' + inB.map(function(p){ return '<img src="' + cover(p.id) + '" alt="">'; }).join('') + '</div></div>' +
+        '<div>' + (singles > B.price ? '<div class="dv-was">' + money(singles) + ' if bought one by one</div>' : '') + '<div class="dv-big">' + money(B.price) + '</div>' + (singles > B.price ? '<span class="dv-save">YOU SAVE ' + money(singles - B.price) + '</span>' : '') +
+        '<p style="margin:6px 0 16px">One payment. Every program, yours to keep.</p><button type="button" class="dv-buy" id="dvBundleAdd">Add to cart</button>' + sealsHtml + mark + '</div></div></div></section>';
+    }
+    // help tabs: reviews, questions, contact (copied), with digital questions and policies
+    var help = parts.help;
+    var rvl = q(help, '#rvList'); if (rvl) [].slice.call(rvl.children).forEach(function(ch){ if (ch.id !== 'rvSum' && ch.id !== 'rvEmpty') del(ch); });
+    if (q(help, '#rvSum')) q(help, '#rvSum').hidden = true; if (q(help, '#rvEmpty')) q(help, '#rvEmpty').hidden = false;
+    var rw = q(help, '#rvWord'); if (rw){ var row = rw.closest('div') && rw.closest('div').parentNode; if (row){ row.style.gridTemplateColumns = '1fr'; row.innerHTML = '<div><label for="rvProd">Program</label><select id="rvProd">' + LIST.concat(B ? [B] : []).concat(F ? [F] : []).map(function(p){ return '<option>' + esc(short(p.title)) + '</option>'; }).join('') + '</select></div>'; } }
+    del(q(help, '.rvph')); var rt = q(help, '#rvText'); if (rt) rt.setAttribute('placeholder', 'What did you like? What changed for you?');
+    var FAQ = [['How do I get my files?', 'Right after checkout you get a Download now button, and we email the link to you. Each link works for 14 days and up to 10 downloads.'],
+      ['What format are the programs?', 'PDF files you can read on a phone, tablet or computer, or print at home.' + (B ? ' The Vault bundle is one ZIP file with every program inside.' : '')],
+      ['Can I look inside before I buy?', 'Yes. Tap Look inside on a program to read real pages from the book.'],
+      ['Can I buy more than one program?', 'Yes. Add as many as you like to your cart and check out once.' + (B ? ' If your cart adds up to more than the Vault, we show you the better deal.' : '')],
+      ['Is this medical, financial or legal advice?', 'No. These are educational programs. Health and money programs include safety notes and tell you when to talk with a doctor or licensed professional first. Results vary.'],
+      ['A file will not open. What now?', 'Contact us and we will fix it or send a new link, free.']];
+    var faq = q(help, '#faq .faq'); if (faq) faq.innerHTML = FAQ.map(function(f){ return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('');
+    var news = q(help, '#faq .news'); if (news){ txt(q(news, '.eyebrow'), NAME + ' list · free'); txt(q(news, 'h3'), 'Get new programs first'); var pk = q(news, '.perks'); if (pk) pk.innerHTML = '<li>New programs and free guides first</li><li>Members-first deals</li><li>Tips you can use the same day</li>'; del(q(news, '#newsWp')); txt(q(news, '#newsGo'), 'Join free'); }
+    var lede = q(help, '#contact .lede'); if (lede) lede.textContent = 'Questions about a download, an order or which program fits you? Send us a message and we will reply by email within one business day, or call our direct line.';
+    var top = q(help, '#contact select[name=topic]'); if (top) top.innerHTML = '<option>Download help</option><option>Order question</option><option>Which program fits me?</option><option>Something else</option>';
+    if (c.contact && c.contact.email){ qa(help, 'a[href^="mailto:"]').forEach(function(a){ a.setAttribute('href', 'mailto:' + c.contact.email); a.textContent = c.contact.email; }); }
+    del(q(help, '.s3grid'));
+    var POL = {'policy-shipping': ['Delivery', '<p><b>Instant download.</b> Every product is a digital file. Your Download now button appears the minute your payment goes through, and we email the link to you. Nothing is shipped.</p>'],
+      'policy-returns': ['Refunds', '<p><b>Digital files are delivered instantly, so sales are final.</b> If a file will not open, is missing pages or is not what you ordered, contact us within 14 days and we will fix it, send a new link, or refund you.</p>'],
+      'policy-privacy': ['Privacy policy', '<p>When you order or sign up, we receive your name and email to deliver your files and answer you. Payments are handled by Stripe; we never see your full card number. We never sell your information. You can unsubscribe from emails at any time.</p>'],
+      'policy-terms': ['Terms of service', '<p>Your purchase gives you a personal license to read, print and use the program for yourself. Please do not resell or share the files. Programs are educational only; results vary and nothing here is a guarantee.</p>']};
+    qa(help, 'details[id^="policy-"]').forEach(function(dt){ var p = POL[dt.id]; if (p) dt.innerHTML = '<summary>' + p[0] + '</summary>' + p[1]; else del(dt); });
+    // footer
+    var foot = parts.foot;
+    var wd = q(foot, '.word'); if (wd) wd.innerHTML = esc(NAME) + '<small>Digital programs</small>';
+    if (c.logo){ var fsv = q(foot, '.footer-mark svg'); if (fsv){ var fim = document.createElement('img'); fim.src = base + c.logo; fim.alt = ''; fim.style.cssText = 'height:40px;width:auto'; fsv.parentNode.replaceChild(fim, fsv); } }
+    var fn = q(foot, '.footer-news > div'); if (fn) fn.innerHTML = '<b>Join our list</b><span>New programs, free guides and members-first deals.</span>';
+    var fl = q(foot, '.footer-links'); if (fl) fl.innerHTML = '<a href="#policy-shipping">Delivery</a><a href="#policy-returns">Refunds</a><a href="#policy-privacy">Privacy policy</a><a href="#policy-terms">Terms of service</a>';
+    del(q(foot, '.footer-sites')); del(q(foot, '.footer-amb'));
+    var ff = q(foot, '.footer-fine'); if (ff) ff.innerHTML = esc(NAME) + ' &nbsp;&middot;&nbsp; <span class="gold">Excellence Is A Habit</span> &nbsp;&middot;&nbsp; Built By Faith &nbsp;&middot;&nbsp; &copy; ' + new Date().getFullYear();
+    // bottom bar, cart, chat
+    var ms = q(parts.mbar, '.mb-shop'); if (ms){ ms.setAttribute('href', B ? '#dvBundle' : '#dvShop'); ms.textContent = B ? 'Shop the Vault' : 'Shop programs'; }
+    var mc = q(parts.mbar, '#mbCount'); if (mc) mc.textContent = '0';
+    var dr = parts.drawer; dr.hidden = true;
+    txt(q(dr, '#cartEmpty'), 'Your cart is empty. Pick a program and tap Add to cart.');
+    ['#cartQuickWrap', '#cartSaveRow', '#cartSaleRow', '#rushWrap', '#rushRow', '#cartGetBy', '#sideOkWrap'].forEach(function(s){ del(q(dr, s)); });
+    qa(dr, '.drow').forEach(function(r){ if (/USPS|shipping|processing|fee/i.test(r.textContent)) del(r); });
+    var dl = q(dr, '#cartList'); if (dl) dl.innerHTML = ''; var dnn = q(dr, '#cartNotes'); if (dnn) dnn.innerHTML = '';
+    var tot = q(dr, '.drow.tot'); if (tot) tot.insertAdjacentHTML('beforebegin', '<div class="drow"><span>Delivery</span><b>Instant download</b></div>');
+    var cm = q(dr, '#cartMsg'); if (cm) cm.hidden = true;
+    if (parts.done){ parts.done.hidden = true; var db = q(parts.done, 'b'); if (db){ db.textContent = 'Thank you! Your downloads are ready.'; if (db.nextSibling) db.nextSibling.nodeValue = ' Check your email for your links. '; } }
+    if (parts.toast) parts.toast.hidden = true;
+    if (parts.chatPanel){ parts.chatPanel.hidden = true; var co = q(parts.chatPanel, 'label.opt'); if (co){ var cb2 = q(co, 'input'); co.textContent = ' Also send me new programs and deals (unsubscribe anytime)'; if (cb2) co.insertBefore(cb2, co.firstChild); } qa(parts.chatPanel, '#chatLog').forEach(function(l){ l.innerHTML = ''; }); }
+    // look inside window
+    var modal = '<div class="dv-modal" id="dvModal" hidden role="dialog" aria-modal="true" aria-label="Look inside"><div class="box"><button type="button" class="x" id="dvMx" aria-label="Close">×</button><h3 id="dvMt"></h3><small>Real pages from the book · page <span id="dvMn"></span></small><div class="pg"><img id="dvMi" alt="Sample page"></div><div class="nav"><div><button type="button" class="btn btn-gold" id="dvMprev">← Back</button> <button type="button" class="btn btn-gold" id="dvMnext">Next →</button></div><div style="min-width:220px"><b id="dvMp" style="font-size:1.4rem"></b> <button type="button" class="dv-buy" id="dvMbuy" style="margin-top:6px">Add to cart</button></div></div></div></div>';
+    // config for the engine
+    var looks = {}; Object.keys(c.looks || {}).forEach(function(k){ looks[k] = (c.looks[k] || []).map(function(x){ return base + x; }); });
+    var CFG = {slug: c.slug, name: NAME, path: base, featured: c.featured || '', bundle: B ? B.id : '', free: F ? F.id : '', looks: looks,
+      products: prods.map(function(p){ return {id: p.id, title: p.title, sub: p.subtitle, price: p.price, desc: p.desc, format: p.format}; })};
+    var J = JSON.stringify(CFG).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+    var title = NAME + (c.tagline ? ' | ' + c.tagline : '');
+    var desc = c.heroLine || c.tagline || '';
+    var analytics = "<script>(function(){try{var q=new URLSearchParams(location.search),S=function(e,x){var b=JSON.stringify({e:e,p:location.pathname+(location.hash||''),r:document.referrer,us:q.get('utm_source')||'',um:q.get('utm_medium')||'',uc:q.get('utm_campaign')||'',x:x||''});if(navigator.sendBeacon)navigator.sendBeacon('/api/track.php',new Blob([b],{type:'application/json'}));else fetch('/api/track.php',{method:'POST',body:b,keepalive:true});};S('view');var F=window.fetch;window.fetch=function(u,o){try{var s=String(u&&u.url||u);if(o&&o.method==='POST'){if(/digital\\.php\\?a=cart/.test(s))S('checkout');else if(/subscribe\\.php|digital\\.php\\?a=free/.test(s))S('signup');else if(/contact\\.php/.test(s))S('contact');}}catch(e){}return F.apply(this,arguments);};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a');if(b&&/add\\s*to\\s*cart/i.test(b.textContent||''))S('cart',(b.textContent||'').trim().slice(0,40));},true);}catch(e){}})();<\/script>";
+    var owner = "<script>(function(){try{if(localStorage.getItem('ttOwner')!=='1')return;var a=document.createElement('a');a.href='/desk/';a.target='ttdesk';a.textContent='\\u2699 Command Center';a.style.cssText='position:fixed;left:12px;bottom:92px;z-index:9999;background:#1B1714;color:#F5EBDA;border:2px solid #C9A24E;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)';document.body.appendChild(a);}catch(e){}})();<\/script>";
+    var o = function(n){ return n ? n.outerHTML : ''; };
+    var page = '<!doctype html>\n<html lang="en"' + (htmlCls ? ' class="' + esc(htmlCls) + '"' : '') + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' + (which === 'live' ? '' : '<meta name="robots" content="noindex,nofollow">\n') +
+      '<title>' + esc(title) + '</title>\n<meta name="description" content="' + esc(desc) + '">\n<meta property="og:title" content="' + esc(title) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n' + (c.hero ? '<meta property="og:image" content="' + esc(SITE + base + c.hero) + '">\n' : '') +
+      fonts + '\n<style>\n' + css.replace(/<\/style/gi, '<\\/style') + '\n</style>\n<style id="dv-extra">\n' + EXTRA + '\n</style>\n</head>\n<body' + (bodyCls ? ' class="' + esc(bodyCls) + '"' : '') + '>\n' +
+      o(parts.annc) + '\n' + o(parts.strip) + '\n' + o(parts.hdr) + '\n<main id="top">\n' + o(hero) + '\n' + band + '\n' + shop + '\n' + bund + '\n' + o(help) + '\n</main>\n' + o(foot) + '\n' + o(parts.mbar) + '\n' + o(parts.chatBtn) + '\n' + o(parts.chatPanel) + '\n' + o(dr) + '\n' + o(parts.done) + '\n' + o(parts.toast) + '\n' + modal + '\n' +
+      '<script>window.DSTORE = ' + J + ';<\/script>\n<script>\n' + ENGINE.replace(/<\/script/gi, '<\\/script') + '\n<\/script>\n' + analytics + '\n' + owner + '\n</body>\n</html>\n';
+    return page;
+  });
+}
+function run(which){
+  var b1 = $('prevBtn'), b2 = $('pubBtn'); b1.disabled = b2.disabled = true;
+  say('wait', which === 'live' ? 'Publishing… copying your store look and adding your products (about 15 seconds).' : 'Building the preview… copying your store look and adding your products (about 15 seconds).');
+  save().then(function(c){ if (!c) throw new Error('Fix the details above first.'); return build(which); }).then(function(html){ return api('write', {slug: CUR.slug, which: which, html: html}); }).then(function(d){
+    if (d.error) throw new Error(d.error);
+    if (which === 'live'){ say('ok', '✓ <b>Published.</b> Your store is live. ' + (d.backup ? 'The old page was saved as a backup.' : '')); $('openLive').href = '/' + CUR.slug + '/'; $('openLive').hidden = false; load(); }
+    else { say('ok', '✓ <b>Preview ready.</b> Tap Open preview to see it. Customers cannot find it.'); $('openPrev').href = '/' + CUR.slug + '/preview.html?t=' + Date.now(); $('openPrev').hidden = false; }
+  }).catch(function(e){ say('bad', '✕ ' + esc(e.message || e)); }).then(function(){ b1.disabled = b2.disabled = false; });
+}
+var armed = 0;
+$('prevBtn').onclick = function(){ run('preview'); };
+$('pubBtn').onclick = function(){ if (!armed){ armed = 1; this.textContent = 'Yes, publish it live'; say('wait', '<b>Are you sure?</b> Tap the button again to publish. Customers will see this store.'); var me = this; setTimeout(function(){ armed = 0; me.textContent = 'Publish live'; }, 20000); return; } armed = 0; this.textContent = 'Publish live'; run('live'); };
+load().then(function(){ var q = /[?&]edit=([a-z0-9-]+)/.exec(location.search); if (q) edit(q[1]); });
+window.DSB = {build: build, edit: edit};
+})();
+</script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>

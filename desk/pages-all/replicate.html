@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Images - 3G's Command Center</title>
+<style>
+:root{--g:#C9A24E;--i:#14110D;--c:#F5EBDA}
+*{box-sizing:border-box}body{margin:0;background:var(--i);color:var(--c);font:18px/1.45 system-ui,-apple-system,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px}h1{font-size:32px;margin:4px 0}h2{font-size:22px;margin:0 0 8px;color:var(--g)}
+.card{background:#1d1812;border:1px solid #3a3022;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:12px 0 4px}select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #4a3d2a;background:#0f0c08;color:var(--c);font:inherit}textarea{min-height:130px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:700;margin:12px 0 0}.ck input{width:24px;height:24px}
+button{padding:15px 20px;border:0;border-radius:12px;background:var(--g);color:var(--i);font:800 18px system-ui;cursor:pointer;margin:8px 8px 0 0}button.ghost{background:transparent;border:2px solid var(--g);color:var(--g)}button:disabled{opacity:.5}
+.note{font-size:15px;opacity:.85;margin:4px 0}.msg{font-weight:800;min-height:26px;margin-top:10px}a{color:var(--g)}
+.gate{display:none;text-align:center;padding:60px 10px}.gate a.b{display:inline-block;margin-top:12px;padding:16px 26px;background:var(--g);color:var(--i);border-radius:12px;font-weight:800;text-decoration:none;font-size:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+#out{max-width:100%;border-radius:12px;margin-top:12px;display:none;background:repeating-conic-gradient(#2a241b 0 25%,#1d1812 0 50%) 0 0/24px 24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}.grid img{width:100%;border-radius:8px;cursor:pointer;border:1px solid #3a3022;background:#0f0c08}
+</style></head><body><div class="wrap">
+<div id="gate" class="gate"><b style="font-size:24px">Sign in first.</b><br><a class="b" href="/desk/?go=images">Tap here to sign in</a></div>
+<div id="app" style="display:none">
+<h1>Images</h1><div class="note">Describe the art. Get a picture. Runs on your own server. Nothing to connect.</div>
+<div id="use" class="note"></div><div id="off" class="card" style="display:none"><h2>Art engine is off</h2><div class="note">The server has no AI engine key saved yet. Save it once in the Command Center AI settings. This page works right after.</div></div>
+<div class="card"><h2>Make an image</h2>
+<div class="row"><div><label>Shape</label><select id="ratio"><option>1:1</option><option>3:4</option><option>4:3</option><option>9:16</option><option>16:9</option></select></div><div><label>Detail</label><select id="quality"><option value="low">Quick draft</option><option value="medium" selected>Good</option><option value="high">Best (slower)</option></select></div></div>
+<label class="ck"><input type="checkbox" id="tr" checked> See-through background (for shirt art)</label>
+<label>What to draw</label><textarea id="prompt" placeholder="Describe the art. Put exact words in quotes."></textarea>
+<button class="ghost" id="t1">Faith tee art</button><button class="ghost" id="t2">Ad background</button>
+<button id="go">Make image</button><div id="msg" class="msg"></div>
+<img id="out" alt="Result"><a id="dl" style="display:none;font-weight:800" download="image.png">Download PNG</a></div>
+<div class="card"><h2>Saved images</h2><div id="lib" class="note">None yet.</div></div>
+</div></div>
+<script>
+(function(){
+var K='';try{K=sessionStorage.getItem('ttDesk')||''}catch(e){}
+function $(i){return document.getElementById(i)}
+if(!K){$('gate').style.display='block';return}
+$('app').style.display='block';
+function call(a,b){return fetch('/api/replicate.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+function say(id,t,bad){var m=$(id);m.textContent=t;m.style.color=bad?'#ff8a80':'#8be28b'}
+$('t1').onclick=function(){$('prompt').value='Bold centered t-shirt graphic, a golden crown above the words "KINGS DON\'T QUIT", distressed gold and cream lettering, flat vector style, print-ready, no watermark, no extra text';$('tr').checked=true};
+$('t2').onclick=function(){$('prompt').value='Dark premium background, soft gold light streaks, subtle texture, empty space in the center for text, cinematic, no text, no logos';$('tr').checked=false};
+function show(mime,b64,id){var s='data:'+mime+';base64,'+b64,o=$('out');o.src=s;o.style.display='block';var l=$('dl');l.href=s;l.download='image-'+id+'.png';l.style.display='inline-block'}
+function lib(){call('library').then(function(d){var b=$('lib');if(!d.ok||!d.items.length){b.textContent='None yet.';return}b.innerHTML='<div class="grid" id="g"></div>';d.items.slice(0,24).forEach(function(c){call('item',{id:c.id}).then(function(r){if(!r.ok)return;var i=document.createElement('img');i.src='data:'+r.mime+';base64,'+r.img;i.title=c.prompt;i.onclick=function(){show(r.mime,r.img,c.id);$('prompt').value=c.prompt;window.scrollTo(0,0)};$('g').appendChild(i)})})})}
+call('status').then(function(s){if(!s.ok){say('msg','Sign in again.',1);return}if(!s.ready)$('off').style.display='block';$('use').textContent='This month: '+s.used+' of '+s.cap+' images used';lib()});
+$('go').onclick=function(){var p=$('prompt').value.trim();if(!p){say('msg','Describe the art first.',1);return}$('go').disabled=true;say('msg','Making your image. About 20 to 60 seconds...');call('make',{ratio:$('ratio').value,quality:$('quality').value,transparent:$('tr').checked,prompt:p}).then(function(d){$('go').disabled=false;if(d.ok){say('msg','Done. Saved to your list.');show(d.mime,d.img,d.id);lib();call('status').then(function(s){if(s.ok)$('use').textContent='This month: '+s.used+' of '+s.cap+' images used'})}else say('msg',d.err||'Could not make it',1)}).catch(function(){$('go').disabled=false;say('msg','Took too long. Try again.',1)})};
+})();
+</script></body></html>

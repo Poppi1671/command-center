@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Bookings · Command Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#0D1F2D; --gold:#D4AF37; --cream:#F9F5EF; --card:#FFFFFF; --ink:#0D1F2D;
+  --mute:#4A5561; --line:#CFC6B6; --red:#B3261E; --green:#15803D; --gold-soft:#F4E9C8; --r:14px; --pill:999px;
+  --serif:"Fraunces","Noto Serif",Georgia,serif; --sans:"Public Sans","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:var(--cream);border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.top a.back{color:#fff;font-weight:700;text-decoration:none;font-size:18px;min-height:48px;display:inline-flex;align-items:center;padding:0 4px}
+.top a.back:hover{text-decoration:underline}
+.top .sp{flex:1}
+.top img{width:42px;height:42px;border-radius:50%;background:var(--cream);display:block}
+.head{padding:24px 0 10px}
+.head h1{font:600 clamp(30px,6vw,42px)/1.1 var(--serif);margin:0 0 6px}
+.head p{margin:0;color:var(--mute)}
+h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:var(--pill);border:2px solid var(--gold);background:var(--gold);color:var(--navy);font:700 17px var(--sans);cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:#C9A42F;border-color:#C9A42F}
+.btn--line{background:#fff}
+.btn--line:hover{background:var(--gold-soft)}
+.btn--navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn--navy:hover{background:#1B3347;border-color:#1B3347}
+.btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.gate{background:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:22px;margin:28px 0;font-size:19px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.msg{margin:12px 0;font-weight:700}
+.msg:empty{display:none}
+.msg.bad{color:var(--red)}
+.tabs{display:flex;gap:8px;border-bottom:3px solid var(--line);margin:8px 0 18px;flex-wrap:wrap}
+.tab{min-height:52px;padding:10px 20px;border:0;border-bottom:5px solid transparent;margin-bottom:-3px;background:none;font:700 19px var(--sans);color:var(--mute);cursor:pointer}
+.tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+.tab .cnt{display:inline-block;min-width:28px;padding:0 8px;border-radius:var(--pill);background:var(--gold);color:var(--navy);font-size:16px;margin-left:6px}
+.tab .cnt:empty{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}
+.bar label{display:grid;gap:4px;font-weight:700;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters .btn{min-height:48px;padding:8px 16px;font-size:16px}
+.layout{display:grid;gap:22px;grid-template-columns:1fr;padding:4px 0 60px}
+@media (min-width:960px){.layout{grid-template-columns:380px minmax(0,1fr)}}
+.layout>*{min-width:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;display:grid;gap:4px;min-height:48px}
+.item:hover{border-color:var(--gold)}
+.item[aria-current=true]{border-color:var(--navy);box-shadow:inset 6px 0 0 var(--gold)}
+.item b{font-size:19px;overflow-wrap:anywhere}
+.item .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:16px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;border-radius:var(--pill);padding:2px 12px;font:700 15px var(--sans);border:2px solid transparent}
+.chip.new{background:var(--gold);color:var(--navy)}
+.chip.confirmed{background:var(--navy);color:#fff}
+.chip.declined{background:#fff;color:var(--red);border-color:var(--red)}
+.chip.done{background:#E8F5EC;color:#14532D;border-color:#14532D}
+.chip.paused{background:#fff;color:var(--mute);border-color:#9A9385}
+.chip.live{background:#E8F5EC;color:#14532D}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.detail,.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+@media (min-width:600px){.detail,.card{padding:28px}}
+.detail h2{font-size:clamp(26px,5vw,34px);margin:0 0 6px;overflow-wrap:anywhere}
+.dmeta{color:var(--mute);margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+dl.qa{margin:0}
+dl.qa dt{font-weight:700;font-size:16px;color:var(--mute)}
+dl.qa dd{margin:2px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.big{font-size:22px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.actions{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;display:grid;gap:12px}
+.actions label{display:grid;gap:6px;font-weight:700}
+textarea,input,select{font:500 18px var(--sans);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+input[readonly]{background:#EFEAE1;color:var(--mute)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px}
+.hist li{border-left:4px solid var(--gold);padding:2px 0 2px 12px}
+.warn{background:#FCEDEC;border:2px solid var(--red);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}
+.back-list{display:none}
+@media (max-width:959px){.back-list{display:inline-flex;margin-bottom:12px}}
+/* sites */
+.sites{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.form{display:grid;gap:18px}
+.form h3{font-size:22px;margin:8px 0 0;padding-bottom:6px;border-bottom:3px solid var(--gold);justify-self:start}
+.f{display:grid;gap:6px;font-weight:700}
+.f small,.hint{font-weight:500;color:var(--mute);font-size:16px}
+.err{color:var(--red);font-weight:700;font-size:16px}
+.err:empty{display:none}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.svc{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 110px auto;align-items:end}
+.svc label{display:grid;gap:4px;font-weight:700;font-size:16px}
+@media (max-width:480px){.svc{grid-template-columns:minmax(0,1fr) 96px}.svc .btn{grid-column:1/-1}}
+.day{display:grid;gap:8px;grid-template-columns:150px 1fr 1fr;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.day .dn{display:flex;align-items:center;gap:10px;font-weight:700;min-height:48px;cursor:pointer}
+.day .dn input{width:26px;height:26px;min-height:0;accent-color:var(--navy)}
+.day label.t{display:grid;gap:2px;font-size:15px;font-weight:600;color:var(--mute)}
+@media (max-width:520px){.day{grid-template-columns:1fr 1fr}.day .dn{grid-column:1/-1}}
+.day.off label.t{opacity:.45}
+.sw{display:flex;align-items:center;gap:14px;min-height:56px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:700 18px var(--sans);color:var(--ink);cursor:pointer}
+.sw i{flex:none;width:58px;height:32px;border-radius:var(--pill);background:#9A9385;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{border-color:var(--navy)}
+.sw[aria-checked=true] i{background:var(--green)}
+.sw[aria-checked=true] i::after{left:30px}
+.sw .st{margin-left:auto;font-size:16px;color:var(--mute)}
+.note-warn{background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:17px}
+pre.code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--navy);color:#fff;border-radius:10px;padding:14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.embed{background:var(--cream);border:2px solid var(--gold);border-radius:var(--r);padding:16px;display:grid;gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:var(--pill);font-weight:700;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="/desk/">← Command Center</a>
+  <span class="sp"></span>
+  <img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="42" height="42">
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Bookings</h1>
+    <p>Booking requests from client websites, and each client's booking setup.</p>
+  </div>
+  <div id="gate" class="gate" hidden><b>Sign in first.</b><a class="btn" href="/desk/?go=bookings">Tap here to sign in</a></div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Bookings">
+      <button class="tab" role="tab" id="tabReq" aria-controls="pReq" aria-selected="true">Requests<span class="cnt" id="newCnt"></span></button>
+      <button class="tab" role="tab" id="tabSites" aria-controls="pSites" aria-selected="false" tabindex="-1">Sites</button>
+    </div>
+
+    <!-- REQUESTS -->
+    <section id="pReq" role="tabpanel" aria-labelledby="tabReq">
+      <div class="bar">
+        <label for="siteF">Which site<select id="siteF"><option value="">All sites</option></select></label>
+      </div>
+      <div class="filters" role="group" aria-label="Show requests" id="filters" style="margin-bottom:16px"></div>
+      <div class="layout">
+        <section aria-label="Request list"><ul class="list" id="list"></ul></section>
+        <section id="detailCol">
+          <div class="empty" id="pick">Pick a request to see it and answer it.</div>
+          <article class="detail" id="detail" hidden tabindex="-1"></article>
+        </section>
+      </div>
+    </section>
+
+    <!-- SITES -->
+    <section id="pSites" role="tabpanel" aria-labelledby="tabSites" hidden>
+      <div class="layout">
+        <section aria-label="Client sites">
+          <button class="btn" type="button" id="newSite" style="width:100%;margin-bottom:12px">+ Add a client site</button>
+          <ul class="sites" id="sites"></ul>
+        </section>
+        <section>
+          <div class="empty" id="sitePick">Pick a site to change it, or add a new one.</div>
+          <form class="card form" id="siteForm" hidden novalidate>
+            <h2 id="sfTitle" style="margin:0;font-size:clamp(26px,5vw,32px)">New client site</h2>
+            <p class="err" id="sfErr" role="alert"></p>
+            <div class="embed" id="embedBox" hidden>
+              <b style="font-size:20px">Put the form on a website</b>
+              <p style="margin:0">Paste this where the form should show. It works on any site.</p>
+              <pre class="code" id="embedCode"></pre>
+              <div class="row"><button class="btn" type="button" id="copyEmbed">Copy the code</button></div>
+              <p style="margin:0"><b>Section Builder:</b> Add the Booking block and type this Site ID: <b id="embedId" style="user-select:all"></b></p>
+            </div>
+            <h3>The business</h3>
+            <label class="f" for="sBiz">Business name<input id="sBiz" maxlength="100" autocomplete="off"></label>
+            <p class="err" id="e_business"></p>
+            <label class="f" for="sId">Site ID <small>Small letters, numbers and dashes. You type this in the Section Builder. It cannot change later.</small><input id="sId" maxlength="40" autocomplete="off" spellcheck="false" placeholder="joes-barber"></label>
+            <p class="err" id="e_id"></p>
+            <div class="two">
+              <label class="f" for="sPhone">Business phone<input id="sPhone" type="tel" maxlength="30" placeholder="(555) 123-4567"></label>
+              <label class="f" for="sTz">Time zone<select id="sTz"></select></label>
+            </div>
+            <p class="err" id="e_phone"></p>
+
+            <h3>Services</h3>
+            <p class="hint" style="margin:0">What people can book, and about how long each takes.</p>
+            <div id="svcs" style="display:grid;gap:10px"></div>
+            <div><button class="btn btn--line" type="button" id="addSvc">+ Add a service</button></div>
+            <p class="err" id="e_services"></p>
+
+            <h3>Open days and hours</h3>
+            <div id="days"></div>
+            <p class="err" id="e_hours"></p>
+
+            <h3>Booking rules</h3>
+            <div class="two">
+              <label class="f" for="sLead">Notice needed (hours)<small>24 = no same-day requests.</small><input id="sLead" type="number" min="0" max="336" inputmode="numeric"></label>
+              <label class="f" for="sWin">How far ahead (days)<small>How many days out people can pick.</small><input id="sWin" type="number" min="1" max="365" inputmode="numeric"></label>
+            </div>
+            <p class="err" id="e_lead_hours"></p><p class="err" id="e_window_days"></p>
+            <div class="two">
+              <label class="f" for="sMode">How people pick a time<select id="sMode"><option value="windows">Morning, afternoon or evening</option><option value="slots">An exact start time</option></select></label>
+              <label class="f" for="sStep" id="stepWrap">Start times every<select id="sStep"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+            </div>
+            <label class="f" for="sNote">Note shown on the form <small>Optional. Example: We come to you. Parking on site.</small><textarea id="sNote" maxlength="300"></textarea></label>
+
+            <h3>Emails</h3>
+            <p class="hint" style="margin:0">You always get an email for each new request. Customers get no email or text; they see their reference code on screen.</p>
+            <label class="f" for="sCEmail">Client's email<input id="sCEmail" type="email" maxlength="120" autocomplete="off" placeholder="owner@clientbusiness.com"></label>
+            <p class="err" id="e_notify_client_email"></p>
+            <button type="button" class="sw" role="switch" id="swClient" aria-checked="false" aria-describedby="clientWarn"><i aria-hidden="true"></i><span>Also email the client</span><span class="st" aria-hidden="true">Off</span></button>
+            <p class="note-warn" id="clientWarn"><b>Heads up:</b> when this is on, every new request also sends an email to the client at the address above. Leave it off until the client says yes.</p>
+
+            <h3>On or off</h3>
+            <button type="button" class="sw" role="switch" id="swPause" aria-checked="false" aria-describedby="pauseHint"><i aria-hidden="true"></i><span>Pause online booking</span><span class="st" aria-hidden="true">Off</span></button>
+            <p class="hint" id="pauseHint" style="margin:0">While paused, the form tells visitors to call the business phone instead.</p>
+
+            <div class="row" style="margin-top:6px"><button class="btn btn--navy" type="submit" id="saveSite" style="min-width:200px">Save this site</button><button class="btn btn--line" type="button" id="cancelSite">Cancel</button></div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/booking.php';
+  var WIDGET = 'https://urbancanvasapparelco.com/booking/widget.js';
+  var KEY = ''; try { KEY = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  if (!KEY) { $('gate').hidden = false; return; }
+
+  var ST = { new: 'New', confirmed: 'Confirmed', declined: 'Declined', done: 'Done' };
+  var DAYS = [['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday']];
+  var TZ = [['America/New_York', 'Eastern'], ['America/Chicago', 'Central'], ['America/Denver', 'Mountain'], ['America/Phoenix', 'Arizona'], ['America/Los_Angeles', 'Pacific'], ['America/Anchorage', 'Alaska'], ['Pacific/Honolulu', 'Hawaii']];
+  var limit = 40, sites = [], items = [], counts = {}, filter = 'new', siteF = '', current = null, editing = null;
+  var want = (location.search.match(/[?&]id=([a-f0-9]{12})/) || [])[1] || '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(t) { try { return new Date(t * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function msg(t, bad) { $('msg').textContent = t || ''; $('msg').classList.toggle('bad', !!bad); }
+  function toast(t) { var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 2600); }
+  function tel(p) { var d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return d.length >= 7 ? 'tel:+' + d : ''; }
+  function api(q, body) {
+    var init = { method: body ? 'POST' : 'GET', headers: { 'X-TT-Key': KEY } };
+    if (body) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
+    return fetch(API + q, init).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 403 || r.status === 503) { $('gate').hidden = false; $('app').hidden = true; throw new Error(j.error || 'Sign in first.'); }
+        if (!r.ok || !j.ok) { var e = new Error(j.error || 'Something went wrong. Please try again.'); e.fields = j.fields; throw e; }
+        return j;
+      });
+    });
+  }
+  function copy(text, done) {
+    function fb() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast(done); } catch (e) { toast('Copy did not work. Press and hold to copy.'); } t.remove(); }
+    try { navigator.clipboard.writeText(text).then(function () { toast(done); }, fb); } catch (e) { fb(); }
+  }
+  function siteName(id) { var s = sites.filter(function (x) { return x.id === id; })[0]; return s ? s.business : id; }
+  function chip(s) { return '<span class="chip ' + esc(s) + '">' + esc(ST[s] || s) + '</span>'; }
+
+  /* ---------- tabs ---------- */
+  function tab(which) {
+    var req = which === 'req';
+    $('tabReq').setAttribute('aria-selected', req); $('tabSites').setAttribute('aria-selected', !req);
+    $('tabReq').tabIndex = req ? 0 : -1; $('tabSites').tabIndex = req ? -1 : 0;
+    $('pReq').hidden = !req; $('pSites').hidden = req;
+  }
+  $('tabReq').addEventListener('click', function () { tab('req'); });
+  $('tabSites').addEventListener('click', function () { tab('sites'); });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var go = $('tabReq').getAttribute('aria-selected') === 'true' ? 'sites' : 'req'; tab(go); $(go === 'req' ? 'tabReq' : 'tabSites').focus();
+  });
+
+  /* ---------- requests ---------- */
+  function drawFilters() {
+    $('filters').innerHTML = ['new', 'confirmed', 'declined', 'done', 'all'].map(function (k) {
+      return '<button type="button" class="btn btn--line" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + (k === 'all' ? 'All' : ST[k]) + ' (' + (counts[k] || 0) + ')</button>';
+    }).join('');
+    $('newCnt').textContent = counts.new ? String(counts.new) : '';
+    $('newCnt').setAttribute('aria-label', counts.new ? counts.new + ' new' : '');
+  }
+  $('filters').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; limit = 40; filter = b.getAttribute('data-f'); loadList(); });
+  $('siteF').addEventListener('change', function () { siteF = this.value; loadList(); });
+  function loadList() {
+    return api('?a=list&status=all' + (siteF ? '&site=' + encodeURIComponent(siteF) : '')).then(function (j) {
+      counts = j.counts || {}; items = j.items || [];
+      drawFilters(); drawList();
+      if (want) { var w = items.filter(function (x) { return x.id === want; })[0]; want = ''; if (w) { filter = w.status; drawFilters(); drawList(); open(w); } }
+      else if (current) { var c = items.filter(function (x) { return x.id === current.id; })[0]; if (c) { current = c; drawDetail(); } }
+    }).catch(function (e) { msg(e.message, true); });
+  }
+  function shown() { return items.filter(function (x) { return filter === 'all' || x.status === filter; }); }
+  function drawList() {
+    var list = shown(), ul = $('list');
+    if (!list.length) { ul.innerHTML = '<li class="empty">' + (items.length ? 'Nothing here with this filter.' : 'No requests yet. Add a site, then put the form on its website.') + '</li>'; return; }
+    var more = list.length - limit; list = list.slice(0, limit);
+    ul.innerHTML = list.map(function (x) {
+      return '<li><button type="button" class="item" data-id="' + esc(x.id) + '"' + (current && current.id === x.id ? ' aria-current="true"' : '') + '>' +
+        '<b>' + esc(x.name) + ' · ' + esc(x.service) + '</b>' +
+        '<span class="meta">' + chip(x.status) + '<span>' + esc(x.choice1 ? x.choice1.label : '') + '</span></span>' +
+        '<span class="meta"><span>' + esc(x.business) + '</span><span>Sent ' + esc(when(x.created)) + '</span></span></button></li>';
+    }).join('');
+    if (more > 0) ul.innerHTML += '<li><button type="button" class="btn btn--line" id="showMore" style="width:100%">Show more (' + more + ' left)</button></li>';
+  }
+  $('list').addEventListener('click', function (e) { if (e.target.id === 'showMore') { limit += 40; drawList(); return; } var b = e.target.closest('[data-id]'); if (!b) return; var x = items.filter(function (i) { return i.id === b.getAttribute('data-id'); })[0]; if (x) open(x); });
+  function open(x) {
+    current = x; drawList(); drawDetail();
+    $('pick').hidden = true; var d = $('detail'); d.hidden = false;
+    if (window.innerWidth < 960) d.scrollIntoView({ block: 'start' });
+    d.focus({ preventScroll: true });
+  }
+  function drawDetail() {
+    var x = current, t = tel(x.phone), d = $('detail');
+    d.innerHTML = '<button type="button" class="btn btn--line back-list" id="backList">← Back to the list</button>' +
+      (x.mailFailed ? '<p class="warn">The email about this request did not send. It is saved here.</p>' : '') +
+      (x.clientMailFailed ? '<p class="warn">The email to the client did not send.</p>' : '') +
+      '<h2>' + esc(x.name) + '</h2>' +
+      '<p class="dmeta">' + chip(x.status) + '<span>Ref <b>' + esc(x.ref) + '</b></span><span>Sent ' + esc(when(x.created)) + '</span></p>' +
+      '<div class="row" style="margin-bottom:18px">' + (t ? '<a class="btn" href="' + t + '">Call ' + esc(x.phone) + '</a>' : '') +
+      '<button class="btn btn--line" type="button" id="copyPhone">Copy phone</button>' + (t ? '<a class="btn btn--line" href="sms:' + t.slice(4) + '">Text</a>' : '') + '</div>' +
+      '<dl class="qa">' +
+      '<dt>Business</dt><dd>' + esc(x.business) + '</dd>' +
+      '<dt>Service</dt><dd class="big">' + esc(x.service) + ' <span style="font-weight:500;font-size:18px">(about ' + esc(x.minutes) + ' min)</span></dd>' +
+      '<dt>First choice</dt><dd class="big">' + esc(x.choice1 ? x.choice1.label : '-') + '</dd>' +
+      '<dt>Second choice</dt><dd>' + esc(x.choice2 ? x.choice2.label : 'None') + '</dd>' +
+      '<dt>Phone</dt><dd>' + esc(x.phone) + '</dd>' +
+      '<dt>Email</dt><dd>' + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : 'None given') + '</dd>' +
+      '<dt>Notes from the customer</dt><dd>' + (x.notes ? esc(x.notes) : 'None') + '</dd>' +
+      '</dl>' +
+      '<div class="actions"><label for="stNote">Note (optional, only you see it)<textarea id="stNote" maxlength="500" placeholder="Example: Called, set for 10 am Tuesday."></textarea></label>' +
+      '<div class="row"><span style="font-weight:700">Mark as:</span>' +
+      '<button class="btn" type="button" data-st="confirmed"' + (x.status === 'confirmed' ? ' aria-pressed="true"' : '') + '>Confirm</button>' +
+      '<button class="btn btn--line" type="button" data-st="declined"' + (x.status === 'declined' ? ' aria-pressed="true"' : '') + '>Decline</button>' +
+      '<button class="btn btn--line" type="button" data-st="done"' + (x.status === 'done' ? ' aria-pressed="true"' : '') + '>Done</button>' +
+      (x.status !== 'new' ? '<button class="btn btn--line" type="button" data-st="new">Back to new</button>' : '') + '</div>' +
+      '<p class="hint" style="margin:0">Marking does not message the customer. Call or text them yourself.</p></div>' +
+      '<h3 style="font-size:20px;margin:22px 0 8px">History</h3><ul class="hist">' + (x.history || []).slice().reverse().map(function (h) {
+        return '<li><b>' + esc(ST[h.status] || h.status) + '</b> · ' + esc(when(h.t)) + (h.note ? '<br>' + esc(h.note) : '') + '</li>'; }).join('') + '</ul>';
+    $('copyPhone').addEventListener('click', function () { copy(x.phone, 'Phone copied'); });
+    $('backList').addEventListener('click', function () { $('list').scrollIntoView({ block: 'start' }); var b = document.querySelector('.item[aria-current=true]'); if (b) b.focus(); });
+  }
+  $('detail').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-st]'); if (!b || !current) return;
+    var st = b.getAttribute('data-st'), note = ($('stNote') || {}).value || '';
+    b.disabled = true;
+    api('?a=status', { id: current.id, status: st, note: note }).then(function (j) {
+      current = j.item; toast('Marked ' + ST[st]); return loadList();
+    }).catch(function (e) { b.disabled = false; msg(e.message, true); });
+  });
+
+  /* ---------- sites ---------- */
+  function loadSites() {
+    return api('?a=sites').then(function (j) {
+      sites = j.sites || [];
+      $('siteF').innerHTML = '<option value="">All sites</option>' + sites.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.business) + '</option>'; }).join('');
+      $('siteF').value = siteF;
+      drawSites();
+    }).catch(function (e) { msg(e.message, true); });
+  }
+  function drawSites() {
+    var ul = $('sites');
+    if (!sites.length) { ul.innerHTML = '<li class="empty">No client sites yet. Tap "Add a client site".</li>'; return; }
+    ul.innerHTML = sites.map(function (s) {
+      return '<li><button type="button" class="item" data-site="' + esc(s.id) + '"' + (editing && editing.id === s.id ? ' aria-current="true"' : '') + '><b>' + esc(s.business) + '</b>' +
+        '<span class="meta">' + (s.paused ? '<span class="chip paused">Paused</span>' : '<span class="chip live">Taking requests</span>') + '<span>ID: ' + esc(s.id) + '</span></span>' +
+        '<span class="meta"><span>' + (s.counts.new || 0) + ' new · ' + (s.counts.all || 0) + ' total</span>' + (s.notify_client_on ? '<span>Client gets emails</span>' : '') + '</span></button></li>';
+    }).join('');
+  }
+  $('sites').addEventListener('click', function (e) { var b = e.target.closest('[data-site]'); if (!b) return; var s = sites.filter(function (x) { return x.id === b.getAttribute('data-site'); })[0]; if (s) edit(s); });
+  $('newSite').addEventListener('click', function () { edit(null); });
+  $('cancelSite').addEventListener('click', function () { editing = null; $('siteForm').hidden = true; $('sitePick').hidden = false; drawSites(); });
+
+  $('sTz').innerHTML = TZ.map(function (z) { return '<option value="' + z[0] + '">' + z[1] + ' (' + z[0] + ')</option>'; }).join('');
+  $('days').innerHTML = DAYS.map(function (d) {
+    return '<div class="day" data-day="' + d[0] + '"><label class="dn"><input type="checkbox" id="on_' + d[0] + '"> ' + d[1] + '</label>' +
+      '<label class="t" for="fr_' + d[0] + '">Opens<input type="time" id="fr_' + d[0] + '" step="900"></label>' +
+      '<label class="t" for="to_' + d[0] + '">Closes<input type="time" id="to_' + d[0] + '" step="900"></label></div>';
+  }).join('');
+  $('days').addEventListener('change', function (e) { if (e.target.type === 'checkbox') dayState(e.target.id.slice(3)); });
+  function dayState(k) { var on = $('on_' + k).checked; $('fr_' + k).disabled = !on; $('to_' + k).disabled = !on; $('on_' + k).closest('.day').classList.toggle('off', !on); }
+  function svcRow(s, i) {
+    var n = Date.now().toString(36) + i;
+    var div = document.createElement('div'); div.className = 'svc';
+    div.innerHTML = '<label for="sn' + n + '">Service<input id="sn' + n + '" class="sname" maxlength="60" value="' + esc(s.name) + '"></label>' +
+      '<label for="sm' + n + '">Minutes<input id="sm' + n + '" class="smin" type="number" min="5" max="600" inputmode="numeric" value="' + esc(s.minutes) + '"></label>' +
+      '<button class="btn btn--line" type="button" aria-label="Remove ' + esc(s.name || 'this service') + '">Remove</button>';
+    div.querySelector('button').addEventListener('click', function () { div.remove(); });
+    $('svcs').appendChild(div);
+  }
+  $('addSvc').addEventListener('click', function () { svcRow({ name: '', minutes: 60 }, $('svcs').children.length); $('svcs').lastChild.querySelector('input').focus(); });
+  function sw(id, on) { var b = $(id); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.querySelector('.st').textContent = on ? 'On' : 'Off'; }
+  ['swClient', 'swPause'].forEach(function (id) { $(id).addEventListener('click', function () { sw(id, this.getAttribute('aria-checked') !== 'true'); }); });
+  $('sMode').addEventListener('change', function () { $('stepWrap').hidden = this.value !== 'slots'; });
+  $('sBiz').addEventListener('input', function () { if (!editing && !$('sId').dataset.touched) $('sId').value = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); });
+  $('sId').addEventListener('input', function () { this.dataset.touched = '1'; });
+
+  function edit(s) {
+    editing = s; drawSites();
+    var d = s || { id: '', business: '', phone: '', services: [{ name: '', minutes: 60 }], hours: { mon: ['09:00', '17:00'], tue: ['09:00', '17:00'], wed: ['09:00', '17:00'], thu: ['09:00', '17:00'], fri: ['09:00', '17:00'] },
+      lead_hours: 24, window_days: 30, mode: 'windows', slot_step: 30, tz: 'America/New_York', note: '', notify_client_email: '', notify_client_on: false, paused: false };
+    $('sfTitle').textContent = s ? 'Change: ' + s.business : 'New client site';
+    $('sBiz').value = d.business; $('sId').value = d.id; $('sId').readOnly = !!s; delete $('sId').dataset.touched;
+    $('sPhone').value = d.phone;
+    if (!TZ.some(function (z) { return z[0] === d.tz; })) $('sTz').insertAdjacentHTML('beforeend', '<option value="' + esc(d.tz) + '">' + esc(d.tz) + '</option>');
+    $('sTz').value = d.tz;
+    $('svcs').innerHTML = ''; d.services.forEach(svcRow);
+    DAYS.forEach(function (x) { var h = d.hours[x[0]]; $('on_' + x[0]).checked = !!h; $('fr_' + x[0]).value = h ? h[0] : '09:00'; $('to_' + x[0]).value = h ? h[1] : '17:00'; dayState(x[0]); });
+    $('sLead').value = d.lead_hours; $('sWin').value = d.window_days; $('sMode').value = d.mode; $('sStep').value = String(d.slot_step); $('stepWrap').hidden = d.mode !== 'slots';
+    $('sNote').value = d.note; $('sCEmail').value = d.notify_client_email; sw('swClient', d.notify_client_on); sw('swPause', d.paused);
+    showErr({}, '');
+    embed(s);
+    $('sitePick').hidden = true; $('siteForm').hidden = false;
+    if (window.innerWidth < 960) $('siteForm').scrollIntoView({ block: 'start' });
+    $('sBiz').focus({ preventScroll: window.innerWidth < 960 });
+  }
+  function embed(s) {
+    $('embedBox').hidden = !s; if (!s) return;
+    var code = '<div data-3gs-booking="' + s.id + '" data-phone="' + s.phone + '"></div>\n<script src="' + WIDGET + '" defer><\/script>';
+    $('embedCode').textContent = code; $('embedId').textContent = s.id;
+    $('copyEmbed').onclick = function () { copy(code, 'Code copied'); };
+  }
+  function showErr(f, top) {
+    ['business', 'id', 'phone', 'services', 'hours', 'lead_hours', 'window_days', 'notify_client_email'].forEach(function (k) { $('e_' + k).textContent = (f && f[k]) || ''; });
+    $('sfErr').textContent = top || '';
+  }
+  $('siteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var hours = {}; DAYS.forEach(function (x) { if ($('on_' + x[0]).checked) hours[x[0]] = [$('fr_' + x[0]).value, $('to_' + x[0]).value]; });
+    var svcs = [].map.call($('svcs').querySelectorAll('.svc'), function (r) { return { name: r.querySelector('.sname').value.trim(), minutes: parseInt(r.querySelector('.smin').value, 10) || 0 }; }).filter(function (x) { return x.name; });
+    var body = { is_new: !editing, id: $('sId').value.trim().toLowerCase(), business: $('sBiz').value.trim(), phone: $('sPhone').value.trim(), tz: $('sTz').value,
+      services: svcs, hours: hours, lead_hours: parseInt($('sLead').value, 10), window_days: parseInt($('sWin').value, 10), mode: $('sMode').value, slot_step: parseInt($('sStep').value, 10),
+      note: $('sNote').value.trim(), notify_client_email: $('sCEmail').value.trim(), notify_client_on: $('swClient').getAttribute('aria-checked') === 'true', paused: $('swPause').getAttribute('aria-checked') === 'true' };
+    if (isNaN(body.lead_hours)) body.lead_hours = -1; if (isNaN(body.window_days)) body.window_days = 0;
+    var b = $('saveSite'); b.disabled = true; b.textContent = 'Saving…';
+    api('?a=site_save', body).then(function (j) {
+      b.disabled = false; b.textContent = 'Save this site'; toast('Saved'); showErr({}, '');
+      return loadSites().then(function () { var s = sites.filter(function (x) { return x.id === j.site.id; })[0]; if (s) edit(s); $('embedBox').scrollIntoView({ block: 'nearest' }); });
+    }).catch(function (er) { b.disabled = false; b.textContent = 'Save this site'; showErr(er.fields || {}, er.message); $('sfErr').scrollIntoView({ block: 'center' }); });
+  });
+
+  $('app').hidden = false;
+  loadSites().then(loadList);
+})();
+</script>
+</body>
+</html>

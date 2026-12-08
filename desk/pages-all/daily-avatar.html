@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Avatar - 3G's Command Center</title>
+<style>
+:root{--cream:#F9F5EF;--dark:#0D1F2D;--navy:#1A3A5C;--gold:#D4AF37;--green:#2E7D5E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Georgia,"Times New Roman",serif}
+nav{position:sticky;top:0;z-index:10;background:var(--dark);display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+nav .brand{color:var(--gold);font-weight:bold;font-size:20px;letter-spacing:1px;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-size:15px}
+nav a:hover,nav a.on{color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.today{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:28px;align-items:center}
+.today img{width:100%;border-radius:16px;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(13,31,45,.25)}
+.tag{font-family:Arial,sans-serif;color:var(--navy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
+h1{margin:6px 0 14px;font-size:44px;color:var(--navy)}
+.quote{font-size:30px;line-height:1.3;margin:0 0 22px}
+.quote::before{content:"\201C";color:var(--gold)}.quote::after{content:"\201D";color:var(--gold)}
+.sig{font-family:Arial,sans-serif;color:var(--navy);margin-bottom:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+button{font-family:Arial,sans-serif;font-size:17px;padding:13px 22px;border:0;border-radius:10px;cursor:pointer;background:var(--gold);color:var(--dark);font-weight:bold}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+h2{margin:44px 0 14px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;text-align:left;padding:0;font-weight:normal}
+.card.on{border-color:var(--gold)}
+.card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.card span{display:block;padding:8px 10px;font-family:Arial,sans-serif;font-size:14px;color:var(--dark)}
+.note{font-family:Arial,sans-serif;font-size:14px;color:var(--navy);margin-top:10px}
+@media(max-width:760px){.today{grid-template-columns:1fr}h1{font-size:34px}.quote{font-size:24px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <span class="brand">3G'S COMMAND CENTER</span>
+  <a href="./">Home</a>
+  <a href="today.html">Today's Calls</a>
+  <a href="companion.html">Companion Studio</a>
+  <a href="daily-avatar.html" class="on" aria-current="page">Daily Avatar</a>
+</nav>
+<main>
+  <section class="today" aria-live="polite">
+    <img id="pic" alt="">
+    <div>
+      <div class="tag" id="day"></div>
+      <h1 id="mood"></h1>
+      <p class="quote" id="quote"></p>
+      <div class="sig">Dr. Robert D. Graham</div>
+      <div class="btns">
+        <button id="speak">&#9654; Hear today's quote</button>
+        <button id="back">Back to today</button>
+      </div>
+      <p class="note" id="vnote">Speaks in your own ElevenLabs voice.</p>
+    </div>
+  </section>
+  <h2>All 20 moods</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+var A=[
+["01-Royal","Royal","Walk like royalty. Your crown was paid for."],
+["02-Executive","Executive","Decide today what the next ten years look like."],
+["03-Power","Power","Pressure is a privilege. Step into it."],
+["04-Future","Future","Build tomorrow's tools with today's hands."],
+["05-Faith","Faith","Built by faith. Finished by work."],
+["06-Wealth","Wealth","Plant trees you'll never sit under."],
+["07-Boss-Lounge","Boss Lounge","Rest like a king. Then get back to work."],
+["08-Conqueror","Conqueror","The view is earned one step at a time."],
+["09-Midnight-Hustle","Midnight Hustle","While they sleep, we build."],
+["10-Paradise","Paradise","Peace is part of the plan."],
+["11-Kings-Dont-Quit","Kings Don't Quit","Kings don't quit. They adjust the crown."],
+["12-Discipline-Wins","Discipline Wins","Discipline wins when motivation leaves."],
+["13-Fresh-Start","Fresh Start","New day. Clean slate. Same God."],
+["14-On-Fire","On Fire","Let the work speak loud today."],
+["15-Clear-Vision","Clear Vision","See it clearly. Then go get it."],
+["16-Wisdom","Wisdom","Learn more than you talk."],
+["17-Legacy","Legacy","Everything I build carries my name."],
+["18-Joy","Joy","Joy is fuel. Fill up."],
+["19-Builder","Builder","Progress over perfection. Brick by brick."],
+["20-Gratitude","Gratitude","Grateful hearts get greater things."]];
+var now=new Date();
+var dayNum=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+var todayIdx=dayNum%A.length, cur=todayIdx;
+function src(i){return "avatars/Avatar-"+A[i][0]+".jpg"}
+function show(i){cur=i;var a=A[i];
+ document.getElementById('pic').src=src(i);
+ document.getElementById('pic').alt="Dr. Graham, "+a[1]+" mood";
+ document.getElementById('mood').textContent=a[1];
+ document.getElementById('quote').textContent=a[2];
+ document.getElementById('day').textContent=i===todayIdx?("Today's mood · "+now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})):"Preview";
+ var cs=document.querySelectorAll('.card');for(var k=0;k<cs.length;k++)cs[k].classList.toggle('on',k===i);}
+var g=document.getElementById('grid');
+A.forEach(function(a,i){var b=document.createElement('button');b.className='card';b.type='button';
+ b.innerHTML='<img loading="lazy" alt="" src="'+src(i)+'"><span>'+(i+1)+'. '+a[1]+'</span>';
+ b.setAttribute('aria-label','Show '+a[1]+' mood');b.onclick=function(){show(i);window.scrollTo({top:0,behavior:'smooth'})};g.appendChild(b)});
+document.getElementById('back').onclick=function(){show(todayIdx)};
+var player=null,cache={};
+function note(t){document.getElementById('vnote').textContent=t}
+function browserVoice(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+function deskKey(){try{var k=sessionStorage.getItem('ttDesk');if(!k){var r=JSON.parse(localStorage.getItem('ttDeskR')||'null');if(r&&r.k&&r.e>Date.now()){k=r.k;sessionStorage.setItem('ttDesk',k)}}return k||''}catch(e){return''}}
+function api(a,b){return fetch('/api/companion.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':deskKey()},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+function play(b64){if(player)player.pause();player=new Audio('data:audio/mpeg;base64,'+b64);player.play();note('Playing in your voice.')}
+document.getElementById('speak').onclick=function(){var t=A[cur][2],btn=this;
+ if(cache[cur]){play(cache[cur]);return}
+ if(!deskKey()){note('Sign in to the Command Center to hear your voice. Using the browser voice for now.');browserVoice(t);return}
+ btn.disabled=true;note('Getting your voice…');
+ api('vcstatus').then(function(s){if(!s.ok||!s.cid)throw 0;return api('speak',{id:s.cid,text:t})})
+ .then(function(r){btn.disabled=false;if(r&&r.ok&&r.audio&&r.voice==='mine'){cache[cur]=r.audio;play(r.audio)}else{note('Your voice did not answer. Using the browser voice.');browserVoice(t)}})
+ .catch(function(){btn.disabled=false;note('Your voice did not answer. Using the browser voice.');browserVoice(t)})};
+show(todayIdx);
+</script>
+</body>
+</html>
