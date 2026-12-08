@@ -51,7 +51,7 @@ main{padding:24px clamp(16px,3vw,36px);overflow:auto}
 .row > *{flex:0 0 auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin:6px 14px 6px 0;color:var(--cream)}.chk input{width:22px;height:22px;min-height:22px;margin:0;accent-color:#C9A24E}
-.fit{font-size:13px;margin-top:4px;color:var(--gold2)}.fit.over{color:#ff9b8a;font-weight:700}
+.fit{font-size:13px;margin-top:4px;color:var(--gold2)}.refimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#0b1a26;border:1px solid var(--line);display:block;margin-bottom:10px}.chkrow{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;margin:8px 0}.chkrow input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:#C9A24E;margin-top:3px}.fit.over{color:#ff9b8a;font-weight:700}
 .panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(13,31,45,.85);margin-top:18px}
 .panel h3{font-size:24px;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -104,7 +104,7 @@ var DEPTS=[
  ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Phase 3 · waiting on your four Hollywood source documents'],
  ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Phase 5 · links to Site Factory today'],
  ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Working now · Content Factory: strategy sheet'],
- ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Phase 4'],
+ ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Working now · references, prompt builder, continuity check'],
  ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Working now · Content Factory: product launch kit'],
  ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Working now · Content Factory: 11 platform versions'],
  ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Working now · campaigns, creative pieces, approvals'],
@@ -231,6 +231,7 @@ function vWorkspace(m){
     p.appendChild(row)}
   m.appendChild(p);
   m.appendChild(campaignsPanel(w));
+  m.appendChild(refsPanel(w));
   // Files
   var fp=el('div',{'class':'panel'},[el('h3',{text:'Private files'}),el('p',{'class':'muted',text:'Logos, product photos, scripts, audio and video for this workspace only. Stored off the public web.'})]);
   var list=el('div');fp.appendChild(list);
@@ -301,8 +302,8 @@ function vDept(m,id){
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
   var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
   var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
-  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
-  if(NEW[id]){p.appendChild(el('p',{text:id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={visual:['Pick a workspace, then Continuity references','registry'],marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
+  if(NEW[id]){p.appendChild(el('p',{text:id==='visual'?'Each workspace keeps continuity references (people, garments, products, logos, settings, styles) with a real photo. Each campaign has a Visual Production prompt builder. Visual pieces must pass a continuity check before approval.':id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
   else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
@@ -358,6 +359,7 @@ function vCampaign(m){
       briefBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy brief',on:{click:function(){copyText(r.brief)}}})])]))}))});
     row.appendChild(bb);plan.appendChild(row);plan.appendChild(briefBox);m.appendChild(plan);
     m.appendChild(factoryPanel(c,role));
+    m.appendChild(visualPanel(c,role));
     m.appendChild(assetsPanel(c,role));
     m.appendChild(resultsPanel(c,role));
   })}
@@ -399,6 +401,56 @@ function factoryPanel(c,role){
   p.appendChild(el('div',{'class':'grid'},[soc,fund,launch,strat]));
   return p}
 
+/* ---------- Phase 4 (12/08/2026): Visual Production & Continuity ---------- */
+var REF_LABEL={person:'Person',garment:'Garment',product:'Product',logo:'Logo',setting:'Setting',style:'Style'};
+function thumb(fileId,img){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;fetch(API+'files.download&id='+fileId,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)img.src=URL.createObjectURL(b)}).catch(function(){})}
+function refsPanel(w){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Continuity references'}),el('p',{'class':'muted',text:'What must look the same in every image and video: people, garments, products, logos, settings and styles. Add a real photo from Private files below.'})]);
+  var g=el('div',{'class':'grid'});p.appendChild(g);
+  function draw(){api('refs.list&ws='+w.id).then(function(j){g.textContent='';if(!j.ok)return;if(!j.refs.length){g.appendChild(el('p',{'class':'muted',text:'No references yet.'}));return}
+    j.refs.forEach(function(x){var img=el('img',{'class':'refimg',alt:x.file?'Reference photo: '+x.name:'No photo yet'});if(x.file)thumb(x.file.id,img);
+      var card=el('div',{'class':'card'},[img,el('span',{'class':'pill',text:REF_LABEL[x.kind]||x.kind}),el('h3',{text:x.name}),el('p',{text:'Keep: '+x.locked}),x.avoid?el('p',{'class':'muted',text:'Avoid: '+x.avoid}):null,el('div',{'class':'meta',text:x.file?'Photo: '+x.file.name:'No photo yet'})]);
+      if(can(w.my_role,'manager'))card.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive "'+x.name+'"? It is hidden, not deleted.'))return;busy(ev.target,api('refs.archive',{id:x.id}).then(function(r){if(r.ok)draw()}))}}}));
+      g.appendChild(card)})})}
+  draw();
+  if(can(w.my_role,'staff')){var k=el('select',null,Object.keys(REF_LABEL).map(function(x){return el('option',{value:x,text:REF_LABEL[x]})})),n=inp('','Example: Kings Don\'t Quit tee'),lk=ta(''),av=ta(''),ph=el('select');ph.appendChild(el('option',{value:'',text:'No photo yet'}));
+    lk.setAttribute('placeholder','Example: black heavyweight tee, gold crown centered on chest, 10 inches wide');av.setAttribute('placeholder','Example: white tee, crown off-center');
+    api('files.list&ws='+w.id).then(function(j){if(j.ok)j.files.forEach(function(f){if(String(f.mime).indexOf('image/')===0)ph.appendChild(el('option',{value:String(f.id),text:f.name}))})});
+    var b=el('button',{type:'button',text:'Add reference'});b.addEventListener('click',function(){if(!n.value.trim()||!lk.value.trim())return toast('Fill in the name and what must stay the same.',true);
+      busy(b,api('refs.save',{ws:w.id,kind:k.value,name:n.value,locked:lk.value,avoid:av.value,file_id:ph.value||null}).then(function(j){if(j.ok){toast('Reference added.');n.value='';lk.value='';av.value='';draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a reference',style:'font-size:20px'}),el('div',{'class':'two'},[field('rf-k','Kind',k),field('rf-n','Name',n)]),field('rf-l','What must stay the same',lk),field('rf-a','What to avoid',av),field('rf-p','Real reference photo',ph),el('div',{style:'margin-top:12px'},[b])]))}
+  return p}
+function visualPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Visual Production'}),el('p',{'class':'muted',text:'Build an image or video prompt. Pick references and their locked details and photos are written in. Saved prompts must pass a continuity check before approval.'})]);
+  if(!can(role,'staff')){p.appendChild(el('p',{'class':'muted',text:'Your role can read pieces but cannot make them.'}));return p}
+  var ty=el('select',null,[el('option',{value:'image',text:'Image'}),el('option',{value:'video',text:'Video'})]),asp=el('select',null,['4:5','1:1','9:16','16:9','2:3'].map(function(x){return el('option',{value:x,text:x})}));
+  var F={subject:ta(''),setting:inp('','City rooftop at dusk'),lighting:inp('','Golden hour backlight, soft rim light'),camera:inp('','85mm, chest-up, eye level'),style:inp('','Cinematic, true-to-life color'),mood:inp('','Confident, royal'),motion:inp('','Slow push-in; print rises at 2 seconds'),negatives:inp('','Anything else to avoid'),title:inp('','Example: Crown breakout')};
+  F.subject.setAttribute('placeholder','Who or what, doing what');
+  var mo=field('vp-mo','Motion (video)',F.motion);mo.style.display='none';ty.addEventListener('change',function(){mo.style.display=ty.value==='video'?'':'none';asp.value=ty.value==='video'?'9:16':'4:5'});
+  var rb=el('div',{role:'group','aria-label':'References to keep'});
+  api('refs.list&ws='+c.workspace_id).then(function(j){if(!j.ok)return;if(!j.refs.length){rb.appendChild(el('p',{'class':'muted',text:'No references yet. Add them on the workspace page.'}));return}j.refs.forEach(function(x){rb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id)}),REF_LABEL[x.kind]+' · '+x.name]))})});
+  var out=el('div');
+  function body(save){var refs=[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value});var o={campaign:c.id,type:ty.value,aspect:asp.value,refs:refs,save:save};Object.keys(F).forEach(function(k){o[k]=F[k].value});return o}
+  var pv=el('button',{type:'button','class':'ghost',text:'Preview prompt'}),sv=el('button',{type:'button',text:'Save prompt as a piece'});
+  pv.addEventListener('click',function(){if(!F.subject.value.trim())return toast('Describe the subject first.',true);busy(pv,api('visual.prompt',body(false)).then(function(j){if(!j.ok)return;out.textContent='';var t=ta(j.prompt);t.style.minHeight='300px';t.setAttribute('readonly','');t.setAttribute('aria-label','Prompt preview');out.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy prompt',on:{click:function(){copyText(j.prompt)}}})])]))}))});
+  sv.addEventListener('click',function(){if(!F.subject.value.trim())return toast('Describe the subject first.',true);busy(sv,api('visual.prompt',body(true)).then(function(j){if(j.ok){toast('Saved as a draft piece.');go('camp')}}))});
+  p.appendChild(el('div',{'class':'two'},[field('vp-ty','Type',ty),field('vp-as','Aspect ratio',asp)]));p.appendChild(field('vp-su','Subject',F.subject));
+  p.appendChild(el('div',{'class':'two'},[field('vp-se','Setting',F.setting),field('vp-li','Lighting',F.lighting),field('vp-ca','Camera',F.camera),field('vp-st','Style',F.style),field('vp-md','Mood',F.mood),mo,field('vp-ng','Also avoid',F.negatives),field('vp-ti','Piece title',F.title)]));
+  p.appendChild(el('label',{text:'Keep these references the same'}));p.appendChild(rb);p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[pv,sv]));p.appendChild(out);
+  return p}
+function continuity(a,role,box,redraw,btn){busy(btn,api('visual.links&id='+a.id).then(function(j){if(!j.ok)return;box.textContent='';
+  var lc=j.last_check,st=j.current_passed?['ok','Continuity passed on version '+j.version]:lc&&lc.version===j.version&&!lc.passed?['warn','Continuity failed on version '+j.version]:['warn',j.refs.length?'Not checked yet on version '+j.version:'No references linked'];
+  var pnl=el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:'Continuity',style:'font-size:20px'}),el('span',{'class':'pill '+st[0],text:st[1]})]);
+  pnl.appendChild(el('p',{'class':'muted',text:j.refs.length?'Must match: '+j.refs.map(function(r){return REF_LABEL[r.kind]+' · '+r.name}).join(', '):'Link references to require a continuity check before approval.'}));
+  if(can(role,'staff')&&!(a.status==='in_review'&&!can(role,'manager'))){var lb=el('div',{role:'group','aria-label':'Linked references'});api('refs.list&ws='+a.workspace_id).then(function(r){if(!r.ok)return;var on={};j.refs.forEach(function(x){on[x.id]=1});r.refs.forEach(function(x){lb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id),checked:!!on[x.id]}),REF_LABEL[x.kind]+' · '+x.name]))})});
+    var sl=el('button',{type:'button','class':'ghost small',text:'Save links'});sl.addEventListener('click',function(){busy(sl,api('visual.link',{id:a.id,refs:[].slice.call(lb.querySelectorAll('input:checked')).map(function(x){return x.value})}).then(function(x){if(x.ok){toast('Links saved.');continuity(a,role,box,redraw,sl)}}))});
+    pnl.appendChild(el('label',{text:'Linked references'}));pnl.appendChild(lb);pnl.appendChild(sl)}
+  if(can(role,'manager')&&j.refs.length&&a.status!=='approved'&&a.status!=='published'){var rows=[];var form=el('div',{role:'group','aria-label':'Continuity checklist'});
+    j.checklist.forEach(function(item,i){var cb=el('input',{type:'checkbox',id:'cc-'+a.id+'-'+i}),nt=inp('','Note if it fails');rows.push([cb,nt]);form.appendChild(el('div',{'class':'chkrow'},[cb,el('div',null,[el('label',{'for':'cc-'+a.id+'-'+i,text:item,style:'margin:0;color:var(--cream);font-weight:600'}),nt])]))});
+    var sc=el('button',{type:'button',text:'Save check'});sc.addEventListener('click',function(){busy(sc,api('visual.check',{id:a.id,results:rows.map(function(r){return {ok:r[0].checked,note:r[1].value}})}).then(function(x){if(x.ok){toast(x.passed?'Passed. You can approve it now.':'Failed. Sent back with the failed items.',!x.passed);redraw()}}))});
+    pnl.appendChild(el('h3',{text:'Checklist (tick what passes)',style:'font-size:18px;margin-top:14px'}));pnl.appendChild(form);pnl.appendChild(sc)}
+  box.appendChild(pnl)}))}
+
 function assetsPanel(c,role){
   var p=el('div',{'class':'panel'},[el('h3',{text:'Creative pieces'}),el('p',{'class':'muted',text:'Draft → Waiting for review → Approved → Published. Changing an approved piece makes a new version that needs review again.'})]);
   var list=el('div');p.appendChild(list);
@@ -415,7 +467,8 @@ function assetsPanel(c,role){
       var hist=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'History',on:{click:function(ev){busy(ev.target,api('assets.history&id='+a.id).then(function(h){if(!h.ok)return;hist.textContent='';
         h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
         h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
-      box.appendChild(r);box.appendChild(hist);list.appendChild(box)})})}
+      var cont=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'Continuity',on:{click:function(ev){continuity(a,role,cont,draw,ev.target)}}}));
+      box.appendChild(r);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)})})}
   draw();
   if(can(role,'staff')){var kind=el('select',null,Object.keys(KIND_LABEL).map(function(k){return el('option',{value:k,text:KIND_LABEL[k]})})),t=inp('','Example: Hook A, Royalty angle'),ch=inp('','Facebook'),b=ta('');
     var lib=el('button',{type:'button','class':'ghost small',text:'Insert from Prompt Library',on:{click:function(){go('library')}}});

@@ -212,6 +212,7 @@ cs_route('assets.review', 'POST', function () {
   if ($d === 'changes' && $note === '') cs_fail(400, 'Say what needs to change.');
   if ($d === 'publish' && $a['status'] !== 'approved') cs_fail(409, 'Approve it before marking it published.');
   if ($d !== 'publish' && !in_array($a['status'], ['in_review', 'draft', 'changes'], true)) cs_fail(409, 'This piece is already ' . $a['status'] . '.');
+  if ($d === 'approve' && function_exists('cs_visual_gate')) cs_visual_gate($a);   // Phase 4: visual pieces with references need a passed continuity check
   $new = ['approve' => 'approved', 'changes' => 'changes', 'publish' => 'published'][$d];
   cs_q('UPDATE cs_assets SET status = ?, updated_at = ? WHERE id = ?', [$new, time(), $a['id']]);
   cs_insert('INSERT INTO cs_reviews (asset_id, version, decision, note, user_id, actor, at) VALUES (?, ?, ?, ?, ?, ?, ?)', [$a['id'], (int)$a['version'], $d, $note, $u['id'] ?? null, (string)($u['display_name'] ?? $u['username'] ?? 'owner'), time()]);
