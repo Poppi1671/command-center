@@ -321,3 +321,6 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 - Reach: on a phone, tables now scroll inside their box (the page was 587 wide on a 390 screen). Social: dropdowns are capped at screen width.
 - **Full sweep:** 294 checks, all passing. See `docs/TEST-REPORT-20261208.md`.
 - **Undo:** restore `desk/reach.html.bak-20261208-cs30` and `desk/social.html.bak-20261208-cs30`.
+
+## 12/08/2026 — Final playbook published
+- "Command Center Playbook — Updated 12/08/2026" (private doc): start here, menus, AI Creative Studio, orders → invoice → delivery, tax & ledger, device sign-in and demo, stores and design rules, daily and weekly routines, all 30 fixes, test results, owner action list, Later list, undo steps.
