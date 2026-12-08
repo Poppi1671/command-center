@@ -363,3 +363,33 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Browser (private copy): 13 of 13. Reference with photo, preview, save, approval blocked before the check, 6-item checklist, approval after passing, department page, phone 390 with no sideways scroll, 0 page errors. Screenshots: `docs/visual-production-20261208.png`, `docs/visual-production-phone-20261208.png`.
   - Live: all 4 files match; setup.status 200 (migration runs); new actions answer 401 signed out; the module and migration answer 403 from the web; Studio page 0 script errors at 1366 and 390, no sideways scroll.
 - **Undo:** remove `api/cs/modules/visual.php`, restore `api/cs/modules/creative.php.bak-20261208-cs33` and `desk/studio/index.html.bak-20261208-cs33`. The 3 new tables can stay (unused).
+
+## 12/08/2026 — Fix #34: AI Creative Studio — all remaining phases (5, 3 board, 7, 9, 10) (api/cs/modules/production.php, ops.php, knowledge.php, api/cs/migrations/004_production.sql, desk/studio/index.html)
+- **Cinematic Website (Phase 5), on every campaign:**
+  - Hero experiences built from your **real uploaded** films and stills. You pick a desktop film (16:9), a phone film (9:16), a poster frame and a phone poster from Private files.
+  - Readiness check:
+    - Red: no film, no poster, no headline, no button, no film description.
+    - Amber: film over 8 MB, phone film over 4 MB, or no phone version.
+  - **Embed code:** the film plays muted on a loop on computers, the phone film plays on phones, and visitors who turn motion off see the still poster. Text is escaped. The button uses the brand gold, not green.
+  - **Download** buttons save each file already named for upload (e.g. `hero-1-desktop.mp4`).
+  - **Website kit:** 4 drafts (landing page copy, desktop film prompt, phone film prompt, poster frame prompt). Real offer and tagline only, and proof stays [blank] until you have it. Picked references go into the film prompts, which then need the continuity check.
+- **Hollywood production board (Phase 3, without the bible rules):**
+  - Scenes (location, time, action, dialogue) and shots (size, length, angle, movement, lens, what we see, references to keep). Totals for scenes, shots and seconds.
+  - A shot list to copy.
+  - "Make shot prompts" writes one video prompt per shot with its references linked, so the continuity check gates approval. Running it again makes no duplicates.
+  - The Scene Director rules from the 4 Hollywood documents are **not** included and say so on screen.
+- **Assignments and My work (Phase 7):**
+  - A manager gives any piece to one person (staff and up on that workspace, or the owner) with a due date and a note.
+  - Pieces show who has them and an Overdue tag. **My work** lists your pieces with overdue first.
+- **Report: all businesses (Phase 10):**
+  - Totals, results by business and results by channel, from entered results only, with a date range.
+  - Each person sees only the businesses they belong to.
+- **AI Knowledge (Phase 9):**
+  - The AI tools registry starts empty on purpose. Each tool has its vendor, version, price as shown on its page, the page you checked and the date. Anything not checked in 30 days shows "Check again". The owner edits it.
+  - Quizzes are written by the owner and taken by anyone signed in. Grading happens on the server, answers are hidden from takers, and every score is kept. The owner sees everyone's scores; others see their own.
+- **Small fixes:** a new message replaces the old one instead of stacking. Home now reads "12 of 12 departments working · Hollywood rules wait on your documents".
+- **Tested:**
+  - API: new suite 90 of 90, plus 40/46/33/39 in the earlier suites, 248 tests on SQLite **and** MySQL/MariaDB with 0 failures. Covered: roles (viewer, staff, manager, other client gets 404), file-type checks, https-only links, escaping, no duplicate kits or prompts, report scoping and date range, hidden quiz answers, audit entries.
+  - Browser (private copy): 25 of 25, including the named download, the overdue tag, report totals, quiz grading, phone width 390 on 4 screens with no sideways scroll, and 0 page errors. Screenshots: `docs/website-hero-20261208.png`, `docs/production-board-20261208.png`, `docs/production-board-phone-20261208.png`, `docs/report-all-businesses-20261208.png`, `docs/ai-knowledge-20261208.png`.
+  - Live: all 5 files match; setup.status 200 (migration runs); 10 new actions answer 401 signed out; modules and migration answer 403 from the web; Studio page 0 script errors at 1366 and 390.
+- **Undo:** remove `api/cs/modules/production.php`, `ops.php` and `knowledge.php`, then restore `desk/studio/index.html.bak-20261208-cs34`. The new tables can stay (unused).

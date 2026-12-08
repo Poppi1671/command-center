@@ -90,7 +90,7 @@ var S={user:null,ws:[],types:[],streams:[],view:'home',wsId:null};
 /* ---------- helpers (all text goes in with textContent: nothing from the server is treated as HTML) ---------- */
 function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==='text')n.textContent=v;else if(k==='on')for(var ev in v)n.addEventListener(ev,v[ev]);else if(k==='style')n.style.cssText=v;else n.setAttribute(k,v===true?'':v)}(kids||[]).forEach(function(c){if(c==null)return;n.appendChild(typeof c==='string'?document.createTextNode(c):c)});return n}
 function $(id){return document.getElementById(id)}
-function toast(msg,bad){var t=el('div',{'class':'toast'+(bad?' bad':''),role:'status',text:msg});document.body.appendChild(t);setTimeout(function(){t.remove()},bad?6000:3200)}
+function toast(msg,bad){[].slice.call(document.querySelectorAll('.toast')).forEach(function(o){o.remove()});var t=el('div',{'class':'toast'+(bad?' bad':''),role:'status',text:msg});document.body.appendChild(t);setTimeout(function(){t.remove()},bad?6000:3200)}
 function api(route,body,opts){opts=opts||{};var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;var init={method:body!==undefined?'POST':'GET',headers:h,credentials:'same-origin',cache:'no-store'};
   if(body instanceof FormData)init.body=body;else if(body!==undefined){h['Content-Type']='application/json';init.body=JSON.stringify(body)}
   return fetch(API+route,init).then(function(r){return r.json().catch(function(){return {ok:false,err:'The server answered in an unexpected way.'}}).then(function(j){if(!j.ok&&!opts.quiet)toast(j.err||'Something went wrong.',true);j._status=r.status;return j})})
@@ -99,10 +99,10 @@ function busy(btn,p){if(btn)btn.disabled=true;return p.finally(function(){if(btn
 function when(ts){if(!ts)return '—';var d=new Date(ts*1000);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 var TYPE_LABEL={business:'Business',income_stream:'Income stream',store:'Store',nonprofit:'Nonprofit',web_project:'Web project',agency_client:'Agency client',experimental:'Experimental'};
 
-/* ---------- The twelve departments + platform areas. Status text is honest: only Phase 1 areas work today. ---------- */
+/* ---------- The twelve departments + platform areas. Status text is honest. ---------- */
 var DEPTS=[
- ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Phase 3 · waiting on your four Hollywood source documents'],
- ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Phase 5 · links to Site Factory today'],
+ ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Working now · production board, shot list, shot prompts · bible rules wait on your 4 documents'],
+ ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Working now · hero films, poster frames, phone versions, embed code'],
  ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Working now · Content Factory: strategy sheet'],
  ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Working now · references, prompt builder, continuity check'],
  ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Working now · Content Factory: product launch kit'],
@@ -110,7 +110,7 @@ var DEPTS=[
  ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Working now · campaigns, creative pieces, approvals'],
  ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Working now · Content Factory: fundraiser kit'],
  ['brand','Brand Development Studio','Brand kit per workspace: colors, fonts, voice, audience, taglines.','Working now · open any workspace'],
- ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Working now · results you enter from real reports'],
+ ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Working now · campaign results and the all-business report'],
  ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Working now · review queue, versions, people and access'],
  ['library','Creative Intelligence Library','Reusable scenes, shots, prompts and approved assets.','Working now · Prompt Library']
 ];
@@ -124,6 +124,9 @@ function shell(){
   nav.appendChild(nb('registry','Businesses & Clients','◆'));
   nav.appendChild(nb('review','Review queue','!'));
   nav.appendChild(nb('library','Prompt Library','✎'));
+  nav.appendChild(nb('mywork','My work','☑'));
+  nav.appendChild(nb('report','Report: all businesses','%'));
+  nav.appendChild(nb('kb','AI Knowledge','?'));
   if(S.user.is_owner){nav.appendChild(nb('streams','Income Streams','$'));nav.appendChild(nb('people','People & Access','☰'));nav.appendChild(nb('audit','Audit Log','✓'))}
   nav.appendChild(el('div',{'class':'grp',text:'12 Departments'}));
   DEPTS.forEach(function(d,i){nav.appendChild(nb('dept:'+d[0],d[1],i+1))});
@@ -151,6 +154,9 @@ function render(){
   if(v==='camp')return vCampaign(main);
   if(v==='review')return vReview(main);
   if(v==='library')return vLibrary(main);
+  if(v==='mywork')return vMyWork(main);
+  if(v==='report')return vReport(main);
+  if(v==='kb')return vKB(main);
   if(v.indexOf('dept:')===0)return vDept(main,v.slice(5));
   vHome(main);
 }
@@ -163,7 +169,7 @@ function vHome(m){
   var active=S.ws.filter(function(w){return w.status==='active'});
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:'One studio. Every business. Built by faith.'}),
     el('p',{text:'Every business, store, nonprofit and client has its own private workspace with its own brand kit, files and team access. Pick a workspace to start.'}),
-    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'Phase 2 live: campaigns, approvals, library'})]),sumRow]));
+    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'12 of 12 departments working · Hollywood rules wait on your documents'})]),sumRow]));
   api('studio.summary',undefined,{quiet:true}).then(function(j){if(!j.ok)return;[[j.campaigns_active+' active campaigns','ok'],[j.assets_review+' waiting for review',j.assets_review?'warn':''],[j.assets_approved+' approved pieces','ok'],[j.library+' library items','']].forEach(function(x){sumRow.appendChild(el('span',{'class':'pill '+x[1],text:x[0]}))})});
   m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'How to use'}),el('ol',{style:'margin:6px 0 0 20px;padding:0;font-size:17px'},[
     el('li',{text:'Open a workspace for the business you are working on.'}),
@@ -302,13 +308,13 @@ function vDept(m,id){
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
   var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
   var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
-  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={visual:['Pick a workspace, then Continuity references','registry'],marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
-  if(NEW[id]){p.appendChild(el('p',{text:id==='visual'?'Each workspace keeps continuity references (people, garments, products, logos, settings, styles) with a real photo. Each campaign has a Visual Production prompt builder. Visual pieces must pass a continuity check before approval.':id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={visual:['Pick a workspace, then Continuity references','registry'],marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Open the all-business report','report'],hollywood:['Pick a workspace, then a campaign','registry'],website:['Pick a workspace, then a campaign','registry']};
+  if(NEW[id]){p.appendChild(el('p',{text:id==='visual'?'Each workspace keeps continuity references (people, garments, products, logos, settings, styles) with a real photo. Each campaign has a Visual Production prompt builder. Visual pieces must pass a continuity check before approval.':id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':id==='hollywood'?'Each campaign has a production board: scenes, shots, a shot list to copy, and one video prompt per shot with its references kept the same.':id==='website'?'Each campaign has Cinematic Website: hero films from your real uploads, a readiness check, phone versions, a motion-off still and copy-paste code. Plus a website kit of 4 drafts.':'Results you type in from real reports, per campaign, and one report across every business you can see. Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
   else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
   m.appendChild(p);
-  if(id==='hollywood')m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Waiting on your source documents'}),el('p',{text:'The Scene Director must follow your Hollywood Motion Picture Bible, Script Bible, Scene Variation Bible and Shot Prompt Library. Upload them to Google Drive and this engine will be built from them, not from guesses.'})]));
+  if(id==='hollywood')m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Still waiting on your source documents'}),el('p',{text:'The board works today. The Scene Director rules must follow your Hollywood Motion Picture Bible, Script Bible, Scene Variation Bible and Shot Prompt Library. Upload them to Google Drive and those rules will be built from them, not from guesses.'})]));
 }
 
 /* ---------- Phase 2 (12/08/2026): campaigns, assets + approvals, results, brief, review queue, prompt library ---------- */
@@ -360,6 +366,8 @@ function vCampaign(m){
     row.appendChild(bb);plan.appendChild(row);plan.appendChild(briefBox);m.appendChild(plan);
     m.appendChild(factoryPanel(c,role));
     m.appendChild(visualPanel(c,role));
+    m.appendChild(websitePanel(c,role));
+    m.appendChild(boardPanel(c,role));
     m.appendChild(assetsPanel(c,role));
     m.appendChild(resultsPanel(c,role));
   })}
@@ -455,7 +463,7 @@ function assetsPanel(c,role){
   var p=el('div',{'class':'panel'},[el('h3',{text:'Creative pieces'}),el('p',{'class':'muted',text:'Draft → Waiting for review → Approved → Published. Changing an approved piece makes a new version that needs review again.'})]);
   var list=el('div');p.appendChild(list);
   function draw(){api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.assets.length){list.appendChild(el('p',{'class':'muted',text:'No pieces yet.'}));return}
-    j.assets.forEach(function(a){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:(KIND_LABEL[a.kind]||a.kind)+(a.channel?' · '+a.channel:'')+' · version '+a.version+' · '+when(a.updated_at)}),el('span',{'class':'pill '+AST_PILL[a.status],text:AST_LABEL[a.status]||a.status})]);
+    var slots=[];j.assets.forEach(function(a){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:(KIND_LABEL[a.kind]||a.kind)+(a.channel?' · '+a.channel:'')+' · version '+a.version+' · '+when(a.updated_at)}),el('span',{'class':'pill '+AST_PILL[a.status],text:AST_LABEL[a.status]||a.status})]);
       var body=ta(a.body);body.setAttribute('aria-label','Text of '+a.title);var locked=!can(role,'staff')||(a.status==='in_review'&&!can(role,'manager'));if(locked)body.setAttribute('readonly','');box.appendChild(body);fitNote(a.channel,body,box);
       var r=el('div',{'class':'row',style:'margin-top:8px'});
       if(!locked)r.appendChild(el('button',{type:'button','class':'small',text:'Save changes',on:{click:function(ev){busy(ev.target,api('assets.save',{id:a.id,title:a.title,body:body.value}).then(function(x){if(x.ok){toast('Saved.');draw()}}))}}}));
@@ -468,7 +476,8 @@ function assetsPanel(c,role){
         h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
         h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
       var cont=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'Continuity',on:{click:function(ev){continuity(a,role,cont,draw,ev.target)}}}));
-      box.appendChild(r);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)})})}
+      var asl=el('div');slots.push([a,asl]);box.appendChild(asl);box.appendChild(r);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)});
+    api('work.list&campaign='+c.id,undefined,{quiet:true}).then(function(w){if(!w.ok)return;var asg={};w.assignments.forEach(function(x){asg[x.asset_id]=x});slots.forEach(function(sl){sl[1].appendChild(assignLine(sl[0],role,asg,draw))})})})}
   draw();
   if(can(role,'staff')){var kind=el('select',null,Object.keys(KIND_LABEL).map(function(k){return el('option',{value:k,text:KIND_LABEL[k]})})),t=inp('','Example: Hook A, Royalty angle'),ch=inp('','Facebook'),b=ta('');
     var lib=el('button',{type:'button','class':'ghost small',text:'Insert from Prompt Library',on:{click:function(){go('library')}}});
@@ -490,6 +499,163 @@ function resultsPanel(c,role){
     var add=el('button',{type:'button',text:'Add results'});add.addEventListener('click',function(){busy(add,api('results.add',{campaign:c.id,day:d.value,channel:ch.value,spend:sp.value,impressions:im.value,clicks:cl.value,orders:or.value,revenue:rv.value,source:src.value}).then(function(x){if(x.ok){toast('Results added.');[sp,im,cl,or,rv].forEach(function(n){n.value=''});draw()}}))});
     p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a day of results',style:'font-size:20px'}),el('div',{'class':'two'},[field('r-d','Date',d),field('r-ch','Channel',ch),field('r-sp','Spend ($)',sp),field('r-im','Impressions',im),field('r-cl','Clicks',cl),field('r-or','Orders',or),field('r-rv','Revenue ($)',rv),field('r-src','Where these numbers came from',src)]),el('div',{style:'margin-top:12px'},[add])]))}
   return p}
+
+
+/* ---------- Phase 5 (12/08/2026): Cinematic Website — hero films, poster frames, phone versions, motion-off still, embed code ---------- */
+var LVL={ok:['ok','✓'],warn:['warn','!'],fail:['bad','✗']};
+function mb(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'}
+function pl(n,w){return n+' '+w+(n===1?'':'s')}
+function dlNamed(fileId,name,btn){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;busy(btn,fetch(API+'files.download&id='+fileId,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b),a=el('a',{href:u,download:name.replace(/^.*\//,'')});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}).catch(function(){toast('Could not download that file.',true)}))}
+function websitePanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Cinematic Website'}),el('p',{'class':'muted',text:'Hero films for your pages, made from your real uploaded films and stills. Each hero gets a readiness check and copy-paste code: the film plays muted on computers, the phone film plays on phones, and visitors who turn motion off see the still poster.'})]);
+  var list=el('div');p.appendChild(list);
+  function sel(files,kind,cur){var s=el('select',null,[el('option',{value:'',text:'— none —'})].concat(files.filter(function(f){return f.mime.indexOf(kind+'/')===0}).map(function(f){return el('option',{value:String(f.id),text:f.name+' · '+mb(f.size)})})));s.value=cur?String(cur.id):'';return s}
+  function draw(){api('web.list&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;
+    if(!j.heroes.length)list.appendChild(el('p',{'class':'muted',text:'No hero yet. Upload your film and a still in Private files on the workspace page, then add a hero below.'}));
+    j.heroes.forEach(function(h){var k='h'+h.id+'-',edit=can(role,'staff');
+      var card=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:h.name}),el('span',{'class':'pill '+(h.ready?'ok':'warn'),text:h.ready?'Ready to put on the page':'Not ready yet'})]);
+      var ul=el('ul',{style:'margin:10px 0 0;padding-left:0;list-style:none'});h.checks.forEach(function(x){ul.appendChild(el('li',{style:'margin:4px 0;color:'+(x.level==='fail'?'var(--bad)':x.level==='warn'?'var(--warn)':'var(--ok)')},[el('strong',{text:LVL[x.level][1]+' '}),x.text]))});card.appendChild(ul);
+      var F={name:inp(h.name),page:inp(h.page_url,'https://yoursite.com/holiday'),hl:inp(h.headline,'Walk Like Royalty'),sub:ta(h.subline),cl:inp(h.cta_label,'Shop the drop'),cu:inp(h.cta_url,'/shop or https://…'),alt:ta(h.alt_text),
+        dv:sel(j.files,'video',h.desktop_video),mv:sel(j.files,'video',h.mobile_video),po:sel(j.files,'image',h.poster),mp:sel(j.files,'image',h.mobile_poster)};
+      F.alt.setAttribute('placeholder','One sentence: what the film shows');
+      if(!edit)Object.keys(F).forEach(function(x){F[x].setAttribute(F[x].tagName==='SELECT'?'disabled':'readonly','')});
+      card.appendChild(el('div',{'class':'two'},[field(k+'n','Name',F.name),field(k+'pg','Page address (optional)',F.page),field(k+'hl','Headline',F.hl),field(k+'cl','Button words',F.cl),field(k+'cu','Button link',F.cu),field(k+'dv','Desktop film (16:9)',F.dv),field(k+'mv','Phone film (9:16)',F.mv),field(k+'po','Poster frame (first frame)',F.po),field(k+'mp','Phone poster',F.mp)]));
+      card.appendChild(field(k+'sb','Line under the headline',F.sub));card.appendChild(field(k+'al','Film description for screen readers',F.alt));
+      var r=el('div',{'class':'row',style:'margin-top:10px'}),out=el('div');
+      if(edit)r.appendChild(el('button',{type:'button','class':'small',text:'Save hero',on:{click:function(ev){busy(ev.target,api('web.save',{id:h.id,name:F.name.value,page_url:F.page.value,headline:F.hl.value,subline:F.sub.value,cta_label:F.cl.value,cta_url:F.cu.value,alt_text:F.alt.value,desktop_video_id:F.dv.value,mobile_video_id:F.mv.value,poster_id:F.po.value,mobile_poster_id:F.mp.value}).then(function(x){if(x.ok){toast(x.hero.ready?'Saved. Ready.':'Saved. Fix the red items.');draw()}}))}}}));
+      r.appendChild(el('button',{type:'button','class':'ghost small',text:'Get embed code',disabled:!h.ready,on:{click:function(ev){busy(ev.target,api('web.embed&id='+h.id).then(function(x){if(!x.ok)return;out.textContent='';
+        var cs=ta(x.css),hs=ta(x.html);[cs,hs].forEach(function(t){t.setAttribute('readonly','');t.style.minHeight='180px';t.style.fontFamily='ui-monospace,monospace';t.style.fontSize='13px'});
+        var fl=el('div');x.files.forEach(function(f){fl.appendChild(el('div',{'class':'row',style:'margin:6px 0'},[el('span',{text:f.label+': '+f.your_file+' → upload as '+f.upload_as}),el('button',{type:'button','class':'ghost small',text:'Download',on:{click:function(e2){dlNamed(f.file_id,f.upload_as,e2.target)}}})]))});
+        out.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Put it on your page',style:'font-size:20px'}),el('p',{'class':'muted',text:x.note}),el('h3',{text:'1. Files',style:'font-size:17px;margin-top:10px'}),fl,
+          el('label',{'for':k+'css',text:'2. CSS (in the page <style>)'}),field(k+'css','',cs).lastChild,el('div',{'class':'row',style:'margin-top:6px'},[el('button',{type:'button','class':'small',text:'Copy CSS',on:{click:function(){copyText(x.css)}}})]),
+          el('label',{'for':k+'html',text:'3. HTML (top of the page body)'}),field(k+'html','',hs).lastChild,el('div',{'class':'row',style:'margin-top:6px'},[el('button',{type:'button','class':'small',text:'Copy HTML',on:{click:function(){copyText(x.html)}}})])]))}))}}}));
+      if(can(role,'manager'))r.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive '+h.name+'? It is kept, not deleted.'))return;busy(ev.target,api('web.archive',{id:h.id}).then(function(x){if(x.ok){toast('Archived.');draw()}}))}}}));
+      card.appendChild(r);card.appendChild(out);list.appendChild(card)})})}
+  draw();
+  if(can(role,'staff')){var nn=inp('','Example: Holiday homepage hero'),ab=el('button',{type:'button',text:'Add hero'});
+    ab.addEventListener('click',function(){if(!nn.value.trim())return toast('Name the hero first.',true);busy(ab,api('web.save',{campaign:c.id,name:nn.value}).then(function(x){if(x.ok){nn.value='';toast('Added. Pick the films and fill in the words.');draw()}}))});
+    var rb=el('div',{role:'group','aria-label':'References for the website kit'});api('refs.list&ws='+c.workspace_id).then(function(j){if(j.ok)j.refs.forEach(function(x){rb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id)}),REF_LABEL[x.kind]+' · '+x.name]))})});
+    var kb=el('button',{type:'button','class':'ghost',text:'Make website kit (4 drafts)'});kb.addEventListener('click',function(){busy(kb,api('web.make',{campaign:c.id,refs:[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value})}).then(function(x){if(x.ok){toast(x.made+' drafts made'+(x.skipped?', '+x.skipped+' already there':'')+'.');go('camp')}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a hero',style:'font-size:20px'}),field('wh-n','Hero name',nn),el('div',{style:'margin-top:10px'},[ab]),
+      el('h3',{text:'Website kit',style:'font-size:20px;margin-top:18px'}),el('p',{'class':'muted',text:'Writes landing page copy, desktop and phone hero film prompts and the poster frame prompt as drafts. Picked references are written into the film prompts and need a continuity check.'}),rb,el('div',{style:'margin-top:10px'},[kb])]))}
+  return p}
+
+/* ---------- Phase 3 board (12/08/2026): Hollywood production board. Bible rules are NOT loaded until the 4 documents are read. ---------- */
+var SIZE_LABEL={EWS:'Extreme wide',WS:'Wide',MWS:'Medium wide',MS:'Medium',MCU:'Medium close-up',CU:'Close-up',ECU:'Extreme close-up',OTS:'Over the shoulder',POV:'Point of view',INSERT:'Insert (detail)'};
+function boardPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Hollywood production board'}),el('p',{'class':'muted',text:'Scenes and shots for this campaign\'s commercial, a shot list, and one video prompt per shot with its references kept the same.'}),
+    el('span',{'class':'pill warn',text:'Scene Director rules wait on your 4 Hollywood documents'})]);
+  var tot=el('div',{'class':'row'}),list=el('div'),out=el('div');p.appendChild(tot);p.appendChild(list);
+  var refs=[];var staff=can(role,'staff'),mgr=can(role,'manager');
+  function refBoxes(on){var g=el('div',{role:'group','aria-label':'References to keep'});var m={};(on||[]).forEach(function(i){m[i]=1});refs.forEach(function(x){g.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id),checked:!!m[x.id]}),REF_LABEL[x.kind]+' · '+x.name]))});if(!refs.length)g.appendChild(el('p',{'class':'muted',text:'No references yet. Add them on the workspace page.'}));return g}
+  function shotForm(scene,shot,done){var k='sf'+scene.id+'-'+(shot?shot.id:'n')+'-';
+    var sz=el('select',null,Object.keys(SIZE_LABEL).map(function(s){return el('option',{value:s,text:SIZE_LABEL[s]})}));sz.value=shot?shot.size:'MS';
+    var F={dur:inp(shot?shot.duration_s:3,'3','number'),ang:inp(shot?shot.angle:'','Low angle'),mov:inp(shot?shot.movement:'','Slow push-in'),lens:inp(shot?shot.lens:'','35mm'),desc:ta(shot?shot.description:'')};F.desc.setAttribute('placeholder','What we see');
+    var rb=refBoxes(shot?shot.refs:[]);var sv=el('button',{type:'button','class':'small',text:shot?'Save shot':'Add shot'});
+    sv.addEventListener('click',function(){if(!F.desc.value.trim())return toast('Say what we see in the shot.',true);var b={size:sz.value,duration_s:F.dur.value,angle:F.ang.value,movement:F.mov.value,lens:F.lens.value,description:F.desc.value,refs:[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value})};if(shot)b.id=shot.id;else b.scene=scene.id;
+      busy(sv,api('hw.shot.save',b).then(function(x){if(x.ok){toast(shot?'Shot saved.':'Shot added.');done()}}))});
+    return el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:shot?'Edit shot '+scene.num+'.'+shot.num:'Add a shot to scene '+scene.num,style:'font-size:18px'}),
+      el('div',{'class':'two'},[field(k+'sz','Shot size',sz),field(k+'du','Length (seconds)',F.dur),field(k+'an','Angle',F.ang),field(k+'mo','Movement',F.mov),field(k+'le','Lens',F.lens)]),field(k+'de','What we see',F.desc),el('label',{text:'Keep these the same'}),rb,el('div',{style:'margin-top:10px'},[sv])])}
+  function draw(){Promise.all([api('hw.board&campaign='+c.id),api('refs.list&ws='+c.workspace_id)]).then(function(r){var j=r[0];if(!j.ok)return;refs=r[1].ok?r[1].refs:[];var names={};refs.forEach(function(x){names[x.id]=x.name});
+    tot.textContent='';list.textContent='';[[pl(j.totals.scenes,'scene'),''],[pl(j.totals.shots,'shot'),''],[pl(j.totals.runtime_s,'second'),'ok']].forEach(function(t){tot.appendChild(el('span',{'class':'pill '+t[1],text:t[0]}))});
+    if(!j.scenes.length)list.appendChild(el('p',{'class':'muted',text:'No scenes yet. Add the first scene below.'}));
+    j.scenes.forEach(function(s){var card=el('div',{'class':'card',style:'margin:12px 0'},[el('h3',{text:'Scene '+s.num+' · '+s.title}),el('div',{'class':'meta',text:[s.location,s.time_of_day,pl(s.runtime_s,'second')].filter(Boolean).join(' · ')})]);
+      if(s.action)card.appendChild(el('p',{style:'margin:8px 0 0',text:'Action: '+s.action}));if(s.dialogue)card.appendChild(el('p',{style:'margin:4px 0 0',text:'Dialogue / voice-over: '+s.dialogue}));
+      var holder=el('div');
+      if(s.shots.length){var tb=el('tbody');card.appendChild(el('div',{style:'overflow-x:auto;margin-top:10px'},[el('table',null,[el('thead',null,[el('tr',null,['Shot','Size','Length','Camera','What we see','Keep','Prompt',''].map(function(h){return el('th',{text:h})}))]),tb])]));
+        s.shots.forEach(function(x){var act0=el('td'),act=el('div',{'class':'row',style:'gap:6px;flex-wrap:nowrap'});act0.appendChild(act);if(staff)act.appendChild(el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(){holder.textContent='';holder.appendChild(shotForm(s,x,draw))}}}));
+          if(mgr)act.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive shot '+s.num+'.'+x.num+'?'))return;busy(ev.target,api('hw.shot.archive',{id:x.id}).then(function(y){if(y.ok)draw()}))}}}));
+          tb.appendChild(el('tr',null,[el('td',{text:s.num+'.'+x.num}),el('td',{text:SIZE_LABEL[x.size]||x.size}),el('td',{text:x.duration_s+'s'}),el('td',{text:[x.angle,x.movement,x.lens].filter(Boolean).join(' · ')||'—'}),el('td',{text:x.description}),
+            el('td',{text:x.refs.map(function(i){return names[i]}).filter(Boolean).join(', ')||'—'}),el('td',null,[x.asset?el('span',{'class':'pill '+(AST_PILL[x.asset.status]||''),text:AST_LABEL[x.asset.status]||x.asset.status}):el('span',{'class':'muted',text:'not made'})]),act0]))})}
+      var r=el('div',{'class':'row',style:'margin-top:10px'});
+      if(staff){r.appendChild(el('button',{type:'button','class':'small',text:'Add shot',on:{click:function(){holder.textContent='';holder.appendChild(shotForm(s,null,draw))}}}));r.appendChild(el('button',{type:'button','class':'ghost small',text:'Edit scene',on:{click:function(){holder.textContent='';holder.appendChild(sceneForm(s))}}}))}
+      if(mgr)r.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive scene',on:{click:function(ev){if(!confirm('Archive scene '+s.num+' and its shots? They are kept, not deleted.'))return;busy(ev.target,api('hw.scene.archive',{id:s.id}).then(function(y){if(y.ok)draw()}))}}}));
+      card.appendChild(r);card.appendChild(holder);list.appendChild(card)})})}
+  function sceneForm(s){var k='sc'+(s?s.id:'n')+'-';var F={num:inp(s?s.num:'','auto','number'),title:inp(s?s.title:'','Rooftop reveal'),loc:inp(s?s.location:'','City rooftop'),tod:inp(s?s.time_of_day:'','Dusk'),act:ta(s?s.action:''),dia:ta(s?s.dialogue:'')};
+    var sv=el('button',{type:'button','class':s?'small':'',text:s?'Save scene':'Add scene'});
+    sv.addEventListener('click',function(){if(!F.title.value.trim())return toast('Give the scene a title.',true);var b={num:F.num.value,title:F.title.value,location:F.loc.value,time_of_day:F.tod.value,action:F.act.value,dialogue:F.dia.value};if(s)b.id=s.id;else b.campaign=c.id;
+      busy(sv,api('hw.scene.save',b).then(function(x){if(x.ok){toast(s?'Scene saved.':'Scene added.');if(!s)Object.keys(F).forEach(function(n){F[n].value=''});draw()}}))});
+    return el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:s?'Edit scene '+s.num:'Add a scene',style:'font-size:20px'}),el('div',{'class':'two'},[field(k+'ti','Scene title',F.title),field(k+'nu','Scene number',F.num),field(k+'lo','Location',F.loc),field(k+'to','Time of day',F.tod)]),
+      field(k+'ac','Action',F.act),field(k+'di','Dialogue or voice-over',F.dia),el('div',{style:'margin-top:10px'},[sv])])}
+  draw();
+  var tools=el('div',{'class':'row',style:'margin-top:14px'});
+  tools.appendChild(el('button',{type:'button','class':'ghost',text:'Show shot list',on:{click:function(ev){busy(ev.target,api('hw.shotlist&campaign='+c.id).then(function(x){if(!x.ok)return;out.textContent='';var t=ta(x.text);t.setAttribute('readonly','');t.setAttribute('aria-label','Shot list');t.style.minHeight='280px';out.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy shot list',on:{click:function(){copyText(x.text)}}})])]))}))}}}));
+  if(staff){var asp=el('select',{'aria-label':'Aspect ratio for shot prompts'},['16:9','9:16','4:5','1:1','2:3'].map(function(x){return el('option',{value:x,text:x})}));
+    tools.appendChild(asp);tools.appendChild(el('button',{type:'button',text:'Make shot prompts',on:{click:function(ev){busy(ev.target,api('hw.prompts',{campaign:c.id,aspect:asp.value}).then(function(x){if(x.ok){toast(x.made?x.made+' shot prompts made as drafts.':'Every shot already has a prompt.');go('camp')}}))}}}))}
+  p.appendChild(tools);p.appendChild(out);
+  if(staff)p.appendChild(sceneForm(null));
+  return p}
+
+/* ---------- Phase 7 (12/08/2026): assignments + My work ---------- */
+function assignLine(a,role,asg,redraw){var box=el('div',{style:'margin-top:6px'});var x=asg[a.id];
+  if(x)box.appendChild(el('div',{'class':'meta'},[el('span',{text:'Assigned to '+x.who+(x.due_date?' · due '+x.due_date:'')+(x.note?' · '+x.note:'')}),x.overdue?el('span',{'class':'pill warn',text:'Overdue'}):null]));
+  if(can(role,'manager')){var b=el('button',{type:'button','class':'ghost small',text:x?'Change who':'Assign'});b.addEventListener('click',function(){busy(b,api('work.members&ws='+a.workspace_id).then(function(j){if(!j.ok)return;
+    var k='as'+a.id+'-',who=el('select',null,[el('option',{value:'',text:'— nobody —'})].concat(j.people.map(function(p){return el('option',{value:String(p.id),text:p.name+' ('+p.role+')'})})));who.value=x?String(x.user_id):'';
+    var due=inp(x?x.due_date:'','','date'),nt=inp(x?x.note:'','What to do'),sv=el('button',{type:'button','class':'small',text:'Save'});
+    sv.addEventListener('click',function(){busy(sv,api('work.assign',{id:a.id,user_id:who.value||null,due_date:due.value,note:nt.value}).then(function(r){if(r.ok){toast(r.assigned?'Assigned.':'Unassigned.');redraw()}}))});
+    box.appendChild(el('div',{'class':'two',style:'margin-top:8px'},[field(k+'w','Who',who),field(k+'d','Due date',due),field(k+'n','Note',nt)]));box.appendChild(el('div',{style:'margin-top:8px'},[sv]));b.remove()}))});box.appendChild(b)}
+  return box}
+function vMyWork(m){m.appendChild(el('h2',{text:'My work',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Creative pieces given to you, overdue first.'}));var h=el('div');m.appendChild(h);
+  api('work.mine').then(function(j){if(!j.ok)return;if(j.note){h.appendChild(el('div',{'class':'panel'},[el('p',{text:j.note})]));return}if(!j.items.length){h.appendChild(el('div',{'class':'panel'},[el('p',{text:'Nothing is assigned to you right now.'})]));return}
+    j.items.forEach(function(x){h.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:x.title}),el('div',{'class':'meta',text:x.ws_name+(x.camp_name?' · '+x.camp_name:'')+' · '+(KIND_LABEL[x.kind]||x.kind)+' · version '+x.version}),
+      el('div',{'class':'row'},[el('span',{'class':'pill '+(x.done?'ok':x.overdue?'warn':''),text:x.done?'Done':x.overdue?'Overdue · was due '+x.due_date:x.due_date?'Due '+x.due_date:'No due date'}),el('span',{'class':'pill '+(AST_PILL[x.status]||''),text:AST_LABEL[x.status]||x.status})]),
+      x.note?el('p',{style:'margin:8px 0 0',text:'Note from '+x.assigned_by+': '+x.note}):null,
+      x.campaign_id?el('div',{style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Open campaign',on:{click:function(){S.campId=x.campaign_id;go('camp')}}})]):null]))})})}
+
+/* ---------- Phase 10 (12/08/2026): report across every business you can see. Entered results only. ---------- */
+function vReport(m){m.appendChild(el('h2',{text:'Report: all businesses',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Totals from the results typed in on each campaign, from real reports. Nothing is estimated.'}));
+  var f=inp('','','date'),t=inp('','','date'),b=el('button',{type:'button',text:'Show'}),h=el('div');
+  m.appendChild(el('div',{'class':'panel'},[el('div',{'class':'two'},[field('rp-f','From',f),field('rp-t','To',t)]),el('div',{style:'margin-top:10px'},[b])]));m.appendChild(h);
+  function tbl(head,rows){var tb=el('tbody');rows.forEach(function(r){tb.appendChild(el('tr',null,r.map(function(c){return el('td',{text:c})})))});return el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,head.map(function(x){return el('th',{text:x})}))]),tb])])}
+  function row(x){return [usd(x.spend_cents),usd(x.revenue_cents),x.roas==null?'—':x.roas+'x',String(x.orders),x.cpa_cents==null?'—':usd(x.cpa_cents)]}
+  function show(){busy(b,api('report.all&from='+encodeURIComponent(f.value)+'&to='+encodeURIComponent(t.value)).then(function(j){if(!j.ok)return;h.textContent='';var T=j.totals;
+    var g=el('div',{'class':'grid'});[['Spend',usd(T.spend_cents)],['Revenue',usd(T.revenue_cents)],['ROAS',T.roas==null?'—':T.roas+'x'],['Orders',String(T.orders)],['Cost per order',T.cpa_cents==null?'—':usd(T.cpa_cents)],['Entries',String(T.entries)]].forEach(function(x){g.appendChild(el('div',{'class':'card'},[el('div',{'class':'meta',text:x[0]}),el('h3',{text:x[1]})]))});h.appendChild(g);
+    if(!j.workspaces.length){h.appendChild(el('div',{'class':'panel'},[el('p',{text:'No results entered for this time yet. Open a campaign and add results from your real reports.'})]));return}
+    h.appendChild(el('div',{'class':'panel'},[el('h3',{text:'By business'}),tbl(['Business','Campaigns','Spend','Revenue','ROAS','Orders','Cost per order'],j.workspaces.map(function(x){return [x.name,String(x.campaigns)].concat(row(x))}))]));
+    h.appendChild(el('div',{'class':'panel'},[el('h3',{text:'By channel'}),tbl(['Channel','Spend','Revenue','ROAS','Orders','Cost per order'],j.channels.map(function(x){return [x.channel].concat(row(x))}))]))}))}
+  b.addEventListener('click',show);show()}
+
+/* ---------- Phase 9 (12/08/2026): AI Product Knowledge & Assessment ---------- */
+function vKB(m){m.appendChild(el('h2',{text:'AI Knowledge',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'The AI tools you use, with the version and price you checked and when. Anything not checked in 30 days says "check again". Quizzes keep your team sharp; answers are graded on the server.'}));
+  var h=el('div');m.appendChild(h);
+  api('kb.list').then(function(j){if(!j.ok)return;var own=j.can_edit;
+    var pp=el('div',{'class':'panel'},[el('h3',{text:'AI tools'})]);h.appendChild(pp);
+    if(!j.products.length)pp.appendChild(el('p',{'class':'muted',text:own?'Empty on purpose: nothing is guessed. Add each tool from its own pricing page.':'The owner has not added tools yet.'}));
+    else{var tb=el('tbody');pp.appendChild(el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,['Tool','Vendor','Type','Version','Price','Checked',''].map(function(x){return el('th',{text:x})}))]),tb])]));
+      j.products.forEach(function(p){tb.appendChild(el('tr',null,[el('td',{text:p.name}),el('td',{text:p.vendor||'—'}),el('td',{text:p.category||'—'}),el('td',{text:p.version||'—'}),el('td',{text:p.price_note||'—'}),
+        el('td',null,[el('span',{text:p.verified_on||'never'}),el('span',{'class':'pill '+(p.stale?'warn':'ok'),text:p.stale?'Check again':'Current'})]),
+        el('td',null,[p.source_url?el('a',{href:p.source_url,target:'_blank',rel:'noopener noreferrer',text:'Source'}):null,own?el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(){prodForm(p)}}}):null])]))})}
+    var pf=el('div');pp.appendChild(pf);
+    function prodForm(p){pf.textContent='';var F={name:inp(p?p.name:''),vendor:inp(p?p.vendor:''),cat:inp(p?p.category:'','Video, voice, image, writing'),ver:inp(p?p.version:''),price:inp(p?p.price_note:'','$29/month'),src:inp(p?p.source_url:'','https://…/pricing'),on:inp(p?p.verified_on:new Date().toISOString().slice(0,10),'','date'),notes:ta(p?p.notes:'')};
+      var sv=el('button',{type:'button',text:p?'Save tool':'Add tool'});sv.addEventListener('click',function(){busy(sv,api('kb.product.save',{id:p?p.id:null,name:F.name.value,vendor:F.vendor.value,category:F.cat.value,version:F.ver.value,price_note:F.price.value,source_url:F.src.value,verified_on:F.on.value,notes:F.notes.value}).then(function(x){if(x.ok){toast('Saved.');go('kb')}}))});
+      var ar=p?el('button',{type:'button','class':'ghost',text:'Archive',on:{click:function(ev){if(!confirm('Archive '+p.name+'?'))return;busy(ev.target,api('kb.product.archive',{id:p.id}).then(function(x){if(x.ok)go('kb')}))}}}):null;
+      pf.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:p?'Edit '+p.name:'Add a tool',style:'font-size:20px'}),el('div',{'class':'two'},[field('kp-n','Name',F.name),field('kp-v','Vendor',F.vendor),field('kp-c','Type',F.cat),field('kp-ve','Version',F.ver),field('kp-p','Price (as shown on their page)',F.price),field('kp-s','Page you checked',F.src),field('kp-o','Date you checked',F.on)]),field('kp-no','Notes',F.notes),el('div',{'class':'row',style:'margin-top:10px'},[sv,ar])]))}
+    if(own)prodForm(null);
+    var qp=el('div',{'class':'panel'},[el('h3',{text:'Quizzes'})]);h.appendChild(qp);var qa=el('div');
+    if(!j.quizzes.length)qp.appendChild(el('p',{'class':'muted',text:own?'No quizzes yet. Write one below.':'No quizzes yet.'}));
+    j.quizzes.forEach(function(q){qp.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:q.title}),el('div',{'class':'meta',text:(q.product?q.product+' · ':'')+pl(q.questions,'question')+' · pass mark '+q.pass_pct+'%'+(q.my_tries?' · your best '+q.my_best+'% in '+q.my_tries+' tries':'')}),
+      el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Take quiz',on:{click:function(ev){take(q,ev.target)}}}),own?el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(ev){busy(ev.target,api('kb.quiz.get&edit=1&id='+q.id).then(function(x){if(x.ok)quizForm(x.quiz)}))}}}):null,
+        own?el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive this quiz? Scores are kept.'))return;busy(ev.target,api('kb.quiz.archive',{id:q.id}).then(function(x){if(x.ok)go('kb')}))}}}):null])]))});
+    qp.appendChild(qa);
+    function take(q,btn){busy(btn,api('kb.quiz.get&id='+q.id).then(function(x){if(!x.ok)return;qa.textContent='';var groups=[];var f=el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:x.quiz.title,style:'font-size:22px'})]);
+      x.quiz.questions.forEach(function(qq,i){var fs=el('fieldset',{style:'border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 14px'},[el('legend',{text:(i+1)+'. '+qq.q,style:'font-weight:700;padding:0 6px'})]);
+        qq.options.forEach(function(o,k){fs.appendChild(el('label',{'class':'chk',style:'display:flex'},[el('input',{type:'radio',name:'kq'+q.id+'-'+i,value:String(k)}),o]))});groups.push(fs);f.appendChild(fs)});
+      var sb=el('button',{type:'button',text:'Submit answers'});sb.addEventListener('click',function(){var ans=groups.map(function(g){var c=g.querySelector('input:checked');return c?parseInt(c.value,10):null});if(ans.indexOf(null)>=0)return toast('Answer every question.',true);
+        busy(sb,api('kb.quiz.take',{id:q.id,answers:ans}).then(function(r){if(!r.ok)return;r.results.forEach(function(res,i){groups[i].appendChild(el('p',{style:'margin:6px 0 0;color:'+(res.correct?'var(--ok)':'var(--bad)'),text:(res.correct?'✓ Right.':'✗ Right answer: '+x.quiz.questions[i].options[res.right_answer]+'.')+(res.why?' '+res.why:'')}))});
+          f.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[el('span',{'class':'pill '+(r.passed?'ok':'warn'),text:r.score_pct+'% · '+r.right+' of '+r.total+' · '+(r.passed?'Passed':'Not yet (pass mark '+r.pass_pct+'%)')})]));sb.remove()}))});
+      f.appendChild(sb);qa.appendChild(f);sb.scrollIntoView({block:'nearest'})}))}
+    var qf=el('div');h.appendChild(qf);
+    function quizForm(q){qf.textContent='';var ti=inp(q?q.title:'','Example: Video tool basics'),pr=el('select',null,[el('option',{value:'',text:'— any —'})].concat(j.products.map(function(p){return el('option',{value:String(p.id),text:p.name})}))),ps=inp(q?q.pass_pct:80,'80','number');pr.value=q&&q.product_id?String(q.product_id):'';
+      var qs=el('div'),rows=[];function addQ(d){var n=rows.length+1,k='qq'+n+'-';var t=inp(d?d.q:'','The question'),o=ta(d?d.options.join('\n'):''),a=inp(d?d.answer+1:1,'1','number'),w=inp(d?d.why:'','Why (shown after)');o.setAttribute('placeholder','One choice per line (2 to 6)');rows.push([t,o,a,w]);
+        qs.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:'Question '+n,style:'font-size:18px'}),field(k+'q','Question',t),field(k+'o','Choices, one per line',o),el('div',{'class':'two'},[field(k+'a','Right choice number',a),field(k+'w','Why it is right',w)])]))}
+      (q?q.questions:[null]).forEach(addQ);
+      var more=el('button',{type:'button','class':'ghost',text:'Add question',on:{click:function(){addQ(null)}}}),sv=el('button',{type:'button',text:'Save quiz'});
+      sv.addEventListener('click',function(){busy(sv,api('kb.quiz.save',{id:q?q.id:null,title:ti.value,product_id:pr.value,pass_pct:ps.value,questions:rows.map(function(r){return {q:r[0].value,options:r[1].value.split('\n').map(function(s){return s.trim()}).filter(Boolean),answer:(parseInt(r[2].value,10)||1)-1,why:r[3].value}})}).then(function(x){if(x.ok){toast('Quiz saved.');go('kb')}}))});
+      qf.appendChild(el('div',{'class':'panel'},[el('h3',{text:q?'Edit quiz':'Write a quiz'}),el('div',{'class':'two'},[field('qz-t','Title',ti),field('qz-p','About which tool',pr),field('qz-s','Pass mark (%)',ps)]),qs,el('div',{'class':'row',style:'margin-top:10px'},[more,sv])]))}
+    if(own)quizForm(null);
+    var sp=el('div',{'class':'panel'},[el('h3',{text:own?'Scores (everyone)':'My scores'})]);h.appendChild(sp);
+    api('kb.scores').then(function(s){if(!s.ok)return;if(!s.scores.length){sp.appendChild(el('p',{'class':'muted',text:'No attempts yet.'}));return}var tb=el('tbody');sp.appendChild(el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,['When','Who','Quiz','Score',''].map(function(x){return el('th',{text:x})}))]),tb])]));
+      s.scores.forEach(function(r){tb.appendChild(el('tr',null,[el('td',{text:when(r.at)}),el('td',{text:r.who}),el('td',{text:r.title}),el('td',{text:r.score_pct+'%'}),el('td',null,[el('span',{'class':'pill '+(r.passed?'ok':'warn'),text:r.passed?'Passed':'Not yet'})])]))})})})}
 
 function vReview(m){
   m.appendChild(el('h2',{text:'Review queue',style:'font-size:34px'}));
