@@ -316,3 +316,8 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Live: all 60 pages signed out (a fake pass is cleared, no key) and in demo (demo.js once, 0 errors, 0 missing files). That's 120 of 120.
   - The API answers locked without a password (403). A bad pass gets 403. GET redeem gets 405.
 - **Undo:** restore `desk/<page>.html.bak-20261208-cs29`, `desk/factory-link.js.bak-20261208-cs29`, `desk/demo.js.bak-20261208-cs29`. Delete `api/device.php` and `desk/cc-boot.js` only after the pages are restored.
+
+## 12/08/2026 — Fix #30: phone fit for Reach and Social + full test sweep (desk/reach.html, desk/social.html, docs/TEST-REPORT-20261208.md)
+- Reach: on a phone, tables now scroll inside their box (the page was 587 wide on a 390 screen). Social: dropdowns are capped at screen width.
+- **Full live sweep:** 296 checks, all passing. See `docs/TEST-REPORT-20261208.md`.
+- **Undo:** restore `desk/reach.html.bak-20261208-cs30` and `desk/social.html.bak-20261208-cs30`.
