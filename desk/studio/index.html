@@ -105,12 +105,12 @@ var DEPTS=[
  ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Phase 4'],
  ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Phase 6 · links to Print Files and Store Builder today'],
  ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Phase 6 · links to Social and Post Bank today'],
- ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Phase 6'],
+ ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Working now · campaigns, creative pieces, approvals'],
  ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Phase 6'],
  ['brand','Brand Development Studio','Brand kit per workspace: colors, fonts, voice, audience, taglines.','Working now · open any workspace'],
- ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Phase 10'],
- ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Phase 7 · people and access work now'],
- ['library','Creative Intelligence Library','Reusable scenes, shots, prompts and approved assets.','Phase 2']
+ ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Working now · results you enter from real reports'],
+ ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Working now · review queue, versions, people and access'],
+ ['library','Creative Intelligence Library','Reusable scenes, shots, prompts and approved assets.','Working now · Prompt Library']
 ];
 
 function shell(){
@@ -120,6 +120,8 @@ function shell(){
   nav.appendChild(el('div',{'class':'grp',text:'Command'}));
   nav.appendChild(nb('home','Studio Home','★'));
   nav.appendChild(nb('registry','Businesses & Clients','◆'));
+  nav.appendChild(nb('review','Review queue','!'));
+  nav.appendChild(nb('library','Prompt Library','✎'));
   if(S.user.is_owner){nav.appendChild(nb('streams','Income Streams','$'));nav.appendChild(nb('people','People & Access','☰'));nav.appendChild(nb('audit','Audit Log','✓'))}
   nav.appendChild(el('div',{'class':'grp',text:'12 Departments'}));
   DEPTS.forEach(function(d,i){nav.appendChild(nb('dept:'+d[0],d[1],i+1))});
@@ -132,7 +134,7 @@ function shell(){
   $('who').appendChild(el('button',{type:'button','class':'ghost small',text:'Sign out',on:{click:function(){api('auth.logout',{}).then(function(){location.reload()})}}}));
   return main;
 }
-function go(view,wsId){S.view=view;if(wsId!==undefined)S.wsId=wsId;try{history.replaceState(null,'','#'+view+(S.wsId&&view==='ws'?'/'+S.wsId:''))}catch(e){}render()}
+function go(view,wsId){S.view=view;if(wsId!==undefined)S.wsId=wsId;try{history.replaceState(null,'','#'+view+(S.wsId&&view==='ws'?'/'+S.wsId:'')+(S.campId&&view==='camp'?'/'+S.campId:''))}catch(e){}render()}
 
 function render(){
   var main=shell();
@@ -144,6 +146,9 @@ function render(){
   if(v==='people')return vPeople(main);
   if(v==='audit')return vAudit(main);
   if(v==='account')return vAccount(main);
+  if(v==='camp')return vCampaign(main);
+  if(v==='review')return vReview(main);
+  if(v==='library')return vLibrary(main);
   if(v.indexOf('dept:')===0)return vDept(main,v.slice(5));
   vHome(main);
 }
@@ -152,16 +157,20 @@ function load(){return Promise.all([api('ws.list'),api('streams.list')]).then(fu
 
 /* ---------- Views ---------- */
 function vHome(m){
+  var sumRow=el('div',{'class':'row',style:'margin-top:8px'});
   var active=S.ws.filter(function(w){return w.status==='active'});
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:'One studio. Every business. Built by faith.'}),
     el('p',{text:'Every business, store, nonprofit and client has its own private workspace with its own brand kit, files and team access. Pick a workspace to start.'}),
-    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'Phase 1 live: secure foundation'})])]));
+    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'Phase 2 live: campaigns, approvals, library'})]),sumRow]));
+  api('studio.summary',undefined,{quiet:true}).then(function(j){if(!j.ok)return;[[j.campaigns_active+' active campaigns','ok'],[j.assets_review+' waiting for review',j.assets_review?'warn':''],[j.assets_approved+' approved pieces','ok'],[j.library+' library items','']].forEach(function(x){sumRow.appendChild(el('span',{'class':'pill '+x[1],text:x[0]}))})});
   m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'How to use'}),el('ol',{style:'margin:6px 0 0 20px;padding:0;font-size:17px'},[
     el('li',{text:'Open a workspace for the business you are working on.'}),
     el('li',{text:'Fill in its brand kit: colors, fonts, voice and taglines. Every department uses it.'}),
     el('li',{text:'Upload logos and real product photos into that workspace\'s Private files.'}),
     el('li',{text:'Under People & Access, give each team member a role in only the workspaces they need.'}),
-    el('li',{text:'Rename your income streams under Income Streams, and link each workspace to one.'})])]));
+    el('li',{text:'Rename your income streams under Income Streams, and link each workspace to one.'}),
+    el('li',{text:'Inside a workspace, start a Campaign. Make the brief, add creative pieces, send them for review, approve, then enter real results.'}),
+    el('li',{text:'Save your best prompts and hooks in the Prompt Library so every campaign can reuse them.'})])]));
   m.appendChild(el('h3',{text:'Your workspaces',style:'margin-top:22px;font-size:26px'}));
   m.appendChild(wsGrid(active.slice(0,12)));
   m.appendChild(el('h3',{text:'Departments',style:'margin-top:26px;font-size:26px'}));
@@ -219,6 +228,7 @@ function vWorkspace(m){
     if(w.my_role==='owner'){var ar=el('button',{type:'button','class':'ghost',text:w.status==='active'?'Archive workspace':'Restore workspace'});ar.addEventListener('click',function(){busy(ar,api('ws.update',{id:w.id,status:w.status==='active'?'archived':'active'}).then(function(j){if(j.ok){toast('Updated.');load().then(function(){go('ws',w.id)})}}))});row.appendChild(ar)}
     p.appendChild(row)}
   m.appendChild(p);
+  m.appendChild(campaignsPanel(w));
   // Files
   var fp=el('div',{'class':'panel'},[el('h3',{text:'Private files'}),el('p',{'class':'muted',text:'Logos, product photos, scripts, audio and video for this workspace only. Stored off the public web.'})]);
   var list=el('div');fp.appendChild(list);
@@ -289,11 +299,132 @@ function vDept(m,id){
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
   var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
   var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
-  if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
+  var NEW={library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
+  if(NEW[id]){p.appendChild(el('p',{text:id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  else if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
   else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
   m.appendChild(p);
   if(id==='hollywood')m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Waiting on your source documents'}),el('p',{text:'The Scene Director must follow your Hollywood Motion Picture Bible, Script Bible, Scene Variation Bible and Shot Prompt Library. Upload them to Google Drive and this engine will be built from them, not from guesses.'})]));
+}
+
+/* ---------- Phase 2 (12/08/2026): campaigns, assets + approvals, results, brief, review queue, prompt library ---------- */
+var KIND_LABEL={ad_copy:'Ad copy',video_script:'Video script',image_prompt:'Image prompt',video_prompt:'Video prompt',social_post:'Social post',email:'Email',landing_page:'Landing page',flyer:'Flyer',other:'Other'};
+var AST_LABEL={draft:'Draft',in_review:'Waiting for review',changes:'Changes asked',approved:'Approved',published:'Published'};
+var AST_PILL={draft:'',in_review:'warn',changes:'warn',approved:'ok',published:'ok'};
+var CAT_LABEL={image_prompt:'Image prompt',video_prompt:'Video prompt',ad_angle:'Ad angle',hook:'Hook',caption:'Caption',email:'Email',script:'Script',scene:'Scene',shot:'Shot',other:'Other'};
+var RANK={viewer:1,staff:2,producer:3,manager:4,owner:5};
+function can(role,min){return (RANK[role]||0)>=RANK[min]}
+function usd(c){return c==null?'—':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function field(id,label,node){node.id=id;return el('div',null,[el('label',{'for':id,text:label}),node])}
+function ta(v){var n=el('textarea');n.value=v||'';return n}
+function inp(v,ph,type){var n=el('input',{placeholder:ph||'',type:type||'text'});n.value=v==null?'':String(v);return n}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){toast('Copied.')},function(){toast('Select the text and copy it.',true)});toast('Select the text and copy it.',true)}
+
+function campaignsPanel(w){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Campaigns'}),el('p',{'class':'muted',text:'Each campaign holds its brief, its creative pieces with approvals, and its real results.'})]);
+  var list=el('div');p.appendChild(list);
+  api('campaigns.list&ws='+w.id).then(function(j){if(!j.ok)return;if(!j.campaigns.length){list.appendChild(el('p',{'class':'muted',text:'No campaigns yet.'}));return}
+    var g=el('div',{'class':'grid'});j.campaigns.forEach(function(c){var r=c.results;
+      g.appendChild(el('div',{'class':'card'},[el('h3',{text:c.name}),el('div',{'class':'meta',text:(c.start_date||'no start date')+(c.end_date?' to '+c.end_date:'')+' · budget '+(c.budget_cents?usd(c.budget_cents):'not set')}),
+        el('span',{'class':'pill '+(c.status==='active'?'ok':c.status==='done'?'off':'warn'),text:c.status}),el('span',{'class':'pill',text:c.assets.total+' pieces · '+c.assets.approved+' approved'}),
+        r.entries?el('span',{'class':'pill ok',text:'ROAS '+(r.roas==null?'—':r.roas+'x')}):null,
+        el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'small',text:'Open campaign',on:{click:function(){S.campId=c.id;go('camp')}}})])]))});list.appendChild(g)});
+  if(can(w.my_role,'staff')){var n=inp('','Example: Holiday Drop'),b=el('button',{type:'button',text:'Start campaign'});
+    b.addEventListener('click',function(){if(!n.value.trim())return toast('Type a campaign name first.',true);busy(b,api('campaigns.save',{ws:w.id,name:n.value}).then(function(j){if(j.ok){S.campId=j.id;go('camp')}}))});
+    p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[field('nc-name','New campaign name',n),el('div',{style:'align-self:end'},[b])]))}
+  return p}
+
+function vCampaign(m){
+  m.appendChild(el('p',{'class':'muted',text:'Loading campaign…'}));
+  api('campaigns.get&id='+S.campId).then(function(j){m.textContent='';if(!j.ok){m.appendChild(el('p',{text:'Campaign not found.'}));return}
+    var c=j.campaign,role=j.my_role,w=S.ws.filter(function(x){return x.id===c.workspace_id})[0]||{name:'',brand:{}};
+    m.appendChild(el('div',{'class':'row'},[el('button',{type:'button','class':'ghost small',text:'← '+w.name,on:{click:function(){go('ws',c.workspace_id)}}})]));
+    m.appendChild(el('section',{'class':'hero',style:'margin-top:12px'},[el('h2',{text:c.name}),el('p',{text:w.name+' · status: '+c.status+' · your role: '+role}),
+      el('div',{'class':'row',style:'margin-top:12px'},[el('span',{'class':'pill',text:c.assets.total+' creative pieces'}),el('span',{'class':'pill ok',text:c.assets.approved+' approved'}),el('span',{'class':'pill warn',text:c.assets.in_review+' waiting for review'})])]));
+    // Plan
+    var F={name:inp(c.name),goal:ta(c.goal),metric:inp(c.success_metric,'Example: 20 paid orders in 14 days'),audience:ta(c.audience),offer:ta(c.offer),channels:inp(c.channels,'Facebook, Instagram, email'),budget:inp(c.budget_cents?(c.budget_cents/100).toFixed(2):'','150'),start:inp(c.start_date,'','date'),end:inp(c.end_date,'','date')};
+    var st=el('select',null,['planning','active','paused','done'].map(function(s){return el('option',{value:s,text:s})}));st.value=c.status;
+    var edit=can(role,'staff');Object.keys(F).forEach(function(k){if(!edit)F[k].setAttribute('readonly','')});if(!can(role,'manager'))st.disabled=true;
+    var plan=el('div',{'class':'panel'},[el('h3',{text:'Campaign plan'}),el('div',{'class':'two'},[field('c-name','Name',F.name),field('c-metric','Success metric (one number)',F.metric)]),field('c-goal','Goal',F.goal),
+      el('div',{'class':'two'},[field('c-aud','Audience',F.audience),field('c-offer','Offer (who, pain, promise, price, guarantee)',F.offer)]),
+      el('div',{'class':'two'},[field('c-ch','Channels',F.channels),field('c-bud','Budget ($)',F.budget),field('c-st','Start date',F.start),field('c-en','End date',F.end),field('c-stat','Status (manager)',st)])]);
+    var row=el('div',{'class':'row',style:'margin-top:14px'});
+    if(edit){var sv=el('button',{type:'button',text:'Save plan'});sv.addEventListener('click',function(){var body={id:c.id,name:F.name.value,goal:F.goal.value,success_metric:F.metric.value,audience:F.audience.value,offer:F.offer.value,channels:F.channels.value,budget:F.budget.value,start_date:F.start.value,end_date:F.end.value};if(can(role,'manager'))body.status=st.value;busy(sv,api('campaigns.save',body).then(function(r){if(r.ok){toast('Saved.');go('camp')}}))});row.appendChild(sv)}
+    var bb=el('button',{type:'button','class':'ghost',text:'Make creative brief'});var briefBox=el('div');
+    bb.addEventListener('click',function(){busy(bb,api('campaigns.brief&id='+c.id).then(function(r){if(!r.ok)return;briefBox.textContent='';var t=ta(r.brief);t.style.minHeight='320px';t.setAttribute('readonly','');t.setAttribute('aria-label','Creative brief');
+      briefBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy brief',on:{click:function(){copyText(r.brief)}}})])]))}))});
+    row.appendChild(bb);plan.appendChild(row);plan.appendChild(briefBox);m.appendChild(plan);
+    m.appendChild(assetsPanel(c,role));
+    m.appendChild(resultsPanel(c,role));
+  })}
+
+function assetsPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Creative pieces'}),el('p',{'class':'muted',text:'Draft → Waiting for review → Approved → Published. Changing an approved piece makes a new version that needs review again.'})]);
+  var list=el('div');p.appendChild(list);
+  function draw(){api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.assets.length){list.appendChild(el('p',{'class':'muted',text:'No pieces yet.'}));return}
+    j.assets.forEach(function(a){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:(KIND_LABEL[a.kind]||a.kind)+(a.channel?' · '+a.channel:'')+' · version '+a.version+' · '+when(a.updated_at)}),el('span',{'class':'pill '+AST_PILL[a.status],text:AST_LABEL[a.status]||a.status})]);
+      var body=ta(a.body);body.setAttribute('aria-label','Text of '+a.title);var locked=!can(role,'staff')||(a.status==='in_review'&&!can(role,'manager'));if(locked)body.setAttribute('readonly','');box.appendChild(body);
+      var r=el('div',{'class':'row',style:'margin-top:8px'});
+      if(!locked)r.appendChild(el('button',{type:'button','class':'small',text:'Save changes',on:{click:function(ev){busy(ev.target,api('assets.save',{id:a.id,title:a.title,body:body.value}).then(function(x){if(x.ok){toast('Saved.');draw()}}))}}}));
+      if(can(role,'producer')&&(a.status==='draft'||a.status==='changes'))r.appendChild(el('button',{type:'button','class':'small',text:'Send for review',on:{click:function(ev){busy(ev.target,api('assets.submit',{id:a.id}).then(function(x){if(x.ok){toast('Sent for review.');draw()}}))}}}));
+      if(can(role,'manager')&&a.status!=='approved'&&a.status!=='published'){r.appendChild(el('button',{type:'button','class':'small',text:'Approve',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'approve'}).then(function(x){if(x.ok){toast('Approved.');draw()}}))}}}));
+        r.appendChild(el('button',{type:'button','class':'ghost small',text:'Ask for changes',on:{click:function(ev){var n=prompt('What needs to change?');if(!n)return;busy(ev.target,api('assets.review',{id:a.id,decision:'changes',note:n}).then(function(x){if(x.ok){toast('Sent back.');draw()}}))}}}))}
+      if(can(role,'manager')&&a.status==='approved')r.appendChild(el('button',{type:'button','class':'small',text:'Mark published',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'publish'}).then(function(x){if(x.ok){toast('Marked published.');draw()}}))}}}));
+      r.appendChild(el('button',{type:'button','class':'ghost small',text:'Copy',on:{click:function(){copyText(body.value)}}}));
+      var hist=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'History',on:{click:function(ev){busy(ev.target,api('assets.history&id='+a.id).then(function(h){if(!h.ok)return;hist.textContent='';
+        h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
+        h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
+      box.appendChild(r);box.appendChild(hist);list.appendChild(box)})})}
+  draw();
+  if(can(role,'staff')){var kind=el('select',null,Object.keys(KIND_LABEL).map(function(k){return el('option',{value:k,text:KIND_LABEL[k]})})),t=inp('','Example: Hook A, Royalty angle'),ch=inp('','Facebook'),b=ta('');
+    var lib=el('button',{type:'button','class':'ghost small',text:'Insert from Prompt Library',on:{click:function(){go('library')}}});
+    var add=el('button',{type:'button',text:'Add piece'});add.addEventListener('click',function(){if(!t.value.trim())return toast('Give the piece a title.',true);busy(add,api('assets.save',{ws:c.workspace_id,campaign_id:c.id,kind:kind.value,title:t.value,channel:ch.value,body:b.value}).then(function(x){if(x.ok){toast('Added as a draft.');t.value='';b.value='';draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a creative piece',style:'font-size:20px'}),el('div',{'class':'two'},[field('na-k','Kind',kind),field('na-t','Title',t),field('na-c','Channel',ch)]),field('na-b','Text, script or prompt',b),el('div',{'class':'row',style:'margin-top:12px'},[add,lib])]))}
+  return p}
+
+function resultsPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Results'}),el('p',{'class':'muted',text:'Type in the numbers from your real reports (Ads Manager, Stripe, Shopify). Every entry names its source. Nothing is estimated.'})]);
+  var cards=el('div',{'class':'grid'}),tbl=el('div');p.appendChild(cards);p.appendChild(tbl);
+  function draw(){api('results.list&campaign='+c.id).then(function(j){if(!j.ok)return;var t=j.totals;cards.textContent='';tbl.textContent='';
+    [['Spend',usd(t.spend_cents)],['Revenue',usd(t.revenue_cents)],['ROAS',t.roas==null?'—':t.roas+'x'],['Orders',String(t.orders)],['Cost per order',t.cpa_cents==null?'—':usd(t.cpa_cents)],['Cost per click',t.cpc_cents==null?'—':usd(t.cpc_cents)],['Click rate',t.ctr_pct==null?'—':t.ctr_pct+'%']].forEach(function(x){cards.appendChild(el('div',{'class':'card'},[el('div',{'class':'meta',text:x[0]}),el('h3',{text:x[1]})]))});
+    if(!j.results.length){tbl.appendChild(el('p',{'class':'muted',text:'No results entered yet.'}));return}
+    var tb=el('tbody');tbl.appendChild(el('div',{style:'overflow-x:auto;margin-top:12px'},[el('table',null,[el('thead',null,[el('tr',null,['Date','Channel','Spend','Impr.','Clicks','Orders','Revenue','Source',''].map(function(h){return el('th',{text:h})}))]),tb])]));
+    j.results.forEach(function(r){var del=can(role,'manager')?el('button',{type:'button','class':'ghost small',text:'Remove',on:{click:function(ev){if(!confirm('Remove the '+r.day+' entry?'))return;busy(ev.target,api('results.delete',{id:r.id}).then(function(x){if(x.ok)draw()}))}}}):null;
+      tb.appendChild(el('tr',null,[el('td',{text:r.day}),el('td',{text:r.channel}),el('td',{text:usd(+r.spend_cents)}),el('td',{text:String(r.impressions)}),el('td',{text:String(r.clicks)}),el('td',{text:String(r.orders)}),el('td',{text:usd(+r.revenue_cents)}),el('td',{text:r.source}),el('td',null,[del])]))})})}
+  draw();
+  if(can(role,'manager')){var d=inp(new Date().toISOString().slice(0,10),'','date'),ch=inp('','Facebook'),sp=inp('','40','number'),im=inp('','8000','number'),cl=inp('','160','number'),or=inp('','4','number'),rv=inp('','116','number'),src=inp('','Meta Ads Manager');
+    var add=el('button',{type:'button',text:'Add results'});add.addEventListener('click',function(){busy(add,api('results.add',{campaign:c.id,day:d.value,channel:ch.value,spend:sp.value,impressions:im.value,clicks:cl.value,orders:or.value,revenue:rv.value,source:src.value}).then(function(x){if(x.ok){toast('Results added.');[sp,im,cl,or,rv].forEach(function(n){n.value=''});draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a day of results',style:'font-size:20px'}),el('div',{'class':'two'},[field('r-d','Date',d),field('r-ch','Channel',ch),field('r-sp','Spend ($)',sp),field('r-im','Impressions',im),field('r-cl','Clicks',cl),field('r-or','Orders',or),field('r-rv','Revenue ($)',rv),field('r-src','Where these numbers came from',src)]),el('div',{style:'margin-top:12px'},[add])]))}
+  return p}
+
+function vReview(m){
+  m.appendChild(el('h2',{text:'Review queue',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Creative pieces waiting for your OK, oldest first, across every workspace you manage.'}));
+  var holder=el('div');m.appendChild(holder);
+  api('assets.queue').then(function(j){if(!j.ok)return;if(!j.queue.length){holder.appendChild(el('div',{'class':'panel'},[el('p',{text:'Nothing is waiting. Every piece is reviewed.'})]));return}
+    j.queue.forEach(function(a){var body=ta(a.body);body.setAttribute('readonly','');body.setAttribute('aria-label','Text of '+a.title);
+      var r=el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Approve',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'approve'}).then(function(x){if(x.ok){toast('Approved.');go('review')}}))}}}),
+        el('button',{type:'button','class':'ghost small',text:'Ask for changes',on:{click:function(ev){var n=prompt('What needs to change?');if(!n)return;busy(ev.target,api('assets.review',{id:a.id,decision:'changes',note:n}).then(function(x){if(x.ok){toast('Sent back.');go('review')}}))}}}),
+        a.campaign_id?el('button',{type:'button','class':'ghost small',text:'Open campaign',on:{click:function(){S.campId=a.campaign_id;go('camp')}}}):null]);
+      holder.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:a.ws_name+' · '+(KIND_LABEL[a.kind]||a.kind)+' · version '+a.version+' · sent '+when(a.updated_at)}),body,r]))})})}
+
+function vLibrary(m){
+  m.appendChild(el('h2',{text:'Prompt Library',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Your best prompts, hooks, ad angles, captions and scenes, saved once and reused everywhere. Shared items are yours; workspace items stay inside that workspace.'}));
+  var cat=el('select',{'aria-label':'Category'},[el('option',{value:'',text:'All categories'})].concat(Object.keys(CAT_LABEL).map(function(k){return el('option',{value:k,text:CAT_LABEL[k]})}))),q=el('input',{type:'search',placeholder:'Search','aria-label':'Search the library'});
+  var holder=el('div');m.appendChild(el('div',{'class':'filters'},[cat,q]));m.appendChild(holder);
+  var tmr;function draw(){api('library.list&cat='+encodeURIComponent(cat.value)+'&q='+encodeURIComponent(q.value)).then(function(j){holder.textContent='';if(!j.ok)return;if(!j.items.length){holder.appendChild(el('p',{'class':'muted',style:'margin-top:14px',text:'Nothing saved here yet.'}));return}
+    var g=el('div',{'class':'grid'});j.items.forEach(function(it){g.appendChild(el('div',{'class':'card'},[el('h3',{text:it.title}),el('div',{'class':'meta',text:(CAT_LABEL[it.category]||it.category)+' · '+(it.ws_name||'Shared')+' · used '+it.uses+' times'}),
+      el('p',{style:'white-space:pre-wrap;font-size:15px',text:String(it.body).slice(0,400)}),it.tags?el('div',{'class':'meta',text:'Tags: '+it.tags}):null,
+      el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy to use',on:{click:function(ev){busy(ev.target,api('library.use',{id:it.id}).then(function(x){if(x.ok)copyText(x.body)}))}}}),
+        el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive "'+it.title+'"? It is kept, just hidden.'))return;busy(ev.target,api('library.archive',{id:it.id}).then(function(x){if(x.ok)draw()}))}}})])]))});holder.appendChild(g)})}
+  cat.addEventListener('change',draw);q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(draw,250)});draw();
+  var where=el('select',null,(S.user.is_owner?[el('option',{value:'',text:'Shared (all workspaces)'})]:[]).concat(S.ws.filter(function(w){return can(w.my_role,'staff')}).map(function(w){return el('option',{value:String(w.id),text:w.name})})));
+  if(!where.options.length)return;
+  var c2=el('select',null,Object.keys(CAT_LABEL).map(function(k){return el('option',{value:k,text:CAT_LABEL[k]})})),t=inp('','Example: Golden-hour hero shirt shot'),tg=inp('','apparel, hero, faith'),b=ta('');
+  var add=el('button',{type:'button',text:'Save to library'});add.addEventListener('click',function(){busy(add,api('library.save',{ws:where.value||null,category:c2.value,title:t.value,body:b.value,tags:tg.value}).then(function(x){if(x.ok){toast('Saved.');t.value='';b.value='';tg.value='';draw()}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Save something new'}),el('div',{'class':'two'},[field('l-w','Where',where),field('l-c','Category',c2),field('l-t','Title',t),field('l-g','Tags',tg)]),field('l-b','The prompt or text',b),el('div',{style:'margin-top:12px'},[add])]));
 }
 
 /* ---------- Sign-in and first-time setup ---------- */
@@ -314,11 +445,13 @@ function vLogin(setup){
   box.appendChild(form);setTimeout(function(){u2.focus()},50);
 }
 
+function fromHash(){var h=(location.hash||'').slice(1);if(h){var parts=h.split('/');S.view=parts[0];if(parts[1]){if(S.view==='camp')S.campId=parseInt(parts[1],10);else S.wsId=parseInt(parts[1],10)}}}
+window.addEventListener('hashchange',function(){if(S.user&&S.ws){fromHash();render()}});
 function start(){
   api('auth.me',undefined,{quiet:true}).then(function(j){
     if(j.ok){S.user=j.user;
       if(j.user.via==='desk_key'&&!j.user.id){return api('setup.status',undefined,{quiet:true}).then(function(s){if(s.ok&&s.needs_setup)return vLogin(true);load().then(render)})}
-      var h=(location.hash||'').slice(1);if(h){var parts=h.split('/');S.view=parts[0];if(parts[1])S.wsId=parseInt(parts[1],10)}
+      fromHash();
       return load().then(render)}
     if(j._status===503){$('app').textContent='';$('app').appendChild(el('div',{'class':'center'},[el('div',{'class':'panel'},[el('h2',{text:'Almost ready'}),el('p',{text:j.err||'The Creative Studio database is not connected yet.'})])]));return}
     vLogin(false)})}

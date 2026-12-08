@@ -324,3 +324,17 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
 
 ## 12/08/2026 — Final playbook published
 - "Command Center Playbook — Updated 12/08/2026" (private doc): start here, menus, AI Creative Studio, orders → invoice → delivery, tax & ledger, device sign-in and demo, stores and design rules, daily and weekly routines, all 30 fixes, test results, owner action list, Later list, undo steps.
+
+## 12/08/2026 — Fix #31: AI Creative Studio Phase 2 — campaigns, approvals, results, Prompt Library (api/cs/migrations/002_creative.sql, api/cs/modules/creative.php, desk/studio/index.html)
+- **New tables (MySQL, added automatically on the first request):** campaigns, creative assets, asset versions, reviews, library, results. Each one is tied to a workspace.
+- **Campaigns** (inside each workspace): plan (goal, success metric, audience, offer, channels, budget, dates, status). **Make creative brief** merges the plan with the workspace brand kit and the house rules. It's a plain template; no AI and nothing invented.
+- **Creative pieces:** Draft → Waiting for review → Approved → Published. Staff draft, producers send for review, managers approve or ask for changes (a note is required). Editing an approved or published piece makes a new version that needs review again. Every version and decision is kept (History).
+- **Review queue:** everything waiting, oldest first, across the workspaces you manage.
+- **Results:** managers type in real numbers (spend, impressions, clicks, orders, revenue) and must name the source. Totals show ROAS, cost per order, cost per click and click rate.
+- **Prompt Library:** shared items (owner) plus per-workspace items. Search, category filter, "Copy to use" (counts uses), archive (never deleted).
+- **Studio Home:** live counts (active campaigns, waiting for review, approved pieces, library items). Departments 7, 10, 11 and 12 now say "Working now" and open the new tools. The address bar and Back button now move between Studio screens.
+- **Tested:**
+  - API: Phase 2 suite 46 of 46 on SQLite **and on MySQL/MariaDB**. Phase 1 suite 40 of 40 on both. This includes isolation: a client-A manager gets 404 on every client-B campaign, asset, result and library item.
+  - Browser (private copy): 22 of 22. Setup, campaign, brief, piece, review, approve, results (ROAS 2.9x), history, library. Phone 390 wide: no sideways scroll on 4 screens. 0 page errors.
+  - Live: files match, the migration ran (setup.status 200), new actions answer 401 signed out, the migration file answers 403 from the web, and the Studio page has 0 errors at 1366 and 390.
+- **Undo:** restore `desk/studio/index.html.bak-20261208-cs31` and remove `api/cs/modules/creative.php`. The new tables can stay (unused) or be dropped by hand.
