@@ -444,7 +444,8 @@ function visualPanel(c,role){
   sv.addEventListener('click',function(){if(!F.subject.value.trim())return toast('Describe the subject first.',true);busy(sv,api('visual.prompt',body(true)).then(function(j){if(j.ok){toast('Saved as a draft piece.');go('camp')}}))});
   p.appendChild(el('div',{'class':'two'},[field('vp-ty','Type',ty),field('vp-as','Aspect ratio',asp)]));p.appendChild(field('vp-su','Subject',F.subject));
   p.appendChild(el('div',{'class':'two'},[field('vp-se','Setting',F.setting),field('vp-li','Lighting',F.lighting),field('vp-ca','Camera',F.camera),field('vp-st','Style',F.style),field('vp-md','Mood',F.mood),mo,field('vp-ng','Also avoid',F.negatives),field('vp-ti','Piece title',F.title)]));
-  p.appendChild(el('label',{text:'Keep these references the same'}));p.appendChild(rb);p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[pv,sv]));p.appendChild(out);
+  p.appendChild(el('label',{text:'Keep these references the same'}));p.appendChild(rb);
+  var aiLine=el('p',{'class':'muted',style:'margin-top:10px'});p.appendChild(aiLine);api('ai.status',undefined,{quiet:true}).then(function(j){if(!j.ok)return;aiLine.textContent=j.configured?'AI pictures: managers can press "Make image (AI)" on a saved image prompt. Used today: '+j.today+' of '+j.daily_limit+'. Studio estimate this month: $'+j.month_usd.toFixed(2)+'. It also counts toward the Pictures limit in Running Costs.':'AI pictures are off: no OpenAI key on the server yet. Add it in the Command Center: AI art › Settings.'});p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[pv,sv]));p.appendChild(out);
   return p}
 function continuity(a,role,box,redraw,btn){busy(btn,api('visual.links&id='+a.id).then(function(j){if(!j.ok)return;box.textContent='';
   var lc=j.last_check,st=j.current_passed?['ok','Continuity passed on version '+j.version]:lc&&lc.version===j.version&&!lc.passed?['warn','Continuity failed on version '+j.version]:['warn',j.refs.length?'Not checked yet on version '+j.version:'No references linked'];
@@ -476,6 +477,10 @@ function assetsPanel(c,role){
         h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
         h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
       var cont=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'Continuity',on:{click:function(ev){continuity(a,role,cont,draw,ev.target)}}}));
+      if(a.kind==='image_prompt'&&a.file_id){var im=el('img',{'class':'refimg',alt:'Picture for '+a.title,style:'max-width:420px'});box.insertBefore(im,body);thumb(a.file_id,im)}
+      if(a.kind==='image_prompt'&&can(role,'manager')&&a.status!=='approved'&&a.status!=='published'){var aq=el('select',{'aria-label':'Picture quality for '+a.title,style:'width:auto;min-height:36px;padding:4px 8px'},[['low','Low · about $0.01'],['medium','Medium · about $0.04'],['high','High · about $0.17']].map(function(x){return el('option',{value:x[0],text:x[1]})}));aq.value='medium';
+        r.appendChild(aq);r.appendChild(el('button',{type:'button','class':'small',text:'Make image (AI)',on:{click:function(ev){var price={low:'0.01',medium:'0.04',high:'0.17'}[aq.value];if(!confirm('This charges about $'+price+' to your OpenAI account. Make the picture?'))return;
+          toast('Making the picture. This can take up to a minute.');busy(ev.target,api('ai.image',{id:a.id,quality:aq.value}).then(function(x){if(x.ok){toast('Picture made (about $'+x.usd_est.toFixed(2)+'). Today: '+x.today+' of '+x.daily_limit+'.');draw()}}))}}}))}
       var asl=el('div');slots.push([a,asl]);box.appendChild(asl);box.appendChild(r);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)});
     api('work.list&campaign='+c.id,undefined,{quiet:true}).then(function(w){if(!w.ok)return;var asg={};w.assignments.forEach(function(x){asg[x.asset_id]=x});slots.forEach(function(sl){sl[1].appendChild(assignLine(sl[0],role,asg,draw))})})})}
   draw();

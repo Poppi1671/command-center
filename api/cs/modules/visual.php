@@ -140,7 +140,7 @@ cs_route('visual.prompt', 'POST', function () {
   if ($keep) { $lines[] = ''; $lines[] = 'KEEP EXACTLY (continuity):'; $lines = array_merge($lines, $keep); }
   if ($photos) { $lines[] = ''; $lines[] = 'REFERENCE PHOTOS (attach these real photos): ' . implode(', ', $photos); }
   $lines[] = ''; $lines[] = 'NEGATIVE: ' . $negAll;
-  $one = $subject . ', ' . implode(', ', array_filter([$F['setting'], $F['lighting'], $F['camera'], $F['style'], $F['mood'], $video ? $F['motion'] : '']))
+  $one = implode(', ', array_filter([$subject, $F['setting'], $F['lighting'], $F['camera'], $F['style'], $F['mood'], $video ? $F['motion'] : ''], function ($x) { return $x !== ''; }))
     . ($refs ? '. Keep exactly: ' . implode('; ', array_map(function ($r) { return $r['name'] . ' (' . trim(preg_replace('/\s+/u', ' ', (string)$r['locked']) ?? '') . ')'; }, $refs)) : '')
     . '. Aspect ' . $aspect . '. Avoid: ' . $negAll . '.';
   $lines[] = ''; $lines[] = 'ONE-LINE VERSION:'; $lines[] = $one;

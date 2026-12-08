@@ -393,3 +393,24 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Browser (private copy): 25 of 25, including the named download, the overdue tag, report totals, quiz grading, phone width 390 on 4 screens with no sideways scroll, and 0 page errors. Screenshots: `docs/website-hero-20261208.png`, `docs/production-board-20261208.png`, `docs/production-board-phone-20261208.png`, `docs/report-all-businesses-20261208.png`, `docs/ai-knowledge-20261208.png`.
   - Live: all 5 files match; setup.status 200 (migration runs); 10 new actions answer 401 signed out; modules and migration answer 403 from the web; Studio page 0 script errors at 1366 and 390.
 - **Undo:** remove `api/cs/modules/production.php`, `ops.php` and `knowledge.php`, then restore `desk/studio/index.html.bak-20261208-cs34`. The new tables can stay (unused).
+
+## 12/08/2026 — Fix #35: AI Creative Studio — "Make image (AI)" with spending guardrails (api/cs/modules/ai.php, api/cs/migrations/005_ai.sql, api/cs/modules/visual.php, desk/studio/index.html)
+- **New button on image prompt pieces: Make image (AI).**
+  - Who can use it: managers and the owner only.
+  - Quality choices: Low (about $0.01), Medium (about $0.04) and High (about $0.17). These prices are estimates.
+  - **It asks before every call:** "This charges about $X to your OpenAI account. Make the picture?"
+  - It uses the OpenAI key already saved for AI art. The key stays on the server and is never sent to the browser.
+  - The picture is saved privately in the workspace's files and attached to the piece as a **new version**. The piece goes back to Draft and needs review, plus the continuity check if it has references.
+- **Guardrails:**
+  - A Studio limit of 20 pictures a day. A failed call doesn't count toward it.
+  - The Running Costs monthly cap for Pictures is checked first, and every picture is logged there.
+  - Each call is recorded with its estimated cost and added to the audit log.
+  - Approved pieces are locked.
+  - The Visual Production panel shows what's been used today and the estimated spend this month.
+- **Bug fixed (from Phase 4):** when optional fields were empty, the one-line prompt read "Gold crown, ." It now joins only the filled-in parts.
+- **Video:** not built. The server holds no video-making service key; D-ID only makes talking avatars.
+- **Tested:**
+  - API: AI suite 23/23 against a **fake OpenAI server (no money spent)**. The full set is 271 tests on SQLite **and** MySQL/MariaDB with 0 failures. Covered: roles, other client gets 404, quality and size sent correctly, the one-line prompt is the one sent, model fallback, plain-English OpenAI refusal, daily limit, Running Costs cap, wrong or missing key, key never returned, approved pieces locked, audit log.
+  - Browser (private copy with the fake OpenAI): 7 of 7. Covered: price shown before spending, picture shown on the piece, version 2 as Draft, gold button, phone 390 with no sideways scroll, 0 errors. Screenshots: `docs/ai-picture-20261208.png`, `docs/ai-picture-phone-20261208.png`.
+  - Live: all 4 files match; setup.status 200 (migration runs); ai.status and ai.image answer 401 signed out; the module answers 403 from the web; Studio page 0 script errors at 1366 and 390. **Not tested live:** a real paid picture, since that would spend money. Press it once yourself on a Low-quality piece.
+- **Undo:** remove `api/cs/modules/ai.php`, then restore `desk/studio/index.html.bak-20261208-cs35` and `api/cs/modules/visual.php.bak-20261208-cs35`. The `cs_ai_runs` table can stay.
