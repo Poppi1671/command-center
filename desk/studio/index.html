@@ -50,6 +50,8 @@ main{padding:24px clamp(16px,3vw,36px);overflow:auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row > *{flex:0 0 auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin:6px 14px 6px 0;color:var(--cream)}.chk input{width:22px;height:22px;min-height:22px;margin:0;accent-color:#C9A24E}
+.fit{font-size:13px;margin-top:4px;color:var(--gold2)}.fit.over{color:#ff9b8a;font-weight:700}
 .panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(13,31,45,.85);margin-top:18px}
 .panel h3{font-size:24px;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -100,13 +102,13 @@ var TYPE_LABEL={business:'Business',income_stream:'Income stream',store:'Store',
 /* ---------- The twelve departments + platform areas. Status text is honest: only Phase 1 areas work today. ---------- */
 var DEPTS=[
  ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Phase 3 · waiting on your four Hollywood source documents'],
- ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Phase 5'],
- ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Phase 6'],
+ ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Phase 5 · links to Site Factory today'],
+ ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Working now · Content Factory: strategy sheet'],
  ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Phase 4'],
- ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Phase 6 · links to Print Files and Store Builder today'],
- ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Phase 6 · links to Social and Post Bank today'],
+ ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Working now · Content Factory: product launch kit'],
+ ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Working now · Content Factory: 11 platform versions'],
  ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Working now · campaigns, creative pieces, approvals'],
- ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Phase 6'],
+ ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Working now · Content Factory: fundraiser kit'],
  ['brand','Brand Development Studio','Brand kit per workspace: colors, fonts, voice, audience, taglines.','Working now · open any workspace'],
  ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Working now · results you enter from real reports'],
  ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Working now · review queue, versions, people and access'],
@@ -299,8 +301,8 @@ function vDept(m,id){
   m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
   var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
   var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
-  var NEW={library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
-  if(NEW[id]){p.appendChild(el('p',{text:id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Pick a workspace, open a campaign, then Results','registry']};
+  if(NEW[id]){p.appendChild(el('p',{text:id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':'Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
   else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
   else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
@@ -355,16 +357,54 @@ function vCampaign(m){
     bb.addEventListener('click',function(){busy(bb,api('campaigns.brief&id='+c.id).then(function(r){if(!r.ok)return;briefBox.textContent='';var t=ta(r.brief);t.style.minHeight='320px';t.setAttribute('readonly','');t.setAttribute('aria-label','Creative brief');
       briefBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy brief',on:{click:function(){copyText(r.brief)}}})])]))}))});
     row.appendChild(bb);plan.appendChild(row);plan.appendChild(briefBox);m.appendChild(plan);
+    m.appendChild(factoryPanel(c,role));
     m.appendChild(assetsPanel(c,role));
     m.appendChild(resultsPanel(c,role));
   })}
+
+/* ---------- Phase 6 (12/08/2026): Content Factory. Drafts from the campaign; every [bracket] is filled by you; nothing invented. ---------- */
+var SPECS=null;function specs(){return SPECS?Promise.resolve(SPECS):api('factory.kits',undefined,{quiet:true}).then(function(j){SPECS=j.ok?j.channels:{};return SPECS})}
+function fitNote(channel,body,box){specs().then(function(sp){var s=null;Object.keys(sp).forEach(function(k){if(sp[k].label===channel)s=sp[k]});if(!s)return;
+  var m=/(?:CAPTION:|SCRIPT:)\n([\s\S]*?)\n\nCALL TO ACTION: ([^\n]*)/;var n=el('div',{'class':'fit',role:'status'});box.appendChild(n);
+  function upd(){var t=body.value,x=m.exec(t),len=x?x[1].replace(/\n\[trimmed to fit: finish this line\]/,'').length+1+x[2].length:t.length;if(channel==='Text message (SMS)'){var y=/\n\n([\s\S]*)$/.exec(t);len=y?y[1].length:t.length}
+    n.textContent=s.label+(x?' (caption + call to action)':'')+': '+len.toLocaleString()+' of '+s.max.toLocaleString()+' characters'+(len>s.max?' · too long, cut it down':'');n.className='fit'+(len>s.max?' over':'')}
+  body.addEventListener('input',upd);upd()})}
+function factoryPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Content Factory'}),el('p',{'class':'muted',text:'Turn this campaign into ready-to-edit drafts. Every [bracket] is something only you know. Nothing is invented, and every piece still goes through review. Running a kit again skips pieces that already exist.'})]);
+  if(!can(role,'staff')){p.appendChild(el('p',{'class':'muted',text:'Your role can read pieces but cannot make them.'}));return p}
+  function run(btn,body){busy(btn,api('factory.make',body).then(function(j){if(!j.ok)return;toast(j.made.length+' drafts added'+(j.skipped.length?' · '+j.skipped.length+' already there':'')+'.');if(j.made.length)go('camp')}))}
+  // 1. Social versions
+  var src=el('select',{id:'fx-src'}),chs=el('div',{role:'group','aria-label':'Platforms'}),sb=el('button',{type:'button',text:'Make platform versions'});
+  var soc=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Social: one piece, every platform'}),el('p',{'class':'muted',text:'Fits the text to each platform\'s length and format. Long text is cut at a sentence and flagged.'}),field('fx-src','Start from this piece',src),el('label',{text:'Platforms'}),chs,el('div',{style:'margin-top:10px'},[sb])]);
+  api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){if(!j.ok)return;var any=false;j.assets.forEach(function(a){if(a.title.indexOf(' · ')>0||!String(a.body||'').trim())return;any=true;src.appendChild(el('option',{value:String(a.id),text:a.title+' ('+(KIND_LABEL[a.kind]||a.kind)+')'}))});
+    if(!any){src.appendChild(el('option',{value:'',text:'Add a piece with text first (below)'}));src.disabled=true;sb.disabled=true}});
+  specs().then(function(sp){Object.keys(sp).forEach(function(k){var cb=el('input',{type:'checkbox',value:k,checked:true});chs.appendChild(el('label',{'class':'chk'},[cb,sp[k].label]))})});
+  sb.addEventListener('click',function(){var pick=[].slice.call(chs.querySelectorAll('input:checked')).map(function(x){return x.value});if(!src.value)return toast('Pick a piece first.',true);if(!pick.length)return toast('Pick at least one platform.',true);run(sb,{campaign:c.id,kit:'social',source:src.value,channels:pick})});
+  // 2. Fundraiser kit
+  var fb=el('button',{type:'button',text:'Make fundraiser kit'});fb.addEventListener('click',function(){run(fb,{campaign:c.id,kit:'fundraiser'})});
+  var fund=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Fundraiser kit (GGFG / GRBH)'}),el('p',{'class':'muted',text:'10 drafts: flyer, outreach email, phone script, 3 follow-ups, group-order steps, launch timeline, thank-you and partnership ask. Uses this campaign\'s goal, offer and dates. No upfront cost, zero risk, we only succeed when you do.'}),fb]);
+  // 3. Product launch kit with live margin
+  var pr=inp('','25','number'),bl=inp('','4.50','number'),pt=inp('','3.00','number'),sh=inp('','0','number'),mg=el('div',{'class':'fit',role:'status'});
+  [pr,bl,pt,sh].forEach(function(n){n.setAttribute('min','0');n.setAttribute('step','0.01');n.addEventListener('input',calc)});
+  function calc(){var P=+pr.value||0;if(!P){mg.textContent='Enter a price to see profit per order.';mg.className='fit';return}var fee=Math.round(P*2.9)/100+0.30,profit=P-(+bl.value||0)-(+pt.value||0)-(+sh.value||0)-fee,pct=Math.round(profit*100/P);
+    mg.textContent='Profit per order: $'+profit.toFixed(2)+' ('+pct+'% margin) after an estimated $'+fee.toFixed(2)+' card fee'+(pct<40?' · under 40%: raise the price or bundle':'');mg.className='fit'+(pct<40?' over':'')}
+  calc();var lb=el('button',{type:'button',text:'Make product launch kit'});lb.addEventListener('click',function(){run(lb,{campaign:c.id,kit:'launch',price:pr.value,blank:bl.value,print:pt.value,ship:sh.value})});
+  var launch=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Product launch kit'}),el('p',{'class':'muted',text:'4 drafts: listing with price and margin, launch checklist, 3-email flow and 3 ad angles.'}),
+    el('div',{'class':'two'},[field('fx-pr','Price ($)',pr),field('fx-bl','Blank cost ($)',bl),field('fx-pt','Print cost ($)',pt),field('fx-sh','Shipping you pay ($)',sh)]),mg,el('div',{style:'margin-top:10px'},[lb])]);
+  // 4. Strategy sheet
+  var vb=el('button',{type:'button','class':'ghost',text:'Show strategy sheet'}),kb=el('button',{type:'button',text:'Save as a piece'}),sBox=el('div');
+  vb.addEventListener('click',function(){busy(vb,api('factory.strategy&id='+c.id).then(function(r){if(!r.ok)return;sBox.textContent='';var t=ta(r.strategy);t.style.minHeight='360px';t.setAttribute('readonly','');t.setAttribute('aria-label','Strategy sheet');sBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy',on:{click:function(){copyText(r.strategy)}}})])]))}))});
+  kb.addEventListener('click',function(){run(kb,{campaign:c.id,kit:'strategy'})});
+  var strat=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Strategy sheet'}),el('p',{'class':'muted',text:'Objective, offer, 4 phases with dates, day 3/7/14 keep-fix-kill checkpoints, revenue ladder, and the real results you entered.'}),el('div',{'class':'row'},[vb,kb]),sBox]);
+  p.appendChild(el('div',{'class':'grid'},[soc,fund,launch,strat]));
+  return p}
 
 function assetsPanel(c,role){
   var p=el('div',{'class':'panel'},[el('h3',{text:'Creative pieces'}),el('p',{'class':'muted',text:'Draft → Waiting for review → Approved → Published. Changing an approved piece makes a new version that needs review again.'})]);
   var list=el('div');p.appendChild(list);
   function draw(){api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.assets.length){list.appendChild(el('p',{'class':'muted',text:'No pieces yet.'}));return}
     j.assets.forEach(function(a){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:(KIND_LABEL[a.kind]||a.kind)+(a.channel?' · '+a.channel:'')+' · version '+a.version+' · '+when(a.updated_at)}),el('span',{'class':'pill '+AST_PILL[a.status],text:AST_LABEL[a.status]||a.status})]);
-      var body=ta(a.body);body.setAttribute('aria-label','Text of '+a.title);var locked=!can(role,'staff')||(a.status==='in_review'&&!can(role,'manager'));if(locked)body.setAttribute('readonly','');box.appendChild(body);
+      var body=ta(a.body);body.setAttribute('aria-label','Text of '+a.title);var locked=!can(role,'staff')||(a.status==='in_review'&&!can(role,'manager'));if(locked)body.setAttribute('readonly','');box.appendChild(body);fitNote(a.channel,body,box);
       var r=el('div',{'class':'row',style:'margin-top:8px'});
       if(!locked)r.appendChild(el('button',{type:'button','class':'small',text:'Save changes',on:{click:function(ev){busy(ev.target,api('assets.save',{id:a.id,title:a.title,body:body.value}).then(function(x){if(x.ok){toast('Saved.');draw()}}))}}}));
       if(can(role,'producer')&&(a.status==='draft'||a.status==='changes'))r.appendChild(el('button',{type:'button','class':'small',text:'Send for review',on:{click:function(ev){busy(ev.target,api('assets.submit',{id:a.id}).then(function(x){if(x.ok){toast('Sent for review.');draw()}}))}}}));
