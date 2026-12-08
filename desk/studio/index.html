@@ -477,11 +477,15 @@ function assetsPanel(c,role){
         h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
         h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
       var cont=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'Continuity',on:{click:function(ev){continuity(a,role,cont,draw,ev.target)}}}));
-      if(a.kind==='image_prompt'&&a.file_id){var im=el('img',{'class':'refimg',alt:'Picture for '+a.title,style:'max-width:420px'});box.insertBefore(im,body);thumb(a.file_id,im)}
+      if(a.file_id)showFile(a,box,body);
+      var hbox=el('div');
+      if(a.kind==='video_prompt')r.appendChild(el('button',{type:'button','class':'ghost small',text:'Make video (Video Express)',on:{click:function(){handoff('ve',a,body.value,hbox)}}}));
+      if(a.kind==='image_prompt')r.appendChild(el('button',{type:'button','class':'ghost small',text:'Make image (Artistly)',on:{click:function(){handoff('ar',a,body.value,hbox)}}}));
+      if(!locked)r.appendChild(attachBtn(a,draw));
       if(a.kind==='image_prompt'&&can(role,'manager')&&a.status!=='approved'&&a.status!=='published'){var aq=el('select',{'aria-label':'Picture quality for '+a.title,style:'width:auto;min-height:36px;padding:4px 8px'},[['low','Low · about $0.01'],['medium','Medium · about $0.04'],['high','High · about $0.17']].map(function(x){return el('option',{value:x[0],text:x[1]})}));aq.value='medium';
         r.appendChild(aq);r.appendChild(el('button',{type:'button','class':'small',text:'Make image (AI)',on:{click:function(ev){var price={low:'0.01',medium:'0.04',high:'0.17'}[aq.value];if(!confirm('This charges about $'+price+' to your OpenAI account. Make the picture?'))return;
           toast('Making the picture. This can take up to a minute.');busy(ev.target,api('ai.image',{id:a.id,quality:aq.value}).then(function(x){if(x.ok){toast('Picture made (about $'+x.usd_est.toFixed(2)+'). Today: '+x.today+' of '+x.daily_limit+'.');draw()}}))}}}))}
-      var asl=el('div');slots.push([a,asl]);box.appendChild(asl);box.appendChild(r);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)});
+      var asl=el('div');slots.push([a,asl]);box.appendChild(asl);box.appendChild(r);box.appendChild(hbox);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)});
     api('work.list&campaign='+c.id,undefined,{quiet:true}).then(function(w){if(!w.ok)return;var asg={};w.assignments.forEach(function(x){asg[x.asset_id]=x});slots.forEach(function(sl){sl[1].appendChild(assignLine(sl[0],role,asg,draw))})})})}
   draw();
   if(can(role,'staff')){var kind=el('select',null,Object.keys(KIND_LABEL).map(function(k){return el('option',{value:k,text:KIND_LABEL[k]})})),t=inp('','Example: Hook A, Royalty angle'),ch=inp('','Facebook'),b=ta('');
@@ -661,6 +665,36 @@ function vKB(m){m.appendChild(el('h2',{text:'AI Knowledge',style:'font-size:34px
     var sp=el('div',{'class':'panel'},[el('h3',{text:own?'Scores (everyone)':'My scores'})]);h.appendChild(sp);
     api('kb.scores').then(function(s){if(!s.ok)return;if(!s.scores.length){sp.appendChild(el('p',{'class':'muted',text:'No attempts yet.'}));return}var tb=el('tbody');sp.appendChild(el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,['When','Who','Quiz','Score',''].map(function(x){return el('th',{text:x})}))]),tb])]));
       s.scores.forEach(function(r){tb.appendChild(el('tr',null,[el('td',{text:when(r.at)}),el('td',{text:r.who}),el('td',{text:r.title}),el('td',{text:r.score_pct+'%'}),el('td',null,[el('span',{'class':'pill '+(r.passed?'ok':'warn'),text:r.passed?'Passed':'Not yet'})])]))})})})}
+
+
+/* ---------- 12/08/2026: hand-off to Artistly and Video Express. Neither app has an API, so the Studio copies a prompt
+   written for that app, opens it in a new tab, and the finished file comes back with "Attach finished file". ---------- */
+function oneLine(t){var m=/ONE-LINE VERSION:\s*\n(.+)/.exec(t||'');return (m?m[1]:String(t||'').replace(/\s+/g,' ')).trim()}
+function aspectOf(a,t){var m=/(1:1|4:5|2:3|9:16|16:9)/.exec((a.channel||'')+' '+(t||''));return m?m[1]:null}
+function handoff(app,a,text,hbox){var p=oneLine(text),asp=aspectOf(a,text),out,url,name,steps;
+  if(app==='ar'){name='Artistly';url='https://app.artistly.ai/ai/image-designer-v6';
+    out=p+' Solid background, clean bold shapes, high contrast, print-ready. No watermark, no extra text, no blur, no licensed characters.';
+    steps=['Press Copy prompt.','Press Open Artistly. Sign in if it asks.','Pick T-Shirt Designs. Click the prompt box, select all, and paste.','Choose High Quality, Private, quantity 1, size '+(asp||'1:1')+'. Press Generate Image.','In about 40 seconds it shows in Personal Designs. Open the full-size view and check every letter. Then press the arrow to download.','Come back here and press Attach finished file.']}
+  else{name='Video Express';url='https://app.videoexpress.ai';out=p;var hz=asp==='16:9';
+    steps=['Press Copy prompt.','Press Open Video Express. Sign in if it asks.','Set the size to '+(hz?'Horizontal 16:9':'Vertical 9:16')+'. Click Create with AI, then Text To Video. (To start from a real product photo, use Create Video From Prompt and pick the photo.)','Paste the prompt. Set Image Type to Photorealistic.','UNCHECK "Share in the public gallery". It is checked by default.','Press Create Video. It takes 3 to 4 minutes. Find it in Media Library, My AI Videos.','Download the clip. Come back here and press Attach finished file.']}
+  hbox.textContent='';var t=ta(out);t.setAttribute('readonly','');t.setAttribute('aria-label','Prompt for '+name);t.style.minHeight='110px';
+  var ol=el('ol',{style:'margin:10px 0;padding-left:22px;font-size:17px;line-height:1.6'});steps.forEach(function(x){ol.appendChild(el('li',{text:x}))});
+  hbox.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:'Make it in '+name,style:'font-size:22px'}),
+    el('p',{'class':'muted',text:name+' has no connection for other apps yet, so you run it in its own tab. These steps stay here while you work.'}),ol,t,
+    el('div',{'class':'row',style:'margin-top:10px'},[el('button',{type:'button',text:'Copy prompt',on:{click:function(){copyText(out)}}}),
+      el('a',{href:url,target:'_blank',rel:'noopener noreferrer','class':'btn',style:'text-decoration:none;display:inline-flex;align-items:center',text:'Open '+name+' ↗'}),
+      el('button',{type:'button','class':'ghost',text:'Close steps',on:{click:function(){hbox.textContent=''}}})])]));
+  hbox.scrollIntoView({block:'nearest'})}
+function attachBtn(a,redraw){var f=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,application/pdf','aria-label':'Finished file for '+a.title,style:'display:none'});
+  var b=el('button',{type:'button','class':'ghost small',text:'Attach finished file',on:{click:function(){f.click()}}});
+  f.addEventListener('change',function(){if(!f.files[0])return;var fd=new FormData();fd.append('ws',String(a.workspace_id));fd.append('file',f.files[0]);toast('Uploading…');
+    busy(b,api('files.upload',fd).then(function(j){if(!j.ok)return;return api('assets.save',{id:a.id,title:a.title,body:a.body,file_id:j.id}).then(function(x){if(x.ok){toast('Attached as a new version. It needs review again.');redraw()}})}))});
+  return el('span',null,[b,f])}
+function showFile(a,box,before){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;
+  fetch(API+'files.download&id='+a.file_id,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var u=URL.createObjectURL(bl),n;
+    if(bl.type.indexOf('video/')===0)n=el('video',{src:u,controls:true,playsinline:true,preload:'metadata','class':'refimg','aria-label':'Video for '+a.title,style:'max-width:420px;aspect-ratio:auto'});
+    else if(bl.type.indexOf('image/')===0)n=el('img',{src:u,'class':'refimg',alt:'Picture for '+a.title,style:'max-width:420px;aspect-ratio:auto'});
+    else n=el('a',{href:u,download:'file',text:'Open the attached file'});box.insertBefore(n,before)}).catch(function(){})}
 
 function vReview(m){
   m.appendChild(el('h2',{text:'Review queue',style:'font-size:34px'}));
