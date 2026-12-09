@@ -415,7 +415,7 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - Live: all 4 files match; setup.status 200 (migration runs); ai.status and ai.image answer 401 signed out; the module answers 403 from the web; Studio page 0 script errors at 1366 and 390. **Not tested live:** a real paid picture, since that would spend money. Press it once yourself on a Low-quality piece.
 - **Undo:** remove `api/cs/modules/ai.php`, then restore `desk/studio/index.html.bak-20261208-cs35` and `api/cs/modules/visual.php.bak-20261208-cs35`. The `cs_ai_runs` table can stay.
 
-## 12/08/2026 — Fix #36 (TESTED, NOT YET LIVE): Video Express and Artistly hand-off in the Studio (desk/studio/index.html)
+## 12/08/2026 — Fix #36 (LIVE 12/09/2026): Video Express and Artistly hand-off in the Studio (desk/studio/index.html)
 - **Neither app has an API**, so the server cannot call them. Instead:
   - **Video prompt pieces:** a "Make video (Video Express)" button.
   - **Image prompt pieces:** a "Make image (Artistly)" button.
@@ -425,3 +425,10 @@ fixpatch-20261028.php) that rewrite live pages when anyone opens them on urbanca
   - **Attach finished file** (staff and up) uploads the downloaded clip or image to the workspace's private files and attaches it as a new version that needs review. Videos play on the piece and images show on it.
 - **Tested** (private copy): 13 of 13. Covered: steps box with 7 Video Express steps, the public-gallery step, the copied prompt is the one-line version only, both direct links open the right app, the Artistly size, close, video and image attach as version 2 with a player or picture, phone 390 with no sideways scroll (also with the steps open), and 0 page errors. Screenshots: `docs/video-express-steps-20261208.png`, `docs/video-express-steps-phone-20261208.png`. No server code changed, so the 271 API tests still apply.
 - **Not live yet:** the Hostinger connector renamed its upload tool during this session, so the upload key could not be refreshed. To ship it: make a backup copy `desk/studio/index.html.bak-20261208-cs36` of the live file, upload this file, then cmp-check it.
+
+### 12/09/2026 — Fix #36 shipped live
+- Fresh upload key. Drift check: the live Studio page matched the pre-change copy byte for byte.
+- Backup uploaded: desk/studio/index.html.bak-20261208-cs36 (verified).
+- Uploaded desk/studio/index.html. Raw read-back matches the repo byte for byte. The public page serves the hand-off code.
+- Live check: 1366 and 390 wide both return 200, with no sideways scroll. The only console error is the expected 401 while signed out.
+- Rollback: copy index.html.bak-20261208-cs36 over index.html.
