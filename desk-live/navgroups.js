@@ -5,24 +5,23 @@
    Businesses menu has labeled sections (window.ccSubs) so each business is easy to spot.
    Old version: navgroups.js (untouched). */
 (function(){
+/* 12/13/2026 Phase 2: 7 menus, every tool listed once (99 -> 74 items). Outside links live on the Registry page.
+   Old menu: navgroups.js.bak-20261213 on the server. */
 var G = [
- ['today', '🏠 Today',      ['a:ccMsgBtn','a:ccHeatBtn','start','dash','a:ccTodayBtn','a:ccCallCalBtn','a:ccHunt2Btn','cal','inbox','q4','cmdview','a:ccAppsBtn']],
- ['sell',  '🛍 Sell',       ['a:ccCheckoutBtn','orders','prod','pf','gang','stock','ship','inv','grp','reviews','subs','sites','a:ccShopifyBtn','build','lab','research','a:ccVitalsBtn']],
- ['make',  '👑 Make',       ['a:ccCreativeBtn','a:ccStudioBtn','studio','art','a:ccImagesBtn','video','a:ccVoicesBtn','a:ccElevenBtn','narr','a:ccCompBtn','a:ccDailyBtn','lib','vault']],
- ['grow',  '📣 Grow',       ['a:ccReachBtn','a:ccViralBtn','social','a:ccSocialBtn','posts','a:ccBankBtn','mkt','amb','wall','a:ccHuntBtn','crm','clients','orl','oe']],
- ['biz',   '🏢 Businesses', ['a:ccFactoryBtn','a:ccPagesBtn','a:xMotion','a:ccCardsBtn','a:ccGraceBtn','a:xCom','a:xShop','a:xPrice','a:xSig','a:xHalT','a:xHalR','a:xVelT','a:xVelR','a:xScripts','a:xBank','a:xAITeam','a:xGPT','a:xManus',
-                              'outreach','fund','leads',
-                              'a:xRides','a:xPD','a:xTS','a:xATS','a:xEATS',
-                              'ac','pub']],
- ['money', '💰 Money & Settings', ['home','a:ccLedgerBtn','costs','stats','data','a:ccTeamBtn','a:ccConnBtn','a:ccLogBtn','whats','setup','auto','tools','play','tidy']]
+ ['today', '🏠 Today', ['dash','start','a:ccMsgBtn','inbox','a:ccTodayBtn','a:ccCallCalBtn','cal','q4','cmdview','a:ccAppsBtn']],
+ ['grow', '📣 Grow', ['a:ccHuntBtn','a:ccCardsBtn','crm','oe','orl','a:ccReachBtn','posts','a:ccBankBtn','a:ccViralBtn','amb','wall']],
+ ['sell', '🛍 Sell', ['orders','prod','stock','ship','inv','reviews','subs','a:ccCheckoutBtn','sites','a:ccShopifyBtn','a:ccVitalsBtn']],
+ ['make', '👑 Make', ['a:ccCreativeBtn','studio','art','pf','video','a:ccElevenBtn','narr','a:ccCompBtn','a:ccDailyBtn','lib']],
+ ['biz', '🏢 Businesses', ['a:ccFactoryBtn','a:ccPagesBtn','a:ccStudioBtn','a:xMotion','a:ccGraceBtn','clients','a:xRides','a:ccHeatBtn','leads','outreach','fund','grp','ac','pub','build','research','lab','a:xGrant']],
+ ['money', '💰 Money', ['home','a:ccLedgerBtn','data','costs']],
+ ['set', '⚙️ Settings', ['a:ccRegistryBtn','a:ccConnBtn','whats','a:ccTeamBtn','a:xAITeam','a:ccLogBtn','auto','setup','play','tidy']]
 ];
 // section labels inside a menu: first token of each section -> label
 window.ccSubs = {
-  sell:  { 'orders': '📦 Orders & Production', 'inv': '🤝 Customers', 'sites': '🏬 Stores & Products' },
-  make:  { 'studio': '🎨 Design', 'video': '🎬 Video & Voice', 'lib': '🗂 Files' },
-  grow:  { 'social': '📣 Marketing', 'a:ccHuntBtn': '🎯 Sales Pipeline' },
-  money: { 'home': '💰 Money', 'a:ccTeamBtn': '⚙️ Settings' },
-  biz: { 'a:ccFactoryBtn': "💻 3G's Web Solutions", 'outreach': '🎉 GGFG Fundraising', 'a:xGrant': '🤲 GRBH Nonprofit', 'a:xRides': '🚗 GPTS & Rides', 'ac': '🎓 Blueprint Academy' } };
+  grow: { 'a:ccHuntBtn': '🎯 Find leads', 'oe': '📨 Reach out', 'posts': '📱 Posts & social' },
+  sell: { 'orders': '📦 Orders', 'reviews': '🤝 Customers', 'a:ccCheckoutBtn': '🏬 Stores' },
+  make: { 'a:ccCreativeBtn': '🎨 Design', 'video': '🎬 Video & voice', 'lib': '🗂 Files' },
+  biz: { 'a:ccFactoryBtn': '💻 3G\'s Web Solutions', 'a:xRides': '🚗 GPTS & Rides', 'leads': '🎉 GGFG Fundraising', 'ac': '🎓 Blueprint & DigiVault', 'build': '👕 Apparel & Gifts4us', 'a:xGrant': '🤲 GRBH Nonprofit' } };
 // one icon on every tab so the list scans evenly (added in front of the name, counts are kept)
 var ICONS = { dash:'📊', cal:'📅', inbox:'📥', q4:'🎯', orders:'🧾', prod:'🖨', stock:'📦', ship:'🚚', gang:'🧩', inv:'💵', grp:'👥', reviews:'⭐', subs:'📧', sites:'🌐', build:'🏗',
   lib:'📁', vault:'🗄', mkt:'📈', crm:'📇', clients:'🤝', outreach:'📞', leads:'📋', home:'💰', costs:'⚙️', stats:'📉', auto:'🤖', tools:'🧰', play:'📘',
@@ -49,8 +48,9 @@ function boot(){
   // hidden on purpose (11/21/2026): 'mkt' opened the same screen as CRM
   // 12/07/2026 audit: hide duplicates (still on the page, just not listed; remove a code here to show it again):
   // mkt = same screen as CRM · a:ccSocialBtn = second Social link · a:ccHunt2Btn = second Lead Hunter · vault and gang open Crown Studio
-  var HIDE = ['mkt', 'a:ccSocialBtn', 'a:ccHunt2Btn', 'vault', 'gang']; HIDE.forEach(function(t){ known[t] = '_hidden'; });
-  var hcss = document.createElement('style'); hcss.textContent = HIDE.map(function(t){ return t.indexOf('a:') === 0 ? 'html body #ccSide nav#tabs > #' + t.slice(2) + ',html body #' + t.slice(2) : 'html body #ccSide nav#tabs > button[data-t="' + t + '"],html body #tabs button[data-t="' + t + '"]'; }).join(',') + '{display:none!important}'; document.head.appendChild(hcss);
+  // 12/13/2026: also hidden: tools kept in All apps only, and outside links (now on the Registry page)
+  var HIDE = ['social', 'mkt', 'a:ccSocialBtn', 'a:ccHunt2Btn', 'vault', 'gang', 'stats', 'a:ccVoicesBtn', 'a:ccImagesBtn', 'tools', 'a:xCom', 'a:xShop', 'a:xPrice', 'a:xSig', 'a:xHalT', 'a:xHalR', 'a:xVelT', 'a:xVelR', 'a:xScripts', 'a:xBank', 'a:xGPT', 'a:xManus', 'a:xPD', 'a:xTS', 'a:xATS', 'a:xEATS']; HIDE.forEach(function(t){ known[t] = '_hidden'; });
+  var hcss = document.createElement('style'); hcss.textContent = HIDE.map(function(t){ return t.indexOf('a:') === 0 ? 'html body #ccSide nav#tabs > #' + t.slice(2) + ',html body #' + t.slice(2) : 'html body #ccSide nav#tabs > [data-t="' + t + '"],html body #tabs [data-t="' + t + '"]'; }).join(',') + '{display:none!important}'; document.head.appendChild(hcss);
   var extra = [].map.call(nav.querySelectorAll('button[data-t]'), function(b){ return b.dataset.t; }).filter(function(t){ return !known[t]; });
   var groups = G.slice(); if (extra.length) { groups.push(['more','➕ More', extra]); extra.forEach(function(t){ known[t] = 'more'; }); }
   window.ccGroups = groups;
@@ -62,7 +62,7 @@ function boot(){
    '#tabs button.tt-ghide,#tabs a.tt-ghide{display:none!important}' +
    '@media(max-width:700px){#ttGroups{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#ttGroups button{flex:0 0 auto;font-size:15px;padding:9px 13px}}';
   document.head.appendChild(css);
-  function ensure(){ heat(); [['ccCreativeBtn','studio/','🎬 AI Creative Studio'],['ccAppsBtn','apps.html','🧩 All apps (every tool)'],['ccLedgerBtn','ledger.html','🧾 Tax & Ledger'],['ccHuntBtn','leads.html','🎯 Lead Hunter'],['ccHunt2Btn','leads.html','🎯 Lead Hunter (find new leads)'],['ccMsgBtn','messages.html','💬 3GS Messages'],['ccStudioBtn','content-studio.html','🎨 3GS Content Studio'],['ccCheckoutBtn','checkout.html','💳 3GS Checkout'],['ccReachBtn','reach.html','📨 3GS Reach'],['ccHeatBtn','heat.html','🔥 Airport Heat'],['ccElevenBtn','eleven.html','🎙 ElevenLabs Studio'],['ccCardsBtn','cards.html','🎴 Card Scans & Leads'],['ccGraceBtn','grace.html','💬 Grace · AI Receptionist'],['ccCompBtn','companion.html','Companion Studio'],['ccViralBtn','viral.html','🚀 Viral Studio'],['ccShopifyBtn','shopify.html','🛒 Shopify'],['ccSocialBtn','social.html','Social Hub'],['ccTodayBtn','today.html','📞 Today\'s Calls'],['ccCallCalBtn','callcal.html','🗓 Call Calendar'],['ccDailyBtn','daily-avatar.html','🌅 Daily Avatar'],['ccFactoryBtn','factory.html','🏭 Site Factory'],['ccTeamBtn','team.html','👥 Team'],['ccConnBtn','connections.html','🔌 Connections'],['ccLogBtn','activity.html','📜 Activity log']].forEach(function(x){ var e = document.getElementById(x[0]); if (!e) { var n = document.getElementById('tabs'); if (!n) return; e = document.createElement('a'); e.id = x[0]; e.href = x[1]; e.textContent = x[2]; n.appendChild(e); } else if (x[0] === 'ccFactoryBtn' && e.textContent !== x[2]) e.textContent = x[2]; }); }
+  function ensure(){ heat(); [['ccCreativeBtn','studio/','🎬 AI Creative Studio'],['ccAppsBtn','apps.html','🧩 All apps (every tool)'],['ccLedgerBtn','ledger.html','🧾 Tax & Ledger'],['ccHuntBtn','leads.html','🎯 Lead Hunter'],['ccHunt2Btn','leads.html','🎯 Lead Hunter (find new leads)'],['ccMsgBtn','messages.html','💬 3GS Messages'],['ccStudioBtn','content-studio.html','🎨 3GS Content Studio'],['ccCheckoutBtn','checkout.html','💳 3GS Checkout'],['ccReachBtn','reach.html','📨 3GS Reach'],['ccHeatBtn','heat.html','🔥 Airport Heat'],['ccElevenBtn','eleven.html','🎙 ElevenLabs Studio'],['ccCardsBtn','cards.html','🎴 Card Scans & Leads'],['ccGraceBtn','grace.html','💬 Grace · AI Receptionist'],['ccCompBtn','companion.html','Companion Studio'],['ccViralBtn','viral.html','🚀 Viral Studio'],['ccShopifyBtn','shopify.html','🛒 Shopify'],['ccSocialBtn','social.html','Social Hub'],['ccTodayBtn','today.html','📞 Today\'s Calls'],['ccCallCalBtn','callcal.html','🗓 Call Calendar'],['ccDailyBtn','daily-avatar.html','🌅 Daily Avatar'],['ccFactoryBtn','factory.html','🏭 Site Factory'],['ccTeamBtn','team.html','👥 Team'],['ccConnBtn','connections.html','🔌 Connections'],['ccLogBtn','activity.html','📜 Activity log'],['ccRegistryBtn','registry.html','🗂 Registry']].forEach(function(x){ var e = document.getElementById(x[0]); if (!e) { var n = document.getElementById('tabs'); if (!n) return; e = document.createElement('a'); e.id = x[0]; e.href = x[1]; e.textContent = x[2]; n.appendChild(e); } else if (x[0] === 'ccFactoryBtn' && e.textContent !== x[2]) e.textContent = x[2]; }); }
   /* Airport Heat spotlight (11/23/2026): featured banner at the top of the Dashboard. */
   function heat(){
     if (!document.getElementById('ccHeatCss')) { var hs = document.createElement('style'); hs.id = 'ccHeatCss'; hs.textContent =

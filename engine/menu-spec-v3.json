@@ -1,0 +1,242 @@
+{
+ "menus": [
+  [
+   "today",
+   "🏠 Today",
+   [
+    [
+     "Today",
+     [
+      "dash",
+      "start",
+      "a:ccMsgBtn",
+      "inbox",
+      "a:ccTodayBtn",
+      "a:ccCallCalBtn",
+      "cal",
+      "q4",
+      "cmdview",
+      "a:ccAppsBtn"
+     ]
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "📣 Grow",
+   [
+    [
+     "🎯 Find leads",
+     [
+      "a:ccHuntBtn",
+      "a:ccCardsBtn",
+      "crm"
+     ]
+    ],
+    [
+     "📨 Reach out",
+     [
+      "oe",
+      "orl",
+      "a:ccReachBtn"
+     ]
+    ],
+    [
+     "📱 Posts & social",
+     [
+      "posts",
+      "a:ccBankBtn",
+      "a:ccViralBtn",
+      "amb",
+      "wall"
+     ]
+    ]
+   ]
+  ],
+  [
+   "sell",
+   "🛍 Sell",
+   [
+    [
+     "📦 Orders",
+     [
+      "orders",
+      "prod",
+      "stock",
+      "ship",
+      "inv"
+     ]
+    ],
+    [
+     "🤝 Customers",
+     [
+      "reviews",
+      "subs"
+     ]
+    ],
+    [
+     "🏬 Stores",
+     [
+      "a:ccCheckoutBtn",
+      "sites",
+      "a:ccShopifyBtn",
+      "a:ccVitalsBtn"
+     ]
+    ]
+   ]
+  ],
+  [
+   "make",
+   "👑 Make",
+   [
+    [
+     "🎨 Design",
+     [
+      "a:ccCreativeBtn",
+      "studio",
+      "art",
+      "pf"
+     ]
+    ],
+    [
+     "🎬 Video & voice",
+     [
+      "video",
+      "a:ccElevenBtn",
+      "narr",
+      "a:ccCompBtn",
+      "a:ccDailyBtn"
+     ]
+    ],
+    [
+     "🗂 Files",
+     [
+      "lib"
+     ]
+    ]
+   ]
+  ],
+  [
+   "biz",
+   "🏢 Businesses",
+   [
+    [
+     "💻 3G's Web Solutions",
+     [
+      "a:ccFactoryBtn",
+      "a:ccPagesBtn",
+      "a:ccStudioBtn",
+      "a:xMotion",
+      "a:ccGraceBtn",
+      "clients"
+     ]
+    ],
+    [
+     "🚗 GPTS & Rides",
+     [
+      "a:xRides",
+      "a:ccHeatBtn"
+     ]
+    ],
+    [
+     "🎉 GGFG Fundraising",
+     [
+      "leads",
+      "outreach",
+      "fund",
+      "grp"
+     ]
+    ],
+    [
+     "🎓 Blueprint & DigiVault",
+     [
+      "ac",
+      "pub"
+     ]
+    ],
+    [
+     "👕 Apparel & Gifts4us",
+     [
+      "build",
+      "research",
+      "lab"
+     ]
+    ],
+    [
+     "🤲 GRBH Nonprofit",
+     [
+      "a:xGrant"
+     ]
+    ]
+   ]
+  ],
+  [
+   "money",
+   "💰 Money",
+   [
+    [
+     "Money",
+     [
+      "home",
+      "a:ccLedgerBtn",
+      "data",
+      "costs"
+     ]
+    ]
+   ]
+  ],
+  [
+   "set",
+   "⚙️ Settings",
+   [
+    [
+     "Settings",
+     [
+      "a:ccRegistryBtn",
+      "a:ccConnBtn",
+      "whats",
+      "a:ccTeamBtn",
+      "a:xAITeam",
+      "a:ccLogBtn",
+      "auto",
+      "setup",
+      "play",
+      "tidy"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "apps_only": [
+  "stats",
+  "a:ccVoicesBtn",
+  "a:ccImagesBtn",
+  "tools"
+ ],
+ "registry": [
+  "a:xCom",
+  "a:xShop",
+  "a:xPrice",
+  "a:xSig",
+  "a:xHalT",
+  "a:xHalR",
+  "a:xVelT",
+  "a:xVelR",
+  "a:xScripts",
+  "a:xBank",
+  "a:xGPT",
+  "a:xManus",
+  "a:xPD",
+  "a:xTS",
+  "a:xATS",
+  "a:xEATS"
+ ],
+ "removed": [
+  "mkt",
+  "a:ccSocialBtn",
+  "a:ccHunt2Btn",
+  "vault",
+  "gang",
+  "social"
+ ]
+}

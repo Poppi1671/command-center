@@ -22,12 +22,13 @@ window.CC_CONFIG = {
 
   /* Businesses menu: each section has a label and the tabs/links that belong to it.
      Tab names are the Command Center's tab codes; links start with "a:" plus the link id below. */
-  sections: [
-    { label: "💻 3G's Web Solutions", items: ['a:ccFactoryBtn','a:ccPagesBtn','a:xMotion','a:ccCardsBtn','a:ccGraceBtn','a:xCom','a:xShop','a:xPrice','a:xSig','a:xHalT','a:xHalR','a:xVelT','a:xVelR','a:xScripts','a:xBank','a:xAITeam','a:xGPT','a:xManus'] },
-    { label: '🎉 GGFG Fundraising',   items: ['outreach','fund','leads'] },
-    { label: '🤲 GRBH Nonprofit',      items: ['a:xGrant'] },   /* 12/07/2026: Grant Machine gets its own section */
-    { label: '🚗 GPTS & Rides',        items: ['a:xRides','a:xPD','a:xTS','a:xATS','a:xEATS'] },
-    { label: '🎓 Blueprint Academy',   items: ['ac','pub'] }
+  sections: [   /* 12/13/2026 Phase 2: one section per business; outside links moved to the Registry page */
+    { label: '💻 3G\'s Web Solutions', items: ['a:ccFactoryBtn','a:ccPagesBtn','a:ccStudioBtn','a:xMotion','a:ccGraceBtn','clients'] },
+    { label: '🚗 GPTS & Rides', items: ['a:xRides','a:ccHeatBtn'] },
+    { label: '🎉 GGFG Fundraising', items: ['leads','outreach','fund','grp'] },
+    { label: '🎓 Blueprint & DigiVault', items: ['ac','pub'] },
+    { label: '👕 Apparel & Gifts4us', items: ['build','research','lab'] },
+    { label: '🤲 GRBH Nonprofit', items: ['a:xGrant'] }
   ],
 
   /* Outside links. id: [label, url]. url '' hides the link. Pages inside the desk use a file name. */
