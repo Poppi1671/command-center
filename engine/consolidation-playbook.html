@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Center consolidation playbook</title>
+<meta name="claude:search" content="An analysis and clean-up plan for a multi-business owner's Command Center. It checks 137 separate tools, sites and documents against the live dashboard, shows which are already inside it, which become library files and which retire, then lays out a yearly operating rhythm and a first-quarter playbook. Navy and gold memo layout with bar rows, tables and a searchable registry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b141b);--ink:light-dark(#0D1F2D,#eef2f5);--mute:light-dark(#4a5a68,#a9b6c1);--gold:light-dark(#8a6a10,#e0bd55);--goldbg:light-dark(#f6efdc,#2a2414);--rule:light-dark(#dfe4e8,#24323d);--panel:light-dark(#f5f7f9,#111d26);--red:light-dark(#b42318,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a);--bar:light-dark(#0D1F2D,#5b7a93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.band{padding:clamp(26px,4vw,50px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.top{background:#0D1F2D;color:#fff}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{margin:0 0 8px;font-size:18px}
+.lede{font-size:19px;color:#d7dee4;max-width:64ch;margin:14px 0 0}.lede b{color:#f1d27a}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:26px}
+.kf div{border-top:2px solid #D4AF37;padding-top:10px}
+.kf b{display:block;font:700 clamp(30px,4vw,42px)/1 "Source Serif 4",Georgia,serif;color:#fff}
+.kf span{font-size:14px;color:#c3ccd4}
+nav.jump{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+@media(min-width:900px){nav.jump{position:sticky;top:0;z-index:5}}
+nav.jump a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+nav.jump a:focus-visible,nav.jump a:hover{outline:2px solid var(--gold)}
+section+section{border-top:1px solid var(--rule)}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.row .nm{font-weight:600;font-size:15px}.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{height:26px;background:var(--panel);border-radius:4px;display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.i1{background:var(--bar)}.i2{background:color-mix(in srgb,var(--bar) 45%,transparent)}.i3{background:var(--gold)}.i4{background:repeating-linear-gradient(45deg,var(--mute) 0 3px,transparent 3px 7px)}
+.row .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .l1::before{background:var(--bar)}.legend .l2::before{background:color-mix(in srgb,var(--bar) 45%,transparent)}.legend .l3::before{background:var(--gold)}.legend .l4::before{background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 4px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.card ol,.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td a{color:var(--gold);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-site{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-indesk{background:var(--goldbg);color:var(--gold)}
+.t-retire{background:var(--panel);color:var(--mute);border:1px solid var(--rule)}
+.phases{display:grid;gap:12px}
+.ph{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:16px;border-left:4px solid var(--gold);background:var(--panel);border-radius:6px}
+.ph b.d{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.ph ul{margin:6px 0 0;padding-left:20px}
+.next{background:var(--goldbg);border-left:4px solid var(--gold);padding:16px 18px;border-radius:6px;font-size:18px}
+.note{font-size:14px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ctl input,.ctl select{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ctl input{flex:1 1 16em}
+.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--gold)}
+#cnt{font-size:14px;color:var(--mute);align-self:center}
+@media(max-width:600px){table{font-size:14px}.row{grid-template-columns:minmax(0,1fr) 3em}.row .track{grid-column:1/-1;grid-row:2}.ph{grid-template-columns:1fr;gap:4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-size:12px;font-weight:600;color:var(--mute)}}
+.t-library{background:color-mix(in srgb,var(--bar) 12%,transparent);color:var(--ink)}
+.op{font-size:19px;max-width:70ch}.op p{margin:0 0 14px}
+</style></head><body>
+
+<header class="band top"><div class="wrap">
+<h1>The Command Center already is the engine. Clean house, don't build a second one.</h1>
+<p class="lede">I checked all 137 artifacts against the live desk on Hostinger. <b>51 are tools the desk already has.</b> 34 are documents that belong in its Library. 31 are old copies. Only 21 are sites and print pieces that live on their own. The mess is not missing tools. It's <b>copies outside the desk and clutter inside it.</b></p>
+<div class="kf">
+<div><b>51</b><span>already inside the desk</span></div>
+<div><b>34</b><span>docs to file in the desk Library</span></div>
+<div><b>31</b><span>old copies to retire</span></div>
+<div><b>21</b><span>sites and print pieces, keep</span></div>
+<div><b>~120</b><span>backup files cluttering the desk (of 369)</span></div>
+</div>
+</div></header>
+
+<nav class="jump" aria-label="Sections"><a href="#opinion">My opinion</a><a href="#found">What I found</a><a href="#clean">Clean house</a><a href="#engine">The 3 missing pieces</a><a href="#year">Yearly rhythm</a><a href="#q1">Q1 playbook</a><a href="#registry">All 137</a><a href="#next">Next move</a></nav>
+
+<section class="band" id="opinion"><div class="wrap op">
+<h2>My true opinion</h2>
+<p><b>Do not build a new engine or a Command Center 2.</b> The desk at urbancanvasapparelco.com/desk already runs your orders, outreach, CRM, posts, grants, Site Factory, Studio, money and tax. Building another hub would give you an eighth place to look.</p>
+<p><b>The artifacts were the workshop, not the product.</b> Most were drafts and previews made while we built desk tools. Once a tool went into the desk, the artifact stayed behind. That's why it feels like things are everywhere.</p>
+<p><b>The desk itself needs a deep clean.</b> 369 files, about 120 of them backup copies, 6 pairs of old and new versions of the same script, 92 menu items plus a "More" menu. It works (294 of 294 checks passed on 12/08), but it's heavy.</p>
+<p><b>The thing actually holding money back is daily use.</b> About 340 leads sit across 5 lists, 0 outreach emails went out, and Q4 profit was −$1 of $25,000 on 12/12. Clean house in December so January is about selling, not building.</p>
+<p><b>Make it a yearly system.</b> One clean desk, one lead queue, one scorecard, and a calendar that resets every quarter and every January.</p>
+</div></section>
+
+<section class="band" id="found"><div class="wrap">
+<h2>What I found, business by business</h2>
+<p class="sub">Each bar is that business's artifacts. Navy is already in the desk. Most of every business is already inside.</p>
+<div class="rows" id="bars"></div>
+<div class="legend"><span class="l1">Already in desk</span><span class="l2">Doc for the Library</span><span class="l3">Site or print piece</span><span class="l4">Retire</span></div>
+<h3 style="margin-top:28px">Tools that live in the desk already</h3>
+<p class="sub">Confirmed against the desk's own files and menu (12/13). These artifacts are now copies.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Desk tab</th><th>Artifacts it already covers</th></tr></thead><tbody id="cov"></tbody></table></div>
+</div></section>
+
+<section class="band" id="clean"><div class="wrap">
+<h2>Clean house: three sweeps</h2>
+<p class="sub">Nothing is deleted until you say so, in one batch. Every sweep keeps an undo copy.</p>
+<div class="two">
+<div class="card"><h3>1. The artifacts (137)</h3><ul>
+<li><b>51 in desk:</b> compare each to its desk tab, carry over anything better, then move to an Archive folder.</li>
+<li><b>34 docs:</b> save as files in the desk Library, grouped by business.</li>
+<li><b>31 old copies:</b> Archive folder now, delete later on your yes.</li>
+<li><b>21 sites and print pieces:</b> keep, and list each in the desk's Registry.</li>
+</ul></div>
+<div class="card"><h3>2. The desk files (369)</h3><ul>
+<li><b>About 120 .bak backups</b> from 12/07 and 12/08: zip into one dated backup, remove from the live folder.</li>
+<li><b>Old and new script pairs:</b> sidebar / sidebar-v2, theme-pack / v3, cf-tools / n3, cf-media / n6, cf-animate / n5, companion-face / v3. Keep the one in use, archive the other.</li>
+<li><b>Preview copies:</b> print-studio-preview.js (161 KB), market.preview-tv.js, vault-lib-preview.js, brandbar.v1.js, connections-classic.html.</li>
+</ul></div>
+<div class="card"><h3>3. The menu (92 items)</h3><ul>
+<li>5 hidden duplicates are still in the code (Marketing, second Social, second Lead Hunter, Art Vault, Gang sheet). Remove them.</li>
+<li>Tabs that fall into "More" get a real home or retire.</li>
+<li>Target: 7 menus, one per job, no tool listed twice, under 70 items.</li>
+</ul></div>
+<div class="card"><h3>4. The repo (this one)</h3><ul>
+<li>It holds mockups, not the real desk. That's why changes have been risky.</li>
+<li>Copy the live desk code into the repo once. From then on every change is tracked, tested and reversible.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="engine"><div class="wrap">
+<h2>The only 3 pieces the desk is missing</h2>
+<p class="sub">These turn 7 separate businesses into one machine. All three go inside the existing desk.</p>
+<div class="two">
+<div class="card"><h3>1. One lead queue: Today › Power Hour</h3>Group leads (122), Outreach Engine (119), CRM (108), Outreach Machine (102) and 3GS Reach (9) merged and deduped into one list. Each lead tagged with its business and scored hot to cold. 20 calls a day, one outcome button per call.</div>
+<div class="card"><h3>2. Registry and Library: Settings › Registry</h3>Every tool, site and document listed once, with its business and its home. Replaces the 3 link libraries. The 34 docs live here as files.</div>
+<div class="card"><h3>3. Weekly Scorecard: Today › Scorecard</h3>Reads the activity log every Monday: calls, emails, orders and dollars per business, with keep, fix or kill. The desk already has activity.html and scoreboard.js to build on.</div>
+</div>
+</div></section>
+
+<section class="band" id="year"><div class="wrap">
+<h2>The yearly rhythm: same system every year</h2>
+<p class="sub">Each quarter opens with a 1-week reset, then 12 weeks of selling. Seasonal peaks are typical for each kind of business, not your past numbers.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Quarter</th><th>Reset week</th><th>Peaks to plan for</th></tr></thead><tbody id="yr"></tbody></table></div>
+<div class="two" style="margin-top:22px">
+<div class="card"><h3>Every week</h3><ul><li>Daily: Power Hour (20 calls) and the 15-minute desk routine.</li><li>Monday: Scorecard, then one email to each list.</li></ul></div>
+<div class="card"><h3>Every reset week</h3><ul><li>Archive spent campaigns. Clear desk backups older than 30 days.</li><li>Set each business's number for the quarter.</li><li>Download the tax CSV for the accountant.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="q1"><div class="wrap">
+<h2>Q1 2027 playbook</h2>
+<p class="sub"><b>Success metric:</b> all ~340 leads worked to an outcome by Jan 31, and $10,000 in Q1 revenue by Mar 31 (my estimate, revisited on day 14).</p>
+<div class="phases" id="ph"></div>
+<h3 style="margin-top:30px">Q1 targets by business (estimates)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Business</th><th>Offer and price</th><th>Q1 target</th><th>Revenue</th><th>Desk tab</th></tr></thead><tbody id="tg"></tbody></table></div>
+<div class="two" style="margin-top:26px">
+<div class="card"><h3>Automation map</h3><ul>
+<li>New lead in any tab → into the queue, deduped → activity log.</li>
+<li>Lead untouched 3 days → Outreach Engine email 1 (25 a day cap) → log.</li>
+<li>Open, click or reply → top of Power Hour → log.</li>
+<li>Call outcome tapped → next follow-up date set → log.</li>
+<li>Order paid on Stripe or Shopify → Order Desk and Scorecard → log.</li>
+<li>Monday 7 AM → Scorecard built → summary email to you.</li>
+</ul></div>
+<div class="card"><h3>Checkpoints and traps</h3><ul>
+<li><b>Day 3:</b> Power Hour used 3 of 3 days? If not, cut to 10 calls.</li>
+<li><b>Day 7:</b> 100 leads worked? Keep. Under 50? Hot leads only.</li>
+<li><b>Day 14:</b> a business with 0 conversations gets one fix. Still 0 at day 28: pause it for Q1.</li>
+<li><b>Traps:</b> building a tool to avoid calls. Buying leads before the 340 are worked. Changing prices mid-campaign.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="registry"><div class="wrap">
+<h2>All 137, sorted</h2>
+<p class="sub">Search or filter. Each title opens the artifact.</p>
+<div class="ctl">
+<input id="q" type="search" placeholder="Search by name" aria-label="Search">
+<select id="fs" aria-label="Business"><option value="">All businesses</option></select>
+<select id="ft" aria-label="Status"><option value="">All statuses</option><option value="indesk">Already in desk</option><option value="library">Doc for the Library</option><option value="site">Site or print piece</option><option value="retire">Retire</option></select>
+<span id="cnt"></span>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Artifact</th><th>Business</th><th>Status</th><th>Home in the desk</th></tr></thead><tbody id="rg"></tbody></table></div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<p class="next"><b>Next move:</b> say <b>"yes, pull the desk"</b>. I copy the live desk code into the repo (read only, the live site doesn't change). Every clean-up step builds on that copy.</p>
+<p class="note">Analysis by Claude, 12/13/2026, from 137 artifacts, the live desk's file list and menu file, the 12/08 playbook and the 12/12 briefing. Lead counts are from 12/12. Revenue targets are estimates. Desk matches are by tool and file name; each is confirmed side by side before an artifact retires.</p>
+</div></section>
+
+<script>{
+const R=[["PZPAhLhBJmZ1HdySVB6ctF", "GPTS website preview", "2026-12-12", "site", "GPTS", "site", ""], ["Mhu16minZgdA7pLLdhnabp", "Uber Black and Lyft Black Playbook", "2026-12-12", "doc", "GPTS", "library", "Make › Library (as a file)"], ["2teKdtdpPEDJa4RfNjr6wm", "GPTS motion card preview", "2026-12-12", "design", "GPTS", "site", ""], ["4WZxLsb5DPXtT4hwHVgu7h", "Command Center briefing", "2026-12-12", "doc", "HQ", "library", "Make › Library (as a file)"], ["QEgs25wMHznCcHEKKM2Znq", "GPTS Digital Card", "2026-12-11", "design", "GPTS", "indesk", "Businesses › Motion Card / Card Scans"], ["WHjPqDDeABcatGn6dYzGdB", "GPTS ride card", "2026-12-11", "design", "GPTS", "indesk", "Businesses › Motion Card / Card Scans"], ["7LD4YY8C7YXsFCpK9e5TgF", "Outreach Command Center", "2026-12-11", "tool", "HQ", "indesk", "Grow › Outreach Engine"], ["CeSJ9Ssg8tkjnibaqFduMX", "How I work with Dr. Graham", "2026-12-11", "doc", "HQ", "library", "Make › Library (as a file)"], ["QX6YnXqz6aSWGUdH8hM8gg", "GPTS Digital Card (older)", "2026-12-03", "design", "GPTS", "retire", ""], ["JAnL36rN8FprjYyANJZDYv", "GPTS Suburban preview", "2026-12-10", "site", "GPTS", "site", ""], ["LF8QE26WYpDgSnpsJ65MZ8", "Instagram Run Board", "2026-12-10", "tool", "HQ", "indesk", "Grow › Social Hub"], ["Xx4xtNgT97uZqH6NT1cS1N", "GPTS Executive Black Car Service Orlando", "2026-12-10", "site", "GPTS", "site", ""], ["MXTszpZUCfcdrM9bgf6avs", "Command Center Playbook (12/08)", "2026-12-08", "doc", "HQ", "indesk", "Money & Settings › Playbook"], ["Sz1C6ywaDfddx7zauWARhA", "Kingdom Standard Ad Studio: Project Brief", "2026-12-05", "doc", "APP", "indesk", "Make › AI Creative Studio"], ["4rY2X5C8uwJvb9te7SPcqW", "The Kingdom 3: Kings & Queens Don't Quit", "2026-12-07", "design", "APP", "indesk", "Make › AI Creative Studio"], ["Wyb1fiJRipkyNqnWKLHMHx", "The Grizzly King: Kingdom Standard", "2026-12-07", "design", "APP", "indesk", "Make › AI Creative Studio"], ["N8k1DqfZckmuSuGUtZPyFq", "Grant Machine Pro", "2026-12-04", "tool", "GRBH", "indesk", "Businesses › GRBH › Grant Machine Pro"], ["8FwicZBSAJv9Rt6tKDoc9B", "Grant Services Engagement Letter", "2026-12-04", "doc", "GRBH", "library", "Make › Library (as a file)"], ["3atSpyykkk943N6mBQMvWV", "Grant Machine Audit", "2026-12-04", "doc", "GRBH", "library", "Make › Library (as a file)"], ["YRvzP44CndLhYNpxpC4sJw", "Grant Machine Pro: Master Prompt", "2026-12-04", "doc", "GRBH", "library", "Make › Library (as a file)"], ["XAC7HiVmegfUmWjgjA7ncr", "Grant Machine: Tool Teardown and Build List", "2026-12-04", "doc", "GRBH", "library", "Make › Library (as a file)"], ["Xbhaeo4R4CTBr5NB3oRjff", "3G's Built By Faith Library", "2026-10-09", "tool", "HQ", "indesk", "Today › All apps + Make › Library"], ["GHmNhyCZy81iXDpnQWbFry", "Batana Glow Preview", "2026-11-26", "site", "APP", "indesk", "Businesses › Site Factory"], ["MnGZisp2UpxgASdzKmERVn", "Threaded Truths Print File Maker", "2026-09-30", "tool", "APP", "indesk", "Sell › Print files"], ["PUgxSKdWNZuBKQJHbKMQVf", "Trend Radar", "2026-09-29", "tool", "APP", "indesk", "Sell › Research"], ["5cuRbU5ceaXvZYgebm6uBz", "Pristine Drive Card", "2026-11-21", "design", "GPTS", "indesk", "Businesses › Motion Card / Card Scans"], ["CZxPDSebMnSrUyPVT9bmu9", "3G's System Review: Auto Parts", "2026-11-29", "doc", "GH", "library", "Make › Library (as a file)"], ["G7DSR9Et2GkermXqWttBTV", "GGFG Introduction", "2026-11-29", "deck", "GGFG", "library", "Make › Library (as a file)"], ["FCQM4ZgyLNemw63GE8vyVA", "CarParts Wholesale API: How We Win", "2026-11-29", "deck", "GH", "library", "Make › Library (as a file)"], ["EZD6zUAnpBGfF5oD1YfRyF", "WOS API Review and Fix Plan: CarParts", "2026-11-29", "doc", "GH", "library", "Make › Library (as a file)"], ["T2kJVCLK7fqfHMXBsRL8XL", "GRBH Card: Pick the Winner", "2026-11-27", "design", "GRBH", "indesk", "Businesses › Motion Card / Card Scans"], ["Jy1kD13KV3hvRnjYy4cLP7", "My Cards: Dr. Robert D Graham", "2026-11-27", "design", "HQ", "indesk", "Businesses › Motion Card / Card Scans"], ["18gPLnpmfxAcuNmVuTi35p", "3G's Live Links", "2026-11-02", "tool", "HQ", "indesk", "Today › All apps + Make › Library"], ["Cwnh1UM9SCB6rStpSs9HCc", "3G's Call Scripts", "2026-11-12", "tool", "WEB", "indesk", "Businesses › 3G’s Web › Scripts"], ["WjkNyd3CX7jR7WjZQ2EE6o", "Gifts4us Black Friday Ad Kit", "2026-11-20", "doc", "APP", "retire", ""], ["QUg1aX6Y7A5ZKbdxMVpkze", "Links & Forms Library", "2026-11-18", "tool", "HQ", "indesk", "Today › All apps + Make › Library"], ["VwJdwDsrJKJYmUKNBR3ysQ", "Never Miss a Call", "2026-11-18", "tool", "WEB", "indesk", "Businesses › Grace AI Receptionist"], ["H2oCkXvBcEkycr45cgpwph", "Dr. Graham QR Wallet", "2026-11-16", "tool", "HQ", "indesk", "Businesses › Motion Card / Card Scans"], ["6BbVHW8E7Dg8fUdZwUwbhs", "GRBH Website Handoff Guide", "2026-11-15", "doc", "GRBH", "library", "Make › Library (as a file)"], ["BPXvxJBaAemCoqfn8PyqRs", "Grahams Rainbows Blessing Hands: Regular", "2026-11-14", "site", "GRBH", "site", ""], ["PjZT3PHYJSaDanmwdVcydn", "Grahams Rainbows Blessing Hands", "2026-11-14", "site", "GRBH", "site", ""], ["9zFcpTzycvLzmDWzcfF47X", "Premium Site Fonts", "2026-11-13", "design", "WEB", "site", ""], ["W58PycnXYcc2BQno1FSZbN", "Plumber Call Sheet", "2026-11-13", "tool", "WEB", "indesk", "Today › Today’s Calls"], ["PvQkXxF8MjGWggz9LbiTU7", "Velvet Paws Sample", "2026-11-13", "site", "WEB", "indesk", "Businesses › Site Factory"], ["2fRtysNx53SZEMxDpmsCzK", "Cha-Ching Call Alarm", "2026-11-11", "tool", "WEB", "indesk", "Businesses › Grace AI Receptionist"], ["8iVsgJv1T96tYdDjZvJvnM", "Airport Heat (newest)", "2026-11-11", "tool", "GPTS", "indesk", "Today › Airport Heat"], ["SqkPrLTHbtysbUTE5FnpAy", "3G's Web Solutions: Presentation Packet", "2026-11-11", "deck", "WEB", "library", "Make › Library (as a file)"], ["BPDHc4ACVjzGLDzhPQiQvR", "3G's Signature Motion", "2026-11-11", "design", "WEB", "indesk", "Businesses › Motion Card / Card Scans"], ["NoKMDMSiG74wExoVQ6sNvv", "3G's Outreach Tracker", "2026-11-10", "sheet", "WEB", "indesk", "Grow › CRM"], ["QqfMtJiJXn9Vhpi7mPimTF", "VA Hiring Kit: Appointment Setter", "2026-11-10", "doc", "WEB", "library", "Make › Library (as a file)"], ["Fxrp15EXt5qFFzJmeNLvYY", "Outreach system tool", "2026-07-26", "design", "HQ", "retire", ""], ["WJDuw6mCk2jiU4pdUZeAoE", "Client Onboarding Package: Kingfield (Sample)", "2026-11-10", "doc", "WEB", "library", "Make › Library (as a file)"], ["MnReyn4vWanEhfgsXdLSBv", "Etlinger Chiropractic Preview", "2026-11-09", "site", "WEB", "indesk", "Businesses › Site Factory"], ["USRCVB8eyst6MfXDgzjcEj", "Airport Heat (11/08)", "2026-11-08", "tool", "GPTS", "retire", ""], ["HnnoC8Mxk3Yga3G154WRRF", "3G's Web Solutions", "2026-11-09", "site", "WEB", "site", ""], ["PVrwxWUzR4tcfP4GVoCXYA", "Frank Stankiewicz, DDS Preview", "2026-11-09", "site", "WEB", "indesk", "Businesses › Site Factory"], ["EWwoARnZK4iyYWbsLXBqvX", "Taylor Smiles Preview", "2026-11-09", "site", "WEB", "indesk", "Businesses › Site Factory"], ["8DBoTypRa3PfGeT2z2J7aD", "Bader Chiropractic Preview", "2026-11-09", "site", "WEB", "indesk", "Businesses › Site Factory"], ["3etbaBhRfJqHo7HnBhyKJQ", "Dental Clinic of Lincoln Park Preview", "2026-11-09", "site", "WEB", "indesk", "Businesses › Site Factory"], ["L2YX3rDiLr2kHemqjBA6m6", "3G's AI Web Solutions: What It Takes to Win", "2026-11-08", "doc", "WEB", "library", "Make › Library (as a file)"], ["Ybpk9gbaJjEqsvvnpTjQox", "AI Web Solutions Pack (public)", "2026-11-06", "site", "WEB", "site", ""], ["59uHFj4vBGzDQFNkbsFing", "Owner Website Presentation", "2026-11-07", "site", "WEB", "indesk", "Businesses › Site Factory"], ["6KT1GWgDKzoP8hvmm9XHU3", "Metro Detroit Rideshare Income Playbook", "2026-11-05", "doc", "GPTS", "library", "Make › Library (as a file)"], ["CfazXGziWQyfqUX8QW5ssq", "Post Approval Sheet", "2026-11-05", "tool", "HQ", "indesk", "Grow › Posts (Post Machine)"], ["GADkakgCQZfZfJrsJfpYBT", "Airport Heat (11/07)", "2026-11-07", "tool", "GPTS", "retire", ""], ["QCFyttiwYvJjjLSdCN1jev", "3G's AI Web Solutions: Launch Playbook", "2026-11-06", "doc", "WEB", "library", "Make › Library (as a file)"], ["SVDu6togVFkXEhmRgL8x1s", "GPTS Detroit Flyer", "2026-11-05", "design", "GPTS", "site", ""], ["8SofqfwxNLVeLw9kGPcZn9", "Post Deck", "2026-11-05", "tool", "HQ", "indesk", "Grow › Posts (Post Machine)"], ["EJPqRDyW74FV5iddGfLZWa", "Command Center Key", "2026-11-03", "doc", "HQ", "indesk", "Money & Settings › Playbook"], ["8ZEiFM2HvFMe9CDKD9vRc7", "Prickly Pear Section Preview", "2026-11-03", "site", "WEB", "indesk", "Businesses › Site Factory"], ["Gza6iKkkLzwwxPyY1hUgkL", "GPTS Detroit Airport Playbook", "2026-11-03", "doc", "GPTS", "library", "Make › Library (as a file)"], ["SaykqPAeSsEAkwgkANjE7L", "GPTS Detroit Outreach Pack", "2026-11-03", "doc", "GPTS", "library", "Make › Library (as a file)"], ["L44AfrLxNyJSMimZLgH21x", "Drop Night", "2026-11-02", "design", "APP", "indesk", "Make › AI Creative Studio"], ["BjdHvUsJabEJZqkbnceNTX", "Street Gallery", "2026-11-02", "design", "APP", "indesk", "Make › AI Creative Studio"], ["KqDUQJ4fquvo7Ph3qYfApg", "Lab Card", "2026-11-02", "design", "APP", "indesk", "Make › AI Creative Studio"], ["BdKDwp6WvMkHdN2Lq3m6iK", "The Outreach Machine", "2026-10-31", "deck", "HQ", "library", "Make › Library (as a file)"], ["6yQP6DqqoHnFbrcQeRCXGQ", "Orlando Group Orders Playbook", "2026-10-26", "doc", "GGFG", "library", "Make › Library (as a file)"], ["BmyGzRiQM1gj6SHd4N188x", "Quotomatic Fishing Content Pack", "2026-10-26", "doc", "HQ", "library", "Make › Library (as a file)"], ["RRjoJrr1VZC1nSBtLqQpZE", "Orlando Bulk Order Campaign", "2026-10-26", "doc", "GGFG", "library", "Make › Library (as a file)"], ["D2kAi5t6AxoYPe1iv4eWcS", "14-Day Organic Money Plan", "2026-10-26", "doc", "HQ", "retire", ""], ["17cHXxYKMSXqHFbCdzzDqU", "GPTS Airport Flyers", "2026-10-25", "design", "GPTS", "site", ""], ["TpTt4uugHgSg6Ko6RCGbmG", "AI Web Solutions: Conversion Accelerator (10/19 b)", "2026-10-19", "site", "WEB", "retire", ""], ["9gd1vyjYBgyXm2cj2LU9Ev", "3G's Command Center (10/25)", "2026-10-25", "tool", "HQ", "retire", ""], ["8zVrHhtvtBEqcFVACq94bf", "Layout B: Top Bar", "2026-10-25", "design", "HQ", "retire", ""], ["3siMM6k7QeZkArHxa8raGR", "Layout C: Card Home", "2026-10-25", "design", "HQ", "retire", ""], ["U8UXbBtaNYYk8RwQGV9NcJ", "Layout A: Sidebar", "2026-10-25", "design", "HQ", "retire", ""], ["XtuMCMLL5QFQczxtp3FVWc", "3G's Command Center v2", "2026-10-25", "tool", "HQ", "retire", ""], ["V3z7HPh4H2AZmaBoPLLd5U", "Everything We Built", "2026-10-23", "doc", "HQ", "library", "Make › Library (as a file)"], ["3YeJwCh4pk56VicomufsJk", "3G's Command Center (10/24)", "2026-10-24", "tool", "HQ", "retire", ""], ["5tzRCshjoYbmsgNDgNn2bf", "Post Command Board", "2026-10-23", "tool", "HQ", "indesk", "Grow › Posts (Post Machine)"], ["BgQAzKzs34pfwnDpgq2eBF", "Ambassador Flyer", "2026-10-22", "design", "APP", "indesk", "Grow › Ambassadors"], ["7ucEJpfDmvKFdH9shyVXyQ", "Art Studio Editor", "2026-10-21", "tool", "APP", "indesk", "Make › Art Studio"], ["2CbfJEmMBmqgsapRhrGPDL", "Gods of Drip Vault", "2026-10-21", "site", "APP", "site", ""], ["UvC6o7VngbLWay6XGMXn9i", "Gods of Drip Picker Demo", "2026-10-21", "tool", "APP", "retire", ""], ["2jhtiyF34dpycibmp4cbjo", "Gods of Drip Prompt Pack", "2026-10-21", "doc", "APP", "library", "Make › Library (as a file)"], ["6LUM9s2gRss5HdL6py1AgT", "Gods of Drip Preview", "2026-10-21", "site", "APP", "retire", ""], ["3gWKkGqk9ab4xwym7DAKmU", "3G's AI Web Solutions: Strategic AI Implementation", "2026-10-20", "site", "GH", "site", ""], ["Kup4NN1HyiZwKKFtnEBUto", "3G's AI Web Solutions (10/20)", "2026-10-20", "site", "WEB", "retire", ""], ["QGmFHBsFdc4t6y1C6CxRn5", "Hero 1: The Transformation", "2026-10-20", "design", "WEB", "site", ""], ["Tx26myNLgn5kV1heEazWva", "Hero 1: The Transformation, Full Size", "2026-10-20", "design", "WEB", "retire", ""], ["GddZQ43zNQihHbxLUkuRbc", "Hero 1: The Transformation (first)", "2026-10-20", "design", "WEB", "retire", ""], ["XqwT3bmHmEgoCjhP7fpGAb", "3G's AI Web Solutions: Expert AI Implementation", "2026-10-20", "site", "WEB", "retire", ""], ["2mTk2uAuAj9Gc1pu4muGb6", "AI Web Solutions: Conversion Accelerator (10/19 c)", "2026-10-19", "site", "WEB", "site", ""], ["KzBixt4pg3TBYnZJHcX5fC", "Conversion Accelerator for Ecommerce (b)", "2026-10-19", "site", "WEB", "retire", ""], ["7FnQUu4Xze7nJzphSkXpSn", "Conversion Accelerator for Ecommerce (a)", "2026-10-19", "site", "WEB", "retire", ""], ["2Gf2LxMXfkP11DJw8iz2r1", "3G's Command Center (10/19)", "2026-10-19", "tool", "HQ", "retire", ""], ["L341o3tjQLRdjTY3nckQ2L", "Header Design Options", "2026-10-18", "design", "HQ", "retire", ""], ["7wgaZLPK15KmDAd4aoDYQi", "Threaded Truths Word Shop", "2026-10-02", "site", "APP", "indesk", "Sell › Word quote files"], ["TQBAakJ8chBmuHmMYK3gN5", "Grand Opening Sales Kit", "2026-10-10", "doc", "APP", "retire", ""], ["7he72MTmqJNG8MKUmNYRKv", "Store Layout Preview", "2026-10-02", "design", "APP", "retire", ""], ["7V4C2T3NCJbUKGW9AyMUVq", "Checkpoint Briefing: Oct 14", "2026-10-14", "deck", "HQ", "retire", ""], ["7aBN8RfCkFniidAW5RspZq", "Blueprint Community Preview", "2026-10-14", "site", "ACAD", "indesk", "Businesses › Site Factory"], ["QRyPVhvaqXpPJQXDo2TpYV", "Blueprint Digital Vault", "2026-10-14", "site", "ACAD", "indesk", "Businesses › Academy"], ["WNqDyfN1hrwgzcJQEEmsBX", "Crown Outreach Engine", "2026-10-13", "tool", "HQ", "indesk", "Grow › Outreach Engine"], ["Kth9h1uhVyMt3Z78N75AwU", "Threaded Truths Share Kit", "2026-10-13", "tool", "APP", "indesk", "Grow › Ambassadors"], ["F2ujWHMdAzNqD7RBrovupe", "Grand Opening Week: Social Posts", "2026-10-12", "doc", "APP", "retire", ""], ["MZz91wf8kuzdfNUWrmQzFo", "Graham Command HQ", "2026-10-11", "tool", "HQ", "retire", ""], ["RB12qqUHX5Hymfkuur7jFD", "Threaded Truths Social Launch Kit", "2026-10-09", "doc", "APP", "retire", ""], ["3G1H64Bjgo14tsZtJFrhW3", "3G's Master Walkthrough & Launch Plan", "2026-10-09", "doc", "HQ", "library", "Make › Library (as a file)"], ["HAadACjktqTspLDHuLjgAL", "3G's Upgrade Pack: Messages & Checklist", "2026-10-08", "doc", "HQ", "retire", ""], ["VrkpKpuiu46e7RKtXi9xYS", "Invoice: 3G's Apparel Group, 10 T-Shirts", "2026-10-08", "doc", "APP", "library", "Make › Library (as a file)"], ["FTtjH4qmpRV2DWtnHDtFan", "Say What You Want Custom T-Shirt Shop", "2026-09-30", "site", "APP", "site", ""], ["3QRehrvvYhUnD5J2xfATCF", "Threaded Truths Profit Calculator", "2026-10-05", "tool", "APP", "indesk", "Money › Money Hub"], ["TPo9qX8ZSR9QhT2AXrmGL6", "Untitled design", "2026-10-05", "design", "HQ", "retire", ""], ["WEqM4hUJXcS8To4CRAQWPQ", "FORSA Safety Vest Quote", "2026-10-02", "doc", "APP", "library", "Make › Library (as a file)"], ["4w9sMxouAUN3giM1Ra1aM8", "Word + Verse Sweatshirt", "2026-09-28", "site", "APP", "site", ""], ["9NahCDdPyxWU5S9GfKCYV3", "GPTS Complete Google Integration Playbook", "2026-09-26", "doc", "GPTS", "library", "Make › Library (as a file)"], ["SWwfPp6r9i8PEzvJzcQUUv", "GPTS Organic Social Media Strategy", "2026-09-26", "doc", "GPTS", "library", "Make › Library (as a file)"], ["WdRTyB8qtP4vPdyW28h4E4", "Airport Transportation Site: Copy Pack", "2026-09-24", "doc", "GPTS", "library", "Make › Library (as a file)"], ["BZAy5YqxwoCXzcW8XrjmcX", "GPTS Tri-Fold Brochure", "2026-09-26", "design", "GPTS", "site", ""], ["71B6Rdu22iGgEMY4sBnetJ", "GPTS Business Card", "2026-09-26", "design", "GPTS", "site", ""], ["2ScVKTbNm6dShMFk7QfhRr", "GPTS Introduction Letter", "2026-09-25", "doc", "GPTS", "library", "Make › Library (as a file)"], ["CFPB7gDpyfXEDeyJdDokGa", "Grahams Pristine Transportation: Book Instantly", "2026-09-25", "site", "GPTS", "site", ""], ["9vsGTAotVmZhpsHTMfsP21", "File Manager Upload Guide", "2026-09-25", "doc", "HQ", "library", "Make › Library (as a file)"], ["BWQne7vM1z4mUBnm32Q4jG", "GPTS Airport Landing Page", "2026-09-25", "design", "GPTS", "site", ""], ["LU9RCavEG3b4YMGdRCwZQZ", "GGFG Grant Intelligence Engine", "2026-08-31", "tool", "GRBH", "indesk", "Businesses › GRBH › Grant Machine Pro"], ["Tx6t8h8mvNCAe1Nk5X8ZCo", "GRBH Grant Tracker", "2026-08-31", "tool", "GRBH", "indesk", "Businesses › GRBH › Grant Machine Pro"]];
+const NM={HQ:"Command Center and ops",WEB:"3G's Web Solutions",APP:"Apparel and Gifts4us",GPTS:"GPTS / Pristine Drive",GRBH:"GRBH (501c3)",GH:"Graham & Hall AI",GGFG:"GGFG Fundraising",ACAD:"Blueprint and DigiVault"};
+const ST={indesk:"Already in desk",library:"Doc for Library",site:"Site / print",retire:"Retire"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=id=>"https://claude.ai/artifact/"+id;
+const keys=Object.keys(NM),cls=["indesk","library","site","retire"];
+const max=Math.max(...keys.map(k=>R.filter(r=>r[4]==k).length));
+document.getElementById('bars').innerHTML=keys.map(k=>{const s=R.filter(r=>r[4]==k),c=t=>s.filter(r=>r[5]==t).length;return `<div class="row"><div class="nm">${NM[k]}</div><div class="track" role="img" aria-label="${cls.map(t=>c(t)+' '+ST[t]).join(', ')}">${cls.map((t,i)=>`<i class="i${i+1}" style="width:${c(t)/max*100}%"></i>`).join('')}</div><div class="v">${s.length}</div></div>`}).join('');
+const homes={};R.filter(r=>r[5]=="indesk").forEach(r=>(homes[r[6]]=homes[r[6]]||[]).push(r));
+document.getElementById('cov').innerHTML=Object.entries(homes).sort((a,b)=>b[1].length-a[1].length).map(([h,L])=>`<tr><td data-l="Desk tab"><b>${esc(h)}</b></td><td data-l="Covers">${L.map(r=>`<a href="${url(r[0])}">${esc(r[1])}</a>`).join(' · ')}</td></tr>`).join('');
+const YR=[["Q1 · Jan–Mar","First week of January: full annual reset","New Year course launches (Academy), spring fundraisers booked (GGFG), small businesses spend new budgets (Web, Graham & Hall), spring break and conventions (GPTS), Easter apparel orders start"],
+["Q2 · Apr–Jun","First week of April","Easter, Mother's Day, Father's Day and graduation apparel; wedding and prom rides (GPTS); end-of-year school fundraisers"],
+["Q3 · Jul–Sep","First week of July","Back-to-school fundraisers and team orders (GGFG, apparel), fall grant deadlines (GRBH), church fall events"],
+["Q4 · Oct–Dec","First week of October","Black Friday and Christmas (apparel, Gifts4us), Giving Tuesday and year-end giving (GRBH), holiday airport travel (GPTS), next year's plan in December"]];
+document.getElementById('yr').innerHTML=YR.map(y=>`<tr><td data-l="Quarter"><b>${esc(y[0])}</b></td><td data-l="Reset">${esc(y[1])}</td><td data-l="Peaks">${esc(y[2])}</td></tr>`).join('');
+const PH=[["Phase 1 · Prepare","Dec 14–20 · Claude, your yes","Copy the live desk into the repo. Confirm each of the 51 desk matches side by side. Move the 31 old copies to an Archive folder. Freeze: no new tools."],
+["Phase 2 · Clean house","Dec 21–31 · Claude, screenshots to you","Zip the ~120 desk backups. Retire old script pairs and preview copies. Trim the menu to 7 menus. File the 34 docs in the Library. Build the Registry."],
+["Phase 3 · Launch","Jan 2–14 · You, 1 hour a day","Power Hour live with the one merged lead queue. Outreach Engine on at 25 emails a day. First Scorecard Monday Jan 4."],
+["Phase 4 · Optimize","Jan 15–Feb 28 · You and Claude","Keep, fix or kill each business at day 14 and day 28. Clear the 12/12 urgent items: TH-THEE logo reply, livery insurance, Lyft documents, Google Ads verification (due Dec 29), one GPTS airport price."],
+["Phase 5 · Scale","Mar 1–31 · Automation","Double what worked. Top up Lead Hunter credit only after the queue is worked. Run the April reset from the Scorecard."]];
+document.getElementById('ph').innerHTML=PH.map(p=>`<div class="ph"><div><b>${esc(p[0])}</b><b class="d">${esc(p[1])}</b></div><div>${esc(p[2])}</div></div>`).join('');
+const TG=[["GGFG","No-cost fundraiser with group apparel","4 fundraisers from 122 group leads","$3,000","Group leads, Group Orders"],
+["3G's Web","Preview site, then $997 or 3×$349 + $97/mo","4 closes, 3 on retainer","$4,500","Power Hour, Site Factory"],
+["GPTS","Flat-rate airport rides, one price","25 booked rides","$1,750","Rides, Airport Heat"],
+["Blueprint / DigiVault","Free ebook, $6.99 mini, $27–$97 vault","1 email sequence, 25 sales","$500","Reach, Academy"],
+["Graham & Hall AI","AI setup, 3 tiers","1 pilot client","$250","CRM, Proposals"],
+["Apparel / Gifts4us","Faith tees and group orders","Folded into GGFG orders","in GGFG","Order Desk"],
+["GRBH","Grants and donors","SAM.gov done, 2 grants submitted","grant-dependent","Grant Machine Pro"]];
+document.getElementById('tg').innerHTML=TG.map(t=>`<tr><td data-l="Business"><b>${esc(t[0])}</b></td><td data-l="Offer">${esc(t[1])}</td><td data-l="Target">${esc(t[2])}</td><td data-l="Revenue">${esc(t[3])}</td><td data-l="Tab">${esc(t[4])}</td></tr>`).join('');
+const fs=document.getElementById('fs');fs.innerHTML+=keys.map(k=>`<option value="${k}">${NM[k]}</option>`).join('');
+const q=document.getElementById('q'),ft=document.getElementById('ft');
+function draw(){const s=q.value.trim().toLowerCase();const L=R.filter(r=>(!s||r[1].toLowerCase().includes(s))&&(!fs.value||r[4]==fs.value)&&(!ft.value||r[5]==ft.value));
+document.getElementById('cnt').textContent=L.length+" of "+R.length;
+document.getElementById('rg').innerHTML=L.map(r=>`<tr><td data-l="Artifact"><a href="${url(r[0])}">${esc(r[1])}</a></td><td data-l="Business">${esc(NM[r[4]])}</td><td data-l="Status"><span class="tag t-${r[5]}">${ST[r[5]]}</span></td><td data-l="Home">${esc(r[6]||'Keep as its own page')}</td></tr>`).join('');}
+[q,fs,ft].forEach(e=>e.addEventListener('input',draw));draw();
+}</script>
+</body></html>
