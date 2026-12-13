@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Advanced settings · Command Center</title>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<style>
+:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#14110D;--mute:#5E5648;--line:#E6DCC8;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A;--red:#B42318;--ok:#1E6B4F}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:var(--gold2);padding:14px 20px;display:flex;align-items:center;gap:14px}
+header a{color:var(--gold2);text-decoration:none;font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:8px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:.04em}
+main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+h2{font-size:22px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:19px}
+.st{border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px}
+.st.on{background:#DDF1E7;color:var(--ok)}.st.off{background:#FDE2E1;color:var(--red)}
+.mute{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+input{font:inherit;flex:1 1 260px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;min-height:48px;background:#fff}
+button{font:700 17px system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;cursor:pointer;background:var(--gold);color:var(--ink);min-height:48px}
+button.ghost{background:transparent;border:2px solid var(--gold)}
+.msg{font-weight:700;margin:8px 0 0}.err{color:var(--red)}.good{color:var(--ok)}
+.warn{border-left:6px solid var(--red)}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Command Center</a><h1>🔌 CONNECTIONS</h1></header>
+<main>
+  <div id="gate" class="card" hidden><b>Sign in first.</b> Open the <a href="index.html">Command Center</a>, sign in with the desk password, then come back here.</div>
+  <div id="app" hidden>
+    <p class="mute">Every service this system uses, and whether it is connected. Secret keys are never shown, only <b>Connected</b> or <b>Missing</b>. Paste a new one and press Save.</p>
+    <div id="groups"></div>
+  </div>
+</main>
+<script>
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function api(a, body){ return fetch('../api/keys.php?a=' + a, {method: body ? 'POST' : 'GET', headers: {'X-TT-Key': K, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {error: 'Could not reach the server.'}; }); }
+  if (!K) { $('gate').hidden = false; return; }
+  var G = [['security', '🔒 Security'], ['ai', '🤖 AI tools'], ['email', '📧 Email'], ['site', '🌐 Website'], ['pay', '💳 Payments']];
+  function load(){
+    api('status').then(function(d){
+      if (d.error) { $('gate').hidden = false; $('gate').innerHTML = '<b>' + esc(d.error) + '</b>'; return; }
+      $('app').hidden = false;
+      $('groups').innerHTML = G.map(function(g){
+        var ks = d.keys.filter(function(k){ return k.group === g[0]; }); if (!ks.length) return '';
+        return '<h2>' + g[1] + '</h2>' + ks.map(function(k){
+          return '<div class="card' + (k.name === 'TT_ADMIN_KEY' ? ' warn' : '') + '"><div class="top"><b>' + esc(k.label) + '</b><span class="st ' + (k.set ? 'on' : 'off') + '">' + (k.set ? 'Connected' : 'Missing') + '</span>' +
+            (k.from === 'page' ? '<span class="mute">saved here</span>' : '') + '</div><div class="mute">' + esc(k.help) + (k.value ? ' Now: <b>' + esc(k.value) + '</b>' : '') + '</div>' +
+            (k.editable ? '<div class="row"><input type="' + (k.secret ? 'password' : 'text') + '" id="v-' + k.name + '" autocomplete="off" placeholder="' + (k.name === 'TT_ADMIN_KEY' ? 'New desk password (16+ characters)' : 'Paste new value') + '"><button data-save="' + k.name + '">Save</button>' + (k.from === 'page' ? '<button class="ghost" data-clear="' + k.name + '">Undo</button>' : '') + '</div><p class="msg" id="m-' + k.name + '"></p>' : '') + '</div>';
+        }).join('');
+      }).join('');
+    });
+  }
+  $('groups').addEventListener('click', function(e){
+    var s = e.target.closest('button[data-save]'), c = e.target.closest('button[data-clear]');
+    if (s) { var n = s.dataset.save, v = $('v-' + n).value.trim(), m = $('m-' + n);
+      if (!v) { m.textContent = 'Paste a value first.'; m.className = 'msg err'; return; }
+      if (n === 'TT_ADMIN_KEY' && !confirm('Change the desk password now? Write the new one down first. Every device will need the new one.')) return;
+      api('save', {name: n, value: v}).then(function(d){
+        if (d.error) { m.textContent = d.error; m.className = 'msg err'; return; }
+        if (d.relogin) { try { sessionStorage.setItem('ttDesk', v); } catch (x) {} K = v; }
+        m.textContent = d.relogin ? 'Desk password changed. You stay signed in here.' : 'Saved.'; m.className = 'msg good'; setTimeout(load, 900);
+      }); }
+    if (c) { var n2 = c.dataset.clear; if (!confirm('Go back to the value in the server file?')) return; api('clear', {name: n2}).then(function(){ load(); }); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

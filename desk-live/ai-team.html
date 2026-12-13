@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Team · Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--cream:#F9F5EF;--paper:#FFFDF9;--cream2:#F2EBDF;--navy:#1A3A5C;--ink:#0D1F2D;--muted:#4F5B66;--gold:#D4AF37;--goldd:#A9831F;--green:#2E7D5E;--line:#E6DCC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Public Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.55}
+.wrap{width:min(1180px,100%);margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{position:sticky;top:0;z-index:5;background:rgba(249,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.logo{font-family:Fraunces,serif;font-weight:700;color:var(--navy);font-size:21px;text-decoration:none}
+.logo i{color:var(--goldd);font-style:italic}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--cream2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px "Public Sans",sans-serif;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;background:var(--gold);color:#1b1405}
+.btn.out{background:transparent;border:2px solid var(--gold);color:var(--goldd)}
+.btn.go{background:var(--green);color:#fff}
+h1{font-family:Fraunces,serif;font-size:clamp(38px,5.4vw,64px);color:var(--navy);line-height:1.05;letter-spacing:-.02em}
+h1 i{color:var(--goldd)}
+h2{font-family:Fraunces,serif;font-size:clamp(28px,3.4vw,40px);color:var(--navy);margin-bottom:14px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--goldd)}
+section{padding-block:40px}
+.hero{padding-block:46px 26px}
+.hero p{max-width:720px;color:var(--muted);margin-top:12px;font-size:19px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
+.card.lead{border-top:5px solid var(--gold)}
+.card h3{font-size:22px;color:var(--navy);margin:6px 0 4px}
+.role{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--goldd)}
+.card ul{margin:12px 0 18px 20px;color:var(--muted)}
+.card li{margin:4px 0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--green);background:#E7F2EC;border-radius:999px;padding:5px 12px}
+.status.warn{color:#8a5a00;background:#FBF0D6}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;min-width:0}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:16px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1405;font-weight:800;display:grid;place-items:center}
+.step b{display:block;color:var(--navy);margin-top:8px}
+.step span{color:var(--muted);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.jc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.jc h4{color:var(--navy);font-size:19px}
+.jc .who{font-size:13px;font-weight:800;color:var(--goldd);letter-spacing:.1em;text-transform:uppercase}
+.jc pre{white-space:pre-wrap;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);margin:10px 0 12px;max-height:180px;overflow:auto}
+.band{background:var(--cream2)}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;list-style:none}
+.rules li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.rules li:before{content:"✓ ";color:var(--green);font-weight:800}
+.sched{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font-family:Fraunces,serif;font-size:44px;color:var(--navy);line-height:1}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:980px){.grid3,.chain{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid3,.chain,.cards,.rules{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="./">Command <i>Center</i></a>
+ <nav aria-label="Main">
+  <a href="#team">Team</a><a href="#chain">The chain</a><a href="#cards">Job cards</a><a href="#rules">Rules</a>
+  <a class="btn" href="./">← Back to desk</a>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <span class="eyebrow">3G's Web Solutions · AI Team</span>
+ <h1>Three AIs. <i>One</i> quarterback.</h1>
+ <p>Claude runs the plan. ChatGPT writes. Manus researches. Every one of them knows the same prices, brand rules and playbook. Nothing gets sent, posted or paid without your yes.</p>
+</div></section>
+
+<section id="team" style="padding-top:10px"><div class="wrap">
+ <div class="grid3">
+  <div class="card lead">
+   <span class="role">Quarterback</span><h3>Claude</h3>
+   <span class="status"><span class="dot"></span>Running · $100 plan</span>
+   <ul><li>Plans the work and checks every result</li><li>Builds and launches the websites</li><li>Drives ChatGPT and Manus in your Chrome</li><li>Sends emails only on your yes</li></ul>
+   <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+  </div>
+  <div class="card">
+   <span class="role">Writer</span><h3>ChatGPT</h3>
+   <span class="status"><span class="dot"></span>Synced · project "3G's Command"</span>
+   <ul><li>Call openers and text messages</li><li>Copy variations and subject lines</li><li>Proofreads before you see anything</li><li>Ad art and image prompts</li></ul>
+   <a class="btn" href="https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project" target="_blank" rel="noopener">Open ChatGPT project</a>
+  </div>
+  <div class="card">
+   <span class="role">Researcher</span><h3>Manus</h3>
+   <span class="status"><span class="dot"></span>Synced · 2 skills loaded</span>
+   <ul><li>Lead lists with real site problems</li><li>Market and competitor research</li><li>Long build jobs</li><li>Skills: 3gs-lead-list, 3gs-playbook</li></ul>
+   <a class="btn" href="https://manus.im/app" target="_blank" rel="noopener">Open Manus</a>
+  </div>
+ </div>
+</div></section>
+
+<section id="chain" class="band"><div class="wrap">
+ <span class="eyebrow">The default sales run</span>
+ <h2>From cold list to call list</h2>
+ <div class="chain">
+  <div class="step"><b>Manus finds 10 leads</b><span>Card A. Real site problem and proof link for each one.</span></div>
+  <div class="step"><b>Claude verifies</b><span>Opens every site. Drops any row it can't confirm.</span></div>
+  <div class="step"><b>ChatGPT writes openers</b><span>Card B. One call opener and one text per lead.</span></div>
+  <div class="step"><b>Claude builds previews</b><span>Site Factory preview for the best leads, plus your call list.</span></div>
+  <div class="step"><b>You call</b><span>4–6 PM block. Goal: "Yes, text me the link."</span></div>
+ </div>
+ <div class="card" style="margin-top:22px">
+  <div class="sched">
+   <div><span class="role">Scheduled task</span><div class="big">5:41 AM</div><span style="color:var(--muted)">Weekdays · "3G's morning lead chain"</span></div>
+   <div style="flex:1;min-width:240px;color:var(--muted)">Runs the chain and sends you the top 3 calls by 8 AM. To let it drive ChatGPT and Manus, your computer and Chrome must be on, and "Require this computer" must be turned on for the task in the Claude desktop app.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="cards"><div class="wrap">
+ <span class="eyebrow">Copy and paste</span>
+ <h2>Job cards</h2>
+ <div class="cards">
+  <div class="jc"><span class="who">Manus</span><h4>A · Lead list</h4>
+<pre id="cA">Use the 3gs-lead-list skill.
+Trade: dentists
+Area: Riverview, MI
+How many: 10
+Return the CSV only.</pre>
+   <button class="btn out" data-copy="cA">Copy</button> <a class="btn" href="https://manus.im/app" target="_blank" rel="noopener">Open Manus</a></div>
+  <div class="jc"><span class="who">ChatGPT</span><h4>B · Openers</h4>
+<pre id="cB">Run Card B (Openers) from 3gs-job-cards.md on this CSV:
+[paste the lead CSV here]</pre>
+   <button class="btn out" data-copy="cB">Copy</button> <a class="btn" href="https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project" target="_blank" rel="noopener">Open ChatGPT</a></div>
+  <div class="jc"><span class="who">ChatGPT</span><h4>C · Reviewer</h4>
+<pre id="cC">Run Card C (Reviewer) from 3gs-job-cards.md on this:
+[paste the email, script or site copy]</pre>
+   <button class="btn out" data-copy="cC">Copy</button> <a class="btn" href="https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project" target="_blank" rel="noopener">Open ChatGPT</a></div>
+  <div class="jc"><span class="who">ChatGPT</span><h4>D · Copy variations</h4>
+<pre id="cD">Run Card D (Copy variations) from 3gs-job-cards.md.
+Business: 3G's Web Solutions
+I need: [headline / ad / post / subject line] about [topic]</pre>
+   <button class="btn out" data-copy="cD">Copy</button> <a class="btn" href="https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project" target="_blank" rel="noopener">Open ChatGPT</a></div>
+  <div class="jc"><span class="who">ChatGPT</span><h4>E · Ad graphics</h4>
+<pre id="cE">Run Card E (Ad graphics) from 3gs-job-cards.md.
+Ad for: [business]
+Size: [1080x1080 / 1080x1920]
+Message: [one line]</pre>
+   <button class="btn out" data-copy="cE">Copy</button> <a class="btn" href="https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project" target="_blank" rel="noopener">Open ChatGPT</a></div>
+  <div class="jc"><span class="who">Manus</span><h4>F · Research</h4>
+<pre id="cF">Use the 3gs-playbook skill. Run Card F (Research).
+Question: [what you want to know]
+Return a 1-page summary, a fact table and the sources you opened.</pre>
+   <button class="btn out" data-copy="cF">Copy</button> <a class="btn" href="https://manus.im/app" target="_blank" rel="noopener">Open Manus</a></div>
+ </div>
+</div></section>
+
+<section id="rules" class="band"><div class="wrap">
+ <span class="eyebrow">Same rules for all three</span>
+ <h2>The guardrails</h2>
+ <ul class="rules">
+  <li>Nothing is sent, posted, paid or deleted without your yes</li>
+  <li>No passwords, card numbers or API keys typed by any AI</li>
+  <li>Public business info only on lead lists</li>
+  <li>No fake reviews, stats, leads or "24/7 assistant" claims</li>
+  <li>Green only on call, book, buy and money buttons</li>
+  <li>Real photos only on client websites</li>
+  <li>Price line: "You can start for $349"</li>
+  <li>Every plan meets the Playbook Standard</li>
+ </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Command Center · AI Team · Built By Faith · Helping People Help Themselves</div></footer>
+<div class="toast" id="toast">Copied</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.dataset.copy).innerText, el=document.getElementById('toast');
+ function ok(){el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1400)}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){sel(t);ok()})}else{sel(t);ok()}
+ function sel(x){var a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+})});
+</script>
+</body>
+</html>

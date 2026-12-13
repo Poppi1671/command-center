@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Launch Checklist · Command Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="toolkit/tk.css?v=1">
+<style>
+.pick{display:grid;gap:14px;grid-template-columns:1fr;align-items:end}
+@media (min-width:760px){.pick{grid-template-columns:minmax(0,1fr) auto}}
+.newp{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+@media (min-width:760px){.newp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.newp .full{grid-column:1/-1}
+.sum{margin-top:18px;display:grid;gap:10px}
+.sum h2{font-size:clamp(26px,5vw,34px);margin:0}
+.sum .meta{color:var(--mute);font-size:16px;overflow-wrap:anywhere}
+.prog{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px}
+.ready{background:var(--green);color:#fff;border-radius:var(--r);padding:16px 18px;font:600 22px/1.3 var(--serif)}
+.ready small{display:block;font:500 16px/1.5 var(--sans);margin-top:4px}
+.items{list-style:none;margin:18px 0 60px;padding:0;display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:var(--r);padding:8px 16px 14px}
+.item.done{border-left-color:var(--gold);background:#FFFCF3}
+.item .check{font-weight:700;font-size:18px}
+.item .how{margin:0 0 0 40px;color:var(--mute);font-size:16px}
+.item .who{margin:6px 0 0 40px;font-size:16px;color:var(--navy);font-weight:600}
+.item .nrow{margin:10px 0 0 40px;display:flex;gap:8px;flex-wrap:wrap}
+.item .nrow .in{flex:1 1 200px}
+@media (max-width:420px){.item .how,.item .who,.item .nrow{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/desk/">&larr; Command Center</a><span class="sp"></span><span class="brand"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="" width="36" height="36"><span class="bt">3G's Web Solutions</span></span></div></header>
+
+<div id="gate" class="gate card" hidden><b>Sign in first.</b><a href="/desk/?go=launch">Tap here to sign in</a></div>
+
+<main id="app" class="wrap" hidden>
+  <div class="head">
+    <div class="eyebrow">Client toolkit</div>
+    <h1>Launch checklist</h1>
+    <p>Pick a client project and tick each check before the site goes live. Every tick is saved with who did it and when.</p>
+  </div>
+
+  <section class="card" aria-labelledby="pickH">
+    <h2 id="pickH" class="sr">Choose a project</h2>
+    <div class="pick">
+      <div><label class="lb" for="proj">Project</label><select class="in" id="proj"><option value="">Loading…</option></select></div>
+      <button class="btn btn--line" type="button" id="newBtn" aria-expanded="false" aria-controls="newForm">+ New project</button>
+    </div>
+    <form id="newForm" class="newp" novalidate hidden>
+      <div id="newErr" class="err full" role="alert" hidden></div>
+      <div><label class="lb" for="nName">Client name</label><input class="in" id="nName" maxlength="80" autocomplete="off" required></div>
+      <div><label class="lb" for="nBiz">Business</label><input class="in" id="nBiz" maxlength="120" autocomplete="off"></div>
+      <div><label class="lb" for="nUrl">Website address</label><input class="in" id="nUrl" maxlength="300" inputmode="url" placeholder="https://" autocomplete="off"></div>
+      <div class="full"><label class="lb" for="nNotes">Notes (optional)</label><textarea class="in" id="nNotes" maxlength="2000"></textarea></div>
+      <div class="row full"><button class="btn" type="submit" id="nSave">Save project</button><button class="btn btn--line" type="button" id="nCancel">Cancel</button></div>
+    </form>
+  </section>
+
+  <section id="work" hidden aria-labelledby="pName">
+    <div class="sum">
+      <h2 id="pName"></h2>
+      <div class="meta" id="pMeta"></div>
+      <div class="row"><button class="btn btn--line" type="button" id="editBtn">Edit project details</button></div>
+      <div class="prog"><span id="progTxt" aria-live="polite"></span><span id="progPct"></span></div>
+      <div class="bar" role="progressbar" aria-labelledby="progTxt" aria-valuemin="0" id="bar"><span id="barFill" style="width:0"></span></div>
+      <div class="ready" id="ready" role="status" hidden>Ready to launch<small>Every check is done. Get Robert's yes, then go live.</small></div>
+    </div>
+    <ul class="items" id="items"></ul>
+  </section>
+
+  <p id="empty" class="card" hidden>No projects yet. Tap <b>+ New project</b> to add the first client.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="toolkit/tk.js?v=1"></script>
+<script>
+(function(){
+  var $ = TK.$, esc = TK.esc;
+  if (!TK.gate()) return;
+
+  // Keep the keys in step with PJ_ITEMS in api/projects.php.
+  var ITEMS = [
+    ['speed', 'Speed pass', 'Run the site in PageSpeed Insights (pagespeed.web.dev) on Mobile. Aim for 90 or higher; fix big images first.'],
+    ['mobile', 'Works on a small phone (360px)', 'Open the site on a phone, or the browser phone view at 360 wide. No sideways scrolling, buttons easy to tap.'],
+    ['headings', 'One main heading and page titles', 'Each page has exactly one H1 and its own title tag that names the service and town.'],
+    ['gbp', 'Google Business Profile', 'Profile is claimed and verified, the website link points to the new site, hours and phone are right.'],
+    ['analytics', 'Analytics', 'Analytics is on every page. Open the site on your phone and see your visit show up in Realtime.'],
+    ['search_console', 'Search Console and sitemap', 'Site is added to Google Search Console and sitemap.xml is submitted with no errors.'],
+    ['forms', 'Forms tested from a phone', 'Send every form from a real phone. The message arrives and the thank-you shows.'],
+    ['ssl', 'Secure lock (SSL)', 'The address starts with https and the browser shows the lock on every page, with no warnings.'],
+    ['redirects', 'One address for the site', 'http goes to https, and www and non-www both land on the same single address.'],
+    ['backups', 'Backups', 'Automatic backups are on and you know where the latest copy is and how to restore it.'],
+    ['uptime', 'Uptime monitor', 'A monitor checks the site every few minutes and alerts us if it goes down.'],
+    ['logins', 'Client logins handed over', 'The client has their own logins (domain, Google profile, analytics) and knows how to reach us.'],
+    ['screenshots', 'Before-and-after screenshots', 'Save screenshots of the old site and the new one, phone and desktop, for the case study.']
+  ];
+  var projects = [], cur = null, editing = null;
+  var LAST = 'tkLaunchLast';
+
+  function fill(sel){
+    var s = $('proj'), want = sel || s.value;
+    s.innerHTML = projects.length ? '<option value="">Choose a project…</option>' : '<option value="">No projects yet</option>';
+    projects.forEach(function(p){ s.insertAdjacentHTML('beforeend', '<option value="' + esc(p.id) + '">' + esc(p.name + (p.business ? ' · ' + p.business : '')) + '</option>'); });
+    s.value = projects.some(function(p){ return p.id === want; }) ? want : '';
+    $('empty').hidden = projects.length > 0;
+  }
+  function load(sel){
+    return TK.api('list').then(function(j){
+      projects = j.projects || [];
+      var q = new URLSearchParams(location.search).get('p');
+      fill(sel || q || TK.store.get(LAST, ''));
+      show();
+    }).catch(function(e){ $('proj').innerHTML = '<option value="">Could not load</option>'; TK.toast(e.message); });
+  }
+  function show(){
+    var id = $('proj').value;
+    cur = null; projects.forEach(function(p){ if (p.id === id) cur = p; });
+    $('work').hidden = !cur;
+    if (!cur) return;
+    TK.store.set(LAST, cur.id);
+    $('pName').textContent = cur.name + (cur.business ? ' · ' + cur.business : '');
+    $('pMeta').innerHTML = (cur.url ? '<a href="' + esc(cur.url) + '" target="_blank" rel="noopener">' + esc(cur.url) + '</a>' : 'No web address yet') + (cur.notes ? '<br>' + esc(cur.notes) : '');
+    renderItems(); progress();
+  }
+  function progress(){
+    var n = 0; ITEMS.forEach(function(it){ var c = cur.checklist[it[0]]; if (c && c.done) n++; });
+    var pct = Math.round(n * 100 / ITEMS.length);
+    $('progTxt').textContent = n + ' of ' + ITEMS.length + ' checks done';
+    $('progPct').textContent = pct + '%';
+    $('bar').setAttribute('aria-valuemax', ITEMS.length); $('bar').setAttribute('aria-valuenow', n);
+    $('barFill').style.width = pct + '%';
+    $('ready').hidden = n !== ITEMS.length;
+  }
+  function renderItems(){
+    $('items').innerHTML = ITEMS.map(function(it){
+      var c = cur.checklist[it[0]] || {}, k = it[0];
+      return '<li class="item' + (c.done ? ' done' : '') + '" data-k="' + k + '">' +
+        '<label class="check"><input type="checkbox" data-act="tick"' + (c.done ? ' checked' : '') + ' aria-describedby="how-' + k + '"><span>' + esc(it[1]) + '</span></label>' +
+        '<p class="how" id="how-' + k + '"><b>How to check:</b> ' + esc(it[2]) + '</p>' +
+        (c.at ? '<p class="who">' + (c.done ? 'Done by ' : 'Unticked by ') + esc(c.by || 'Owner') + ' on ' + esc(TK.when(c.at)) + '</p>' : '') +
+        '<div class="nrow"><label class="sr" for="note-' + k + '">Note for ' + esc(it[1]) + '</label><input class="in" id="note-' + k + '" maxlength="300" placeholder="Note (optional)" value="' + esc(c.note || '') + '"><button class="btn btn--line" type="button" data-act="note">Save note</button></div>' +
+        '</li>';
+    }).join('');
+  }
+  function send(k, done, note, el){
+    el.disabled = true;
+    return TK.api('check', { json: { id: cur.id, item: k, done: done, note: note } }).then(function(j){
+      replace(j.project); renderItems(); progress();
+      var f = document.querySelector('.item[data-k="' + k + '"] [data-act="' + (el.dataset.act) + '"]'); if (f) f.focus();
+      TK.toast('Saved.');
+    }).catch(function(e){ el.disabled = false; if (el.type === 'checkbox') el.checked = !done; TK.toast(e.message); });
+  }
+  function replace(p){ for (var i = 0; i < projects.length; i++) if (projects[i].id === p.id) projects[i] = p; cur = p; }
+
+  $('items').addEventListener('change', function(e){
+    var t = e.target; if (t.dataset.act !== 'tick') return;
+    var li = t.closest('.item'), k = li.dataset.k;
+    send(k, t.checked, li.querySelector('.nrow .in').value, t);
+  });
+  $('items').addEventListener('click', function(e){
+    var t = e.target.closest('[data-act="note"]'); if (!t) return;
+    var li = t.closest('.item'), k = li.dataset.k, c = cur.checklist[k] || {};
+    send(k, !!c.done, li.querySelector('.nrow .in').value, t);
+  });
+  $('items').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target.matches('.nrow .in')) { e.preventDefault(); e.target.nextElementSibling.click(); }
+  });
+  $('proj').addEventListener('change', show);
+
+  function openForm(p){
+    editing = p || null;
+    $('newForm').hidden = false; $('newErr').hidden = true; $('newBtn').setAttribute('aria-expanded', 'true');
+    $('nName').value = p ? p.name : ''; $('nBiz').value = p ? p.business : ''; $('nUrl').value = p ? p.url : ''; $('nNotes').value = p ? p.notes : '';
+    $('nSave').textContent = p ? 'Save changes' : 'Save project';
+    $('nName').focus();
+  }
+  function closeForm(){ $('newForm').hidden = true; $('newBtn').setAttribute('aria-expanded', 'false'); editing = null; }
+  $('newBtn').addEventListener('click', function(){ if ($('newForm').hidden || editing) openForm(null); else closeForm(); });
+  $('editBtn').addEventListener('click', function(){ openForm(cur); window.scrollTo({ top: 0 }); });
+  $('nCancel').addEventListener('click', function(){ closeForm(); $('newBtn').focus(); });
+  $('newForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var body = { name: $('nName').value, business: $('nBiz').value, url: $('nUrl').value, notes: $('nNotes').value };
+    if (!body.name.trim()) { $('newErr').textContent = 'Add the client name.'; $('newErr').hidden = false; $('nName').focus(); return; }
+    var wasEdit = !!editing; if (editing) body.id = editing.id;
+    $('nSave').disabled = true;
+    TK.api('save', { json: body }).then(function(j){
+      closeForm(); TK.toast(wasEdit ? 'Project updated.' : 'Project added.');
+      return load(j.project.id);
+    }).catch(function(err){ $('newErr').textContent = err.message; $('newErr').hidden = false; })
+      .then(function(){ $('nSave').disabled = false; });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

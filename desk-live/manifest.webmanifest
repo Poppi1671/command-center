@@ -1,0 +1,21 @@
+{
+  "name": "3G Command",
+  "short_name": "3G Command",
+  "description": "3G's Apparel Group Command Center: orders, CRM, marketing, invoices and the Q4 goal.",
+  "start_url": "/desk/?app=1",
+  "scope": "/desk/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0B08",
+  "theme_color": "#0D0B08",
+  "icons": [
+    {"src": "/desk/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/desk/app/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/desk/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Q4 Goal", "url": "/desk/?app=1#q4"},
+    {"name": "Invoices", "url": "/desk/?app=1#inv"},
+    {"name": "CRM", "url": "/desk/?app=1#crm"}
+  ]
+}

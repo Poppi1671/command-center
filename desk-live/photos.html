@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Photo Finder - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<link rel="stylesheet" href="sb/sb-tools.css?v=1">
+<style>
+.page-head .note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;color:var(--lq-ink);padding:14px 18px;border:1px solid var(--lq-line);border-left:6px solid var(--lq-gold);border-radius:var(--lq-r);background:var(--lq-card);font-size:18px;font-weight:600;max-width:72ch}
+.page-head .note span{font-size:24px;line-height:1.2}
+.page-head .eb{font-size:16px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--lq-line);margin-top:26px;overflow-x:auto}
+.tab{min-height:52px;padding:10px 18px;background:none;border:0;border-bottom:3px solid transparent;color:var(--lq-mute);font:700 18px var(--lq-sans);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--lq-ink);border-bottom-color:var(--lq-gold)}
+.tab:hover{color:var(--lq-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:16px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>.gl{font-weight:700;font-size:17px;margin-right:4px}
+.pill{min-height:48px;padding:10px 18px;border-radius:var(--lq-pill);border:1px solid var(--lq-line);background:var(--lq-card);color:var(--lq-ink);font:700 17px var(--lq-sans);cursor:pointer}
+.pill:hover{border-color:var(--lq-gold)}
+.pill[aria-pressed="true"]{background:var(--lq-gold);border-color:var(--lq-gold);color:#1B1714}
+.find{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.find{grid-template-columns:minmax(0,1fr) auto}}
+.find .btn{min-width:150px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin-top:8px;font-size:16px;color:var(--lq-mute)}
+.ideas button{background:none;border:0;padding:8px 8px;min-height:44px;color:var(--t-text-gold);font:700 16px var(--lq-sans);text-decoration:underline;cursor:pointer}
+.status{font-size:17px;margin:4px 0 0;min-height:1.6em}
+.err{color:var(--lq-red);background:var(--lq-w-red);border:1px solid var(--lq-red);border-radius:var(--lq-r);padding:12px 16px;font-weight:700;font-size:17px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding-block:10px 24px}
+.grid>*{min-width:0}
+#lib{align-items:start}
+.ph{display:flex;flex-direction:column;background:var(--lq-card);border:1px solid var(--lq-line);border-radius:var(--lq-r);overflow:hidden}
+.ph .pic{aspect-ratio:4/3;background:var(--lq-w-gold);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--lq-line);position:relative}
+.ph .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
+.ph .pic .no{color:var(--lq-mute);font-size:16px;padding:12px;text-align:center}
+.bwmode .ph .pic img.live{filter:grayscale(1)}
+.ph .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ph h3{font:400 22px/1.25 var(--lq-serif);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.by{font-size:16px;color:var(--lq-mute);margin:0;overflow-wrap:anywhere}
+.by b{color:var(--lq-ink);font-weight:700}
+.ph .chips{gap:6px}
+.ph .chip{font-size:16px}
+.acts{display:grid;gap:8px;margin-top:auto;padding-top:6px}
+.acts .btn{width:100%}
+.acts .two{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.saved{background:var(--lq-w-gold);color:var(--lq-ink);border-color:var(--lq-gold);cursor:default}
+.credit{font-size:16px;margin:0;padding:10px 12px;border:1px dashed var(--lq-line);border-radius:var(--lq-r);overflow-wrap:anywhere}
+details.tn{border-top:1px solid var(--lq-line);padding-top:6px}
+details.tn summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:17px;cursor:pointer;color:var(--t-text-gold)}
+details.tn .f{display:grid;gap:10px;padding-top:6px}
+details.tn textarea.in{min-height:90px}
+.usernote{margin:0;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.more{display:flex;justify-content:center;padding-bottom:30px}
+.empty{grid-column:1/-1;border:1px dashed var(--lq-line);border-radius:var(--lq-r);padding:32px 20px;text-align:center;background:var(--lq-card);font-size:18px}
+.empty p{margin:0 0 12px}
+.btn[disabled]{opacity:.65;cursor:wait}
+@media (max-width:380px){.acts .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><a href="/desk/?go=photos">Tap here to sign in</a></div>
+<div id="app">
+<div class="wrap">
+  <nav class="top" aria-label="Command Center"><a href="/desk/">&larr; Command Center</a><a href="/desk/web-studio.html">Web Studio</a><a href="/desk/blocks.html">Section Builder</a><a href="/desk/og.html">Link images</a><a href="/desk/photos.html" aria-current="page">Photo Finder</a></nav>
+  <header class="page-head">
+    <div class="eb">3G's Web Solutions · Section Builder</div>
+    <h1><span aria-hidden="true">📷</span> Photo Finder</h1>
+    <p>Find a free photo for a client site, save it, and copy its link into the Section Builder.</p>
+    <p class="note" role="note"><span aria-hidden="true">✅</span>Only free public-domain photos. Real photos, never AI-made. Credit lines are saved with each photo.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Photo Finder">
+    <button class="tab" role="tab" id="tabFind" aria-controls="pFind" aria-selected="true">Find photos</button>
+    <button class="tab" role="tab" id="tabLib" aria-controls="pLib" aria-selected="false" tabindex="-1">My library <span id="libCount"></span></button>
+  </div>
+
+  <div class="bar">
+    <div class="grp" role="group" aria-labelledby="viewL"><span class="gl" id="viewL">Show photos in</span>
+      <button class="pill" type="button" data-view="color" aria-pressed="true">Color</button>
+      <button class="pill" type="button" data-view="bw" aria-pressed="false">Black and white</button>
+    </div>
+  </div>
+
+  <section id="pFind" role="tabpanel" aria-labelledby="tabFind">
+    <form id="sf" class="panel" novalidate>
+      <label class="l" for="q">What photo do you need?</label>
+      <div class="find"><input class="in" id="q" type="search" maxlength="100" placeholder="Like: barber shop, plumber, wedding cake" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit" id="goBtn">Search</button></div>
+      <div class="ideas"><span>Try:</span><button type="button" data-idea="barber">barber</button><button type="button" data-idea="plumbing pipes">plumbing pipes</button><button type="button" data-idea="restaurant kitchen">restaurant kitchen</button><button type="button" data-idea="city street">city street</button><button type="button" data-idea="hands tools">hands tools</button></div>
+      <div class="grp" role="group" aria-labelledby="shapeL" style="margin-top:12px"><span class="gl" id="shapeL">Shape</span>
+        <button class="pill" type="button" data-shape="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-shape="wide" aria-pressed="false">Wide</button>
+        <button class="pill" type="button" data-shape="tall" aria-pressed="false">Tall</button>
+      </div>
+    </form>
+    <p class="status" id="fStatus" role="status" aria-live="polite"></p>
+    <div class="grid" id="results"></div>
+    <div class="more"><button class="btn btn--line" type="button" id="moreBtn" hidden>Show more photos</button></div>
+  </section>
+
+  <section id="pLib" role="tabpanel" aria-labelledby="tabLib" hidden>
+    <p class="status" id="lStatus" role="status" aria-live="polite"></p>
+    <div class="grid" id="lib"></div>
+  </section>
+
+  <p class="foot">Photos come from Openverse (openverse.org). Only public domain and CC0 photos are shown, so you may use them on client sites. Saved photos live at urbancanvasapparelco.com/media/photos/. Nothing is deleted from here.</p>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document, KEY = '';
+  try { KEY = sessionStorage.getItem('ttDesk') || ''; } catch (e) {}
+  if (!KEY) return;
+  var $ = function (id) { return D.getElementById(id); };
+  var API = '/api/photos.php?a=';
+  var S = {q: '', shape: 'all', page: 0, pages: 0, results: [], view: 'color', lib: null, busy: false};
+  try { if (localStorage.getItem('ttPhotoView') === 'bw') S.view = 'bw'; } catch (e) {}
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 3200); }
+  function signedOut() { D.documentElement.classList.remove('t-ok'); D.documentElement.classList.add('t-no'); try { sessionStorage.removeItem('ttDesk'); } catch (e) {} }
+
+  function api(action, opts) {
+    opts = opts || {};
+    var init = {method: 'GET', headers: {'X-TT-Key': KEY}};
+    if (opts.json) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opts.json); }
+    return fetch(API + action + (opts.qs || ''), init).then(function (r) {
+      if (r.status === 401 || r.status === 403) { signedOut(); throw new Error('Please sign in again.'); }
+      return r.json().catch(function () { return {error: 'The server sent a bad answer. Try again.'}; }).then(function (j) {
+        if (!r.ok || j.error) {
+          var m = j.error || 'Something went wrong.';
+          if (m === 'bad_id') m = 'That photo could not be found. Search again.';
+          if (m === 'not_found') m = 'That photo is not in your library any more. The list was refreshed.';
+          throw new Error(m);
+        }
+        return j;
+      });
+    }, function () { throw new Error('No connection. Check your internet and try again.'); });
+  }
+
+  /* ---------- copy to clipboard (with a fallback for older phones) ---------- */
+  function copy(text, msg) {
+    function fallback() {
+      var t = D.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; D.body.appendChild(t); t.select();
+      var ok = false; try { ok = D.execCommand('copy'); } catch (e) {} t.remove();
+      toast(ok ? msg : 'Could not copy. Here it is: ' + text); return ok;
+    }
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { toast(msg); return true; }, fallback); } catch (e) {}
+    return Promise.resolve(fallback());
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = [$('tabFind'), $('tabLib')];
+  function showTab(i, focus) {
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) tabs[i].focus();
+    if (i === 1) loadLib();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (e.key === 'Home') { e.preventDefault(); showTab(0, true); } else if (e.key === 'End') { e.preventDefault(); showTab(1, true); }
+      else if (n) { e.preventDefault(); showTab((i + n + tabs.length) % tabs.length, true); }
+    });
+  });
+
+  /* ---------- color / black and white ---------- */
+  function setView(v) {
+    S.view = v; try { localStorage.setItem('ttPhotoView', v); } catch (e) {}
+    D.body.classList.toggle('bwmode', v === 'bw');
+    [].forEach.call(D.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+    if (S.lib) renderLib();
+  }
+  [].forEach.call(D.querySelectorAll('[data-view]'), function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+
+  /* ---------- search ---------- */
+  function shapeWord(w, h) { if (!w || !h) return ''; var r = w / h; return r > 1.2 ? 'Wide' : r < 0.85 ? 'Tall' : 'Square'; }
+  function resultCard(p) {
+    var alt = p.title ? p.title : 'Photo by ' + (p.creator || 'unknown');
+    return '<article class="ph" data-id="' + esc(p.id) + '">' +
+      '<div class="pic">' + (p.thumbnail ? '<img class="live" loading="lazy" decoding="async" src="' + esc(p.thumbnail) + '" alt="' + esc(alt) + '">' : '<span class="no">No preview</span>') + '</div>' +
+      '<div class="body"><h3>' + esc(p.title || 'Untitled photo') + '</h3>' +
+      '<p class="by">By <b>' + esc(p.creator || 'unknown') + '</b> · ' + esc(p.source) + '</p>' +
+      '<div class="chips"><span class="chip chip--gold">' + esc(p.license_label) + '</span>' + (p.width ? '<span class="chip">' + esc(shapeWord(p.width, p.height)) + ' · ' + p.width + ' × ' + p.height + '</span>' : '') + '</div>' +
+      '<div class="acts">' + saveBtn(p) +
+      (p.foreign_landing_url ? '<a class="btn btn--line btn--sm" href="' + esc(p.foreign_landing_url) + '" target="_blank" rel="noopener noreferrer">See where it came from<span class="sr"> (opens a new tab)</span></a>' : '') +
+      '</div></div></article>';
+  }
+  function saveBtn(p) {
+    return p.saved ? '<button class="btn saved" type="button" aria-disabled="true" data-saved="' + esc(p.id) + '">Saved in my library ✓</button>'
+      : '<button class="btn" type="button" data-save="' + esc(p.id) + '">Save to my library<span class="sr">: ' + esc(p.title || 'photo') + '</span></button>';
+  }
+  function renderResults(append, from) {
+    var g = $('results');
+    if (!S.results.length) { g.innerHTML = '<div class="empty"><p>No free photos found for “' + esc(S.q) + '”.</p><p>Try shorter or different words, like “barber” instead of “barber shop chair”.</p></div>'; $('moreBtn').hidden = true; return; }
+    if (append) g.insertAdjacentHTML('beforeend', S.results.slice(from).map(resultCard).join(''));
+    else g.innerHTML = S.results.map(resultCard).join('');
+    $('moreBtn').hidden = !(S.page < S.pages);
+  }
+  function search(more) {
+    if (S.busy) return;
+    var q = more ? S.q : $('q').value.trim();
+    if (q.length < 2) { $('fStatus').innerHTML = '<span class="err" style="display:inline-block">Type at least 2 letters, like: barber</span>'; $('q').focus(); return; }
+    var page = more ? S.page + 1 : 1, from = S.results.length;
+    S.busy = true; $('goBtn').disabled = true; $('moreBtn').disabled = true;
+    $('fStatus').textContent = more ? 'Getting more photos…' : 'Looking for free photos…';
+    if (!more) $('results').setAttribute('aria-busy', 'true');
+    api('search', {qs: '&q=' + encodeURIComponent(q) + '&page=' + page + '&shape=' + S.shape}).then(function (j) {
+      S.q = q; S.page = j.page; S.pages = j.pages;
+      if (more) S.results = S.results.concat(j.results); else S.results = j.results;
+      renderResults(more, from);
+      $('fStatus').textContent = S.results.length ? 'Showing ' + S.results.length + ' free photo' + (S.results.length === 1 ? '' : 's') + ' for “' + q + '”' + (S.shape !== 'all' ? ' (' + S.shape + ' only)' : '') + '.' : '';
+      if (more) { var first = $('results').children[from]; if (first) { var b = first.querySelector('button,a'); if (b) b.focus(); } }
+    }).catch(function (e) {
+      $('fStatus').innerHTML = '<span class="err" style="display:inline-block">' + esc(e.message) + '</span>';
+    }).then(function () { S.busy = false; $('goBtn').disabled = false; $('moreBtn').disabled = false; $('results').removeAttribute('aria-busy'); });
+  }
+  $('sf').addEventListener('submit', function (e) { e.preventDefault(); search(false); });
+  $('moreBtn').addEventListener('click', function () { search(true); });
+  [].forEach.call(D.querySelectorAll('[data-idea]'), function (b) { b.addEventListener('click', function () { $('q').value = b.getAttribute('data-idea'); search(false); }); });
+  [].forEach.call(D.querySelectorAll('[data-shape]'), function (b) {
+    b.addEventListener('click', function () {
+      S.shape = b.getAttribute('data-shape');
+      [].forEach.call(D.querySelectorAll('[data-shape]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      if ($('q').value.trim().length >= 2) search(false);
+    });
+  });
+
+  $('results').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-save]'); if (!b || b.disabled) return;
+    var id = b.getAttribute('data-save'), p = S.results.filter(function (x) { return x.id === id; })[0];
+    b.disabled = true; b.textContent = 'Saving… (this can take 10 seconds)';
+    api('save', {json: {id: id}}).then(function (j) {
+      S.results.forEach(function (x) { if (x.id === id) x.saved = true; });
+      var nb = D.createElement('div'); nb.innerHTML = saveBtn({id: id, saved: true}); nb = nb.firstChild; b.replaceWith(nb); nb.setAttribute('tabindex', '-1'); nb.focus();
+      S.lib = null; libCount(null);
+      toast(j.already ? 'Already in your library.' : 'Saved. Find it under My library.');
+    }).catch(function (err) {
+      b.disabled = false; b.innerHTML = 'Save to my library<span class="sr">: ' + esc(p ? p.title : 'photo') + '</span>';
+      toast(err.message);
+    });
+  });
+
+  /* ---------- library ---------- */
+  function libCount(n) { $('libCount').textContent = n == null ? '' : '(' + n + ')'; }
+  function loadLib() {
+    if (S.lib) { renderLib(); return; }
+    $('lStatus').textContent = 'Loading your photos…';
+    api('library').then(function (j) { S.lib = j.items || []; libCount(S.lib.length); renderLib(); })
+      .catch(function (e) { $('lStatus').innerHTML = '<span class="err" style="display:inline-block">' + esc(e.message) + '</span>'; });
+  }
+  function libCard(p) {
+    var bw = S.view === 'bw', src = bw ? p.url_bw : p.url, nm = p.name || p.title || 'Untitled photo', fid = 'n_' + p.id.slice(0, 8);
+    return '<article class="ph" data-id="' + esc(p.id) + '">' +
+      '<div class="pic"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(nm + (bw ? ' (black and white)' : '')) + '"></div>' +
+      '<div class="body"><h3>' + esc(nm) + '</h3>' +
+      '<p class="by">By <b>' + esc(p.creator || 'unknown') + '</b> · ' + esc(p.source) + ' · ' + p.width + ' × ' + p.height + '</p>' +
+      '<div class="chips"><span class="chip chip--gold">' + esc(p.license_label) + '</span>' + (p.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<p class="credit"><span class="sr">Credit line: </span>' + esc(p.credit) + '</p>' +
+      (p.note ? '<p class="usernote"><b>Note:</b> ' + esc(p.note) + '</p>' : '') +
+      '<div class="acts">' +
+        '<div class="two"><button class="btn btn--line btn--sm" type="button" data-copy="url">Copy link (color)</button><button class="btn btn--line btn--sm" type="button" data-copy="url_bw">Copy link (black and white)</button></div>' +
+        '<button class="btn btn--line btn--sm" type="button" data-copy="credit">Copy credit line</button>' +
+        '<a class="btn btn--sm" href="/desk/blocks.html" data-use>Use in Section Builder</a>' +
+        (p.landing_url ? '<a class="btn btn--line btn--sm" href="' + esc(p.landing_url) + '" target="_blank" rel="noopener noreferrer">See where it came from<span class="sr"> (opens a new tab)</span></a>' : '') +
+      '</div>' +
+      '<details class="tn"><summary>Tags and note</summary><form class="f" data-note novalidate>' +
+        '<div><label class="l" for="' + fid + 't">Tags</label><input class="in" id="' + fid + 't" name="tags" maxlength="300" value="' + esc((p.tags || []).join(', ')) + '" autocomplete="off"><p class="mute" style="margin:4px 0 0;font-size:16px">Separate with commas, like: barber, hero photo</p></div>' +
+        '<div><label class="l" for="' + fid + 'n">Note</label><textarea class="in" id="' + fid + 'n" name="note" maxlength="600" placeholder="Which client or page is this for?">' + esc(p.note || '') + '</textarea></div>' +
+        '<button class="btn btn--sm" type="submit">Save tags and note</button></form></details>' +
+      '</div></article>';
+  }
+  function renderLib() {
+    var g = $('lib');
+    if (!S.lib.length) { g.innerHTML = '<div class="empty"><p>No saved photos yet.</p><button class="btn" type="button" data-gofind>Find a photo</button></div>'; $('lStatus').textContent = ''; return; }
+    $('lStatus').textContent = S.lib.length + ' saved photo' + (S.lib.length === 1 ? '' : 's') + ', newest first. Showing ' + (S.view === 'bw' ? 'black and white' : 'color') + ' copies.';
+    var open = [].map.call(g.querySelectorAll('details[open]'), function (d) { return d.closest('[data-id]').getAttribute('data-id'); });
+    g.innerHTML = S.lib.map(libCard).join('');
+    open.forEach(function (id) { var d = g.querySelector('[data-id="' + id + '"] details'); if (d) d.open = true; });
+  }
+  function libItem(el) { var id = el.closest('[data-id]').getAttribute('data-id'); return S.lib.filter(function (x) { return x.id === id; })[0]; }
+  $('lib').addEventListener('click', function (e) {
+    if (e.target.closest('[data-gofind]')) { showTab(0); $('q').focus(); return; }
+    var c = e.target.closest('[data-copy]');
+    if (c) { var p = libItem(c), k = c.getAttribute('data-copy'); copy(p[k], k === 'credit' ? 'Credit line copied.' : k === 'url_bw' ? 'Black and white link copied.' : 'Color link copied.'); return; }
+    var u = e.target.closest('[data-use]');
+    if (u) {
+      e.preventDefault(); var p2 = libItem(u), link = S.view === 'bw' ? p2.url_bw : p2.url;
+      copy(link, 'Link copied. In the Section Builder, paste it into “Photo link”.').then(function () { setTimeout(function () { location.href = '/desk/blocks.html'; }, 1400); });
+    }
+  });
+  $('lib').addEventListener('submit', function (e) {
+    var f = e.target.closest('[data-note]'); if (!f) return; e.preventDefault();
+    var p = libItem(f), btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
+    api('note', {json: {id: p.id, tags: f.tags.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean), note: f.note.value}}).then(function (j) {
+      for (var i = 0; i < S.lib.length; i++) if (S.lib[i].id === p.id) S.lib[i] = j.photo;
+      renderLib(); toast('Tags and note saved.');
+      var s = $('lib').querySelector('[data-id="' + p.id + '"] summary'); if (s) s.focus();
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = 'Save tags and note'; toast(err.message);
+      if (/not in your library/.test(err.message)) { S.lib = null; loadLib(); }
+    });
+  });
+
+  setView(S.view);
+  api('library').then(function (j) { S.lib = j.items || []; libCount(S.lib.length); }).catch(function () {});
+  $('q').focus({preventScroll: true});
+})();
+</script>
+</body>
+</html>

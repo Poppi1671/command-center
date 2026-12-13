@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Trade Desk · 3G's Command Center</title>
+<script src="/desk/cc-boot.js?v=1"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.55 var(--lq-sans);overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:12px;border-bottom:var(--lq-hair)}
+.top a{color:#7E6020;font-weight:800;text-decoration:none}.top img{width:36px;height:36px;border-radius:50%}
+h1{font:400 clamp(32px,5vw,50px)/1.08 var(--lq-serif);letter-spacing:-.03em;margin:18px 0 6px}
+h1 em,.eb{color:#7E6020}
+h2{font:400 24px/1.2 var(--lq-serif);margin:0 0 10px}
+.eb{font:800 12px var(--lq-sans);letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eb,:root:not([data-theme="light"]) h1 em,:root:not([data-theme="light"]) .top a{color:#F3D27A}}
+.sub{color:var(--lq-mute);margin:0 0 18px;max-width:72ch}
+.card{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:20px;margin-bottom:18px}
+label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
+label small{font-weight:500;color:var(--lq-mute)}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{min-height:44px;padding:8px 16px;border-radius:var(--lq-pill);border:1px solid var(--lq-gold);background:transparent;color:var(--lq-ink);font:700 15px var(--lq-sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--lq-gold);color:#1B1714}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.verdict{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px;border-radius:var(--lq-r);border:2px solid var(--lq-line);margin:16px 0 12px}
+.badge{font:800 24px/1 var(--lq-sans);padding:12px 20px;border-radius:var(--lq-pill);letter-spacing:.04em;background:#6B6158;color:#fff}
+.verdict p{margin:0;flex:1;min-width:200px;font-size:17px}
+.v-GO{border-color:#15803D}.v-GO .badge{background:#15803D}
+.v-WAIT{border-color:#B45309}.v-WAIT .badge{background:#B45309}
+.v-NO{border-color:#B91C1C}.v-NO .badge{background:#B91C1C}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-bg);font-size:16px}
+.checks .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--lq-sans);color:#fff;background:#6B6158}
+.checks .ok .ic{background:#15803D}.checks .bad .ic{background:#B91C1C}
+.checks small{display:block;color:var(--lq-mute);font-size:14px}
+.checks input{width:24px;height:24px;flex:none;accent-color:#15803D;margin:1px 0 0}
+.out{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:16px 0 0;padding:0;list-style:none}
+.out li{border:var(--lq-hair);border-radius:var(--lq-r);padding:12px;background:var(--lq-bg);font-size:14px;color:var(--lq-mute)}
+.out b{display:block;color:var(--lq-ink);font:800 24px/1.15 var(--lq-sans);font-variant-numeric:tabular-nums;word-break:break-word}
+.out li.big{border:2px solid var(--lq-gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:15px;color:var(--lq-mute);margin:10px 0 0}
+.warn{font-weight:700;color:#B91C1C}
+.tblwrap{overflow-x:auto}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list th,.list td{text-align:left;padding:10px 8px;border-bottom:var(--lq-hair);vertical-align:top;white-space:nowrap}
+.list th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--lq-mute)}
+.list td.num{font-variant-numeric:tabular-nums}
+.pos{color:#15803D;font-weight:800}.neg{color:#B91C1C;font-weight:800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pos{color:#4ADE80}:root:not([data-theme="light"]) .neg,:root:not([data-theme="light"]) .warn{color:#F87171}}
+.mini{min-height:40px;padding:6px 14px;font-size:14px}
+.rules{margin:0;padding-left:22px}.rules li{margin:8px 0}
+.empty{color:var(--lq-mute);padding:14px 0}
+.gate{display:none;text-align:center;padding:60px 10px}
+.howto{background:var(--lq-bg);border:1px dashed var(--lq-gold);border-radius:var(--lq-r);padding:14px 16px;margin-bottom:18px;font-size:16px}
+.howto b{color:var(--lq-ink)}
+footer{color:var(--lq-mute);font-size:14px;padding-block:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="3G's Web Solutions logo" width="36" height="36"><a href="/desk/">&larr; Command Center</a><a href="/desk/apps.html">All apps</a></div>
+  <div class="gate" id="gate"><b style="font-size:24px">Sign in first.</b><br><a class="lq-btn" href="/desk/" style="margin-top:12px">Tap here to sign in</a></div>
+</div>
+<main id="app" class="wrap">
+  <div class="eb">Money · Trade Desk</div>
+  <h1>Trend first. Entry second. <em>Stop always.</em></h1>
+  <p class="sub">Your 20 SMA / 200 SMA method as a checklist. Type in 4 numbers from your chart. The desk tells you the direction, whether the entry is ready, how many shares to buy, and logs the trade.</p>
+
+  <div class="howto"><b>How to use:</b> 1) Open your chart. 2) Type the price, 20 SMA and 200 SMA. 3) Type your entry, stop and target. 4) Tick the boxes. 5) Only take a <b>GO</b>. <b>Done looks like:</b> every trade has a stop, risks 1% or less, and is in the journal.</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="plan" type="button">Plan a trade</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="journal" type="button">Journal</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="rules" type="button">My rules</button>
+  </div>
+
+  <section id="plan">
+    <div class="two">
+      <div class="card">
+        <h2>1. Direction</h2>
+        <div class="grid">
+          <div><label for="tk">Ticker</label><input class="lq-input" id="tk" autocomplete="off" autocapitalize="characters" placeholder="AAPL"></div>
+          <div><label for="px">Price now</label><input class="lq-input" id="px" inputmode="decimal" placeholder="0.00"></div>
+          <div><label for="s20">20 SMA</label><input class="lq-input" id="s20" inputmode="decimal" placeholder="0.00"></div>
+          <div><label for="s200">200 SMA</label><input class="lq-input" id="s200" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <p class="note" id="trendTxt">Type the price and both SMAs to see the direction.</p>
+        <div class="btns"><a class="lq-btn lq-btn--line mini" id="chartLink" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open chart</a></div>
+
+        <h2 style="margin-top:22px">2. Size it <small style="font:500 15px var(--lq-sans);color:var(--lq-mute)">(1% rule)</small></h2>
+        <div class="grid">
+          <div><label for="acct">Account size $</label><input class="lq-input" id="acct" inputmode="decimal" placeholder="5000"></div>
+          <div><label for="risk">Risk % per trade</label><input class="lq-input" id="risk" inputmode="decimal" value="1"></div>
+          <div><label for="en">Entry price</label><input class="lq-input" id="en" inputmode="decimal" placeholder="0.00"></div>
+          <div><label for="st">Stop price</label><input class="lq-input" id="st" inputmode="decimal" placeholder="0.00"></div>
+          <div><label for="tg">Target price</label><input class="lq-input" id="tg" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <ul class="out" id="out" aria-live="polite"></ul>
+        <p class="note" id="sizeNote"></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Pre-trade checklist</h2>
+        <ul class="checks" id="checks"></ul>
+        <div class="verdict" id="verdict"><span class="badge" id="vb">WAIT</span><p id="vt">Fill in the numbers on the left.</p></div>
+        <label for="why">Why this trade? <small>(one line for the journal)</small></label>
+        <input class="lq-input" id="why" autocomplete="off" placeholder="Bounced off the 20 SMA, above the 200">
+        <div class="btns">
+          <button class="lq-btn" type="button" id="logBtn">Save to journal</button>
+          <button class="lq-btn lq-btn--line" type="button" id="clrBtn">Clear</button>
+        </div>
+        <p class="note" id="logMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" hidden>
+    <div class="card">
+      <h2>Results</h2>
+      <ul class="out" id="stats"></ul>
+    </div>
+    <div class="card">
+      <h2>Trades</h2>
+      <div class="tblwrap"><table class="list"><thead><tr><th>Date</th><th>Ticker</th><th>Side</th><th>Shares</th><th>Entry</th><th>Stop</th><th>Exit</th><th>P/L $</th><th>R</th><th>Why</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="empty" id="empty">No trades yet. Plan one and tap “Save to journal.”</p>
+      <div class="btns">
+        <button class="lq-btn lq-btn--line" type="button" id="csvBtn">Download journal (CSV)</button>
+        <button class="lq-btn lq-btn--line" type="button" id="bakBtn">Backup file</button>
+        <label class="lq-btn lq-btn--line" style="margin:0">Restore backup<input type="file" id="resIn" accept=".json" hidden></label>
+      </div>
+      <p class="note">The journal is saved on this device only. Tap “Backup file” once a week and keep it in Drive.</p>
+    </div>
+  </section>
+
+  <section id="rules" hidden>
+    <div class="two">
+      <div class="card">
+        <h2>Dr. Graham's method</h2>
+        <ol class="rules">
+          <li><b>Direction first.</b> Price above the 200 SMA means look for buys. Below it means stand aside or look for shorts.</li>
+          <li><b>Trend agrees.</b> The 20 SMA should sit on the same side of the 200 SMA as price.</li>
+          <li><b>Wait for the entry.</b> The best buys come when price pulls back to the 20 SMA and bounces. Don't chase a price far above the 20.</li>
+          <li><b>Confirm.</b> Wait for a candle to close back in the trend direction before you enter.</li>
+          <li><b>Stop goes in with the order.</b> Below the 20 SMA or the last swing low for buys. "Safe" is when you move it: up to your entry once price is 1R in profit.</li>
+          <li><b>Risk 1%.</b> Never lose more than 1% of the account on one trade. The desk sizes the shares for you.</li>
+          <li><b>2 to 1 or better.</b> The target must be at least twice as far as the stop.</li>
+          <li><b>Write it down.</b> Every trade goes in the journal. Review it every Friday.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Why the stop goes in on day one</h2>
+        <p>A stop set "later" is the trade that hurts. A gap down overnight skips right past a stop you meant to set. Put it in with the order. Then, when price has moved 1R in your favor, move it up to your entry. Now the trade can't lose. That's the safe point.</p>
+        <h2 style="margin-top:20px">Friday review (10 minutes)</h2>
+        <ol class="rules">
+          <li>Open the Journal tab.</li>
+          <li>Win rate and average R: is the method working?</li>
+          <li>Any trade with no stop, or risk over 1%? Write one line on why.</li>
+          <li>Pick one thing to do better next week.</li>
+        </ol>
+        <p class="note">Education and record-keeping tool. It does not place trades or give financial advice. Discipline Wins.</p>
+      </div>
+    </div>
+  </section>
+  <footer>3G's Command Center · Trade Desk · Excellence Is A Habit</footer>
+</main>
+<script>
+(function(){
+try{if(!sessionStorage.getItem('ttDesk')){document.getElementById('gate').style.display='block';document.getElementById('app').style.display='none';return}}catch(e){}
+var $=function(s){return document.querySelector(s)};
+var LS='ccTradeJournal';
+var n=function(id){var v=parseFloat(String($('#'+id).value).replace(/[$,\s]/g,''));return isFinite(v)?v:NaN};
+var money=function(v){return (v<0?'-$':'$')+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});['plan','journal','rules'].forEach(function(id){$('#'+id).hidden=id!==b.dataset.t});if(b.dataset.t==='journal')drawJ();try{localStorage.setItem('ccTradeTab',b.dataset.t)}catch(e){}}});
+try{var lt=localStorage.getItem('ccTradeTab');if(lt){var tb=document.querySelector('.tab[data-t="'+lt+'"]');if(tb)tb.click()}}catch(e){}
+
+/* manual checks */
+var MAN=[['conf','A candle closed back in the trend direction','Confirmation, not a guess'],['news','No earnings or big news in the next 3 days','Check the calendar'],['stopIn','The stop order goes in with the entry','Not later']];
+var man={};
+var cur={};
+
+function calc(){
+  var px=n('px'),a=n('s20'),b=n('s200'),acct=n('acct'),rk=n('risk'),en=n('en'),st=n('st'),tg=n('tg');
+  var tk=$('#tk').value.trim().toUpperCase();
+  $('#chartLink').href='https://www.tradingview.com/chart/'+(tk?'?symbol='+encodeURIComponent(tk):'');
+  var dir=null,tt='Type the price and both SMAs to see the direction.';
+  if(px>0&&a>0&&b>0){
+    if(px>b&&a>b)dir='long';else if(px<b&&a<b)dir='short';else dir='mixed';
+    var d20=(px-a)/a*100;
+    tt=dir==='long'?'<b class="pos">Uptrend.</b> Price and the 20 SMA are above the 200. Look for buys.':dir==='short'?'<b class="neg">Downtrend.</b> Price and the 20 SMA are below the 200. Stand aside, or short only if that is in your plan.':'<b class="warn">Mixed.</b> Price and the 20 SMA disagree about the 200. No clear direction: wait.';
+    tt+=' Price is <b>'+Math.abs(d20).toFixed(1)+'% '+(d20>=0?'above':'below')+'</b> the 20 SMA.';
+  }
+  $('#trendTxt').innerHTML=tt;
+
+  /* sizing */
+  var side=(en>0&&st>0)?(st<en?'long':'short'):null;
+  var per=(en>0&&st>0)?Math.abs(en-st):NaN;
+  var riskD=(acct>0&&rk>0)?acct*rk/100:NaN;
+  var sh=(per>0&&riskD>0)?Math.floor(riskD/per):NaN;
+  var val=sh*en, rr=(tg>0&&per>0)?(side==='long'?(tg-en):(en-tg))/per:NaN;
+  var real=sh*per;
+  var O=[];
+  O.push(['big','Shares to buy',isFinite(sh)?sh.toLocaleString():'—']);
+  O.push(['','Money at risk',isFinite(real)?money(real):'—']);
+  O.push(['','Position cost',isFinite(val)?money(val):'—']);
+  O.push(['','Reward : risk',isFinite(rr)?rr.toFixed(1)+' : 1':'—']);
+  O.push(['','Profit at target',(isFinite(rr)&&isFinite(sh))?money(rr*per*sh):'—']);
+  O.push(['','Move stop to entry at',(per>0&&side)?(side==='long'?en+per:en-per).toFixed(2):'—']);
+  $('#out').innerHTML=O.map(function(o){return '<li class="'+o[0]+'">'+o[1]+'<b>'+o[2]+'</b></li>'}).join('');
+  var sn='';
+  if(sh===0)sn='<span class="warn">The stop is too far away for a '+rk+'% risk. Move the stop closer or skip this trade.</span>';
+  else if(isFinite(val)&&acct>0&&val>acct)sn='<span class="warn">This costs more than your account. You would need margin. Use fewer shares or skip it.</span>';
+  else if(rk>1)sn='<span class="warn">Your rule is 1% or less per trade.</span>';
+  else if(isFinite(sh))sn='The stop is '+per.toFixed(2)+' per share away. '+sh+' shares keeps the loss near '+money(riskD)+' if the stop is hit.';
+  $('#sizeNote').innerHTML=sn;
+
+  /* checklist */
+  var near=(px>0&&a>0)?Math.abs(px-a)/a*100<=3:null;
+  var stopOk=(side&&a>0)?(side==='long'?st<a:st>a):null;
+  var C=[
+    ['Price is on the trend side of the 200 SMA',dir?(dir!=='mixed'):null,dir==='long'?'Above: buys only':dir==='short'?'Below: shorts only':'Needs price and 200 SMA'],
+    ['The 20 SMA agrees with the 200 SMA',dir?(dir!=='mixed'):null,'Both pointing the same way'],
+    ['Trade is in the trend direction',(dir&&side)?(dir===side):null,side?('This plan is a '+(side==='long'?'buy':'short')):'Needs entry and stop'],
+    ['Price is near the 20 SMA (within 3%)',near,near===false?'Too far: chasing. Wait for a pullback':'The pullback entry'],
+    ['Stop is beyond the 20 SMA',stopOk,'Gives the trade room'],
+    ['Risk is 1% of the account or less',(isFinite(sh)&&sh>0)?(rk<=1):null,isFinite(riskD)?money(riskD)+' max loss':'Needs account size'],
+    ['Reward is at least 2 times the risk',isFinite(rr)?rr>=2:null,isFinite(rr)?rr.toFixed(1)+' : 1':'Needs a target']
+  ];
+  var h=C.map(function(c){var cls=c[1]===true?'ok':c[1]===false?'bad':'';return '<li class="'+cls+'"><span class="ic" aria-hidden="true">'+(c[1]===true?'✓':c[1]===false?'✕':'?')+'</span><span>'+c[0]+'<small>'+c[2]+'</small></span></li>'}).join('');
+  h+=MAN.map(function(m){return '<li class="'+(man[m[0]]?'ok':'')+'"><input type="checkbox" id="m_'+m[0]+'"'+(man[m[0]]?' checked':'')+'><label for="m_'+m[0]+'" style="font-weight:600;margin:0">'+m[1]+'<small>'+m[2]+'</small></label></li>'}).join('');
+  $('#checks').innerHTML=h;
+  MAN.forEach(function(m){$('#m_'+m[0]).onchange=function(e){man[m[0]]=e.target.checked;calc()}});
+
+  var autos=C.map(function(c){return c[1]});
+  var anyBad=autos.indexOf(false)>-1, anyUnk=autos.indexOf(null)>-1, manAll=MAN.every(function(m){return man[m[0]]});
+  var hardNo=(dir==='mixed')||(dir&&side&&dir!==side)||sh===0;
+  var v,t;
+  if(hardNo){v='NO';t='No trade. '+(dir==='mixed'?'The trend is not clear.':sh===0?'The stop is too far for your risk.':'This trade fights the trend.')}
+  else if(anyUnk){v='WAIT';t='Fill in every number first.'}
+  else if(anyBad){v='WAIT';t='Not yet. Fix the red items, or wait for price to come to you.'}
+  else if(!manAll){v='WAIT';t='Numbers look good. Tick the last '+MAN.filter(function(m){return !man[m[0]]}).length+' box(es) to confirm.'}
+  else{v='GO';t='Every rule passes. Buy '+sh+' shares'+(tk?' of '+tk:'')+', stop at '+st+', target '+tg+'.'}
+  $('#verdict').className='verdict v-'+v;$('#vb').textContent=v;$('#vt').textContent=t;
+  cur={tk:tk,side:side,sh:sh,en:en,st:st,tg:tg,rr:rr,risk:real,v:v};
+}
+['tk','px','s20','s200','acct','risk','en','st','tg'].forEach(function(id){$('#'+id).addEventListener('input',function(){calc();if(id==='acct'||id==='risk'){try{localStorage.setItem('ccTrade_'+id,$('#'+id).value)}catch(e){}}})});
+try{['acct','risk'].forEach(function(id){var v=localStorage.getItem('ccTrade_'+id);if(v)$('#'+id).value=v})}catch(e){}
+
+/* journal */
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}}
+function save(J){try{localStorage.setItem(LS,JSON.stringify(J));return true}catch(e){return false}}
+$('#logBtn').onclick=function(){
+  calc();
+  if(!(cur.en>0&&cur.st>0&&cur.sh>0)){$('#logMsg').innerHTML='<span class="warn">Add entry, stop and account size first.</span>';return}
+  var J=load();J.unshift({id:Date.now(),d:new Date().toISOString().slice(0,10),tk:cur.tk||'—',side:cur.side,sh:cur.sh,en:cur.en,st:cur.st,tg:cur.tg,risk:cur.risk,v:cur.v,why:$('#why').value.trim(),exit:null});
+  $('#logMsg').textContent=save(J)?'Saved. Close it from the Journal tab when you exit.':'Could not save on this device.';
+};
+$('#clrBtn').onclick=function(){['tk','px','s20','s200','en','st','tg','why'].forEach(function(id){$('#'+id).value=''});man={};$('#logMsg').textContent='';calc()};
+function pl(t){if(t.exit==null)return null;var d=t.side==='long'?(t.exit-t.en):(t.en-t.exit);return {usd:d*t.sh,r:d/Math.abs(t.en-t.st)}}
+function drawJ(){
+  var J=load();$('#empty').hidden=J.length>0;
+  $('#rows').innerHTML=J.map(function(t){var p=pl(t);return '<tr><td>'+esc(t.d)+'</td><td><b>'+esc(t.tk)+'</b></td><td>'+(t.side==='long'?'Buy':'Short')+'</td><td class="num">'+t.sh+'</td><td class="num">'+t.en+'</td><td class="num">'+t.st+'</td><td class="num">'+(t.exit==null?'<button class="lq-btn mini" data-close="'+t.id+'" type="button">Close</button>':t.exit)+'</td><td class="num '+(p?(p.usd>=0?'pos':'neg'):'')+'">'+(p?money(p.usd):'open')+'</td><td class="num">'+(p?p.r.toFixed(1):'—')+'</td><td style="white-space:normal;min-width:160px">'+esc(t.why)+(t.v&&t.v!=='GO'?' <small class="warn">(planned as '+esc(t.v)+')</small>':'')+'</td><td><button class="lq-btn lq-btn--line mini" data-del="'+t.id+'" type="button" aria-label="Remove trade">Remove</button></td></tr>'}).join('');
+  var closed=J.filter(function(t){return t.exit!=null}).map(pl);
+  var wins=closed.filter(function(p){return p.usd>0}).length;
+  var tot=closed.reduce(function(s,p){return s+p.usd},0);
+  var avgR=closed.length?closed.reduce(function(s,p){return s+p.r},0)/closed.length:NaN;
+  var off=J.filter(function(t){return t.v&&t.v!=='GO'}).length;
+  $('#stats').innerHTML=[['big','Total P/L',closed.length?money(tot):'—'],['','Win rate',closed.length?Math.round(wins/closed.length*100)+'%':'—'],['','Average R',isFinite(avgR)?avgR.toFixed(2):'—'],['','Closed / open',closed.length+' / '+(J.length-closed.length)],['','Broke the rules',off+' trade'+(off===1?'':'s')]].map(function(o){return '<li class="'+o[0]+'">'+o[1]+'<b>'+o[2]+'</b></li>'}).join('');
+}
+$('#rows').onclick=function(e){
+  var c=e.target.getAttribute('data-close'),d=e.target.getAttribute('data-del'),J=load();
+  if(c){var x=prompt('Exit price?');var v=parseFloat(x);if(!isFinite(v))return;J.forEach(function(t){if(String(t.id)===c)t.exit=v});save(J);drawJ()}
+  if(d&&confirm('Remove this trade from the journal?')){save(J.filter(function(t){return String(t.id)!==d}));drawJ()}
+};
+function dl(name,type,body){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('#csvBtn').onclick=function(){var J=load();var rows=[['date','ticker','side','shares','entry','stop','target','exit','pl_usd','r','why']].concat(J.map(function(t){var p=pl(t);return [t.d,t.tk,t.side,t.sh,t.en,t.st,t.tg,t.exit==null?'':t.exit,p?p.usd.toFixed(2):'',p?p.r.toFixed(2):'',t.why]}));dl('trade-journal.csv','text/csv',rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'))};
+$('#bakBtn').onclick=function(){dl('trade-journal-backup.json','application/json',JSON.stringify(load()))};
+$('#resIn').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(s){var J=JSON.parse(s);if(Array.isArray(J)&&confirm('Replace the journal on this device with this backup ('+J.length+' trades)?')){save(J);drawJ()}}).catch(function(){alert('That file is not a journal backup.')})};
+calc();
+})();
+</script>
+</body>
+</html>

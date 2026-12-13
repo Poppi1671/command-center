@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing Pages - 3G's Command Center</title>
+<style>
+:root{--g:#C9A24E;--i:#14110D;--c:#F5EBDA;--gr:#1B7F3B}
+*{box-sizing:border-box}body{margin:0;background:var(--i);color:var(--c);font:18px/1.45 system-ui,-apple-system,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:18px}
+h1{font-size:32px;margin:4px 0 4px}h2{font-size:22px;margin:0 0 8px;color:var(--g)}
+.cols{display:grid;grid-template-columns:440px 1fr;gap:18px;align-items:start}@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.card{background:#1d1812;border:1px solid #3a3022;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:17px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #4a3d2a;background:#0f0c08;color:var(--c);font:inherit}
+textarea{min-height:96px}
+button{padding:15px 20px;border:0;border-radius:12px;background:var(--g);color:var(--i);font:800 18px system-ui;cursor:pointer;margin:8px 8px 0 0}
+button.green{background:var(--gr);color:#fff}button.ghost{background:transparent;border:2px solid var(--g);color:var(--g)}
+iframe{display:block;margin:0 auto;width:100%;height:80vh;border:2px solid var(--g);border-radius:12px;background:#fff}
+.note{font-size:15px;opacity:.85;margin:4px 0}.msg{font-weight:800;min-height:26px;margin-top:10px}
+a{color:var(--g)}.gate{display:none;text-align:center;padding:60px 10px}
+.gate a{display:inline-block;margin-top:12px;padding:16px 26px;background:var(--g);color:var(--i);border-radius:12px;font-weight:800;text-decoration:none;font-size:20px}
+.dr button{font-size:16px;padding:10px 14px}
+</style></head><body><div class="wrap">
+<div id="gate" class="gate"><b style="font-size:24px">Sign in first.</b><br><a href="/desk/?go=pages">Tap here to sign in</a></div>
+<div id="app">
+<h1>Landing Pages</h1><div class="note">Pick a type, fill the boxes (or tap Write copy with AI), check the preview, then publish. Buy buttons are green. Every other button is gold.</div>
+<div class="card" style="border:2px solid #1B7F3B;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between"><div><h2 style="margin:0">3G's Web Solutions Site Factory</h2><div class="note">Pick a lead, pick the trade, and the 3G's Web Solutions Site Factory builds their preview website in about 2 minutes.</div></div><a href="/desk/factory.html" style="display:inline-block;padding:15px 22px;background:#C9A24E;color:#14110D;border-radius:12px;font-weight:800;text-decoration:none">Open 3G's Web Solutions Site Factory &rarr;</a></div>
+<div class="cols"><div>
+<div class="card"><h2>1. Type</h2>
+<select id="type"><option value="product">Product launch (green buy button)</option><option value="bundle">Bundle or upsell (green buy button)</option><option value="lead">Email signup (lead page)</option><option value="fundraiser">Fundraiser partner (GGFG style)</option></select>
+<label>Store or brand name</label><input id="brand" value="Urban Canvas Co.">
+<label>Product or offer (for AI)</label><input id="product" placeholder="Example: REDEEMED crewneck, back print">
+<label>Who is it for (for AI)</label><input id="audience" placeholder="Example: church groups and faith-based families">
+<button id="ai" class="ghost">Write copy with AI</button><div class="note">Uses your server AI key. No fake reviews or numbers are ever added.</div></div>
+<div class="card"><h2>2. Words</h2>
+<label>Headline</label><input id="headline" value="Wear the Truth. Built By Faith.">
+<label>Sub headline</label><textarea id="sub">Hand-pressed faith apparel, made to order in Davenport, FL.</textarea>
+<label>Benefits (one per line)</label><textarea id="bullets">Pressed by hand in Davenport, FL
+Soft heavyweight cotton
+Back prints and pocket prints
+Made to order, free fix if we get it wrong</textarea>
+<label>Button words</label><input id="cta" value="Get yours now">
+<label>Guarantee (optional)</label><input id="guarantee" value="Our mistake? Fixed free.">
+<label>Questions (one per line: Question | Answer)</label><textarea id="faq">How long does it take? | Made to order, usually ships in 5 to 7 business days.
+Can I order for a group? | Yes. Ask us about group pricing.</textarea>
+<label>Real customer words (one per line: Name | Words). Leave empty if none.</label><textarea id="reviews"></textarea>
+<label>Real urgency line (optional, only if true)</label><input id="urgency" placeholder="Example: Order by Dec 12 for Christmas">
+</div>
+<div class="card"><h2>3. Picture and price</h2>
+<label>Picture web address (real product photo)</label><input id="img" placeholder="https://...">
+<label>Picture description (for search and screen readers)</label><input id="imgalt">
+<label>Price (buy pages)</label><input id="price" placeholder="$34.99">
+<label>Old price (optional)</label><input id="was" placeholder="$44.99">
+<label>Button link (store or Stripe link)</label><input id="link" placeholder="https://...">
+</div>
+<div class="card"><h2>4. Save and publish</h2>
+<label>Web address ending</label><input id="slug" placeholder="redeemed-crewneck">
+<div class="note">Will be: <b id="fullurl"></b></div>
+<button id="save">Save draft</button><button id="pub" class="green">Publish page</button>
+<div id="msg" class="msg"></div>
+<h2 style="margin-top:16px">Saved drafts</h2><div id="drafts" class="dr note">Loading...</div>
+</div></div>
+<div><div class="card"><h2>Preview</h2><button id="mob" class="ghost">Phone</button><button id="desk" class="ghost">Computer</button>
+<div class="note">Preview is a safe copy. Nothing is live until you tap Publish.</div><iframe id="pv" title="Page preview"></iframe></div></div>
+</div></div></div>
+<script>
+(function(){
+var K='';try{K=sessionStorage.getItem('ttDesk')||''}catch(e){}
+function $(i){return document.getElementById(i)}
+if(!K){$('gate').style.display='block';$('app').style.display='none';return}
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lines(id){return $(id).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function call(a,b){return fetch('/api/pagemaker.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-TT-Key':K},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+var IDS=['type','brand','product','audience','headline','sub','bullets','cta','guarantee','faq','reviews','urgency','img','imgalt','price','was','link','slug'];
+var CUR='';
+function say(t,bad){var m=$('msg');m.textContent=t;m.style.color=bad?'#ff8a80':'#8be28b'}
+function formJs(){var f=document.getElementById('lf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('lm'),g=document.getElementById('gp');fetch('/api/vitals.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'lead',email:document.getElementById('em').value,kind:'landing',site:location.hostname.replace(/^www\./,''),product:(g&&g.value?g.value+' - ':'')+document.title})}).then(function(r){return r.json()}).then(function(d){m.textContent=d.ok?'Thank you! You are on the list.':(d.error||'Please try again.')}).catch(function(){m.textContent='Please try again.'})})}
+var CSS=['*{box-sizing:border-box}body{margin:0;font:18px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:#14110D;color:#F5EBDA}',
+'.w{max-width:1040px;margin:0 auto;padding:0 18px}header{padding:14px 0;border-bottom:1px solid #3a3022;font-weight:800;letter-spacing:.06em;color:#C9A24E}',
+'.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:36px 0}.hero.one{grid-template-columns:1fr;text-align:center}@media(max-width:800px){.hero{grid-template-columns:1fr}}',
+'h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 12px}.sub{font-size:20px;opacity:.92;margin:0 0 14px}',
+'.hero img{width:100%;height:auto;border-radius:16px;border:2px solid #C9A24E}',
+'.btn{display:inline-block;padding:16px 28px;border-radius:12px;font-weight:800;font-size:20px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}',
+'.buy{background:#1B7F3B;color:#fff}.gold{background:#C9A24E;color:#14110D}',
+'.price{font-size:32px;font-weight:800;margin:10px 0}.was{opacity:.6;text-decoration:line-through;font-size:20px;margin-left:8px}.urg{color:#F3D27A;font-weight:700}',
+'section{padding:30px 0;border-top:1px solid #2b2418}h2{font-size:28px;color:#C9A24E;margin:0 0 14px}',
+'.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.box{background:#1d1812;border:1px solid #3a3022;border-radius:14px;padding:16px}',
+'details{background:#1d1812;border:1px solid #3a3022;border-radius:12px;padding:12px 16px;margin:8px 0}summary{font-weight:700;cursor:pointer}',
+'form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.hero.one form{justify-content:center}input{flex:1;min-width:220px;padding:15px;border-radius:12px;border:2px solid #C9A24E;font:inherit;background:#0f0c08;color:#F5EBDA}',
+'.sticky{display:none}@media(max-width:800px){.sticky{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#14110D;border-top:2px solid #C9A24E;z-index:50}.sticky .btn{display:block;text-align:center}body{padding-bottom:84px}}',
+'footer{padding:24px 0;text-align:center;font-size:14px;opacity:.7}'].join('');
+function build(pv){
+ var t=$('type').value,brand=$('brand').value||'Our Store',h=$('headline').value||'Your headline',sub=$('sub').value.trim(),bl=lines('bullets'),img=$('img').value.trim(),alt=$('imgalt').value||h,price=$('price').value.trim(),was=$('was').value.trim(),cta=$('cta').value||'Get it now',link=$('link').value.trim()||'#',gua=$('guarantee').value.trim(),faq=lines('faq'),rev=lines('reviews'),urg=$('urgency').value.trim(),slug=$('slug').value.trim();
+ var buy=(t==='product'||t==='bundle'),fund=(t==='fundraiser');
+ var form='<form id="lf">'+(fund?'<input id="gp" placeholder="Group or church name" aria-label="Group name">':'')+'<input type="email" id="em" required placeholder="Your email" aria-label="Email"><button class="btn gold" type="submit">'+E(cta)+'</button></form><p id="lm" style="margin:8px 0 0;min-height:24px"></p>';
+ var act=buy?'<a class="btn buy" href="'+E(link)+'">'+E(cta)+'</a>':form;
+ var ld='';
+ if(buy&&price){var pn=price.replace(/[^0-9.]/g,'');if(pn){ld='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'Product','name':h,'description':sub||h,'image':img||undefined,'brand':{'@type':'Brand','name':brand},'offers':{'@type':'Offer','price':pn,'priceCurrency':'USD','availability':'https://schema.org/InStock','url':link}}).replace(/</g,'\\u003c')+'<'+'/script>'}}
+ var o=['<!doctype html><html lang="en"><head><!--pagemaker--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(h)+' | '+E(brand)+'</title><meta name="description" content="'+E(sub||h)+'"><meta property="og:title" content="'+E(h)+'"><meta property="og:description" content="'+E(sub||h)+'">'+(img?'<meta property="og:image" content="'+E(img)+'">':'')+(slug?'<link rel="canonical" href="'+location.origin+'/lp/'+E(slug)+'/">':'')+ld+'<style>'+CSS+'</style></head><body>'];
+ o.push('<header><div class="w">'+E(brand)+'</div></header><main><div class="w"><div class="hero'+(img?'':' one')+'"><div><h1>'+E(h)+'</h1><p class="sub">'+E(sub)+'</p>'+(buy&&price?'<div class="price">'+E(price)+(was?'<span class="was">'+E(was)+'</span>':'')+'</div>':'')+(urg?'<p class="urg">'+E(urg)+'</p>':'')+act+(gua?'<p style="margin-top:12px;font-weight:700">&#10003; '+E(gua)+'</p>':'')+'</div>'+(img?'<div><img src="'+E(img)+'" alt="'+E(alt)+'" width="800" height="800"></div>':'')+'</div>');
+ if(fund)o.push('<section><h2>How it works</h2><div class="grid"><div class="box"><b>No upfront cost</b><p>You do not pay to start.</p></div><div class="box"><b>Zero risk</b><p>No minimums to carry. No stock to hold.</p></div><div class="box"><b>We only succeed when you do</b><p>Your group earns on every order.</p></div></div></section>');
+ if(bl.length)o.push('<section><h2>'+(t==='bundle'?'What is included':'Why you will love it')+'</h2><div class="grid">'+bl.map(function(x){return '<div class="box">&#10003; '+E(x)+'</div>'}).join('')+'</div></section>');
+ if(rev.length)o.push('<section><h2>What customers say</h2><div class="grid">'+rev.map(function(x){var p=x.split('|');var n=(p.shift()||'').trim(),q=p.join('|').trim();return '<div class="box"><p>&ldquo;'+E(q)+'&rdquo;</p><b>&mdash; '+E(n)+'</b></div>'}).join('')+'</div></section>');
+ if(faq.length)o.push('<section><h2>Questions</h2>'+faq.map(function(x){var p=x.split('|');var q=(p.shift()||'').trim(),a=p.join('|').trim();return '<details><summary>'+E(q)+'</summary><p>'+E(a)+'</p></details>'}).join('')+'</section>');
+ o.push('<section style="text-align:center"><h2>'+E(h)+'</h2>'+(buy?'<a class="btn buy" href="'+E(link)+'">'+E(cta)+'</a>':'<p>Join with your email at the top of the page.</p><a class="btn gold" href="#top" onclick="window.scrollTo(0,0);return false">'+E(cta)+'</a>')+'</section></div></main>');
+ if(buy)o.push('<div class="sticky"><a class="btn buy" href="'+E(link)+'">'+E(cta)+(price?' - '+E(price):'')+'</a></div>');
+ o.push('<footer>&copy; '+(new Date().getFullYear())+' '+E(brand)+' &middot; <a href="/" style="color:#C9A24E">Back to store</a></footer>'+(pv?'':'<script src="/fix/vitals-lite.js" defer><'+'/script><script>('+formJs.toString()+')()<'+'/script>')+'</body></html>');
+ return o.join('');
+}
+function preview(){$('pv').srcdoc=build(true);var s=$('slug').value.trim();$('fullurl').textContent=location.host+'/lp/'+(s||'your-page')+'/'}
+function slugify(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)}
+IDS.forEach(function(i){$(i).addEventListener('input',function(){if(i==='headline'&&!$('slug').dataset.m)$('slug').value=slugify($('headline').value);if(i==='slug')$('slug').dataset.m='1';preview()});$(i).addEventListener('change',preview)});
+$('mob').onclick=function(){$('pv').style.width='390px'};$('desk').onclick=function(){$('pv').style.width='100%'};
+function spec(){var s={};IDS.forEach(function(i){s[i]=$(i).value});return s}
+function load(s){IDS.forEach(function(i){if(s[i]!=null)$(i).value=s[i]});$('slug').dataset.m='1';preview()}
+function drafts(){call('list').then(function(d){var b=$('drafts');if(!d.ok){b.textContent=d.err==='locked'?'Sign in again.':'Could not load.';return}if(!d.pages.length){b.textContent='None yet.';return}b.innerHTML='';d.pages.forEach(function(p){var x=document.createElement('button');x.className='ghost';x.textContent=(p.name||'Untitled')+(p.url?' (live)':'');x.onclick=function(){call('get',{id:p.id}).then(function(r){if(r.ok){CUR=p.id;load(r.page.spec||{});say('Draft loaded.')}})};b.appendChild(x)})})}
+$('save').onclick=function(){call('save',{id:CUR,name:$('headline').value,spec:spec()}).then(function(d){if(d.ok){CUR=d.id;say('Draft saved.');drafts()}else say(d.err||'Could not save',1)})};
+var armed=0;
+$('pub').onclick=function(){var b=$('pub');if(!armed){armed=1;b.textContent='Tap again to go LIVE';setTimeout(function(){armed=0;b.textContent='Publish page'},7000);return}armed=0;b.textContent='Publish page';var s=$('slug').value.trim();call('save',{id:CUR,name:$('headline').value,spec:spec()}).then(function(d){if(d.ok)CUR=d.id;return call('publish',{id:CUR,slug:s,html:build()})}).then(function(d){if(d.ok){var m=$('msg');m.style.color='#8be28b';m.innerHTML='Live: <a href="'+d.path+'" target="_blank">'+location.host+d.path+'</a>';drafts()}else say(d.err||'Could not publish',1)}).catch(function(){say('Could not publish',1)})};
+$('ai').onclick=function(){say('Writing...');call('copy',{brand:$('brand').value,type:$('type').value,product:$('product').value,audience:$('audience').value,price:$('price').value,notes:$('sub').value}).then(function(d){if(!d.ok){say(d.err||'AI could not write',1);return}var c=d.copy||{};if(c.headline)$('headline').value=c.headline;if(c.subhead)$('sub').value=c.subhead;if(c.bullets&&c.bullets.length)$('bullets').value=c.bullets.join('\n');if(c.cta)$('cta').value=c.cta;if(c.guarantee)$('guarantee').value=c.guarantee;if(c.faqs&&c.faqs.length)$('faq').value=c.faqs.map(function(f){return f.q+' | '+f.a}).join('\n');if(!$('slug').dataset.m)$('slug').value=slugify($('headline').value);preview();say('Copy added. Check it, then publish.')}).catch(function(){say('AI could not write',1)})};
+$('slug').value=slugify($('headline').value);preview();drafts();
+})();
+</script></body></html>

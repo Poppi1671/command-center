@@ -1,0 +1,1994 @@
+<!doctype html><html><head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script><script>/* Command Center adapter: gives the Outreach tool the same db/downloads calls it had as a Claude artifact,
+   but stores everything on threadedtruthsapparelco.com (api/outreach.php, desk password required). */
+(function(){
+  var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e) {}
+  var cache = null, subs = {}, timer = null;
+  function call(body){
+    return fetch('../api/outreach.php', body ? {method:'POST', headers:{'X-TT-Key':K,'Content-Type':'application/json'}, body:JSON.stringify(body), cache:'no-store'}
+                                            : {headers:{'X-TT-Key':K}, cache:'no-store'})
+      .then(function(r){ return r.json(); });
+  }
+  function emit(){
+    Object.keys(subs).forEach(function(c){
+      var docs = ((cache && cache[c]) || []).map(function(d){ var o = Object.assign({}, d); var id = o.id; delete o.id; return {id:id, data:function(){ return o; }}; });
+      subs[c].forEach(function(cb){ try { cb({docs:docs}); } catch(e) { console.error(e); } });
+    });
+  }
+  function refresh(){
+    return call().then(function(r){
+      if (r && r.data) { cache = r.data; emit(); }
+      else if (r && r.error) { banner(r.error); }
+    }).catch(function(){ banner('Could not reach the server.'); });
+  }
+  function banner(msg){
+    var b = document.getElementById('ccBanner');
+    if (!b) { b = document.createElement('div'); b.id = 'ccBanner'; b.style.cssText = 'position:sticky;top:0;z-index:99;background:#A81E25;color:#fff;font:600 13px Arial,sans-serif;padding:10px 14px'; document.body.prepend(b); }
+    b.textContent = msg + ' Open this from the Command Center after unlocking it.';
+  }
+  function write(body){ return call(body).then(function(r){ if (r && r.error) { alert(r.error); throw new Error(r.error); } refresh(); return r; }); }
+  var db = {
+    collection: function(c){
+      return {
+        onSnapshot: function(cb){ (subs[c] = subs[c] || []).push(cb); if (cache) emit(); else refresh(); if (!timer) timer = setInterval(refresh, 30000); return function(){ subs[c] = (subs[c] || []).filter(function(x){ return x !== cb; }); }; },
+        add: function(data){ return write({op:'add', c:c, data:data}).then(function(r){ return {id:r.id}; }); },
+        doc: function(id){ return {
+          update: function(data){ return write({op:'update', c:c, id:id, data:data}); },
+          set: function(data){ return write({op:'set', c:c, id:id, data:data}); },
+          delete: function(){ return write({op:'delete', c:c, id:id}); }
+        }; }
+      };
+    }
+  };
+  var downloads = { save: function(o){ var blob = new Blob([o.data], {type: /\.csv$/i.test(o.filename) ? 'text/csv' : 'application/octet-stream'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = o.filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); return Promise.resolve(); } };
+  window.claude = { use: function(name){ if (name === 'db') return K ? Promise.resolve(db) : Promise.reject(new Error('locked')); if (name === 'downloads') return Promise.resolve(downloads); return Promise.reject(new Error('unavailable')); } };
+  if (!K) document.addEventListener('DOMContentLoaded', function(){ banner('Locked.'); });
+})();
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Outreach · Command Center</title>
+<style>
+  html, body{ background: var(--cream, #F9F5EF); }
+  :root{
+    --navy:#1A3A5C;
+    --gold:#D4AF37;
+    --green:#2E7D5E;
+    --dark:#0D1F2D;
+    --cream:#F9F5EF;
+    --red-soft:#F4C7C3;
+    --gold-soft:#FBEEC1;
+    --green-soft:#C9E4D5;
+    --gpts-navy:#16120D;
+    --gpts-gold:#C8A24D;
+  }
+  *{box-sizing:border-box;}
+  .ggfg-wrap{
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--dark);
+    padding: 24px;
+    border-radius: 8px;
+  }
+  .ggfg-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .ggfg-header h1{ font-size: 20px; color: var(--navy); margin:0; }
+  .ggfg-header .tag{
+    font-family: Arial, sans-serif; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--green); font-weight:bold;
+  }
+  .ggfg-panel{
+    background:#fff; border:1px solid #e3ddd0; border-radius:6px;
+    padding:18px; margin-bottom:20px;
+  }
+  .ggfg-step-header{
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+    border-bottom: 1px solid #eee; padding-bottom: 9px;
+  }
+  .ggfg-step-num{
+    width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff;
+    font-family:Arial,sans-serif; font-size:12px; font-weight:bold;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .ggfg-step-header h2{
+    font-family: Arial, sans-serif; font-size: 13px; text-transform:uppercase;
+    letter-spacing:1px; color: var(--navy); margin:0;
+  }
+  .ggfg-step-header .sub{
+    font-family: Arial, sans-serif; font-size: 10.5px; color:#8a8272; margin-left:auto;
+  }
+  .ggfg-row{ display:grid; gap:14px; margin-bottom:2px; }
+  .ggfg-row.cols-2{ grid-template-columns: 1fr 1fr; }
+  .ggfg-row.cols-3{ grid-template-columns: 1fr 1fr 1fr; }
+  .ggfg-row.cols-4{ grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 700px){ .ggfg-row.cols-2, .ggfg-row.cols-3, .ggfg-row.cols-4{ grid-template-columns: 1fr; } }
+  .ggfg-panel label{
+    display:block; font-family: Arial, sans-serif; font-size: 11.5px; font-weight:bold;
+    color: var(--dark); margin: 12px 0 4px;
+  }
+  .ggfg-panel label:first-of-type{margin-top:0;}
+  .ggfg-panel input, .ggfg-panel select, .ggfg-panel textarea{
+    width:100%; padding: 8px 9px; border: 1px solid #ccc4b0; border-radius: 4px;
+    font-family: Arial, sans-serif; font-size: 13.5px; background:#fff; color: var(--dark);
+  }
+  .ggfg-hint{ font-family: Arial, sans-serif; font-size: 10.5px; color:#8a8272; margin-top:3px; }
+  .ggfg-toggle-row{ display:flex; align-items:center; gap:8px; margin-top:12px; }
+  .ggfg-toggle-row input[type=checkbox]{ width:auto; }
+  .ggfg-toggle-row label{ margin:0; font-weight:normal; }
+  .ggfg-preview{
+    white-space: pre-wrap; font-family: Georgia, serif; font-size: 13.5px; line-height:1.6;
+    background: var(--cream); border: 1px solid #e3ddd0; border-radius: 6px;
+    padding: 18px 20px; min-height: 300px;
+  }
+  .ggfg-subject{
+    font-family: Arial, sans-serif; font-size: 12.5px; color: var(--navy);
+    background:#eef2f5; border-radius:5px; padding:9px 12px; margin-bottom:12px;
+  }
+  .ggfg-actions{ display:flex; gap:9px; margin-top:12px; flex-wrap:wrap; align-items:center;}
+  .ggfg-btn{
+    font-family: Arial, sans-serif; font-size: 12px; font-weight:bold; letter-spacing:0.3px;
+    padding: 10px 16px; border-radius: 4px; border: none; cursor:pointer; text-transform:uppercase;
+  }
+  .ggfg-btn-primary{ background: var(--navy); color:#fff; }
+  .ggfg-btn-primary:hover{ background: #142c47; }
+  .ggfg-btn-secondary{ background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+  .ggfg-btn-secondary:hover{ background: #eef2f5; }
+  .ggfg-btn-gold{ background: var(--gold); color: var(--dark); }
+  .ggfg-btn-gold:hover{ background:#c29d2e; }
+  .ggfg-btn-danger{ background: transparent; color:#a33; border:1px solid #a33; font-size:10px; padding:5px 9px; }
+  .ggfg-msg{ font-family: Arial, sans-serif; font-size: 11.5px; color: var(--green); font-weight:bold; display:none; }
+  .ggfg-tracker-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
+  .ggfg-legend{ font-family: Arial, sans-serif; font-size: 10.5px; color: var(--dark); display:flex; gap:14px; flex-wrap:wrap; }
+  .ggfg-legend span{ display:flex; align-items:center; gap:5px; }
+  .ggfg-swatch{ width:11px; height:11px; border-radius:2px; display:inline-block; }
+  table.ggfg-table{ width:100%; border-collapse:collapse; font-family: Arial, sans-serif; font-size:12px; background:#fff; }
+  table.ggfg-table th{ background: var(--navy); color:#fff; padding:8px 7px; text-align:left; position:sticky; top:0; }
+  table.ggfg-table td{ padding:7px; border-bottom:1px solid #eee; vertical-align:top; }
+  table.ggfg-table select, table.ggfg-table input{
+    font-family: Arial, sans-serif; font-size:11.5px; border:1px solid #ccc4b0; border-radius:3px; padding:4px 5px; width:100%;
+  }
+  .ggfg-table-wrap{ overflow-x:auto; border:1px solid #e3ddd0; border-radius:6px; }
+  .row-overdue{ background: var(--red-soft) !important; }
+  .row-soon{ background: var(--gold-soft) !important; }
+  .status-replied{ background: var(--green-soft) !important; font-weight:bold; }
+  .status-booked{ background: #F0DFA0 !important; font-weight:bold; }
+  .ggfg-empty{ font-family: Arial, sans-serif; font-size:12.5px; color:#8a8272; padding:20px; text-align:center; }
+  .ggfg-subject-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 10px;
+    border:1px solid #e3ddd0; border-radius:4px; margin-bottom:6px; background:#fff;
+    font-family:Arial,sans-serif; font-size:13px;
+  }
+  .ggfg-angle-row{
+    padding:9px 10px; border:1px solid #e3ddd0; border-radius:4px; margin-bottom:6px;
+    background:#fff; font-family:Arial,sans-serif; font-size:12.5px;
+  }
+  .ggfg-folder{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:8px 10px; border-radius:4px; cursor:pointer; font-size:12.5px; margin-bottom:2px;
+    color: var(--dark);
+  }
+  .ggfg-folder:hover{ background:#eef2f5; }
+  .ggfg-folder.active{ background: var(--navy); color:#fff; font-weight:bold; }
+  .ggfg-folder .count{
+    font-size:11px; background:#eef2f5; color:var(--navy); border-radius:10px; padding:1px 7px;
+  }
+  .ggfg-folder.active .count{ background:#fff; color:var(--navy); }
+  .ggfg-folder-label{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px; color:#8a8272;
+    padding:4px 10px 6px; margin-top:6px;
+  }
+  .ggfg-folder-label:first-child{ margin-top:0; }
+  .biz-toggle{ display:flex; gap:8px; margin-bottom:14px; }
+  .biz-btn{
+    flex:1; text-align:center; padding:10px; border-radius:6px; cursor:pointer;
+    font-family:Arial,sans-serif; font-size:12px; font-weight:bold; text-transform:uppercase;
+    letter-spacing:0.5px; border:2px solid #e3ddd0; background:#fff; color:#8a8272;
+  }
+  .biz-btn.active-ggfg{ border-color: var(--navy); background: var(--navy); color:#fff; }
+  .biz-btn.active-gpts{ border-color: var(--gpts-gold); background: var(--gpts-navy); color: var(--gpts-gold); }
+  .tabbar{ display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tabbtn{ font-family:Arial,sans-serif; font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:.6px; padding:11px 18px; border-radius:6px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  .tabbtn.on{ background:var(--navy); color:#fff; }
+  .fsub{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .fsubbtn{ font-family:Arial,sans-serif; font-size:11.5px; font-weight:bold; padding:8px 13px; border-radius:4px; border:1px solid #ccc4b0; background:#fff; color:var(--dark); cursor:pointer; }
+  .fsubbtn.on{ background:var(--gold); border-color:var(--gold); }
+  .fbox{ font-family:Arial,sans-serif; font-size:13px; line-height:1.55; color:var(--dark); }
+  .fbox h3{ font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--navy); margin:18px 0 6px; }
+  .fbox h3:first-child{ margin-top:0; }
+  .fbox p{ margin:0 0 8px; } .fbox ul{ margin:0 0 8px; padding-left:20px; } .fbox li{ margin-bottom:3px; }
+  .fflow{ display:grid; gap:10px; margin:10px 0 4px; }
+  .fstep{ display:grid; grid-template-columns:78px 1fr; gap:12px; padding:10px 12px; border:1px solid #e3ddd0; border-radius:6px; background:#fff; }
+  .fstep .when{ font-weight:bold; color:var(--green); font-size:12px; }
+  .fcard{ border:1px solid #e3ddd0; border-radius:6px; padding:14px; margin-bottom:12px; background:#fff; font-family:Arial,sans-serif; }
+  .fcard .meta{ font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#8a8272; margin-bottom:4px; }
+  .fcard .subj{ font-weight:bold; color:var(--navy); margin-bottom:8px; font-size:13.5px; }
+  .fcard pre{ white-space:pre-wrap; font-family:Georgia,serif; font-size:13px; line-height:1.55; background:var(--cream); border:1px solid #e3ddd0; border-radius:5px; padding:12px 14px; margin:0 0 8px; }
+  .fcard .use{ font-size:11.5px; color:#5a5446; margin-bottom:8px; }
+  .fcode{ white-space:pre-wrap; font-family:Consolas,Menlo,monospace; font-size:11.5px; background:#0D1F2D; color:#e8eef3; padding:12px; border-radius:5px; overflow-x:auto; margin:0 0 8px; }
+  .ftable{ width:100%; border-collapse:collapse; font-size:12.5px; } .ftable th,.ftable td{ border:1px solid #e3ddd0; padding:7px 8px; text-align:left; vertical-align:top; } .ftable th{ background:var(--navy); color:#fff; }
+  .ftoast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:9px 16px; border-radius:6px; font-family:Arial,sans-serif; font-size:12.5px; display:none; z-index:50; }
+  .warn{ background:#FBEEC1; border:1px solid #D4AF37; border-radius:6px; padding:10px 12px; margin:10px 0; }
+</style>
+
+<div class="ggfg-wrap">
+  <div class="ggfg-header">
+    <h1 id="mainTitle">Outreach System</h1>
+    <div class="tag" id="mainTag">Helping People Help Themselves</div>
+  </div>
+
+  <div class="tabbar">
+    <button class="tabbtn on" id="tbOutreach" onclick="setTab('outreach')">Outreach</button>
+    <button class="tabbtn" id="tbFunnel" onclick="setTab('funnel')">Free-Info Funnel</button>
+  </div>
+
+  <div id="tabOutreach">
+  <div class="biz-toggle">
+    <div class="biz-btn" id="bizBtnGgfg" onclick="setBusiness('ggfg')">GGFG — Fundraising Outreach</div>
+    <div class="biz-btn" id="bizBtnGpts" onclick="setBusiness('gpts')">GPTS — Concierge &amp; Property Referrals</div>
+  </div>
+
+  <div style="font-family:Arial,sans-serif; font-size:11px; color:#8a8272; margin-bottom:14px; padding:8px 12px; background:#f5f2ec; border-radius:4px;">
+    One tool, two pipelines. <b>GGFG</b> sources donor/contact leads for churches, schools, teams, and nonprofits.
+    <b>GPTS</b> sources hotel, resort, vacation-rental/property-management, and concierge contacts for chauffeur referral partnerships.
+    Every contact lands in the same tracker below, tagged by business, so nothing gets mixed up between the two.
+  </div>
+
+  <div class="ggfg-panel" id="lockedTermsPanel" style="border-color: var(--gold); background:#FBF8F0;">
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-step-header">
+      <div class="ggfg-step-num">1</div>
+      <h2>Organization / Property</h2>
+      <div class="sub">Enter once — used everywhere below</div>
+    </div>
+
+    <div class="ggfg-row cols-3">
+      <div>
+        <label for="orgType">Type</label>
+        <select id="orgType"></select>
+      </div>
+      <div>
+        <label for="orgName">Name</label>
+        <input id="orgName" placeholder="e.g. Oak Hill Baptist Church">
+      </div>
+      <div>
+        <label for="leaderName">Contact Name (optional)</label>
+        <input id="leaderName" placeholder="e.g. John Miller">
+      </div>
+    </div>
+
+    <div class="ggfg-row cols-3">
+      <div>
+        <label for="contactEmail">Contact Email</label>
+        <input id="contactEmail" placeholder="e.g. contact@church.org">
+        <div class="ggfg-hint">Ask Claude in chat to verify a contact email — paste it here once found.</div>
+      </div>
+      <div>
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" placeholder="e.g. (555) 123-4567">
+      </div>
+      <div>
+        <label for="city">Your Base City</label>
+        <input id="city" value="Davenport, FL">
+      </div>
+    </div>
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-step-header">
+      <div class="ggfg-step-num">2</div>
+      <h2>Choose Your Angle</h2>
+      <div class="sub">Optional — rotates subject lines &amp; body angle at volume</div>
+    </div>
+
+    <label for="stStage" style="margin-top:0;">Outreach Stage</label>
+    <select id="stStage">
+      <option value="initial">Initial Email</option>
+      <option value="followup1">Follow-Up 1 (Day 4)</option>
+      <option value="followup2">Follow-Up 2 (Day 10)</option>
+    </select>
+
+    <div class="ggfg-actions" style="margin-top:12px; margin-bottom:14px;">
+      <button class="ggfg-btn ggfg-btn-primary" onclick="generateSubjectsAndTopics()">Generate Subject &amp; Topic Options</button>
+    </div>
+
+    <div id="subjectResults" style="display:none;">
+      <div style="font-family:Arial,sans-serif; font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; color:var(--navy); margin-bottom:8px;">Subject Line Options — click "Use" to load it below</div>
+      <div id="subjectList" style="margin-bottom:20px;"></div>
+      <div style="font-family:Arial,sans-serif; font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; color:var(--navy); margin-bottom:8px;">Body Angle Ideas — rotate these to keep messaging fresh at volume</div>
+      <div id="topicList"></div>
+    </div>
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-step-header">
+      <div class="ggfg-step-num">L</div>
+      <h2>Saved Letters Library</h2>
+      <div class="sub" id="lettersScopeLabel">Every letter you save here lives in the shared database — pick from it any time</div>
+    </div>
+
+    <div id="lettersList" style="margin-bottom:14px;"></div>
+    <div class="ggfg-empty" id="lettersEmptyMsg" style="display:none;">No saved letters yet for this business. Build an email below, then click "Save This Email As A Letter" to start your library.</div>
+
+    <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; border-top:1px solid #eee; padding-top:14px;">
+      <div style="flex:1; min-width:200px;">
+        <label for="letterLabelInput" style="margin-top:0;">Save Current Email As A Letter — Label</label>
+        <input id="letterLabelInput" placeholder="e.g. Scroll-Stopping Version">
+      </div>
+      <button class="ggfg-btn ggfg-btn-gold" style="margin-bottom:1px;" onclick="saveCurrentAsLetter()">Save This Email As A Letter</button>
+      <span class="ggfg-msg" id="letterSavedMsg">Saved to library ✓</span>
+    </div>
+    <div class="ggfg-hint">Saved with [ORG NAME] and [CITY] swapped back in automatically, so one saved letter works for every contact you use it on.</div>
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-step-header">
+      <div class="ggfg-step-num">3</div>
+      <h2>Your Email</h2>
+      <div class="sub">Ready to copy &amp; send</div>
+    </div>
+
+    <label for="subjectOverride" style="margin-top:0;">Subject Override (optional)</label>
+    <input id="subjectOverride" placeholder="Leave blank to use default subject">
+    <div class="ggfg-hint">Filled automatically when you click "Use" on a subject line above, or type your own.</div>
+
+    <label for="bodyOverride">Body Override (optional)</label>
+    <textarea id="bodyOverride" rows="4" placeholder="Leave blank to use the generated email below. Filled automatically when you click &quot;Use&quot; on a saved letter."></textarea>
+    <div class="ggfg-hint">Filled automatically when you click "Use" on a saved letter above, or paste/write your own here.</div>
+
+    <div class="ggfg-toggle-row" id="faithToggleRow">
+      <input type="checkbox" id="faithToggle" checked>
+      <label for="faithToggle">Include faith-based language ("Built By Faith")</label>
+    </div>
+    <div class="ggfg-hint" id="faithToggleHint">Uncheck for secular public schools or non-faith nonprofits.</div>
+
+    <div class="ggfg-subject" style="margin-top:16px;"><b>Subject:</b> <span id="subjectLine">A Free Fundraiser for [ORG NAME] — Zero Cost, Zero Risk</span></div>
+    <div class="ggfg-preview" id="preview"></div>
+    <div class="ggfg-actions">
+      <button class="ggfg-btn ggfg-btn-gold" onclick="copyEmail()">Copy Email</button>
+      <button class="ggfg-btn ggfg-btn-secondary" onclick="copySubject()">Copy Subject</button>
+      <button class="ggfg-btn ggfg-btn-primary" onclick="generateAndLog()">Generate + Log To Tracker</button>
+      <span class="ggfg-msg" id="copiedMsg">Copied ✓</span>
+      <span class="ggfg-msg" id="loggedMsg">Logged to tracker ✓</span>
+    </div>
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-step-header">
+      <h2 style="font-family: Arial, sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--navy); margin:0;">Weekly Pipeline Status</h2>
+      <div class="sub">Goal: 25-50 verified contacts ready to send, every week</div>
+    </div>
+    <div id="statsBar" style="display:flex; gap:18px; flex-wrap:wrap; font-family:Arial,sans-serif;"></div>
+  </div>
+
+  <div class="ggfg-panel">
+    <div class="ggfg-tracker-header">
+      <h2 style="font-family: Arial, sans-serif; font-size:14px; text-transform:uppercase; letter-spacing:1px; color:var(--navy); margin:0;">Outreach Tracker</h2>
+      <div class="ggfg-legend">
+        <span><span class="ggfg-swatch" style="background:var(--red-soft)"></span>Overdue — follow up now</span>
+        <span><span class="ggfg-swatch" style="background:var(--gold-soft)"></span>Due within 2 days</span>
+        <span><span class="ggfg-swatch" style="background:var(--green-soft)"></span>Replied</span>
+        <span><span class="ggfg-swatch" style="background:#F0DFA0"></span>Booked</span>
+      </div>
+    </div>
+    <div class="ggfg-actions" style="margin-top:0; margin-bottom:12px;">
+      <button class="ggfg-btn ggfg-btn-secondary" onclick="exportCSV()">Export CSV</button>
+      <button class="ggfg-btn ggfg-btn-gold" onclick="toggleImportBox()">Bulk Import</button>
+      <span style="flex-grow:1;"></span>
+      <button class="ggfg-btn ggfg-btn-secondary" id="viewListBtn" onclick="setView('list')">List View</button>
+      <button class="ggfg-btn ggfg-btn-secondary" id="viewCalBtn" onclick="setView('calendar')">Calendar View</button>
+      <span class="ggfg-msg" id="exportMsg">Exported ✓</span>
+    </div>
+
+    <div id="importBox" style="display:none; background:#fff; border:1px solid #e3ddd0; border-radius:6px; padding:16px; margin-bottom:16px;">
+      <div style="font-family:Arial,sans-serif; font-size:12px; font-weight:bold; color:var(--navy); margin-bottom:6px;">Paste one organization per line, in this format:</div>
+      <div style="font-family:Arial,sans-serif; font-size:11px; color:#8a8272; margin-bottom:8px;" id="importFormatHint">Org Name | Org Type | Email | Phone | Website | Address</div>
+      <textarea id="importTextarea" rows="8" placeholder="First Missionary Baptist Church | Church | secretary@firstmbc.com | 863-967-2303 | firstmbc.com | 123 Main St, Auburndale, FL 33823"></textarea>
+      <div class="ggfg-actions" style="margin-top:10px;">
+        <button class="ggfg-btn ggfg-btn-primary" onclick="runBulkImport()">Import All</button>
+        <button class="ggfg-btn ggfg-btn-secondary" onclick="toggleImportBox()">Cancel</button>
+        <span id="importMsg" style="font-family:Arial,sans-serif; font-size:11.5px; color:var(--green); font-weight:bold;"></span>
+      </div>
+    </div>
+
+    <div id="listView" style="display:flex; gap:16px; align-items:flex-start;">
+      <div style="min-width:170px; flex-shrink:0;">
+        <input type="text" id="searchBox" placeholder="Search org, contact, email..."
+          oninput="setSearchQuery(this.value)"
+          style="width:100%; box-sizing:border-box; padding:8px 9px; margin-bottom:8px; border:1px solid #ccc4b0; border-radius:4px; font-family:Arial,sans-serif; font-size:12.5px;">
+        <div id="folderSidebar" style="background:#fff; border:1px solid #e3ddd0; border-radius:6px; padding:10px; font-family:Arial,sans-serif;"></div>
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div class="ggfg-table-wrap">
+          <table class="ggfg-table" id="trackerTable">
+            <thead>
+              <tr>
+                <th>Business</th><th>Org Name</th><th>Type</th><th>Leader</th><th>Contact</th>
+                <th>Phone</th><th>Website</th><th>Address</th>
+                <th>Date Sent</th><th>Status</th><th>Follow-Up 1</th><th>Follow-Up 2</th>
+                <th>Next Action</th><th>Notes</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="trackerBody"></tbody>
+          </table>
+          <div class="ggfg-empty" id="emptyMsg" style="display:none;">No organizations logged yet. Fill in Step 1 above, then click "Generate + Log To Tracker" to start building your pipeline.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="calendarView" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-family:Arial,sans-serif;">
+        <button class="ggfg-btn ggfg-btn-secondary" style="padding:6px 12px; font-size:11px;" onclick="shiftMonth(-1)">‹ Prev</button>
+        <div id="calMonthLabel" style="font-size:15px; font-weight:bold; color:var(--navy);"></div>
+        <button class="ggfg-btn ggfg-btn-secondary" style="padding:6px 12px; font-size:11px;" onclick="shiftMonth(1)">Next ›</button>
+      </div>
+      <div id="calGrid" style="display:grid; grid-template-columns: repeat(7, 1fr); gap:5px; margin-bottom:16px;"></div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; font-family:Arial,sans-serif; font-size:10.5px; color:var(--dark); margin-bottom:14px;">
+        <span><span class="ggfg-swatch" style="background:var(--red-soft)"></span> Overdue day</span>
+        <span><span class="ggfg-swatch" style="background:var(--gold-soft)"></span> Today / upcoming (next 2 days)</span>
+        <span><span class="ggfg-swatch" style="background:#e6ecf2"></span> Has follow-ups scheduled</span>
+      </div>
+      <div id="calDayDetail" style="background:#fff; border:1px solid #e3ddd0; border-radius:6px; padding:14px; font-family:Arial,sans-serif; font-size:12.5px; min-height:60px;"></div>
+    </div>
+  </div>
+  </div>
+
+<div id="tabFunnel" style="display:none;">
+  <div class="ggfg-panel" style="border-color:var(--gold); background:#FBF8F0;">
+    <div class="fbox"><b>Free-Info Funnel.</b> People get free, useful information and give their email to receive it. Everything they join, they chose. Pick the side you are working on:</div>
+    <div class="biz-toggle" style="margin:12px 0 0;">
+      <div class="biz-btn" id="fbGgfg" onclick="setFunnelBiz('ggfg')">GGFG — Church &amp; Group Fundraising</div>
+      <div class="biz-btn" id="fbTt" onclick="setFunnelBiz('tt')">Urban Canvas — Faith Apparel</div>
+    </div>
+  </div>
+  <div class="fsub" id="fsub"></div>
+  <div class="ggfg-panel" id="fbody"></div>
+</div>
+<div class="ftoast" id="ftoast"></div>
+
+</div>
+
+<script>
+// ============================================================
+// BUSINESS CONFIG — GGFG (fundraising outreach) and GPTS
+// (concierge / hotel / vacation-rental referral outreach) share
+// this one tool. Everything that differs between the two lives here.
+// ============================================================
+
+const BUSINESS = {
+  ggfg: {
+    title: "Grahams Global Fundraising Group — Outreach System",
+    tag: "Helping People Help Themselves",
+    orgTypes: [
+      { value:'church', label:'Church' },
+      { value:'nonprofit', label:'Nonprofit' },
+      { value:'school', label:'School' },
+      { value:'team', label:'Team' }
+    ],
+    showFaithToggle: true,
+    importFormatHint: "Org Name | Org Type | Email | Phone | Website | Address (Org Type: Church, Nonprofit, School, or Team — leave blank to default to Church. Website and Address are optional — leave blank if unknown, but keep the pipes.)",
+    lockedTermsHtml: `
+      <div style="font-family:Arial,sans-serif; font-size:12px; font-weight:bold; color:var(--navy); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+        Current Locked Terms — Reference Only
+      </div>
+      <div style="font-family:Arial,sans-serif; font-size:12px; color:var(--dark); line-height:1.7;">
+        Retail price: <b>$32.95</b> per item &nbsp;|&nbsp;
+        Flat shipping: <b>$5.99</b> &nbsp;|&nbsp;
+        Campaign window: <b>14 days</b> &nbsp;|&nbsp;
+        Org profit share (internal reference only, never printed as a number): <b>25-35%</b> of total raised &nbsp;|&nbsp;
+        Design revisions: <b>1 free, $25 each after</b>
+      </div>
+      <div style="font-family:Arial,sans-serif; font-size:10.5px; color:#8a8272; margin-top:8px;">
+        These figures match the <b>GGFG Master Business Terms &amp; Deployment Reference</b> document — that document is the
+        single source of truth. If anything here ever looks out of date, that document (not this tool) is correct, and this
+        panel should be updated to match.
+      </div>`,
+    wordMap: {
+      church:    { leaderTitle:"Pastor",   groupWord:"congregation", buyerWord:"congregation", buyerVerb:"buys" },
+      nonprofit: { leaderTitle:"Director", groupWord:"organization", buyerWord:"members",       buyerVerb:"buy" },
+      school:    { leaderTitle:"Principal",groupWord:"school",       buyerWord:"families",      buyerVerb:"buy" },
+      team:      { leaderTitle:"Coach",    groupWord:"team",         buyerWord:"players & families", buyerVerb:"buy" }
+    },
+    painPointMap: {
+      church: "Your congregation wants to give. What kills most church fundraisers is the person on your team drowning in spreadsheets, chasing down Venmo payments, and delivering t-shirts out of the trunk of their car at 9pm.",
+      nonprofit: "Nobody doubts your mission. What burns out your team is writing the fifth grant application this quarter and asking the same 50 donors for money again.",
+      school: "Every family signs the permission slip. Almost nobody signs up to do the work — so the same 5 parents end up running the entire fundraiser, again.",
+      team: "Parents already paid registration. They already paid travel fees. Ask again and watch the team group chat go quiet — while you're stuck running a bake sale on top of running practice."
+    },
+    subjectMap: {
+      church: "The Real Reason Church Fundraisers Fail",
+      nonprofit: "The Real Reason Nonprofit Fundraisers Burn Out Your Team",
+      school: "Why The Same 5 Parents Always End Up Doing The Work",
+      team: "Why Team Fundraisers Always Land On The Coach"
+    },
+    subjectAngles: {
+      initial: [
+        { label:"Zero-Cost Direct", build:(org)=>`A Free Fundraiser for ${org} — Zero Cost, Zero Risk` },
+        { label:"Curiosity Question", build:(org)=>`Is ${org} Looking For An Easy Way To Raise Money?` },
+        { label:"Community Benefit", build:(org,g)=>`Helping ${org} Raise Funds — No Cost To Your ${cap(g)}` },
+        { label:"Warm & Relational", build:(org)=>`A Quick Note For ${org} From Grahams Global Fundraising Group` },
+        { label:"Social Proof", build:(org)=>`How Groups Like ${org} Are Raising Funds With Zero Risk` },
+        { label:"Simple Ask", build:(org)=>`20 Minutes That Could Fund ${org}'s Next Project` }
+      ],
+      followup1: [
+        { label:"Direct Bump", build:(org)=>`Following Up: Free Fundraiser Offer For ${org}` },
+        { label:"Still Interested", build:(org)=>`Still Interested In A Zero-Cost Fundraiser, ${org}?` },
+        { label:"Quick Bump", build:(org)=>`Quick Bump: Fundraising Idea For ${org}` },
+        { label:"Right Person Check", build:(org)=>`Did This Reach The Right Person At ${org}?` },
+        { label:"Simple Reminder", build:(org)=>`A Simple Way For ${org} To Raise Funds — No Cost` },
+        { label:"Checking Back In", build:(org)=>`Checking Back In — ${org} Fundraiser Opportunity` }
+      ],
+      followup2: [
+        { label:"One Question", build:(org)=>`One Quick Question For ${org}` },
+        { label:"Timing Check", build:(org)=>`Is Fundraising On ${org}'s Radar Right Now?` },
+        { label:"Last Check-In", build:(org)=>`Last Check-In: Free Fundraiser For ${org}` },
+        { label:"Follow-Up Later", build:(org)=>`Should I Follow Up Later, ${org}?` },
+        { label:"No Pressure", build:(org)=>`No Pressure — Just Checking In With ${org}` },
+        { label:"Wrapping Up", build:(org)=>`Wrapping Up My Outreach List — ${org}` }
+      ]
+    },
+    bodyAngles: (w) => [
+      { title:"The Zero-Risk Angle (default)", desc:`Lead with zero cost / zero risk framing — the safest, most universally trusted opener for a first email to any ${w.groupWord}.` },
+      { title:"The Weekly Purchase Angle", desc:`Lead with The Liquid Soap Shop — reframe a purchase your ${w.buyerWord} already make every week into one that funds the mission instead.` },
+      { title:"The Community Pride Angle", desc:`Lead with Custom Apparel — branded gear gives your ${w.buyerWord} something to wear and show off, not just something to buy.` },
+      { title:"The Simple Question Angle", desc:`Open with a direct question — "Would your ${w.groupWord} be interested in raising funds without spending a dollar?" — instead of a straight pitch. Feels more conversational, less templated.` }
+    ],
+    buildBody(ctx){
+      const { orgType, orgName, greetingName, city, includeFaith } = ctx;
+      const w = BUSINESS.ggfg.wordMap[orgType];
+      const painPoint = BUSINESS.ggfg.painPointMap[orgType];
+      const closingLine = includeFaith
+        ? "Helping People Help Themselves. Built By Faith."
+        : "Helping People Help Themselves.";
+      return `${greetingName},
+
+${painPoint}
+
+That's exactly what Grahams Global Fundraising Group exists to fix. I'm Dr. Robert D. Graham, based in ${city}. My wife Te'ne'Ki and I have spent over 20 years serving communities through our nonprofit, Grahams Rainbows Blessing Hands, across Florida, Michigan, and Los Angeles — and now we run completely free fundraising campaigns for groups like yours. Zero cost. Zero risk.
+
+Here's how it works: your ${w.buyerWord} ${w.buyerVerb} something they'd buy anyway — branded apparel, or everyday laundry detergent — through a custom online shop built just for ${orgName}. We handle design, payment, and shipping. Your ${w.groupWord} earns a generous share of every dollar raised — we only take what's needed to cover design, printing, and shipping.
+
+Three ways to run it:
+
+✅ Custom Apparel — branded t-shirts, hoodies, and hats, designed free. We print only after the campaign closes and ship straight to every supporter.
+
+✅ Your Own Online Shop — one link, one page, built just for ${orgName}. Every order runs through our platform. Want a group celebration instead? Choose mass delivery and turn pickup day into an event.
+
+✅ The Liquid Soap Shop — premium laundry detergent your ${w.buyerWord} already ${w.buyerVerb} every week, now raising money for your mission instead.
+
+No upfront cost. No inventory. No risk to ${orgName} — ever.
+
+Reply YES and I'll walk you through exactly how this would work for ${orgName} — no pressure, no obligation. Or reach me directly:
+
+📞 855-979-6873
+📱 352-931-3768
+🌐 grahamsglobalfundraisinggroup.com
+
+${closingLine}
+Excellence Proven Since 1/6/1971.
+
+Dr. Robert D. Graham
+Founder — Grahams Global Fundraising Group`;
+    }
+  },
+
+  gpts: {
+    title: "Grahams Pristine Transportation Service — Concierge & Property Outreach",
+    tag: "Excellence Proven Since 1971",
+    orgTypes: [
+      { value:'hotel', label:'Hotel' },
+      { value:'resort', label:'Resort' },
+      { value:'vacation_rental', label:'Vacation Rental / Property Mgmt' },
+      { value:'concierge', label:'Concierge Service' }
+    ],
+    showFaithToggle: false,
+    importFormatHint: "Org Name | Org Type | Email | Phone | Website | Address (Org Type: Hotel, Resort, Vacation_rental, or Concierge — leave blank to default to Vacation_rental. Website and Address are optional — leave blank if unknown, but keep the pipes.)",
+    lockedTermsHtml: `
+      <div style="font-family:Arial,sans-serif; font-size:12px; font-weight:bold; color:var(--gpts-gold); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+        Current Locked Rate Card — Reference Only
+      </div>
+      <div style="font-family:Arial,sans-serif; font-size:12px; color:var(--dark); line-height:1.7;">
+        Airport Transfer (1-4 pax): <b>$130</b> &nbsp;|&nbsp;
+        Airport Transfer (5-6 pax): <b>$160</b> &nbsp;|&nbsp;
+        Point-to-Point: <b>$95</b> &nbsp;|&nbsp;
+        Hourly Charter: <b>$110/hr</b> &nbsp;|&nbsp;
+        Vacation Home Transfer: <b>$160</b> &nbsp;|&nbsp;
+        Wedding Guest Shuttle: <b>$500/event</b>
+      </div>
+      <div style="font-family:Arial,sans-serif; font-size:10.5px; color:#8a8272; margin-top:8px;">
+        Vehicle: 2023 Kia Telluride X-Line Prestige · Phone: 352-931-3768 · bookings@pristinedrive.online
+      </div>`,
+    wordMap: {
+      hotel:            { leaderTitle:"General Manager", groupWord:"guests" },
+      resort:           { leaderTitle:"General Manager", groupWord:"guests" },
+      vacation_rental:  { leaderTitle:"Property Manager", groupWord:"guests" },
+      concierge:        { leaderTitle:"Concierge", groupWord:"guests" }
+    },
+    painPointMap: {
+      hotel: "Your front desk fields airport-transfer questions constantly. What costs you a good review is sending a guest to a random rideshare app instead of a driver you'd actually vouch for.",
+      resort: "Guests ask about airport transportation the moment they check in. What's hard is having one reliable, professional option to point them to — instead of a generic app and a shrug.",
+      vacation_rental: "Your guests ask 'how do we get from the airport?' on almost every booking. A late or unreliable rideshare driver on move-in day costs you a 5-star review — even though it's not something you can control.",
+      concierge: "Guests ask you for a trustworthy airport ride constantly. What's hard is having someone reliable enough to put your name behind, every single time."
+    },
+    subjectMap: {
+      hotel: "A Reliable Airport Transfer Partner For Your Guests",
+      resort: "A Reliable Airport Transfer Partner For Your Guests",
+      vacation_rental: "Airport Transfers Your Guests Will Actually Thank You For",
+      concierge: "A Driver You Can Actually Recommend, Every Time"
+    },
+    subjectAngles: {
+      initial: [
+        { label:"Direct Offer", build:(org)=>`A Reliable Airport Transfer Partner For ${org} Guests` },
+        { label:"Curiosity Question", build:(org)=>`Does ${org} Have A Go-To Airport Transfer Recommendation?` },
+        { label:"Review Angle", build:(org)=>`One Less Thing To Worry About At Check-In — ${org}` },
+        { label:"Warm & Relational", build:(org)=>`A Quick Note For ${org} From Grahams Pristine Transportation` },
+        { label:"Referral Angle", build:(org)=>`A Referral Partnership Worth ${org}'s While` },
+        { label:"Simple Ask", build:(org)=>`5 Minutes That Could Save ${org} A Bad Review` }
+      ],
+      followup1: [
+        { label:"Direct Bump", build:(org)=>`Following Up: Airport Transfer Partnership For ${org}` },
+        { label:"Still Interested", build:(org)=>`Still Interested In A Reliable Airport Ride Option, ${org}?` },
+        { label:"Quick Bump", build:(org)=>`Quick Bump: Referral Partnership For ${org}` },
+        { label:"Right Person Check", build:(org)=>`Did This Reach The Right Person At ${org}?` },
+        { label:"Simple Reminder", build:(org)=>`A Simple Airport Ride Recommendation For ${org} Guests` },
+        { label:"Checking Back In", build:(org)=>`Checking Back In — ${org} Referral Partnership` }
+      ],
+      followup2: [
+        { label:"One Question", build:(org)=>`One Quick Question For ${org}` },
+        { label:"Timing Check", build:(org)=>`Is This On ${org}'s Radar Right Now?` },
+        { label:"Last Check-In", build:(org)=>`Last Check-In: Airport Transfer Partnership For ${org}` },
+        { label:"Follow-Up Later", build:(org)=>`Should I Follow Up Later, ${org}?` },
+        { label:"No Pressure", build:(org)=>`No Pressure — Just Checking In With ${org}` },
+        { label:"Wrapping Up", build:(org)=>`Wrapping Up My Outreach List — ${org}` }
+      ]
+    },
+    bodyAngles: () => [
+      { title:"The Reliability Angle (default)", desc:"Lead with the review/reliability pain point — the safest opener for a first email to any hotel, resort, or property manager." },
+      { title:"The Referral Reward Angle", desc:"Lead with the referral rewards program — a gift card for every guest they send, paid personally by Dr. Graham." },
+      { title:"The Brand Fit Angle", desc:"Lead with the vehicle and standard — late-model Telluride, licensed and insured, flight tracking on every run — for guests who expect a premium arrival." },
+      { title:"The Simple Question Angle", desc:"Open with a direct question — \"Do you have a go-to airport ride recommendation?\" — instead of a straight pitch. Feels more conversational, less templated." }
+    ],
+    buildBody(ctx){
+      const { orgType, orgName, greetingName, city } = ctx;
+      const painPoint = BUSINESS.gpts.painPointMap[orgType];
+      return `${greetingName},
+
+${painPoint}
+
+I'm Dr. Robert D. Graham, founder of Grahams Pristine Transportation Service (GPTS) — a private chauffeur service based in ${city}, driving a late-model Kia Telluride X-Line Prestige. Licensed and insured, flight tracking on every airport run, and no surge pricing — one driver, one standard, every time.
+
+I'd love to be ${orgName}'s go-to airport transfer recommendation. Happy to send over cards and brochures for your desk, and I run a referral reward — a gift card, delivered personally — for every guest you send my way.
+
+Reply YES and I'll send our current rate card and a stack of brochures — no pressure, no obligation. Or reach me directly:
+
+📞 352-931-3768
+📧 bookings@pristinedrive.online
+🌐 transportationservices.online
+
+Excellence Proven Since 1/6/1971.
+
+Dr. Robert D. Graham
+Founder — Grahams Pristine Transportation Service`;
+    }
+  }
+};
+
+let currentBusiness = 'ggfg';
+
+function setBusiness(biz){
+  currentBusiness = biz;
+  document.getElementById('bizBtnGgfg').classList.toggle('active-ggfg', biz==='ggfg');
+  document.getElementById('bizBtnGpts').classList.toggle('active-gpts', biz==='gpts');
+  const cfg = BUSINESS[biz];
+  document.getElementById('mainTitle').textContent = cfg.title;
+  document.getElementById('mainTag').textContent = cfg.tag;
+  document.getElementById('lockedTermsPanel').innerHTML = cfg.lockedTermsHtml;
+  document.getElementById('importFormatHint').textContent = cfg.importFormatHint;
+  document.getElementById('faithToggleRow').style.display = cfg.showFaithToggle ? 'flex' : 'none';
+  document.getElementById('faithToggleHint').style.display = cfg.showFaithToggle ? 'block' : 'none';
+
+  const orgTypeSel = document.getElementById('orgType');
+  orgTypeSel.innerHTML = cfg.orgTypes.map(t => `<option value="${t.value}">${t.label}</option>`).join('');
+
+  currentFolder = 'All';
+  generate();
+  renderTracker();
+  renderLettersList();
+}
+
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function cleanLeaderName(raw){
+  if(!raw) return '';
+  let name = raw.trim();
+  name = name.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  name = name.replace(/^(Rev\.?\s+Dr\.?|Dr\.?\s+Rev\.?|Rev\.?|Dr\.?|Pastor|Elder|Bishop|Fr\.?|Father)\s+/i, '').trim();
+  return name;
+}
+
+function buildEmailBody(){
+  const cfg = BUSINESS[currentBusiness];
+  const orgType = document.getElementById('orgType').value;
+  const orgNameRaw = document.getElementById('orgName').value.trim();
+  const leaderName = document.getElementById('leaderName').value.trim();
+  const city = document.getElementById('city').value.trim() || "[CITY]";
+  const includeFaith = document.getElementById('faithToggle').checked;
+
+  const orgName = ((orgNameRaw || "[ORG NAME]").replace(/\s*\([^)]*\)\s*$/, "").trim()) || (orgNameRaw || "[ORG NAME]");
+  const w = cfg.wordMap[orgType];
+  const greetingName = leaderName ? `${w.leaderTitle} ${cleanLeaderName(leaderName)}` : w.leaderTitle;
+  const subjectOverride = document.getElementById('subjectOverride').value.trim();
+  const subject = subjectOverride || cfg.subjectMap[orgType];
+
+  const bodyOverrideRaw = document.getElementById('bodyOverride').value;
+  const bodyOverride = bodyOverrideRaw.trim();
+  const body = bodyOverride
+    ? fillTokens(bodyOverrideRaw, { orgName, city })
+    : cfg.buildBody({ orgType, orgName, greetingName, city, includeFaith });
+
+  return { subject, body, orgName, orgType, leaderName };
+}
+
+function fillTokens(text, { orgName, city }){
+  return text
+    .split('[ORG NAME]').join(orgName)
+    .split('[CITY]').join(city);
+}
+function tokenizeText(text, { orgName, city }){
+  if(!text) return text;
+  let out = text;
+  if(orgName && orgName !== '[ORG NAME]'){
+    out = out.split(orgName).join('[ORG NAME]');
+  }
+  if(city && city !== '[CITY]'){
+    out = out.split(city).join('[CITY]');
+  }
+  return out;
+}
+
+function generate(){
+  const { subject, body } = buildEmailBody();
+  document.getElementById('subjectLine').textContent = subject;
+  document.getElementById('preview').textContent = body;
+}
+
+function showMsg(id){
+  const el = document.getElementById(id);
+  el.style.display = 'inline';
+  setTimeout(()=>{ el.style.display='none'; }, 1800);
+}
+
+function copyEmail(){
+  navigator.clipboard.writeText(document.getElementById('preview').textContent).then(()=>showMsg('copiedMsg'));
+}
+function copySubject(){
+  navigator.clipboard.writeText(document.getElementById('subjectLine').textContent).then(()=>showMsg('copiedMsg'));
+}
+
+// ============================================================
+// TRACKER — backed by the artifact's shared `db` capability.
+// Collection: contacts. One document per organization/property,
+// tagged with a `business` field ("GGFG" or "GPTS") so both
+// pipelines share one live, multi-viewer tracker.
+// ============================================================
+
+let db = null;
+let trackerEntries = [];
+let unsubscribeTracker = null;
+let savedLetters = [];
+let unsubscribeLetters = null;
+
+async function initDb(){
+  try{
+    db = await claude.use("db");
+  } catch(e){
+    db = null;
+  }
+  if(!db){
+    renderTracker();
+    renderLettersList();
+    return;
+  }
+  unsubscribeTracker = db.collection('contacts').onSnapshot(
+    (snap) => {
+      trackerEntries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTracker();
+    },
+    (err) => {
+      console.error('Tracker subscription error', err);
+    }
+  );
+  unsubscribeLetters = db.collection('letters').onSnapshot(
+    (snap) => {
+      savedLetters = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderLettersList();
+    },
+    (err) => {
+      console.error('Letters subscription error', err);
+    }
+  );
+}
+
+// ============================================================
+// SAVED LETTERS LIBRARY — backed by the artifact's shared `db`
+// capability. Collection: letters. One document per saved email
+// (subject + body, with [ORG NAME] / [CITY] as swappable tokens),
+// tagged with a `business` field so each pipeline keeps its own
+// library. This is what lets Robert build up a set of his own
+// hand-written letters per topic instead of relying only on the
+// built-in generated angles.
+// ============================================================
+
+function renderLettersList(){
+  const el = document.getElementById('lettersList');
+  const emptyMsg = document.getElementById('lettersEmptyMsg');
+  if(!el) return;
+  el.innerHTML = '';
+  const scopedBiz = currentBusiness === 'gpts' ? 'GPTS' : 'GGFG';
+  const scoped = savedLetters.filter(l => l.business === scopedBiz);
+
+  if(scoped.length === 0){
+    emptyMsg.style.display = 'block';
+    return;
+  }
+  emptyMsg.style.display = 'none';
+
+  scoped.forEach(letter => {
+    const row = document.createElement('div');
+    row.className = 'ggfg-subject-row';
+    row.innerHTML = `
+      <span><b style="color:var(--green); font-size:10.5px; text-transform:uppercase; letter-spacing:0.4px;">${escapeHtml(letter.label || 'Untitled')}</b><br>${escapeHtml(letter.subjectTemplate || '')}</span>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="ggfg-btn ggfg-btn-gold use-letter-btn" style="padding:6px 10px; font-size:10.5px;">Use</button>
+        <button class="ggfg-btn ggfg-btn-danger delete-letter-btn" style="padding:5px 9px;">Delete</button>
+      </div>`;
+    row.querySelector('.use-letter-btn').onclick = () => useLetter(letter.id);
+    row.querySelector('.delete-letter-btn').onclick = () => deleteLetter(letter.id);
+    el.appendChild(row);
+  });
+}
+
+async function saveCurrentAsLetter(){
+  const labelEl = document.getElementById('letterLabelInput');
+  const label = labelEl.value.trim();
+  if(!label){
+    alert('Give this letter a short label first (e.g. "Scroll-Stopping Version").');
+    return;
+  }
+  if(!db){ alert('Letter library is unavailable in this view.'); return; }
+
+  generate();
+  const { orgName } = buildEmailBody();
+  const city = document.getElementById('city').value.trim() || "[CITY]";
+  const subject = document.getElementById('subjectLine').textContent;
+  const body = document.getElementById('preview').textContent;
+
+  const subjectTemplate = tokenizeText(subject, { orgName, city });
+  const bodyTemplate = tokenizeText(body, { orgName, city });
+
+  await db.collection('letters').add({
+    business: currentBusiness === 'gpts' ? 'GPTS' : 'GGFG',
+    label,
+    subjectTemplate,
+    bodyTemplate,
+    createdAt: todayStr()
+  });
+
+  labelEl.value = '';
+  showMsg('letterSavedMsg');
+}
+
+function useLetter(id){
+  const letter = savedLetters.find(l => l.id === id);
+  if(!letter) return;
+  const orgNameRaw = document.getElementById('orgName').value.trim();
+  const orgName = orgNameRaw || "[ORG NAME]";
+  const city = document.getElementById('city').value.trim() || "[CITY]";
+
+  document.getElementById('subjectOverride').value = fillTokens(letter.subjectTemplate || '', { orgName, city });
+  document.getElementById('bodyOverride').value = fillTokens(letter.bodyTemplate || '', { orgName, city });
+  generate();
+}
+
+async function deleteLetter(id){
+  if(!db) return;
+  await db.collection('letters').doc(id).delete();
+}
+
+async function generateAndLog(){
+  generate();
+  const { orgName, orgType, leaderName } = buildEmailBody();
+  const contactEmail = document.getElementById('contactEmail').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if(!document.getElementById('orgName').value.trim()){
+    alert('Enter an organization name in Step 1 before logging to the tracker.');
+    return;
+  }
+  if(!db){ alert('Tracker storage is unavailable in this view.'); return; }
+
+  const sentDate = todayStr();
+  const entry = {
+    business: currentBusiness === 'gpts' ? 'GPTS' : 'GGFG',
+    orgName: orgName,
+    orgType: cap(orgType.replace('_',' ')),
+    leaderName: leaderName,
+    contactEmail: contactEmail,
+    phone: phone,
+    website: '',
+    address: '',
+    dateSent: sentDate,
+    status: 'Sent',
+    followUp1: addDays(sentDate, 4),
+    followUp2: addDays(sentDate, 10),
+    nextAction: addDays(sentDate, 4),
+    notes: ''
+  };
+  await db.collection('contacts').add(entry);
+  showMsg('loggedMsg');
+}
+
+async function updateEntry(id, field, value){
+  const entry = trackerEntries.find(e => e.id === id);
+  if(!entry || !db) return;
+  const patch = { [field]: value };
+
+  if(field === 'status' && value === 'Sent' && !entry.dateSent){
+    patch.dateSent = todayStr();
+  }
+  const effectiveDateSent = patch.dateSent || entry.dateSent;
+  if((field === 'dateSent' || field === 'status') && effectiveDateSent && !entry.followUp1){
+    patch.followUp1 = addDays(effectiveDateSent, 4);
+  }
+  if((field === 'dateSent' || field === 'status') && effectiveDateSent && !entry.followUp2){
+    patch.followUp2 = addDays(effectiveDateSent, 10);
+  }
+  if((field === 'dateSent' || field === 'status') && effectiveDateSent && !entry.nextAction){
+    patch.nextAction = patch.followUp1 || entry.followUp1;
+  }
+
+  await db.collection('contacts').doc(id).update(patch);
+}
+
+async function markSent(id){
+  await updateEntry(id, 'status', 'Sent');
+}
+
+async function deleteEntry(id){
+  if(!confirm('Delete this organization from the tracker?')) return;
+  if(!db) return;
+  await db.collection('contacts').doc(id).delete();
+}
+
+function toggleImportBox(){
+  const box = document.getElementById('importBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+async function runBulkImport(){
+  const raw = document.getElementById('importTextarea').value.trim();
+  const msgEl = document.getElementById('importMsg');
+  if(!raw){
+    msgEl.style.color = '#a33';
+    msgEl.textContent = 'Paste at least one line first.';
+    return;
+  }
+  if(!db){
+    msgEl.style.color = '#a33';
+    msgEl.textContent = 'Tracker storage is unavailable in this view.';
+    return;
+  }
+
+  const cfg = BUSINESS[currentBusiness];
+  const validTypes = cfg.orgTypes.map(t => cap(t.label));
+  const defaultType = cap(cfg.orgTypes[0].label);
+
+  const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  let importedCount = 0;
+  let skippedDupes = [];
+
+  const existingEmails = new Set(
+    trackerEntries.map(e => (e.contactEmail || '').trim().toLowerCase()).filter(Boolean)
+  );
+
+  for(const line of lines){
+    const parts = line.split('|').map(p => p.trim());
+    const orgName = parts[0] || '';
+    if(!orgName) continue;
+    const orgTypeRaw = (parts[1] || defaultType);
+    const orgType = validTypes.includes(orgTypeRaw) ? orgTypeRaw : defaultType;
+    const email = parts[2] || '';
+    const phone = parts[3] || '';
+    const website = parts[4] || '';
+    const address = parts[5] || '';
+
+    const emailKey = email.trim().toLowerCase();
+    if(emailKey && existingEmails.has(emailKey)){
+      skippedDupes.push(orgName || email);
+      continue;
+    }
+    if(emailKey) existingEmails.add(emailKey);
+
+    const entry = {
+      business: currentBusiness === 'gpts' ? 'GPTS' : 'GGFG',
+      orgName: orgName,
+      orgType: orgType,
+      leaderName: '',
+      contactEmail: email,
+      phone: phone,
+      website: website,
+      address: address,
+      dateSent: '',
+      status: 'Not Contacted',
+      followUp1: '',
+      followUp2: '',
+      nextAction: '',
+      notes: 'Imported via bulk import'
+    };
+    await db.collection('contacts').add(entry);
+    importedCount++;
+  }
+
+  msgEl.style.color = 'var(--green)';
+  let msgText = `Imported ${importedCount} organization(s) ✓`;
+  if(skippedDupes.length > 0){
+    msgText += ` — skipped ${skippedDupes.length} duplicate(s) already in tracker: ${skippedDupes.slice(0,5).join(', ')}${skippedDupes.length > 5 ? '…' : ''}`;
+    msgEl.style.color = 'var(--gold)';
+  }
+  msgEl.textContent = msgText;
+  document.getElementById('importTextarea').value = '';
+}
+
+function fmtDate(d){
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+function addDays(dateStr, days){
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return fmtDate(d);
+}
+function todayStr(){ return fmtDate(new Date()); }
+
+function rowClass(entry){
+  if(['Replied','Booked','Closed - Won','Closed - No'].includes(entry.status)) return '';
+  if(!entry.nextAction) return '';
+  const today = todayStr();
+  if(entry.nextAction < today) return 'row-overdue';
+  const soonCutoff = addDays(today, 2);
+  if(entry.nextAction <= soonCutoff) return 'row-soon';
+  return '';
+}
+
+function statusClass(status){
+  if(status === 'Replied') return 'status-replied';
+  if(status === 'Booked') return 'status-booked';
+  return '';
+}
+
+function renderStats(){
+  const el = document.getElementById('statsBar');
+  const scoped = trackerEntries.filter(e => e.business === (currentBusiness === 'gpts' ? 'GPTS' : 'GGFG'));
+  const notContacted = scoped.filter(e => e.status === 'Not Contacted' && e.contactEmail).length;
+  const sentThisWeek = scoped.filter(e => {
+    if(!e.dateSent) return false;
+    const sentDate = new Date(e.dateSent + 'T00:00:00');
+    const daysAgo = (new Date(todayStr() + 'T00:00:00') - sentDate) / (1000*60*60*24);
+    return daysAgo >= 0 && daysAgo < 7;
+  }).length;
+  const replied = scoped.filter(e => e.status === 'Replied').length;
+  const booked = scoped.filter(e => e.status === 'Booked').length;
+  const won = scoped.filter(e => e.status === 'Closed - Won').length;
+
+  const pace = sentThisWeek >= 25 ? 'var(--green)' : (sentThisWeek >= 15 ? 'var(--gold)' : '#a33');
+  const paceLabel = sentThisWeek >= 25 ? 'On pace' : (sentThisWeek >= 15 ? 'Behind pace' : 'Needs attention');
+
+  const stat = (label, value, color) => `
+    <div style="min-width:110px;">
+      <div style="font-size:22px; font-weight:bold; color:${color || 'var(--navy)'};">${value}</div>
+      <div style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.4px; color:#8a8272;">${label}</div>
+    </div>`;
+
+  el.innerHTML =
+    stat('Sent This Week', sentThisWeek, pace) +
+    stat('Ready To Send', notContacted, 'var(--navy)') +
+    stat('Replied', replied, 'var(--green)') +
+    stat('Booked', booked, 'var(--gold)') +
+    stat('Closed - Won', won, 'var(--green)') +
+    `<div style="min-width:140px;"><div style="font-size:14px; font-weight:bold; color:${pace};">${paceLabel}</div><div style="font-size:10.5px; color:#8a8272;">Goal: 25-50/week</div></div>`;
+}
+
+let currentFolder = 'All';
+let searchQuery = '';
+
+function folderGroupsFor(){
+  const cfg = BUSINESS[currentBusiness];
+  return [
+    { label: 'PIPELINE', folders: ['All', 'Not Contacted', 'Sent', 'Opened'] },
+    { label: 'RESULTS', folders: ['Replied', 'Booked'] },
+    { label: 'ARCHIVE', folders: ['Closed - Won', 'Closed - No'] },
+    { label: 'TYPE', folders: cfg.orgTypes.map(t => 'type:' + cap(t.label)) }
+  ];
+}
+
+function folderDisplayLabel(folder){
+  return folder.startsWith('type:') ? folder.slice(5) : folder;
+}
+
+function matchesFolder(entry, folder){
+  if(folder === 'All') return true;
+  if(folder.startsWith('type:')) return entry.orgType === folder.slice(5);
+  return entry.status === folder;
+}
+
+function setSearchQuery(value){
+  searchQuery = value.trim().toLowerCase();
+  renderTracker();
+}
+
+function setFolder(folder){
+  currentFolder = folder;
+  renderTracker();
+}
+
+function renderFolderSidebar(){
+  const el = document.getElementById('folderSidebar');
+  el.innerHTML = '';
+  const scoped = trackerEntries.filter(e => e.business === (currentBusiness === 'gpts' ? 'GPTS' : 'GGFG'));
+
+  const countFor = (folder) => {
+    if(folder === 'All') return scoped.length;
+    return scoped.filter(e => matchesFolder(e, folder)).length;
+  };
+
+  folderGroupsFor().forEach(group => {
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'ggfg-folder-label';
+    labelDiv.textContent = group.label;
+    el.appendChild(labelDiv);
+
+    group.folders.forEach(folder => {
+      const row = document.createElement('div');
+      row.className = 'ggfg-folder' + (currentFolder === folder ? ' active' : '');
+      row.onclick = () => setFolder(folder);
+      row.innerHTML = `<span>${escapeHtml(folderDisplayLabel(folder))}</span><span class="count">${countFor(folder)}</span>`;
+      el.appendChild(row);
+    });
+  });
+}
+
+function renderTracker(){
+  const tbody = document.getElementById('trackerBody');
+  const emptyMsg = document.getElementById('emptyMsg');
+  tbody.innerHTML = '';
+  renderStats();
+  renderFolderSidebar();
+
+  const scopedBiz = currentBusiness === 'gpts' ? 'GPTS' : 'GGFG';
+  let visibleEntries = trackerEntries.filter(e => e.business === scopedBiz);
+  if(currentFolder !== 'All'){
+    visibleEntries = visibleEntries.filter(e => matchesFolder(e, currentFolder));
+  }
+
+  if(searchQuery){
+    visibleEntries = visibleEntries.filter(e =>
+      (e.orgName || '').toLowerCase().includes(searchQuery) ||
+      (e.leaderName || '').toLowerCase().includes(searchQuery) ||
+      (e.contactEmail || '').toLowerCase().includes(searchQuery)
+    );
+  }
+
+  if(visibleEntries.length === 0){
+    emptyMsg.style.display = 'block';
+    emptyMsg.textContent = searchQuery
+      ? `No organizations match "${searchQuery}".`
+      : (currentFolder === 'All'
+        ? 'No organizations logged yet. Fill in Step 1 above, then click "Generate + Log To Tracker" to start building your pipeline.'
+        : `No organizations in "${folderDisplayLabel(currentFolder)}" right now.`);
+    return;
+  }
+  emptyMsg.style.display = 'none';
+
+  visibleEntries.forEach((entry) => {
+    const tr = document.createElement('tr');
+    tr.className = rowClass(entry);
+    const canMarkSent = entry.status === 'Not Contacted';
+    tr.innerHTML = `
+      <td>${escapeHtml(entry.business || '')}</td>
+      <td>${escapeHtml(entry.orgName)}</td>
+      <td>${escapeHtml(entry.orgType)}</td>
+      <td>${escapeHtml(entry.leaderName || '')}</td>
+      <td>${escapeHtml(entry.contactEmail || '')}</td>
+      <td><input type="text" value="${escapeHtml(entry.phone || '')}" placeholder="phone..." onchange="updateEntry('${entry.id}','phone',this.value)"></td>
+      <td><input type="text" value="${escapeHtml(entry.website || '')}" placeholder="website..." onchange="updateEntry('${entry.id}','website',this.value)"></td>
+      <td><input type="text" value="${escapeHtml(entry.address || '')}" placeholder="address..." onchange="updateEntry('${entry.id}','address',this.value)"></td>
+      <td><input type="date" value="${entry.dateSent||''}" onchange="updateEntry('${entry.id}','dateSent',this.value)"></td>
+      <td>
+        <select class="${statusClass(entry.status)}" onchange="updateEntry('${entry.id}','status',this.value)">
+          ${['Not Contacted','Sent','Opened','Replied','Booked','Closed - Won','Closed - No'].map(s=>`<option value="${s}" ${s===entry.status?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><input type="date" value="${entry.followUp1||''}" onchange="updateEntry('${entry.id}','followUp1',this.value)"></td>
+      <td><input type="date" value="${entry.followUp2||''}" onchange="updateEntry('${entry.id}','followUp2',this.value)"></td>
+      <td><input type="date" value="${entry.nextAction||''}" onchange="updateEntry('${entry.id}','nextAction',this.value)"></td>
+      <td><input type="text" value="${escapeHtml(entry.notes || '')}" placeholder="notes..." onchange="updateEntry('${entry.id}','notes',this.value)"></td>
+      <td style="white-space:nowrap;">
+        ${canMarkSent ? `<button class="ggfg-btn ggfg-btn-primary" style="padding:5px 9px; font-size:10px; margin-right:4px;" onclick="markSent('${entry.id}')">Mark Sent</button>` : ''}
+        <button class="ggfg-btn ggfg-btn-danger" onclick="deleteEntry('${entry.id}')">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = (str === null || str === undefined) ? '' : str;
+  return div.innerHTML;
+}
+
+let downloadsApi = null;
+async function initDownloads(){
+  try{ downloadsApi = await claude.use("downloads"); } catch(e){ downloadsApi = null; }
+}
+
+async function exportCSV(){
+  const scopedBiz = currentBusiness === 'gpts' ? 'GPTS' : 'GGFG';
+  const scoped = trackerEntries.filter(e => e.business === scopedBiz);
+  const headers = ['Business','Org Name','Org Type','Leader Name','Contact Email','Phone','Website','Address','Date Sent','Status','Follow-Up 1','Follow-Up 2','Next Action','Notes'];
+  const rows = scoped.map(e => [e.business,e.orgName,e.orgType,e.leaderName,e.contactEmail,e.phone,e.website,e.address,e.dateSent,e.status,e.followUp1,e.followUp2,e.nextAction,e.notes]);
+  const csvContent = [headers, ...rows].map(row =>
+    row.map(cell => `"${String(cell||'').replace(/"/g,'""')}"`).join(',')
+  ).join('\n');
+  const filename = `${scopedBiz}_Outreach_Tracker.csv`;
+
+  if(!downloadsApi){ try{ downloadsApi = await claude.use("downloads"); } catch(e){ downloadsApi = null; } }
+
+  if(downloadsApi){
+    try{
+      await downloadsApi.save({ filename, data: csvContent });
+      showMsg('exportMsg');
+    }catch(e){
+      alert('Download was not saved.');
+    }
+  } else {
+    try{
+      await navigator.clipboard.writeText(csvContent);
+      alert('Downloads are unavailable in this view — the CSV data was copied to your clipboard instead. Paste it into a .csv file.');
+    }catch(e){
+      alert('Downloads are unavailable in this view.');
+    }
+  }
+}
+
+function generateSubjectsAndTopics(){
+  const cfg = BUSINESS[currentBusiness];
+  const orgType = document.getElementById('orgType').value;
+  const stage = document.getElementById('stStage').value;
+  const orgNameRaw = document.getElementById('orgName').value.trim();
+  const orgName = ((orgNameRaw || "[ORG NAME]").replace(/\s*\([^)]*\)\s*$/, "").trim()) || (orgNameRaw || "[ORG NAME]");
+  const w = cfg.wordMap[orgType];
+
+  const subjectListEl = document.getElementById('subjectList');
+  subjectListEl.innerHTML = '';
+  cfg.subjectAngles[stage].forEach(angle => {
+    const text = angle.build(orgName, w.groupWord);
+    const row = document.createElement('div');
+    row.className = 'ggfg-subject-row';
+    row.innerHTML = `
+      <span><b style="color:var(--green); font-size:10.5px; text-transform:uppercase; letter-spacing:0.4px;">${angle.label}</b><br>${escapeHtml(text)}</span>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="ggfg-btn ggfg-btn-secondary copy-subject-btn" style="padding:6px 10px; font-size:10.5px;">Copy</button>
+        <button class="ggfg-btn ggfg-btn-gold use-subject-btn" style="padding:6px 10px; font-size:10.5px;">Use</button>
+      </div>`;
+    row.querySelector('.copy-subject-btn').onclick = () => copyText(text);
+    row.querySelector('.use-subject-btn').onclick = () => useSubject(text);
+    subjectListEl.appendChild(row);
+  });
+
+  const bodyAngleData = cfg.bodyAngles(w);
+  const topicListEl = document.getElementById('topicList');
+  topicListEl.innerHTML = '';
+  bodyAngleData.forEach(a => {
+    const row = document.createElement('div');
+    row.className = 'ggfg-angle-row';
+    row.innerHTML = `<b style="color:var(--navy);">${escapeHtml(a.title)}</b><br><span style="color:var(--dark);">${escapeHtml(a.desc)}</span>`;
+    topicListEl.appendChild(row);
+  });
+
+  document.getElementById('subjectResults').style.display = 'block';
+}
+
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>showMsg('copiedMsg'));
+}
+
+function useSubject(text){
+  document.getElementById('subjectOverride').value = text;
+  generate();
+}
+
+let currentCalMonth = new Date();
+currentCalMonth.setDate(1);
+
+function setView(view){
+  const listBtn = document.getElementById('viewListBtn');
+  const calBtn = document.getElementById('viewCalBtn');
+  const listDiv = document.getElementById('listView');
+  const calDiv = document.getElementById('calendarView');
+
+  if(view === 'calendar'){
+    listDiv.style.display = 'none';
+    calDiv.style.display = 'block';
+    calBtn.classList.remove('ggfg-btn-secondary'); calBtn.classList.add('ggfg-btn-primary');
+    listBtn.classList.remove('ggfg-btn-primary'); listBtn.classList.add('ggfg-btn-secondary');
+    renderCalendar();
+  } else {
+    listDiv.style.display = 'flex';
+    calDiv.style.display = 'none';
+    listBtn.classList.remove('ggfg-btn-secondary'); listBtn.classList.add('ggfg-btn-primary');
+    calBtn.classList.remove('ggfg-btn-primary'); calBtn.classList.add('ggfg-btn-secondary');
+  }
+}
+
+function shiftMonth(delta){
+  currentCalMonth.setMonth(currentCalMonth.getMonth() + delta);
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const label = document.getElementById('calMonthLabel');
+  const grid = document.getElementById('calGrid');
+  const detail = document.getElementById('calDayDetail');
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const year = currentCalMonth.getFullYear();
+  const month = currentCalMonth.getMonth();
+  label.textContent = `${monthNames[month]} ${year}`;
+
+  const startWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = todayStr();
+  const soonCutoff = addDays(today, 2);
+  const openStatuses = ['Not Contacted','Sent','Opened'];
+  const scopedBiz = currentBusiness === 'gpts' ? 'GPTS' : 'GGFG';
+
+  const dateMap = {};
+  trackerEntries.filter(e => e.business === scopedBiz).forEach(e => {
+    ['nextAction','followUp1','followUp2'].forEach(field => {
+      const d = e[field];
+      if(d){
+        if(!dateMap[d]) dateMap[d] = [];
+        if(!dateMap[d].some(x => x.id === e.id)) dateMap[d].push(e);
+      }
+    });
+  });
+
+  const dayLabels = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html = dayLabels.map(d =>
+    `<div style="text-align:center; font-size:10.5px; font-weight:bold; color:var(--navy); font-family:Arial,sans-serif;">${d}</div>`
+  ).join('');
+
+  for(let i = 0; i < startWeekday; i++){ html += `<div></div>`; }
+
+  for(let day = 1; day <= daysInMonth; day++){
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const entries = dateMap[dateStr] || [];
+    let bg = '#fff';
+    if(entries.length){
+      const overdue = entries.some(e => e.nextAction === dateStr && dateStr < today && openStatuses.includes(e.status));
+      const soon = entries.some(e => e.nextAction === dateStr && dateStr >= today && dateStr <= soonCutoff && openStatuses.includes(e.status));
+      bg = overdue ? 'var(--red-soft)' : soon ? 'var(--gold-soft)' : '#e6ecf2';
+    }
+    html += `<div onclick="showCalDay('${dateStr}')" style="cursor:pointer; border:1px solid #eee; border-radius:4px; padding:6px 4px; min-height:44px; background:${bg}; font-family:Arial,sans-serif; font-size:11px;">
+      <div style="font-weight:bold;">${day}</div>
+      ${entries.length ? `<div style="font-size:9.5px; color:var(--navy);">${entries.length} item${entries.length>1?'s':''}</div>` : ''}
+    </div>`;
+  }
+  grid.innerHTML = html;
+  detail.innerHTML = `<span style="color:#8a8272;">Click a day above to see scheduled follow-ups.</span>`;
+}
+
+function showCalDay(dateStr){
+  const detail = document.getElementById('calDayDetail');
+  const scopedBiz = currentBusiness === 'gpts' ? 'GPTS' : 'GGFG';
+  const entries = trackerEntries.filter(e => e.business === scopedBiz && (e.nextAction === dateStr || e.followUp1 === dateStr || e.followUp2 === dateStr));
+  if(entries.length === 0){
+    detail.innerHTML = `<span style="color:#8a8272;">Nothing scheduled for ${dateStr}.</span>`;
+    return;
+  }
+  detail.innerHTML = `<div style="font-weight:bold; color:var(--navy); margin-bottom:8px;">${dateStr}</div>` +
+    entries.map(e => `<div style="margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid #eee;">
+      <b>${escapeHtml(e.orgName)}</b> (${escapeHtml(e.orgType)}) — ${escapeHtml(e.status)}<br>
+      <span style="color:#8a8272;">${escapeHtml(e.contactEmail || '')}</span>
+    </div>`).join('');
+}
+
+// init
+setBusiness('ggfg');
+initDb();
+initDownloads();
+setView('list');
+document.getElementById('orgType').addEventListener('change', generate);
+document.getElementById('orgName').addEventListener('input', generate);
+document.getElementById('leaderName').addEventListener('input', generate);
+document.getElementById('city').addEventListener('input', generate);
+document.getElementById('faithToggle').addEventListener('change', generate);
+document.getElementById('subjectOverride').addEventListener('input', generate);
+document.getElementById('bodyOverride').addEventListener('input', generate);
+// ============================================================
+// FREE-INFO FUNNEL TAB — lead magnets, signup box, delivery email,
+// welcome sequences, subscriber log (shared `subscribers` collection).
+// ============================================================
+const FUNNEL = {
+  ggfg: {
+    name: 'GGFG',
+    magnet: 'The Church & Group Fundraising Playbook',
+    file: 'GGFG_Church_and_Group_Fundraising_Playbook.pdf',
+    site: 'grahamsglobalfundraisinggroup.com',
+    audience: 'Pastors, church admins, nonprofit directors, school leaders, coaches and team parents.',
+    promise: 'A 6-page playbook: why fundraisers stall, a 7-step plan, a worksheet, announcement scripts and a partner checklist.',
+    contact: '855-979-6873 | 352-931-3768 | grahamsglobalfundraisinggroup.com',
+    footer: 'Grahams Global Fundraising Group, [MAILING ADDRESS]. You are receiving this because you requested the Church & Group Fundraising Playbook. Unsubscribe: [UNSUBSCRIBE LINK]',
+    posts: [
+      ['Hook', 'The #1 reason church fundraisers stall is not the congregation. It is how they are set up. I wrote a free playbook with the 7-step fix. Link in bio / comment PLAYBOOK and I will send it.'],
+      ['Tip post', 'A fundraiser goal should fit in one sentence: "We are raising $__ by __ so that __." If yours takes a paragraph, nobody remembers it. Free worksheet inside my fundraising playbook (link in bio).'],
+      ['Question', 'Church, school or team leaders: what is the hardest part of running a fundraiser, the work, the cost or getting people to join? Reply and I will point you to a free guide that helps.'],
+      ['Checklist', 'Before you announce your next fundraiser: 1) one-sentence goal 2) 14-day window 3) one link 4) the leader announces it 5) a thank-you plan. Full checklist and scripts in the free playbook.'],
+      ['Faith angle', 'Helping People Help Themselves. A fundraiser works when the people it serves are part of the story. My free playbook shows how to build that in. Link in bio.']
+    ],
+    emails: [
+      { day: 0, label: 'Delivery email (sent instantly)', use: 'Sent automatically the moment someone signs up. Keep it short. Its job is to deliver the file and set expectations.',
+        subject: 'Your Church & Group Fundraising Playbook is here',
+        body: `Hi [FIRST NAME],
+
+Thank you for requesting the Church & Group Fundraising Playbook. Click the link below to confirm your email and get it:
+
+[PDF LINK]
+
+Start with the worksheet on page 4. If you can fill in every line, your fundraiser is ready to announce. If you cannot, that line is the one to work on first.
+
+Over the next few weeks I will send you a few short notes with practical ideas you can use right away. If something is not useful, you can unsubscribe at any time.
+
+Helping People Help Themselves.
+
+Dr. Robert D. Graham
+Founder, Grahams Global Fundraising Group
+855-979-6873 | 352-931-3768
+
+${'{FOOTER}'}` },
+      { day: 2, label: 'Email 1 — Day 2', use: 'Teaches one idea and invites a reply. Replies are the strongest signal the person is a real lead.',
+        subject: 'The one sentence that decides your fundraiser',
+        body: `Hi [FIRST NAME],
+
+Here is the idea I would use first: write your goal in one sentence.
+
+"We are raising $_____ by _____ so that _____."
+
+When the goal is vague, people nod and move on. When it has a number, a date and a purpose, they can picture it and they can repeat it to someone else.
+
+Try it for your next fundraiser, then say it out loud. If it takes more than one breath, shorten it.
+
+If you want, reply with your sentence and I will tell you what I would tighten.
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 5, label: 'Email 2 — Day 5', use: 'Teaches the "make it one click" idea. Soft mention that a partner can handle the work.',
+        subject: 'Make it one click',
+        body: `Hi [FIRST NAME],
+
+Most supporters do not skip a fundraiser because they do not care. They skip it because it is hard to join.
+
+Paper order forms, cash envelopes, "see me after service" and group chats full of Venmo requests all add steps. Each step loses people.
+
+The fix is simple: one link, one page, a phone-friendly order that takes two minutes, and nothing for your volunteers to count or deliver.
+
+That is how we build every campaign at Grahams Global Fundraising Group: one link, designed for your group, with payment, printing and shipping handled for you.
+
+More on the 14-day calendar in my next note.
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 9, label: 'Email 3 — Day 9', use: 'Gives the 14-day calendar (also in the PDF). Invites a reply naming their group.',
+        subject: 'A 14-day fundraiser calendar you can copy',
+        body: `Hi [FIRST NAME],
+
+Two weeks is long enough to reach everyone and short enough to feel urgent. Here is the calendar I recommend:
+
+Day 1: the leader announces it and the link goes everywhere
+Day 3: share a short story about what the money will do
+Day 7: halfway update with progress
+Day 12: "two days left" reminder
+Day 14: last call in the morning, close in the evening
+
+Then thank people publicly and report the total.
+
+If you tell me your group's name and your goal, I will reply with how I would run it.
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 14, label: 'Email 4 — Day 14 (the offer)', use: 'The first direct offer. Use only after the earlier teaching emails. Point to a short call.',
+        subject: 'How a no-cost fundraiser works',
+        body: `Hi [FIRST NAME],
+
+You have the playbook and the calendar. If you would rather not run every step yourself, here is how Grahams Global Fundraising Group works:
+
+- No upfront cost and no inventory
+- We design the apparel for your group, free
+- You get your own online shop, one link
+- We print after your campaign closes and ship to every supporter
+- Your group earns a share of every dollar raised
+
+No risk to your group, ever. We only succeed when you do.
+
+If you would like to see how it would work for yours, you can book a short call here: https://calendly.com/robert-graham1671
+
+Or reply to this email with your group's name.
+
+Helping People Help Themselves.
+
+Dr. Robert D. Graham
+855-979-6873 | 352-931-3768
+
+${'{FOOTER}'}` },
+      { day: 21, label: 'Email 5 — Day 21 (check-in)', use: 'Gentle check-in. After this, move them to your regular newsletter. Do not keep pushing the offer.',
+        subject: 'Should I check back later?',
+        body: `Hi [FIRST NAME],
+
+I do not want to crowd your inbox, so this is my last note about the offer.
+
+If fundraising is on your calendar for the next few months, reply with the month and I will check back then. If now is not the time, no problem at all. You will still get my occasional newsletter with practical ideas, and you can unsubscribe whenever you like.
+
+Thank you for what you do for your community.
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` }
+    ]
+  },
+  tt: {
+    name: 'Threaded Truths',
+    magnet: 'The Custom Faith Apparel Guide',
+    file: 'Threaded_Truths_Custom_Faith_Apparel_Guide.pdf',
+    site: 'threadedtruthsapparelco.com',
+    audience: 'Faith-apparel shoppers, gift buyers, church event and family reunion planners.',
+    promise: 'A 5-page guide: choosing the word, garment, color, print side and size, ordering for groups and gifts, and a word worksheet.',
+    contact: '352-931-3768 | threadedtruthsapparelco.com',
+    footer: 'Urban Canvas Co., [MAILING ADDRESS]. You are receiving this because you requested the Custom Faith Apparel Guide. Unsubscribe: [UNSUBSCRIBE LINK]',
+    posts: [
+      ['Hook', 'The shirts people wear for years carry a word that means something to them. I put together a free guide on choosing yours: word, color, print side and size. Link in bio / comment WORD.'],
+      ['Tip post', 'Front print or back print? Front reads first and suits short words. Back gives a bigger, bolder statement. The guide has the full breakdown. Free, link in bio.'],
+      ['Question', 'What is the one word you would put on a hoodie? Comment it and I will tell you which print side and color I would pick.'],
+      ['Gift angle', 'Gift idea: a hoodie or crewneck with a word that means something to them, plus a note on why you chose it. Free gift and group ordering tips in our guide.'],
+      ['Group angle', 'Planning a family reunion or church event? One shared word, everyone picks their own piece. Free ordering guide in bio.']
+    ],
+    emails: [
+      { day: 0, label: 'Delivery email (sent instantly)', use: 'Sent automatically on signup. Delivers the guide and invites a reply with their word.',
+        subject: 'Your Custom Faith Apparel Guide',
+        body: `Hi [FIRST NAME],
+
+Thank you for requesting the Custom Faith Apparel Guide. Click the link below to confirm your email and get it:
+
+[PDF LINK]
+
+Start with page 5, the word worksheet. Write down three options and circle the one that feels most like you.
+
+If you want a second opinion, reply with your word and I will tell you how I would set it up.
+
+Excellence Is A Habit.
+
+Dr. Robert D. Graham
+Urban Canvas Co.
+
+${'{FOOTER}'}` },
+      { day: 2, label: 'Email 1 — Day 2', use: 'Teaches how to pick the word. Invites a reply, which starts a real conversation.',
+        subject: 'How to pick the word',
+        body: `Hi [FIRST NAME],
+
+The best custom pieces start with the word, not the shirt.
+
+Short wins: one to three words read from across a room.
+Pick a word you will still love next year.
+Say it out loud. If it sounds like you, it will look like you.
+
+If you are stuck, reply with two or three ideas and what the piece is for, and I will help you choose.
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 5, label: 'Email 2 — Day 5', use: 'Teaches print side, color and sizing so the buyer feels confident. Links to the store.',
+        subject: 'Front print or back print?',
+        body: `Hi [FIRST NAME],
+
+A front print is the first thing people read and suits short words. A back print is a bigger, bolder statement and keeps the front clean.
+
+Whichever you choose, check it carefully when you order. Each piece is made to order and printed exactly as selected.
+
+Black gives the strongest contrast, heather gray is softer and white is clean and bright.
+
+When you are ready, you can build yours here: https://threadedtruthsapparelco.com
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 9, label: 'Email 3 — Day 9', use: 'Group and gift angle. Reminds them to order ahead of event dates.',
+        subject: 'One word, many pieces: gifts and groups',
+        body: `Hi [FIRST NAME],
+
+Planning a gift, a family reunion or a church event?
+
+Pick one word everyone shares and let each person choose the piece and color they prefer. Collect sizes first, then order together. Because every piece is made to order, plan around your event date.
+
+The store also has sets that pair a top with extras. Check the current offers here: https://threadedtruthsapparelco.com
+
+Dr. Robert D. Graham
+
+${'{FOOTER}'}` },
+      { day: 14, label: 'Email 4 — Day 14', use: 'Soft close. Invites an order or a reply, then moves them to the regular newsletter.',
+        subject: 'Ready when you are',
+        body: `Hi [FIRST NAME],
+
+If you have your word, you are ready. Build it here: https://threadedtruthsapparelco.com
+
+If you have questions about sizing, print side or timing for an event, reply to this email or call 352-931-3768 and I will help.
+
+Walk Like Royalty.
+
+Dr. Robert D. Graham
+Urban Canvas Co.
+
+${'{FOOTER}'}` }
+    ]
+  }
+};
+const STAGES = ['Subscribed','Guide sent','In welcome series','Replied','Call booked','Customer','Unsubscribed'];
+let funnelBiz = 'ggfg', funnelSub = 'how', subscribers = [], unsubSubs = null;
+
+function fToast(t){ const el = document.getElementById('ftoast'); el.textContent = t; el.style.display = 'block'; setTimeout(()=>{ el.style.display = 'none'; }, 1600); }
+function fCopy(text){
+  navigator.clipboard.writeText(text).then(()=>fToast('Copied')).catch(()=>fToast('Copy blocked: select the text and copy it'));
+}
+function setTab(t){
+  document.getElementById('tabOutreach').style.display = t === 'outreach' ? 'block' : 'none';
+  document.getElementById('tabFunnel').style.display = t === 'funnel' ? 'block' : 'none';
+  document.getElementById('tbOutreach').classList.toggle('on', t === 'outreach');
+  document.getElementById('tbFunnel').classList.toggle('on', t === 'funnel');
+  if(t === 'funnel') renderFunnel();
+}
+function setFunnelBiz(b){ funnelBiz = b; renderFunnel(); }
+function setFunnelSub(s){ funnelSub = s; renderFunnel(); }
+function emailText(e, F){ return e.body.split('{FOOTER}').join(F.footer); }
+
+function renderFunnel(){
+  const F = FUNNEL[funnelBiz];
+  document.getElementById('fbGgfg').classList.toggle('active-ggfg', funnelBiz === 'ggfg');
+  document.getElementById('fbTt').classList.toggle('active-ggfg', funnelBiz === 'tt');
+  const subs = [['how','1. How to use it'],['magnet','2. Free guide'],['signup','3. Signup box'],['emails','4. Emails'],['posts','5. Organic posts'],['qa','6. Reddit & Quora'],['people','7. Subscribers']];
+  document.getElementById('fsub').innerHTML = subs.map(s => `<button class="fsubbtn ${funnelSub === s[0] ? 'on' : ''}" onclick="setFunnelSub('${s[0]}')">${s[1]}</button>`).join('');
+  const el = document.getElementById('fbody');
+  if(funnelSub === 'how') el.innerHTML = viewHow(F);
+  else if(funnelSub === 'magnet') el.innerHTML = viewMagnet(F);
+  else if(funnelSub === 'signup') el.innerHTML = viewSignup(F);
+  else if(funnelSub === 'emails') el.innerHTML = viewEmails(F);
+  else if(funnelSub === 'posts') el.innerHTML = viewPosts(F);
+  else if(funnelSub === 'qa') el.innerHTML = viewQA(F);
+  else { el.innerHTML = viewPeople(F); }
+  if(funnelSub === 'emails') wireEmails(F);
+  if(funnelSub === 'posts') wirePosts(F);
+  if(funnelSub === 'qa') wireQA(F);
+  if(funnelSub === 'people') wirePeople(F);
+}
+
+function viewHow(F){
+  return `<div class="fbox">
+  <h3>The idea</h3>
+  <p>Give useful information away for free. People hand over their email to get it. They arrive warm because they asked, and every email after that is welcome. Nothing is scraped, bought or added without consent.</p>
+  <h3>The funnel, step by step (${F.name})</h3>
+  <div class="fflow">
+    <div class="fstep"><div class="when">Any day</div><div>Post organically (see tab 5). Every post points to one thing: the free guide, <b>${F.magnet}</b>.</div></div>
+    <div class="fstep"><div class="when">Signup</div><div>Person enters first name and email on the signup box (tab 3). The tracker records where they came from and the date they agreed.</div></div>
+    <div class="fstep"><div class="when">Day 0</div><div>Delivery email goes out instantly with the guide link (tab 4).</div></div>
+    <div class="fstep"><div class="when">Day 2, 5, 9</div><div>Teaching emails. One idea each. End with an easy reply.</div></div>
+    <div class="fstep"><div class="when">Day 14</div><div>The offer. ${funnelBiz === 'ggfg' ? 'Invite them to a short call about a no-cost fundraiser.' : 'Invite them to build their piece at the store.'}</div></div>
+    ${funnelBiz === 'ggfg' ? '<div class="fstep"><div class="when">Day 21</div><div>Gentle check-in, then move them to your regular newsletter.</div></div>' : ''}
+    <div class="fstep"><div class="when">Always</div><div>When someone replies, books or buys, change their stage in tab 7 and stop the automatic sequence for them. Answer replies yourself, personally.</div></div>
+  </div>
+  <h3>When to use what</h3>
+  <table class="ftable">
+    <tr><th>Tool</th><th>Use it when</th><th>Goal</th></tr>
+    <tr><td><b>Outreach tab</b> (one-to-one emails)</td><td>You found an organization's public contact and want to start a conversation. Small daily batches, personalized.</td><td>Reply or a call</td></tr>
+    <tr><td><b>Free guide + signup</b></td><td>Organic posts, your website, your bio link, events, and as a "P.S." line in outreach emails.</td><td>Earn an email address</td></tr>
+    <tr><td><b>Welcome sequence</b></td><td>Automatically, for everyone who signed up for the guide.</td><td>Trust, then a conversation</td></tr>
+    <tr><td><b>Newsletter</b></td><td>Only to people who signed up or bought. Send on a steady schedule, such as every one or two weeks, with one useful idea, one story and one clear next step.</td><td>Stay known, bring them back</td></tr>
+  </table>
+  <h3>A bridge line for your outreach emails</h3>
+  <p>Add this as a P.S. in an outreach email to connect both tools. It gives value first, with no pressure:</p>
+  <pre class="fcode">P.S. I put together a free ${funnelBiz === 'ggfg' ? '6-page fundraising playbook for church and group leaders' : 'guide to choosing custom faith apparel'}. You can get it here: [SIGNUP PAGE LINK]</pre>
+  <button class="ggfg-btn ggfg-btn-secondary" onclick="fCopy(${JSON.stringify('P.S. I put together a free ' + (funnelBiz === 'ggfg' ? '6-page fundraising playbook for church and group leaders' : 'guide to choosing custom faith apparel') + '. You can get it here: [SIGNUP PAGE LINK]').replace(/"/g, '&quot;')})">Copy line</button>
+  <h3>Ground rules (keeps your email working)</h3>
+  <ul>
+    <li>Only email people who signed up or bought. Do not add scraped or purchased addresses to this list.</li>
+    <li>Every email has an honest subject line, your real mailing address and a working unsubscribe link. Remove unsubscribes right away.</li>
+    <li>Keep the guide free and the emails useful first. Offers come after teaching.</li>
+    <li>Do not claim results you cannot show. Use real examples from real groups when you have them.</li>
+  </ul>
+  <div class="warn"><b>Built and tested:</b> the funnel package (signup page, instant delivery email, confirm link, Day 2 to Day 21 emails sent automatically once a day, unsubscribe, subscriber list) is ready to upload. Go-live steps are in tab 3. The guide link in the first email also confirms the person's email, and the sequence starts only after they click it.</div>
+  </div>`;
+}
+
+function viewMagnet(F){
+  return `<div class="fbox">
+  <h3>${F.magnet}</h3>
+  <p><b>Who it is for:</b> ${F.audience}</p>
+  <p><b>What is inside:</b> ${F.promise}</p>
+  <p><b>File:</b> <code>${F.file}</code> (delivered to you as a PDF in chat).</p>
+  <h3>Put it online</h3>
+  <ul>
+    <li>Upload the PDF to your site's downloads folder (for example <code>public_html/downloads/</code> on Hostinger).</li>
+    <li>Make a thank-you page that shows the download link, and use that link in the delivery email as [PDF LINK].</li>
+    <li>Download it yourself from the link once to confirm it opens.</li>
+  </ul>
+  <h3>Rename and improve over time</h3>
+  <ul>
+    <li>When you have real group stories or results, add them to the guide with the group's permission.</li>
+    <li>Add a short "about the author" box and a photo when you are ready.</li>
+    <li>Make a new magnet every few months (for example a Black Friday fundraising checklist or a church event gift guide) and reuse the same signup and sequence.</li>
+  </ul>
+  </div>`;
+}
+
+function viewSignup(F){
+  const field = funnelBiz === 'ggfg' ? 'church-group-playbook' : 'faith-apparel-guide';
+  const code = `<form id="guideForm" method="post" action="/api/funnel.php">
+  <h3>Free guide: ${F.magnet}</h3>
+  <p>${F.promise}</p>
+  <label>First name <input name="first_name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <!-- hidden fields so the tracker knows where people came from -->
+  <input type="hidden" name="brand" value="${funnelBiz}">
+  <input type="hidden" name="magnet" value="${field}">
+  <input type="hidden" name="source" value="[POST OR PAGE NAME]">
+  <label><input type="checkbox" name="consent" required>
+    Send me the guide and occasional helpful emails. I can unsubscribe any time.</label>
+  <button type="submit">Send me the free guide</button>
+</form>
+<script>
+  // fills the source from links like yourpage.com/guide?src=reddit-nonprofit
+  document.querySelector('[name=source]').value = new URLSearchParams(location.search).get('src') || 'direct';
+<\/script>`;
+  return `<div class="fbox">
+  <h3>Ready-made signup page</h3>
+  <p>The funnel package includes a finished page for this guide: <code>${F.site}/guide/${funnelBiz === 'ggfg' ? 'church-fundraising' : 'faith-apparel'}.html</code>. Share it in posts, bios, handouts and outreach emails. Add <code>?src=reddit-nonprofit</code> (or any tag) to the end of the link so you can see where each signup came from.</p>
+  <h3>Go-live steps (about 15 minutes)</h3>
+  <ol>
+    <li>In Hostinger File Manager, open <code>public_html/api</code> and upload <code>funnel.php</code>, <code>funnel_lib.php</code>, <code>funnel_cron.php</code> and <code>funnel_sequences.json</code>. These are new files and do not replace anything.</li>
+    <li>Upload <code>funnel_config.sample.php</code>, rename the copy to <code>funnel_config.php</code>, and fill in your sending email, mailing address, site address and an admin key.</li>
+    <li>Create <code>public_html/guide</code> and upload the signup page. Create <code>public_html/downloads</code> and upload the PDF.</li>
+    <li>In Hostinger, open Advanced then Cron Jobs and add a daily job that runs <code>php /home/YOURUSER/domains/YOURDOMAIN/public_html/api/funnel_cron.php</code>.</li>
+    <li>Sign up with your own email. Confirm the first email arrives, click the link (the PDF should open), and check the sender looks right.</li>
+    <li>Check your spam folder. If it lands there, ask Hostinger to confirm your domain's email authentication (SPF and DKIM) is on.</li>
+  </ol>
+  <h3>What it does</h3>
+  <ul>
+    <li>Saves first name, email, source, magnet and the date and time they agreed.</li>
+    <li>Instantly emails the Day 0 message. Clicking its link confirms the address, starts the sequence and opens the guide.</li>
+    <li>Sends the Day 2, 5, 9, 14${funnelBiz === 'ggfg' ? ', 21' : ''} emails once a day, one at a time, and stops for anyone who unsubscribes or whom you mark as stopped.</li>
+    <li>Puts your mailing address and an unsubscribe link in every email.</li>
+  </ul>
+  <h3>Using your own page instead</h3>
+  <p>Any page can sign people up by sending a JSON post to <code>/api/funnel.php</code> with <code>brand</code> ("ggfg" or "tt"), <code>first_name</code>, <code>email</code>, <code>consent</code> (true) and <code>source</code>. Ask me and I will adapt the page for you.</p>
+  <div class="warn"><b>Until you go live,</b> you can run it by hand: add each signup in tab 7 and send the emails from tab 4 on the dates shown.</div>
+  </div>`;
+}
+
+function viewEmails(F){
+  return `<div class="fbox"><p>Each email is ready to copy. Replace the [BRACKETS] before sending. Send on the day shown, counted from the signup date.</p>` +
+  F.emails.map((e, i) => `<div class="fcard">
+    <div class="meta">${e.label}</div>
+    <div class="subj">${escapeHtml(e.subject)}</div>
+    <div class="use"><b>When and why:</b> ${escapeHtml(e.use)}</div>
+    <pre>${escapeHtml(emailText(e, F))}</pre>
+    <div class="ggfg-actions" style="margin-top:0">
+      <button class="ggfg-btn ggfg-btn-gold" data-fc="b${i}">Copy email</button>
+      <button class="ggfg-btn ggfg-btn-secondary" data-fc="s${i}">Copy subject</button>
+    </div></div>`).join('') + `</div>`;
+}
+function wireEmails(F){
+  document.querySelectorAll('#fbody [data-fc]').forEach(b => {
+    b.onclick = () => { const k = b.dataset.fc, i = +k.slice(1); fCopy(k[0] === 's' ? F.emails[i].subject : emailText(F.emails[i], F)); };
+  });
+}
+
+function viewPosts(F){
+  return `<div class="fbox"><p>Organic posts that point to the free guide. Use the same link in your bio and in each post. Change the wording to sound like you, and note the post name in the signup source so you can see which ones work.</p>` +
+  F.posts.map((p, i) => `<div class="fcard"><div class="meta">${escapeHtml(p[0])}</div><pre>${escapeHtml(p[1])}</pre>
+    <button class="ggfg-btn ggfg-btn-secondary" data-fp="${i}">Copy post</button></div>`).join('') +
+  `<h3>Weekly rhythm</h3><ul><li>3 to 5 posts a week, each with one idea and the guide link.</li><li>Reply to every comment and message personally, and add the person in tab 7 when they sign up.</li><li>Once a week, check which post name brought the most signups and make more like it.</li></ul></div>`;
+}
+function wirePosts(F){
+  document.querySelectorAll('#fbody [data-fp]').forEach(b => { b.onclick = () => fCopy(F.posts[+b.dataset.fp][1]); });
+}
+
+function viewPeople(F){
+  const biz = F.name;
+  const mine = subscribers.filter(s => s.business === biz);
+  const counts = STAGES.map(st => `<div style="min-width:96px"><div style="font-size:20px;font-weight:bold;color:var(--navy)">${mine.filter(s => s.stage === st).length}</div><div style="font-size:10.5px;text-transform:uppercase;color:#8a8272">${st}</div></div>`).join('');
+  const rows = mine.sort((a, b) => (b.consentDate || '').localeCompare(a.consentDate || '')).map(s => `<tr>
+    <td>${escapeHtml(s.firstName || '')}</td><td>${escapeHtml(s.email || '')}</td><td>${escapeHtml(s.source || '')}</td><td>${escapeHtml(s.consentDate || '')}</td>
+    <td><select data-ss="${s.id}">${STAGES.map(st => `<option ${st === s.stage ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
+    <td><input type="text" value="${escapeHtml(s.notes || '')}" data-sn="${s.id}" placeholder="notes..."></td>
+    <td><button class="ggfg-btn ggfg-btn-danger" data-sd="${s.id}">Delete</button></td></tr>`).join('');
+  return `<div class="fbox">
+  <p>Everyone who signs up for the ${F.name} guide. Until the website form is connected, add each signup here by hand. Only add people who asked to get the guide.</p>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 14px">${counts}</div>
+  <div class="ggfg-row cols-4" style="align-items:end">
+    <div><label for="spName" style="margin-top:0">First name</label><input id="spName"></div>
+    <div><label for="spEmail" style="margin-top:0">Email</label><input id="spEmail" type="email"></div>
+    <div><label for="spSource" style="margin-top:0">Source (post or page)</label><input id="spSource" placeholder="e.g. Instagram Oct 6 hook"></div>
+    <div><button class="ggfg-btn ggfg-btn-primary" id="spAdd">Add subscriber</button></div>
+  </div>
+  <div class="ggfg-hint" style="margin-bottom:12px">Adding a person records today's date as the date they agreed. Do not add anyone who did not request the guide.</div>
+  <div class="ggfg-actions" style="margin:0 0 10px"><button class="ggfg-btn ggfg-btn-secondary" id="spCsv">Export CSV</button></div>
+  <div class="ggfg-table-wrap"><table class="ggfg-table"><thead><tr><th>First name</th><th>Email</th><th>Source</th><th>Agreed on</th><th>Stage</th><th>Notes</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="ggfg-empty">No subscribers yet. Add the first one above, or connect the signup form.</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+function wirePeople(F){
+  const biz = F.name;
+  const add = document.getElementById('spAdd');
+  if(add) add.onclick = async () => {
+    const email = document.getElementById('spEmail').value.trim();
+    if(!email || email.indexOf('@') < 1){ fToast('Enter a valid email'); return; }
+    if(!db){ fToast('Storage unavailable in this view'); return; }
+    if(subscribers.some(s => s.business === biz && (s.email || '').toLowerCase() === email.toLowerCase())){ fToast('Already on the list'); return; }
+    await db.collection('subscribers').add({ business: biz, firstName: document.getElementById('spName').value.trim(), email, source: document.getElementById('spSource').value.trim(), magnet: F.magnet, consentDate: todayStr(), stage: 'Subscribed', notes: '' });
+    fToast('Added');
+  };
+  document.querySelectorAll('#fbody [data-ss]').forEach(s => { s.onchange = () => db && db.collection('subscribers').doc(s.dataset.ss).update({ stage: s.value }); });
+  document.querySelectorAll('#fbody [data-sn]').forEach(s => { s.onchange = () => db && db.collection('subscribers').doc(s.dataset.sn).update({ notes: s.value }); });
+  document.querySelectorAll('#fbody [data-sd]').forEach(s => { s.onclick = () => { if(db && confirm('Remove this subscriber?')) db.collection('subscribers').doc(s.dataset.sd).delete(); }; });
+  const csv = document.getElementById('spCsv');
+  if(csv) csv.onclick = async () => {
+    const mine = subscribers.filter(s => s.business === biz);
+    const head = ['Business','First Name','Email','Source','Magnet','Agreed On','Stage','Notes'];
+    const data = [head, ...mine.map(s => [s.business, s.firstName, s.email, s.source, s.magnet, s.consentDate, s.stage, s.notes])].map(r => r.map(c => '"' + String(c || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    if(!downloadsApi){ try{ downloadsApi = await claude.use('downloads'); }catch(e){ downloadsApi = null; } }
+    if(downloadsApi){ try{ await downloadsApi.save({ filename: biz.replace(/ /g, '_') + '_Subscribers.csv', data }); fToast('Exported'); }catch(e){ fToast('Download not saved'); } }
+    else fCopy(data);
+  };
+}
+
+async function initSubscribers(){
+  let d = null;
+  try{ d = await claude.use('db'); }catch(e){}
+  if(!d) return;
+  d.collection('subscribers').onSnapshot(snap => {
+    subscribers = snap.docs.map(x => ({ id: x.id, ...x.data() }));
+    if(funnelSub === 'people' && document.getElementById('tabFunnel').style.display !== 'none'){
+      const a = document.activeElement;
+      if(!(a && a.closest && a.closest('#fbody') && (a.tagName === 'INPUT' || a.tagName === 'SELECT'))) renderFunnel();
+    }
+  }, err => console.error('Subscribers subscription error', err));
+}
+initSubscribers();
+
+// ---------- Reddit & Quora sub-tab ----------
+const QA = {
+  ggfg: {
+    communities: ['r/nonprofit', 'r/Fundraising', 'r/pastors', 'r/SmallBusiness (for group and club fundraising questions)'],
+    quora: ['Fundraising', 'Church Fundraising', 'School Fundraising', 'Nonprofit Organizations', 'Youth Sports Fundraising'],
+    searches: ['church fundraiser ideas', 'school fundraiser that is not cookie dough', 'how to raise money for a youth team', 'fundraiser with no upfront cost', 'how to run a t-shirt fundraiser', 'fundraiser volunteers burned out', 'how long should a fundraiser run'],
+    templates: [
+      ['"Fundraiser ideas for my church" (answer first)', `Short answer: pick one clear goal and keep the fundraiser short. Here is what has worked for groups I have helped:
+
+1. Write the goal in one sentence with a number, a purpose and a date.
+2. Run it for two weeks, not two months, so it feels urgent.
+3. Make joining one link on a phone, with no cash or paper forms.
+4. Have the pastor announce it, then repeat it in every channel.
+5. Report the total and thank people publicly afterward.
+
+Whatever product you choose, avoid anything where the group pays up front.
+
+Disclosure: I run a fundraising company, and I wrote a free playbook with a worksheet and announcement scripts. Happy to share it if it would help.`],
+      ['"Our volunteers are burned out" ', `That is the most common problem I see. Fundraisers stall when the same three people count, collect and deliver everything. Two fixes: cut the steps (one online link instead of cash and paper) and shorten the window to about two weeks. If you can use a partner that handles payment, printing and shipping, even better, because volunteers can focus on people instead of logistics.`],
+      ['"Is a t-shirt fundraiser worth it?"', `It can be, if the shirt is something people actually want to wear and your group does not have to pay up front. Look for: no upfront cost, printing after the campaign closes (so no unsold inventory), and one link for ordering. Ask any company how and when your group is paid and how mistakes are handled. Disclosure: I run a no-cost custom apparel fundraising program, so I am biased, but those questions apply to any provider.`],
+      ['Follow-up when someone asks for the guide', `Happy to share. Here is the free playbook: [GUIDE LINK WITH ?src=reddit-COMMUNITY]. Start with the worksheet on page 4. If you tell me your goal and timeline, I am glad to give feedback.`]
+    ]
+  },
+  tt: {
+    communities: ['r/printondemand', 'r/EtsySellers', 'r/shopify', 'r/SmallBusiness (check each community\'s promotion rules before posting)'],
+    quora: ['Custom Clothing', 'T-Shirt Printing', 'Gift Ideas', 'Christian Gifts', 'Print on Demand'],
+    searches: ['faith based gift ideas', 'custom hoodie gift ideas', 'front or back print on a shirt', 'family reunion shirt ideas', 'church event t-shirt ideas', 'how to choose a word for a custom shirt'],
+    templates: [
+      ['"Family reunion or church event shirts" (answer first)', `A few things that make group shirts work:
+
+1. Pick one short word or phrase everyone shares (one to three words reads from across a room).
+2. Let each person choose their own piece and color.
+3. Collect sizes first, then order together.
+4. Order early. Made-to-order pieces need time before the event.
+5. Choose front or back print on purpose. Front suits short words, back gives a bolder statement.
+
+Disclosure: I run a custom faith apparel shop and wrote a free guide covering this if it would help.`],
+      ['"Front print or back print?"', `Front prints are read first and suit short words. Back prints are bigger and bolder and keep the front clean. Whichever you choose, confirm it before ordering because most made-to-order shops print exactly what you select and cannot change it afterward.`],
+      ['"Gift idea for someone who loves their faith"', `A hoodie or crewneck with a word that means something to them is hard to beat. Add a short note about why you chose it. Short words and a simple color (black or heather gray) tend to look best. Disclosure: I make custom faith apparel, so I am biased, but the word-first approach works with any shop.`],
+      ['Follow-up when someone asks for the guide', `Happy to. Here is the free guide: [GUIDE LINK WITH ?src=quora-TOPIC]. The word worksheet on the last page helps narrow it down.`]
+    ]
+  }
+};
+const QA_STATUS = ['Drafted','Posted','Got replies','Got a signup','Removed or ignored'];
+let qaItems = [];
+
+function viewQA(F){
+  const q = QA[funnelBiz];
+  const mine = qaItems.filter(x => x.business === F.name);
+  const rows = mine.sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(x => `<tr>
+    <td>${escapeHtml(x.platform || '')}</td><td>${escapeHtml(x.where || '')}</td><td>${escapeHtml(x.date || '')}</td>
+    <td><select data-qs="${x.id}">${QA_STATUS.map(s => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+    <td><input type="text" value="${escapeHtml(x.link || '')}" data-ql="${x.id}" placeholder="link..."></td>
+    <td><button class="ggfg-btn ggfg-btn-danger" data-qd="${x.id}">Delete</button></td></tr>`).join('');
+  const done = mine.filter(x => x.status === 'Got a signup').length;
+  return `<div class="fbox">
+  <div class="warn"><b>Read this first.</b> Reddit and Quora reward real help and punish promotion. Answer the question fully before you mention anything. Disclose that it is your business. Link only when someone asks or when the community's rules allow it. Do not use fake accounts, bots or automatic posting, which break both sites' rules and get accounts banned. Read each community's rules before posting.</div>
+  <h3>Where to look</h3>
+  <p><b>Reddit communities:</b> ${q.communities.map(escapeHtml).join(' | ')}</p>
+  <p><b>Quora topics to follow:</b> ${q.quora.map(escapeHtml).join(' | ')}</p>
+  <p class="ggfg-hint">Check that each community exists and allows your kind of answer. Rules change, so read the sidebar or rules page first.</p>
+  <h3>Search phrases (type these into Reddit or Quora search)</h3>
+  <ul>${q.searches.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+  <h3>Your 20-minute daily routine</h3>
+  <ul><li>Search two or three phrases and sort by new or recent.</li><li>Pick questions that are still open and that you can answer well.</li><li>Write a full answer first (use the formula below). Add a short disclosure and the free guide offer only if it fits the rules.</li><li>Log each answer below. Use a link ending in <code>?src=reddit-COMMUNITY</code> or <code>?src=quora-TOPIC</code> so signups show their source.</li></ul>
+  <h3>Answer formula</h3>
+  <ol><li>One-sentence direct answer.</li><li>Three to five practical steps.</li><li>One line of disclosure ("I run a ... company").</li><li>Offer the free guide, and wait to be asked on Reddit.</li></ol>
+  <h3>Answer templates</h3>
+  ${q.templates.map((t, i) => `<div class="fcard"><div class="meta">${escapeHtml(t[0])}</div><pre>${escapeHtml(t[1])}</pre><button class="ggfg-btn ggfg-btn-secondary" data-qt="${i}">Copy template</button></div>`).join('')}
+  <h3>Answer log</h3>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 10px"><div><div style="font-size:20px;font-weight:bold;color:var(--navy)">${mine.length}</div><div style="font-size:10.5px;text-transform:uppercase;color:#8a8272">Answers logged</div></div><div><div style="font-size:20px;font-weight:bold;color:var(--green)">${done}</div><div style="font-size:10.5px;text-transform:uppercase;color:#8a8272">Led to a signup</div></div></div>
+  <div class="ggfg-row cols-4" style="align-items:end">
+    <div><label for="qaPlat" style="margin-top:0">Platform</label><select id="qaPlat"><option>Reddit</option><option>Quora</option></select></div>
+    <div><label for="qaWhere" style="margin-top:0">Community or topic</label><input id="qaWhere" placeholder="e.g. r/nonprofit"></div>
+    <div><label for="qaLink" style="margin-top:0">Link to the answer</label><input id="qaLink" placeholder="paste link"></div>
+    <div><button class="ggfg-btn ggfg-btn-primary" id="qaAdd">Log answer</button></div>
+  </div>
+  <div class="ggfg-table-wrap" style="margin-top:12px"><table class="ggfg-table"><thead><tr><th>Platform</th><th>Where</th><th>Date</th><th>Result</th><th>Link</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="ggfg-empty">Nothing logged yet.</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+function wireQA(F){
+  const q = QA[funnelBiz];
+  document.querySelectorAll('#fbody [data-qt]').forEach(b => { b.onclick = () => fCopy(q.templates[+b.dataset.qt][1]); });
+  const add = document.getElementById('qaAdd');
+  if(add) add.onclick = async () => {
+    if(!db){ fToast('Storage unavailable in this view'); return; }
+    await db.collection('qa').add({ business: F.name, platform: document.getElementById('qaPlat').value, where: document.getElementById('qaWhere').value.trim(), link: document.getElementById('qaLink').value.trim(), date: todayStr(), status: 'Posted' });
+    fToast('Logged');
+  };
+  document.querySelectorAll('#fbody [data-qs]').forEach(s => { s.onchange = () => db && db.collection('qa').doc(s.dataset.qs).update({ status: s.value }); });
+  document.querySelectorAll('#fbody [data-ql]').forEach(s => { s.onchange = () => db && db.collection('qa').doc(s.dataset.ql).update({ link: s.value }); });
+  document.querySelectorAll('#fbody [data-qd]').forEach(s => { s.onclick = () => { if(db && confirm('Remove this entry?')) db.collection('qa').doc(s.dataset.qd).delete(); }; });
+}
+async function initQA(){
+  let d = null;
+  try{ d = await claude.use('db'); }catch(e){}
+  if(!d) return;
+  d.collection('qa').onSnapshot(snap => {
+    qaItems = snap.docs.map(x => ({ id: x.id, ...x.data() }));
+    if(funnelSub === 'qa' && document.getElementById('tabFunnel').style.display !== 'none'){
+      const a = document.activeElement;
+      if(!(a && a.closest && a.closest('#fbody') && (a.tagName === 'INPUT' || a.tagName === 'SELECT'))) renderFunnel();
+    }
+  }, err => console.error('QA subscription error', err));
+}
+initQA();
+
+</script>
+
+<script src="rename.js?v=3"></script>
+<script src="theme-pack.js?v=3" defer></script></body></html>

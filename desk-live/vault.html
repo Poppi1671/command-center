@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<script src="demo.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Studio · Art Vault</title>
+<style>
+:root{color-scheme:light;--bg:#F3EFE8;--panel:#fff;--ink:#1C1815;--mute:#7A6E60;--line:#E4DACB;--gold:#C9A24E;--gold2:#E8C473;--red:#B42318;--ok:#15803D}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;padding:12px}
+@media (max-width:860px){.app{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+h2{margin:0 0 4px;font-size:21px}h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);border-color:#a8812f}.btn.dark{background:var(--ink);color:#F5EBDA;border-color:var(--ink)}.btn.sm{padding:5px 8px;font-size:12px;border-radius:8px}.btn.full{width:100%}
+input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff}
+.cols button{display:flex;justify-content:space-between;width:100%;border:0;background:none;border-radius:8px;padding:7px 9px;cursor:pointer;font-weight:600;text-align:left}
+.cols button:hover{background:#FBF7F0}.cols button[aria-pressed=true]{background:var(--ink);color:#F5EBDA}
+.cols button span{opacity:.6;font-weight:500}
+.drop{border:2.5px dashed var(--gold);background:#FFF8E6;border-radius:16px;padding:22px;text-align:center}
+.drop.on{background:#FCEBC4}
+.drop b{font-size:18px;display:block;margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.queue{margin-top:10px;max-height:180px;overflow:auto;font-size:12.5px}
+.queue div{display:grid;grid-template-columns:1fr 110px 70px;gap:8px;align-items:center;padding:3px 0}
+.bar{height:6px;background:#eee4d3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.it .th{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;overflow:hidden;background:#fff repeating-conic-gradient(#e9e4dc 0 25%,#fff 0 50%) 0 0/14px 14px}
+.it .th.dark{background:#1B1917}
+.it .th img{max-width:92%;max-height:92%}
+.it .th .ft{font-weight:900;font-size:22px;color:var(--mute)}
+.it .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .meta{font-size:11.5px;color:var(--mute)}
+.it .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.status{font-size:12.5px;color:var(--mute);min-height:18px}.status.err{color:var(--red)}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.top input{flex:1;min-width:180px}.top select{width:auto}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="card">
+      <h2>🗄 Art Vault</h2>
+      <div class="hint">Every piece of artwork you own, in one private place. Stored on your server (not public). Use it in the Design studio, gang sheets and orders.</div>
+      <div class="status" id="tot" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h3>Collections</h3>
+      <div class="cols" id="cols"></div>
+      <div class="row" style="margin-top:8px"><input type="text" id="newCol" placeholder="New collection name" maxlength="40" style="flex:1"><button class="btn sm dark" id="addCol">Add</button></div>
+    </div>
+  </aside>
+  <main>
+    <div class="card">
+      <div class="drop" id="drop">
+        <b>Drop all your artwork here</b>
+        <div class="hint">PNG, JPG, SVG, WebP, PDF, AI, PSD, EPS. Drop a whole folder or a .zip of everything; the vault unpacks it for you.</div>
+        <div class="row" style="justify-content:center;margin-top:10px">
+          <span class="hint">Save into</span><select id="upCol" style="width:auto"></select>
+          <label class="btn gold" style="cursor:pointer">Choose files<input type="file" id="files" multiple hidden></label>
+          <label class="btn" style="cursor:pointer">Choose a folder<input type="file" id="folder" webkitdirectory directory multiple hidden></label>
+        </div>
+      </div>
+      <div class="queue" id="queue"></div>
+      <div class="status" id="st"></div>
+    </div>
+    <div class="top">
+      <input type="text" id="q" placeholder="Search your artwork by name…">
+      <select id="sort"><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="big">Largest first</option></select>
+      <select id="bg"><option value="check">Transparent view</option><option value="dark">On black</option></select>
+      <button class="btn sm" id="refresh">Refresh</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+<script src="vault-lib.js?v=4"></script>
+<script>
+(function(){
+'use strict';
+var V = window.TTVAULT, $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function say(t, err){ var s = $('st'); s.textContent = t || ''; s.className = 'status' + (err ? ' err' : ''); }
+var P = null; try { P = parent !== window ? parent : null; } catch(e){}
+var S = {col:'All', q:'', sort:'new', bg:'check'}, L = {cols:[], files:[]};
+function load(force){ if (!V.key()){ $('grid').innerHTML = '<div class="empty">Open the Art Vault from the Command Center (logged in).</div>'; return; }
+  say('Loading your vault…'); return (force ? V.list(true) : V.ensure()).then(function(l){ L = l; say(''); draw(); }).catch(function(e){ say('Could not load the vault (' + e.message + ').', true); }); }
+function draw(){
+  var counts = {}; L.files.forEach(function(f){ counts[f.col] = (counts[f.col] || 0) + 1; });
+  var bytes = L.files.reduce(function(a, f){ return a + f.s; }, 0);
+  $('tot').textContent = L.files.length + ' files · ' + V.size(bytes) + ' · ' + L.cols.length + ' collections';
+  $('cols').innerHTML = ['All'].concat(L.cols).map(function(c){ return '<button data-c="' + esc(c) + '" aria-pressed="' + (S.col === c) + '">' + esc(c) + ' <span>' + (c === 'All' ? L.files.length : counts[c] || 0) + '</span></button>'; }).join('');
+  var cur = $('upCol').value; $('upCol').innerHTML = L.cols.map(function(c){ return '<option' + (c === (S.col !== 'All' ? S.col : cur) ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+  var q = S.q.toLowerCase(), list = L.files.filter(function(f){ return (S.col === 'All' || f.col === S.col) && (!q || (f.name + ' ' + f.col + ' ' + f.sub).toLowerCase().indexOf(q) > -1); });
+  list.sort(S.sort === 'name' ? function(a, b){ return a.name.localeCompare(b.name); } : S.sort === 'big' ? function(a, b){ return b.s - a.s; } : function(a, b){ return b.m - a.m; });
+  if (!list.length){ $('grid').innerHTML = '<div class="empty">' + (L.files.length ? 'Nothing matches.' : 'Your vault is empty. Drop your artwork above to get everything in one place.') + '</div>'; return; }
+  $('grid').innerHTML = list.slice(0, 600).map(function(f){ var i = L.files.indexOf(f), ext = (f.name.split('.').pop() || '').toUpperCase();
+    return '<div class="it" data-i="' + i + '"><div class="th' + (S.bg === 'dark' ? ' dark' : '') + '">' + (f.img ? '<img data-t="' + i + '" alt="">' : '<span class="ft">' + esc(ext) + '</span>') + '</div><div class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</div><div class="meta" id="m' + i + '">' + esc(f.col) + ' · ' + V.size(f.s) + '</div>' +
+      '<div class="acts">' + (f.img ? '<button class="btn sm gold" data-a="design">Design</button><button class="btn sm" data-a="gang">Gang sheet</button>' : '') + '<button class="btn sm" data-a="dl">Download</button><button class="btn sm" data-a="move">Move</button><button class="btn sm" data-a="del">Remove</button></div></div>'; }).join('') + (list.length > 600 ? '<div class="empty">Showing 600 of ' + list.length + '. Search to narrow it down.</div>' : '');
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.unobserve(e.target); var f = L.files[+e.target.dataset.t]; V.thumb(f).then(function(t){ if (!t) return; e.target.src = t.u; var m = $('m' + e.target.dataset.t); if (m) m.textContent = f.col + ' · ' + t.w + '×' + t.h + ' px' + (t.dpi ? ' · ' + (t.w / t.dpi).toFixed(1) + '″ at ' + t.dpi + ' DPI' : '') + ' · ' + V.size(f.s); }); }); }, {rootMargin:'400px'}) : null;
+  $('grid').querySelectorAll('img[data-t]').forEach(function(img){ if (io) io.observe(img); });
+}
+$('cols').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.col = b.dataset.c; draw(); });
+$('addCol').onclick = function(){ V.addCol($('newCol').value).then(function(l){ L = l; $('newCol').value = ''; draw(); say('Collection added.'); }).catch(function(e){ say(e.message, true); }); };
+$('q').addEventListener('input', function(){ S.q = this.value; clearTimeout(draw.t); draw.t = setTimeout(draw, 150); });
+$('sort').onchange = function(){ S.sort = this.value; draw(); }; $('bg').onchange = function(){ S.bg = this.value; draw(); };
+$('refresh').onclick = function(){ load(true); };
+
+/* uploads: many files at once, 3 at a time, with progress; zips are unpacked on the server */
+var OK_EXT = /\.(png|jpe?g|webp|gif|svg|bmp|tiff?|pdf|ai|eps|psd|zip)$/i;
+function upAll(files){
+  files = [].slice.call(files || []).filter(function(f){ return OK_EXT.test(f.name) && f.size > 0; });
+  if (!files.length){ say('No artwork files found in that selection.', true); return; }
+  var col = $('upCol').value || 'Other', dupes = {}; L.files.forEach(function(f){ if (f.col === col) dupes[f.name + '|' + f.s] = 1; });
+  var skip = files.filter(function(f){ return dupes[f.name + '|' + f.size]; }); files = files.filter(function(f){ return !dupes[f.name + '|' + f.size]; });
+  if (!files.length){ say('All ' + skip.length + ' file(s) are already in “' + col + '”.'); return; }
+  var q = $('queue'); q.innerHTML = files.map(function(f, i){ return '<div><span>' + esc(f.name) + '</span><span class="bar"><i id="b' + i + '"></i></span><span id="r' + i + '" class="hint">waiting</span></div>'; }).join('');
+  var next = 0, done = 0, okN = 0, zips = [];
+  say('Uploading ' + files.length + ' file(s) to “' + col + '”' + (skip.length ? ' (' + skip.length + ' already there, skipped)' : '') + '…');
+  function one(){ if (next >= files.length) return Promise.resolve(); var i = next++, f = files[i]; $('r' + i).textContent = 'uploading';
+    return V.upload(f, col, function(p){ var b = $('b' + i); if (b) b.style.width = Math.round(p * 100) + '%'; }).then(function(r){ done++; if (r.ok){ okN++; $('b' + i).style.width = '100%'; $('r' + i).textContent = '✓ saved'; if (/\.zip$/i.test(f.name)) zips.push(V.ROOT + '/' + col + '/' + r.name); } else { $('r' + i).textContent = '✗ ' + (r.error || 'failed').slice(0, 30); } say('Uploaded ' + done + ' of ' + files.length + '…'); return one(); }); }
+  Promise.all([one(), one(), one()]).then(function(){ return zips.reduce(function(p, z){ return p.then(function(){ say('Unpacking ' + z.split('/').pop() + '…'); return V.unzip(z).then(function(d){ if (d.ok) okN += d.files - 1; return V.trash(z); }); }); }, Promise.resolve()); })
+   .then(function(){ var msg = 'Done: ' + okN + ' file(s) saved to “' + col + '”.' + (okN < files.length ? ' Some failed; very large files may need Hostinger File Manager.' : ''); return load(true).then(function(){ say(msg); }); });
+}
+$('files').onchange = function(){ upAll(this.files); this.value = ''; };
+$('folder').onchange = function(){ upAll(this.files); this.value = ''; };
+var dr = $('drop');
+['dragenter','dragover'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); dr.classList.add('on'); }); });
+document.addEventListener('dragleave', function(e){ if (!e.relatedTarget) dr.classList.remove('on'); });
+document.addEventListener('drop', function(e){ e.preventDefault(); dr.classList.remove('on');
+  var items = e.dataTransfer.items, out = [], pend = 0, finish = function(){ if (pend === 0) upAll(out); };
+  if (items && items.length && items[0].webkitGetAsEntry){ // walk dropped folders
+    var walk = function(en){ if (!en) return; if (en.isFile){ pend++; en.file(function(f){ out.push(f); pend--; finish(); }, function(){ pend--; finish(); }); } else if (en.isDirectory){ pend++; var rd = en.createReader(), all = []; var read = function(){ rd.readEntries(function(es){ if (es.length){ all = all.concat(es); read(); } else { all.forEach(walk); pend--; finish(); } }, function(){ pend--; finish(); }); }; read(); } };
+    [].forEach.call(items, function(it){ walk(it.webkitGetAsEntry()); }); finish();
+  } else upAll(e.dataTransfer.files); });
+
+/* actions */
+$('grid').addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if (!b) return; var f = L.files[+b.closest('.it').dataset.i], a = b.dataset.a;
+  if (a === 'dl'){ V.link(f.p).then(function(u){ var l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); }); }
+  if (a === 'design' || a === 'gang'){ say('Opening ' + f.name + '…'); V.art(f.p).then(function(x){
+    if (!P){ say('Open the vault inside the Command Center to send art to the studio.', true); return; }
+    if (a === 'design'){ P.TTSTUDIO_IN = {canvas:x.canvas, name:x.name, dpi:x.hasDpi ? x.dpi : null}; if (P.TT) P.TT.go('studio'); }
+    else { P.TTGANG = P.TTGANG || {items:[], seq:0}; P.TTGANG.inbox = (P.TTGANG.inbox || []).concat([{name:x.name, canvas:x.canvas, dpi:x.dpi}]); say('Added to the gang sheet. Open Design Studio › Gang sheet.'); } }).catch(function(err){ say('Could not open it (' + err.message + ').', true); }); }
+  if (a === 'move'){ var to = prompt('Move “' + f.name + '” to which collection?\n\n' + L.cols.join('\n'), f.col); if (!to || to === f.col) return; if (L.cols.indexOf(to) < 0){ say('No collection named “' + to + '”. Add it first.', true); return; } V.move(f.p, to).then(function(d){ if (d.error) say(d.error, true); else load(true); }); }
+  if (a === 'del'){ if (!confirm('Remove “' + f.name + '” from the vault? (It goes to the Library trash, not deleted forever.)')) return; V.trash(f.p).then(function(d){ if (d.error) say(d.error, true); else load(true); }); }
+});
+load();
+})();
+</script>
+<script src="rename.js?v=3"></script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>

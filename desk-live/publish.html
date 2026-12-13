@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Crown Publish</title>
+<style>
+:root{--ink:#0D1F2D;--navy:#1A3A5C;--gold:#D4AF37;--cream:#F9F5EF;--card:#fff;--line:#E3DCCD;--mut:#5d6b78;--ok:#2E7D5E;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+header h1{margin:0;font:800 22px Georgia,serif;flex:1;min-width:200px}header h1 b{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1200px;margin:10px auto 0}
+nav button{background:transparent;color:#e9e3d6;border:1.5px solid #3b5670;border-radius:999px;padding:8px 14px;font:700 15px system-ui;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media(max-width:700px){header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}nav button{flex:0 0 auto}}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font:800 21px Georgia,serif;color:var(--navy)}
+.card h3{margin:14px 0 6px;font:800 17px system-ui;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 12px}.small{font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:4px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid #cfc6b4;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:140px;resize:vertical}
+.btn{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:11px 20px;font:800 16px system-ui;cursor:pointer}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.msg{padding:10px 14px;border-radius:12px;background:#fff8e1;border:1px solid #f0d78a;margin:10px 0;display:none}.msg.show{display:block}.msg.bad{background:#fdecea;border-color:#f3b4ad}.msg.good{background:#e6f5ee;border-color:#a6d8bf}
+.ch{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fdfcf9}
+.ch h4{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ch textarea{min-height:200px;font:16px/1.6 Georgia,serif}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#eee}.p-ok{background:#d8f1e4;color:#1d5c40}.p-wait{background:#fff1c9;color:#7a5a00}
+.tools{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tools button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:700 15px system-ui;color:var(--ink);cursor:pointer}
+.tools button.on{border-color:var(--gold);background:#fff8e1}
+.out{white-space:pre-wrap;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;min-height:120px;font:16px/1.6 Georgia,serif}
+.idea{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.idea b{color:var(--navy)}
+.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+canvas.prev{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.chk li{margin:8px 0;list-style:none}.chk input{transform:scale(1.4);margin-right:10px}
+.lib{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.lib .idea{cursor:pointer}
+.lock{max-width:460px;margin:60px auto}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><h1>📚 Crown <b>Publish</b></h1><span class="small" id="aiState" style="color:#cfd8e2"></span></div>
+ <nav id="nav">
+  <button data-t="ebook" class="on">📘 Ebook</button>
+  <button data-t="course">🎓 Course</button>
+  <button data-t="tools">✍️ Writing Tools</button>
+  <button data-t="kdp">📗 KDP Books</button>
+  <button data-t="interior">📄 Interiors</button>
+  <button data-t="cover">🎨 Covers</button>
+  <button data-t="sell">💰 Sell</button>
+  <button data-t="lib">📂 My Library</button>
+  <button data-t="help">❓ How to</button>
+ </nav>
+</header>
+<main>
+<div id="locked" class="card lock" hidden><h2>Unlock Crown Publish</h2><p class="sub">Enter your Command Center desk password (once per visit).</p><input type="text" id="keyIn" autocomplete="off"><div class="bar"><button class="btn" id="keyGo">Unlock</button></div></div>
+
+<!-- EBOOK -->
+<section class="pane on" id="t-ebook">
+ <div class="card">
+  <h2>📘 Ebook Generator</h2>
+  <p class="sub">Topic in, finished ebook out: outline, chapters, then a print-ready PDF.</p>
+  <div class="grid">
+   <div><label>Topic</label><input type="text" id="eTopic" placeholder="e.g. How churches can raise money with zero upfront cost"></div>
+   <div><label>Who it's for</label><input type="text" id="eAud" placeholder="e.g. pastors and church admins"></div>
+   <div><label>Brand</label><select id="eBrand"><option>The Blueprint Academy</option><option>Dr. Robert D. Graham</option><option>Grahams Global Fundraising Group</option><option>Urban Canvas Co.</option><option>Grahams Rainbows Blessing Hands</option></select></div>
+   <div><label>Tone</label><select id="eTone"><option>warm and practical</option><option>bold and motivating</option><option>faith-centered and encouraging</option><option>simple step-by-step</option><option>professional</option></select></div>
+   <div><label>Chapters</label><input type="number" id="eCh" value="8" min="3" max="20"></div>
+   <div><label>Words per chapter</label><input type="number" id="eWords" value="1200" min="400" max="3000" step="100"></div>
+  </div>
+  <label style="margin-top:10px">Your notes (optional)</label><textarea id="eNotes" style="min-height:70px" placeholder="Stories, steps or points you want included"></textarea>
+  <div class="bar"><button class="btn" id="eOutline">1 · Make the outline</button><span class="small" id="eInfo"></span></div>
+  <div id="eMsg" class="msg"></div>
+ </div>
+ <div class="card" id="eBook" hidden>
+  <div class="grid"><div><label>Title</label><input type="text" id="eTitle"></div><div><label>Subtitle</label><input type="text" id="eSub"></div><div><label>Author</label><input type="text" id="eAuthor" value="Dr. Robert D. Graham"></div></div>
+  <div class="bar"><button class="btn dark" id="eWriteAll">2 · Write all chapters</button><button class="btn ghost" id="eAddCh">➕ Add chapter</button><span class="small" id="eProg"></span></div>
+  <div id="eChs"></div>
+  <div class="grid"><div><label>Book size</label><select id="eSize"><option value="6x9">6 × 9 in (paperback)</option><option value="5.5x8.5">5.5 × 8.5 in</option><option value="8.5x11">8.5 × 11 in (workbook)</option><option value="letter-ebook">Ebook PDF (letter)</option></select></div><div><label>Cover image for page 1 (optional)</label><input type="file" id="eCover" accept="image/*"></div></div>
+  <div class="bar"><button class="btn" id="ePdf">3 · ⬇ Download PDF</button><button class="btn ghost" id="eEpub">⬇ Kindle EPUB</button><button class="btn ghost" id="eTxt">⬇ Text file</button><button class="btn" id="eSell">💰 Sell this</button><button class="btn ghost" id="eSave">💾 Save to library</button><button class="btn ghost" id="eToKdp">📗 Make KDP listing</button></div>
+ </div>
+</section>
+
+<!-- COURSE -->
+<section class="pane" id="t-course">
+ <div class="card">
+  <h2>🎓 Course Builder</h2>
+  <p class="sub">For The Blueprint Academy: course outline, lesson scripts, worksheets and quizzes.</p>
+  <div class="grid">
+   <div><label>Course topic</label><input type="text" id="cTopic" placeholder="e.g. AI for small business owners"></div>
+   <div><label>Who it's for</label><input type="text" id="cAud" placeholder="e.g. beginners over 40"></div>
+   <div><label>Modules</label><input type="number" id="cMods" value="5" min="2" max="12"></div>
+   <div><label>Tone</label><select id="cTone"><option>warm and practical</option><option>bold and motivating</option><option>simple step-by-step</option><option>professional</option></select></div>
+  </div>
+  <label style="margin-top:10px">Your notes (optional)</label><textarea id="cNotes" style="min-height:70px"></textarea>
+  <div class="bar"><button class="btn" id="cOutline">1 · Build the course outline</button></div>
+  <div id="cMsg" class="msg"></div>
+ </div>
+ <div class="card" id="cCourse" hidden>
+  <div class="grid"><div><label>Course title</label><input type="text" id="cTitle"></div><div><label>Subtitle</label><input type="text" id="cSub"></div></div>
+  <p class="small" id="cOutcome"></p>
+  <div class="bar"><button class="btn dark" id="cWriteAll">2 · Write all lessons</button><span class="small" id="cProg"></span></div>
+  <div id="cMods2"></div>
+  <div class="bar"><button class="btn" id="cPdf">3 · ⬇ Student workbook PDF</button><button class="btn ghost" id="cScripts">⬇ Video scripts (text)</button><button class="btn ghost" id="cSave">💾 Save to library</button></div>
+ </div>
+</section>
+
+<!-- TOOLS -->
+<section class="pane" id="t-tools">
+ <div class="card">
+  <h2>✍️ AI Writing Tools</h2>
+  <p class="sub">Pick a tool, add your topic or paste your text, tap Write.</p>
+  <input type="text" id="tSearch" placeholder="Search tools: email, caption, rewrite, title…" style="margin-bottom:10px">
+  <div class="tools" id="tList"></div>
+ </div>
+ <div class="card">
+  <h3 id="tName">Choose a tool above</h3>
+  <p class="small" id="tDesc"></p>
+  <div class="grid"><div><label>Topic / product / goal</label><input type="text" id="tTopic"></div><div><label>Brand</label><select id="tBrand"><option>The Blueprint Academy</option><option>Dr. Robert D. Graham</option><option>Grahams Global Fundraising Group</option><option>Urban Canvas Co.</option><option>Say What You Want Custom Tees</option><option>Grahams Pristine Transportation Service</option><option>Grahams Rainbows Blessing Hands</option></select></div><div><label>Tone</label><select id="tTone"><option>warm and practical</option><option>bold and persuasive</option><option>faith-friendly</option><option>professional</option><option>fun and casual</option></select></div></div>
+  <label style="margin-top:10px">Paste text (for rewrite, summarize, fix, etc.)</label><textarea id="tText" style="min-height:110px"></textarea>
+  <div class="bar"><button class="btn" id="tGo">✨ Write it</button><button class="btn ghost" id="tCopy">📋 Copy</button><button class="btn ghost" id="tAgain">🔁 Another version</button></div>
+  <div class="out" id="tOut"></div>
+ </div>
+</section>
+
+<!-- KDP -->
+<section class="pane" id="t-kdp">
+ <div class="card">
+  <h2>📗 KDP Book Research</h2>
+  <p class="sub">Find book ideas buyers search for. Demand and competition are estimates; check them on Amazon before you build.</p>
+  <div class="grid"><div><label>Niche or theme</label><input type="text" id="kTopic" placeholder="e.g. prayer journal for men, truck driver log book"></div><div><label>Who buys it</label><input type="text" id="kAud" placeholder="e.g. Christian women, nurses, grandparents"></div></div>
+  <div class="bar"><button class="btn" id="kIdeas">🔎 Find 12 book ideas</button><a class="btn ghost" id="kAmz" target="_blank" rel="noopener" href="https://www.amazon.com/s?i=stripbooks">Search Amazon</a></div>
+  <div id="kMsg" class="msg"></div>
+  <div class="ideas" id="kList"></div>
+ </div>
+ <div class="card">
+  <h2>📝 KDP Listing Writer</h2>
+  <p class="sub">Title, subtitle, description, 7 keywords, categories, author bio and back cover text.</p>
+  <div class="grid"><div><label>Book topic or working title</label><input type="text" id="lTopic"></div><div><label>Book type</label><select id="lType"><option>journal</option><option>prayer journal</option><option>planner</option><option>log book</option><option>workbook</option><option>coloring book</option><option>nonfiction book</option><option>ebook</option></select></div><div><label>Who buys it</label><input type="text" id="lAud"></div></div>
+  <div class="bar"><button class="btn" id="lGo">✨ Write my listing</button><button class="btn ghost" id="lSave">💾 Save to library</button></div>
+  <div id="lOut"></div>
+ </div>
+ <div class="card">
+  <h2>✅ Publishing checklist</h2>
+  <ul class="chk" id="kChk"></ul>
+  <p class="small">Upload and publish at <a href="https://kdp.amazon.com" target="_blank" rel="noopener">kdp.amazon.com</a>. Amazon has no outside publishing button, so you press Publish there.</p>
+ </div>
+</section>
+
+<!-- INTERIOR -->
+<section class="pane" id="t-interior">
+ <div class="card">
+  <h2>📄 Book Interior Maker</h2>
+  <p class="sub">Journals, planners, log books and more as print-ready PDFs with KDP margins.</p>
+  <div class="grid">
+   <div><label>Book type</label><select id="iType"><option value="lined">Lined notebook</option><option value="prayer">Prayer journal</option><option value="gratitude">Gratitude journal</option><option value="bible">Bible study journal</option><option value="planner">Weekly planner</option><option value="habit">Habit tracker</option><option value="log">Log book (your columns)</option><option value="dot">Dot grid</option><option value="grid">Graph paper</option><option value="sketch">Sketchbook</option><option value="coloring">Coloring book (your images)</option><option value="wordsearch">Word search puzzles</option><option value="sudoku">Sudoku puzzles</option><option value="maze">Maze puzzles</option></select></div>
+   <div><label>Trim size</label><select id="iTrim"><option value="6x9">6 × 9 in</option><option value="5x8">5 × 8 in</option><option value="5.5x8.5">5.5 × 8.5 in</option><option value="7x10">7 × 10 in</option><option value="8.5x11">8.5 × 11 in</option></select></div>
+   <div><label>Pages (24–500)</label><input type="number" id="iPages" value="120" min="24" max="500" step="2"></div>
+   <div><label>Title (for the title page)</label><input type="text" id="iTitle" value="Prayer Journal"></div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+   <div id="iColsBox" hidden><label>Log book columns (comma separated)</label><input type="text" id="iCols" value="Date, Miles, Fuel, Notes"></div>
+   <div id="iImgsBox" hidden><label>Coloring images (PNG/JPG, one per page)</label><input type="file" id="iImgs" accept="image/*" multiple><div class="bar"><button class="btn ghost" id="iPrompts">✨ Get coloring page prompts</button></div></div>
+   <div id="iWordsBox" hidden><label>Word lists (one puzzle per line: Title: WORD, WORD…)</label><textarea id="iWords" style="min-height:90px" placeholder="Faith Words: FAITH, HOPE, LOVE, GRACE…"></textarea><div class="bar"><button class="btn ghost" id="iWordsAI">✨ Make 24 word lists</button></div></div>
+   <div id="iLevelBox" hidden><label>Sudoku level</label><select id="iLevel"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+   <div id="iSeedBox" hidden><label>Puzzle set number (change for a new set)</label><input type="number" id="iSeed" value="7" min="1" max="99999"></div>
+   <div><label>Header text on each page (optional)</label><input type="text" id="iHead" placeholder="e.g. Built By Faith"></div>
+  </div>
+  <div class="bar"><button class="btn ghost" id="iPrev">👁 Preview pages</button><button class="btn" id="iPdf">⬇ Download interior PDF</button><span class="small" id="iInfo"></span></div>
+  <div class="grid" id="iPrevBox"></div>
+  <div class="out" id="iPromptOut" hidden></div>
+ </div>
+</section>
+
+<!-- COVER -->
+<section class="pane" id="t-cover">
+ <div class="card">
+  <h2>🎨 KDP Cover Maker</h2>
+  <p class="sub">Full wrap cover (back, spine, front) at the exact size Amazon needs, with bleed and a clear barcode area.</p>
+  <div class="two">
+   <div>
+    <div class="grid">
+     <div><label>Trim size</label><select id="vTrim"><option value="6x9">6 × 9 in</option><option value="5x8">5 × 8 in</option><option value="5.5x8.5">5.5 × 8.5 in</option><option value="7x10">7 × 10 in</option><option value="8.5x11">8.5 × 11 in</option></select></div>
+     <div><label>Page count</label><input type="number" id="vPages" value="120" min="24" max="800"></div>
+     <div><label>Paper</label><select id="vPaper"><option value="0.002252">White</option><option value="0.0025">Cream</option><option value="0.002347">Premium color</option></select></div>
+    </div>
+    <label style="margin-top:10px">Title</label><input type="text" id="vTitle" value="Prayer Journal">
+    <label style="margin-top:8px">Subtitle</label><input type="text" id="vSub" value="A 90-Day Guide to Pray, Reflect and Grow">
+    <label style="margin-top:8px">Author</label><input type="text" id="vAuthor" value="Dr. Robert D. Graham">
+    <label style="margin-top:8px">Back cover text</label><textarea id="vBack" style="min-height:90px">Write your prayers, track answered prayers and grow closer to God every day. Built By Faith.</textarea>
+    <div class="grid" style="margin-top:8px">
+     <div><label>Background</label><input type="color" id="vBg" value="#0D1F2D" style="width:100%;height:44px"></div>
+     <div><label>Text color</label><input type="color" id="vFg" value="#F9F5EF" style="width:100%;height:44px"></div>
+     <div><label>Accent</label><input type="color" id="vAcc" value="#D4AF37" style="width:100%;height:44px"></div>
+    </div>
+    <label style="margin-top:8px">Front picture (optional)</label><input type="file" id="vImg" accept="image/*">
+    <label style="margin-top:8px">Or make cover art with AI (describe it, or leave blank)</label><input type="text" id="vPrompt" placeholder="e.g. golden sunrise over mountains, a cross on top"><div class="bar"><button class="btn dark" id="vAI">🎨 Make AI cover art</button></div>
+    <div class="bar"><button class="btn" id="vPdf">⬇ Cover PDF</button><button class="btn ghost" id="vPng">⬇ Cover PNG</button><button class="btn ghost" id="vSellCover">💰 Use front for my store</button></div>
+    <p class="small" id="vInfo"></p>
+   </div>
+   <div><canvas id="vCan" class="prev"></canvas><p class="small">Dashed lines show the trim and spine. The white box on the back is kept clear for Amazon's barcode.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- SELL -->
+<section class="pane" id="t-sell">
+ <div class="card">
+  <h2>💰 Sell your digital products</h2>
+  <p class="sub">Each product gets its own sales page with secure Stripe checkout and an instant download link by email. Price $0 makes it a free download that adds the person to your Outreach contacts.</p>
+  <p id="sKpi" style="font-size:18px"></p>
+  <div class="bar"><a class="btn ghost" id="sShop" target="_blank" rel="noopener">🛍 View my digital shop</a></div>
+  <div class="ideas" id="sList"></div>
+ </div>
+ <div class="card" id="sForm">
+  <h2>Add or edit a product</h2>
+  <div class="grid">
+   <div><label>Title</label><input type="text" id="sTitle"></div>
+   <div><label>Subtitle</label><input type="text" id="sSub"></div>
+   <div><label>Price in dollars (0 = free download)</label><input type="number" id="sPrice" value="17" min="0" step="0.01"></div>
+   <div><label>Brand</label><select id="sBrand"><option>The Blueprint Academy</option><option>Dr. Robert D. Graham</option><option>Grahams Global Fundraising Group</option><option>Urban Canvas Co.</option><option>Grahams Rainbows Blessing Hands</option></select></div>
+   <div><label>Format</label><select id="sFormat"><option>PDF</option><option>PDF ebook</option><option>EPUB ebook</option><option>Course workbook PDF</option><option>Printable PDF</option><option>ZIP bundle</option></select></div>
+  </div>
+  <label style="margin-top:10px">Sales description</label><textarea id="sDesc" placeholder="What it is, who it is for, and what they get"></textarea>
+  <div class="bar"><button class="btn ghost" id="sDescAI">✨ Write the description</button></div>
+  <div class="grid">
+   <div><label>File to sell (PDF, EPUB, ZIP)</label><input type="file" id="sFile" accept=".pdf,.epub,.zip,.txt,.mp3,.mp4,.png"><div class="small" id="sFileNote"></div></div>
+   <div><label>Cover picture (JPG or PNG)</label><input type="file" id="sCover" accept="image/jpeg,image/png"><div class="small">Tip: 🎨 Covers → “Use front for my store”.</div></div>
+  </div>
+  <div class="bar"><button class="btn" id="sSave">💾 Save product</button><span id="sMsg" class="small"></span></div>
+ </div>
+ <div class="card"><h2>Recent sales and downloads</h2><div id="sRecent"></div></div>
+</section>
+
+<!-- LIBRARY -->
+<section class="pane" id="t-lib">
+ <div class="card"><h2>📂 My Library</h2><p class="sub">Saved ebooks, courses and listings. Tap one to open it.</p><div class="lib" id="libList"></div></div>
+</section>
+
+<!-- HELP -->
+<section class="pane" id="t-help">
+ <div class="card">
+  <h2>❓ How to use Crown Publish</h2>
+  <ol style="font-size:19px;line-height:1.7">
+   <li><b>📘 Ebook:</b> type a topic, tap <b>Make the outline</b>, then <b>Write all chapters</b>. Read and edit, then <b>Download PDF</b>. Sell it in your store or give it away on your sign-up form.</li>
+   <li><b>🎓 Course:</b> type a topic, build the outline, write the lessons, then download the student workbook and video scripts.</li>
+   <li><b>✍️ Writing Tools:</b> 30 tools for emails, captions, product descriptions, rewrites and more.</li>
+   <li><b>📗 KDP Books:</b> find book ideas, then write the Amazon listing.</li>
+   <li><b>📄 Interiors</b> and <b>🎨 Covers:</b> make the inside pages and the cover as print-ready files, then upload both to Amazon KDP.</li>
+   <li><b>💰 Sell:</b> tap <b>💰 Sell this</b> after you download a book, set a price (or $0 for a free download), save, then tap <b>Go live</b>. Copy the link into posts, emails and your stores.</li>
+   <li><b>💾 Save</b> anything to <b>My Library</b> to finish later.</li>
+  </ol>
+  <p class="small">Every AI draft is a first draft. Read it, add your stories, and fill in anything marked [ADD: …] before you sell it.</p>
+ </div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="publish.js?v=1"></script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>

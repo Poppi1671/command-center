@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<script>try{document.documentElement.classList.add(sessionStorage.getItem("ttDesk")?"t-ok":"t-no")}catch(e){document.documentElement.classList.add("t-no")}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Template Gallery - Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<link rel="stylesheet" href="sb/sb-tools.css?v=1">
+<style>
+/* previews: a 1280px wide page scaled down into a box */
+.pv{position:relative;overflow:hidden;background:#FBF6EE;border-bottom:1px solid var(--lq-line);aspect-ratio:16/11;border-radius:var(--lq-r) var(--lq-r) 0 0}
+.pv iframe{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0;transform:scale(var(--s,.3));pointer-events:none;background:#FBF6EE}
+.pv .wait{position:absolute;inset:0;display:grid;place-items:center;color:#6B6158;font-weight:700;font-size:16px}
+.pv .peek{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;padding:16px;background:linear-gradient(0deg,rgba(27,23,20,.55),rgba(27,23,20,0));opacity:0;transition:opacity .4s var(--lq-ease)}
+.pv:hover .peek,.tcard:focus-within .peek,.feat:focus-within .peek{opacity:1}
+@media (hover:none){.pv .peek{display:none}}
+/* featured */
+.feat{display:grid;gap:0;grid-template-columns:1fr;border:2px solid var(--lq-gold);border-radius:var(--lq-r);background:var(--lq-card);overflow:hidden;margin-bottom:28px}
+.feat .pv{aspect-ratio:16/10;border-radius:0}
+.feat .info{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.feat h2{font:400 clamp(30px,4vw,44px)/1.1 var(--lq-serif);letter-spacing:-.03em;margin:0}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--lq-pill);background:var(--lq-ink);color:var(--lq-bg);font:800 16px/1.3 var(--lq-sans)}
+.badge::before{content:"\2605";color:var(--lq-gold)}
+@media (min-width:900px){.feat{grid-template-columns:1.45fr 1fr}.feat .pv{border-bottom:0;border-right:1px solid var(--lq-line);aspect-ratio:auto;min-height:440px}}
+/* filters */
+.filters{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
+.filters .search{grid-column:1/-1}
+.fbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:16px 0 18px}
+.count{font-weight:700;font-size:18px}
+/* grid */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.tcard{display:flex;flex-direction:column;overflow:hidden}
+.tcard .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tcard h3{font:400 26px/1.15 var(--lq-serif);letter-spacing:-.02em;margin:0}
+.tcard .row1{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.tcard p{margin:0;color:var(--lq-mute);font-size:17px}
+.secs{font-size:16px;color:var(--lq-mute)}
+.secs b{color:var(--lq-ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.acts .btn{flex:1 1 auto}
+.empty{padding:28px;text-align:center;font-size:19px}
+/* dialog */
+#dlg{width:min(1320px,calc(100vw - 16px));height:calc(100vh - 16px);max-width:none;max-height:none}
+#dlg[open]{display:flex;flex-direction:column}
+.dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--lq-line)}
+.dh h2{font:400 24px/1.2 var(--lq-serif);margin:0;flex:1 1 220px;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--lq-line);border-radius:var(--lq-pill);overflow:hidden}
+.seg button{min-height:44px;padding:8px 16px;border:0;background:transparent;color:var(--lq-ink);font:700 16px var(--lq-sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lq-gold);color:#1B1714}
+.dstage{flex:1;overflow:auto;background:var(--lq-bg);display:flex;justify-content:center}
+.dstage iframe{border:0;background:#FBF6EE;width:100%;height:100%;display:block}
+.dstage.phone{padding:16px 0}
+.dstage.phone iframe{width:390px;max-width:100%;border:1px solid var(--lq-line);border-radius:var(--lq-r)}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><b>Sign in first.</b><a href="/desk/?go=gallery">Tap here to sign in</a></div>
+<div id="app">
+<div class="wrap">
+  <nav class="top" aria-label="Command Center"><a href="/desk/">&larr; Command Center</a><a href="/desk/blocks.html">Section Builder</a><a href="/desk/gallery.html" aria-current="page">Templates</a><a href="/desk/headlines.html">Headlines</a><a href="/desk/og.html">Link images</a></nav>
+  <header class="page-head">
+    <div class="eb">3G's Web Solutions · Section Builder</div>
+    <h1>Start from a *template*, finish in the builder.</h1>
+    <p>Pick a ready-made page for the client's trade. Every word is a starter you change. Anything marked [FILL] must come from the client: prices, phone, hours and real reviews.</p>
+  </header>
+
+  <section id="featWrap" aria-labelledby="featTitle"></section>
+
+  <section aria-labelledby="allTitle">
+    <h2 id="allTitle" class="sr">All templates</h2>
+    <form class="panel filters" id="filters" role="search" onsubmit="return false">
+      <div class="search"><label class="l" for="q">Search templates</label><input class="in" id="q" type="search" placeholder="Try: plumber, pricing, dark" autocomplete="off"></div>
+      <div><label class="l" for="fInd">Industry</label><select class="in" id="fInd"></select></div>
+      <div><label class="l" for="fStyle">Style</label><select class="in" id="fStyle"></select></div>
+      <div><label class="l" for="fSec">Has this section</label><select class="in" id="fSec"></select></div>
+      <div><label class="l" for="fColor">Color</label><select class="in" id="fColor"></select></div>
+      <div><label class="l" for="fTier">Free or Pro</label><select class="in" id="fTier"></select></div>
+    </form>
+    <div class="fbar"><span class="count" id="count" aria-live="polite"></span><button class="btn btn--line btn--sm" type="button" id="clear">Clear search and filters</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty panel" id="empty" hidden>No templates match. <button class="btn btn--sm" type="button" id="clear2">Show all templates</button></div>
+  </section>
+  <p class="foot">Previews show the starter words. Real reviews and real numbers only: the builder will remind you before anything goes live.</p>
+</div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh">
+    <h2 id="dTitle">Preview</h2>
+    <div class="seg" role="group" aria-label="Preview size"><button type="button" id="szD" aria-pressed="true">Computer</button><button type="button" id="szP" aria-pressed="false">Phone</button></div>
+    <a class="btn btn--sm" id="dOpen" href="/desk/blocks.html">Open in Section Builder</a>
+    <button class="btn btn--line btn--sm" type="button" id="dClose">Close</button>
+  </div>
+  <div class="dstage" id="dStage"><iframe id="dFrame" title="Full size template preview" sandbox="allow-same-origin"></iframe></div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sb/sb-blocks.js?v=2"></script>
+<script src="sb/sb-templates.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var D = document, SB = window.SB, T = window.SBT || [];
+  var IND = {dentist: 'Dentist', chiropractor: 'Chiropractor', plumbing: 'Plumber / HVAC', restaurant: 'Restaurant', salon: 'Salon / barber', pet: 'Pet grooming', church: 'Church / nonprofit', realestate: 'Real estate', fitness: 'Fitness', law: 'Law / accounting', apparel: 'Ecommerce / apparel', casestudy: 'Case study'};
+  var TYPE_NAME = {hero: 'Hero', features: 'Features', pricing: 'Pricing', testimonials: 'Reviews', faq: 'FAQ', cta: 'Call to action', footer: 'Footer', casestudy: 'Case study'};
+  var esc = SB.esc;
+  function emph(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  D.querySelector('.page-head h1').innerHTML = emph(D.querySelector('.page-head h1').textContent);
+
+  /* variant id -> {type, name} */
+  var VAR = {}, VAR_ORDER = [];
+  SB.BLOCKS.forEach(function (b) { b.variants.forEach(function (v) { VAR[v.id] = {type: b.type, typeName: TYPE_NAME[b.type] || b.name, name: v.name}; VAR_ORDER.push(v.id); }); });
+
+  function builderHref(t) { return '/desk/blocks.html#t=' + encodeURIComponent(t.id); }
+  function html(t) {
+    var body = t.sections.map(function (s) { return SB.render(s.v, s.f); }).join('');
+    return SB.page(t.name + ' template', body, t.desc);
+  }
+  function typesOf(t) { var seen = {}, out = []; t.sections.forEach(function (s) { var v = VAR[s.v]; if (v && !seen[v.type]) { seen[v.type] = 1; out.push(v.typeName); } }); return out; }
+  function tierChip(t) { return t.tier === 'pro' ? '<span class="chip chip--pro">PRO</span>' : '<span class="chip chip--free">FREE</span>'; }
+  function tagChips(t) { return '<span class="chip chip--gold">' + esc(IND[t.industry] || t.industry) + '</span><span class="chip">' + esc(t.style) + '</span><span class="chip">' + esc(t.color) + '</span>'; }
+
+  /* ---------- previews ---------- */
+  function fit(box) {
+    var f = box.querySelector('iframe'); if (!f) return;
+    var w = box.clientWidth, h = box.clientHeight, s = w / 1280;
+    f.style.setProperty('--s', s); f.style.height = Math.ceil(h / s) + 'px';
+  }
+  function load(box) {
+    if (box.dataset.loaded) return; box.dataset.loaded = '1';
+    var t = byId[box.dataset.id], f = D.createElement('iframe');
+    f.setAttribute('title', 'Small preview of the ' + t.name + ' template');
+    f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.setAttribute('sandbox', 'allow-same-origin'); f.setAttribute('loading', 'eager');
+    f.addEventListener('load', function () { var w = box.querySelector('.wait'); if (w) w.remove(); box.dataset.ready = '1'; });
+    f.srcdoc = html(t);
+    box.insertBefore(f, box.firstChild); fit(box);
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }); }, {rootMargin: '300px 0px'}) : null;
+  function watch(box) { if (io) io.observe(box); else load(box); }
+  var ro = 'ResizeObserver' in window ? new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }) : null;
+  window.addEventListener('resize', function () { [].forEach.call(D.querySelectorAll('.pv'), fit); });
+
+  function pvBox(t) {
+    return '<div class="pv" data-id="' + esc(t.id) + '"><div class="wait">Loading preview…</div><div class="peek" aria-hidden="true"><button class="btn" type="button" tabindex="-1" data-pv="' + esc(t.id) + '">Preview full size</button></div></div>';
+  }
+
+  /* ---------- featured ---------- */
+  var byId = {}; T.forEach(function (t) { byId[t.id] = t; });
+  var feat = T.filter(function (t) { return t.featured; })[0];
+  var featWrap = D.getElementById('featWrap');
+  if (feat) {
+    featWrap.innerHTML = '<h2 id="featTitle" class="sr">Most popular template</h2><article class="feat" data-featured="1">' + pvBox(feat) +
+      '<div class="info"><span class="badge">Most popular</span><h2>' + esc(feat.name) + '</h2><div class="chips">' + tierChip(feat) + tagChips(feat) + '</div>' +
+      '<p class="mute" style="margin:0">' + esc(feat.desc) + '</p><p class="secs" style="margin:0"><b>Sections:</b> ' + esc(typesOf(feat).join(', ')) + '</p>' +
+      '<div class="acts"><a class="btn" href="' + builderHref(feat) + '" data-open>Open in Section Builder</a><button class="btn btn--line" type="button" data-pv="' + esc(feat.id) + '">Preview full size</button></div></div></article>';
+    var fb = featWrap.querySelector('.pv'); if (ro) ro.observe(fb); load(fb);
+  }
+
+  /* ---------- grid ---------- */
+  var grid = D.getElementById('grid');
+  grid.innerHTML = T.map(function (t) {
+    return '<article class="card tcard" data-id="' + esc(t.id) + '">' + pvBox(t) + '<div class="body"><div class="row1"><h3>' + esc(t.name) + '</h3>' + tierChip(t) + '</div>' +
+      (t.featured ? '<span class="badge">Most popular</span>' : '') +
+      '<div class="chips">' + tagChips(t) + '</div><p>' + esc(t.desc) + '</p><p class="secs"><b>Sections:</b> ' + esc(typesOf(t).join(', ')) + '</p>' +
+      '<div class="acts"><a class="btn" href="' + builderHref(t) + '" data-open>Open in Section Builder</a><button class="btn btn--line" type="button" data-pv="' + esc(t.id) + '">Preview</button></div></div></article>';
+  }).join('');
+  [].forEach.call(grid.querySelectorAll('.pv'), function (b) { if (ro) ro.observe(b); watch(b); });
+
+  /* ---------- filters ---------- */
+  function uniq(key) { var s = {}; T.forEach(function (t) { s[t[key]] = 1; }); return Object.keys(s); }
+  function opts(sel, all, list) { D.getElementById(sel).innerHTML = '<option value="">' + all + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(''); }
+  opts('fInd', 'All industries', Object.keys(IND).filter(function (k) { return T.some(function (t) { return t.industry === k; }); }).map(function (k) { return [k, IND[k]]; }));
+  opts('fStyle', 'All styles', ['Liquid', 'Classic', 'Minimal', 'Bold'].filter(function (s) { return uniq('style').indexOf(s) > -1; }).map(function (s) { return [s, s]; }));
+  opts('fColor', 'All colors', ['Gold', 'Cream', 'Night', 'Sage'].filter(function (s) { return uniq('color').indexOf(s) > -1; }).map(function (s) { return [s, s]; }));
+  opts('fTier', 'Free and Pro', [['free', 'Free only'], ['pro', 'Pro only']]);
+  (function () {
+    var used = {}; T.forEach(function (t) { t.sections.forEach(function (s) { used[s.v] = 1; }); });
+    var groups = {}, order = [];
+    VAR_ORDER.forEach(function (id) { if (!used[id]) return; var v = VAR[id]; if (!groups[v.typeName]) { groups[v.typeName] = []; order.push(v.typeName); } groups[v.typeName].push([id, v.typeName + ': ' + v.name]); });
+    D.getElementById('fSec').innerHTML = '<option value="">Any sections</option>' + order.map(function (g) { return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  })();
+
+  var q = D.getElementById('q'), sels = ['fInd', 'fStyle', 'fSec', 'fColor', 'fTier'].map(function (id) { return D.getElementById(id); });
+  function hay(t) { return [t.name, t.desc, IND[t.industry], t.industry, t.style, t.color, t.tier, typesOf(t).join(' '), t.sections.map(function (s) { return (VAR[s.v] || {}).name; }).join(' ')].join(' ').toLowerCase(); }
+  function apply() {
+    var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var ind = sels[0].value, sty = sels[1].value, sec = sels[2].value, col = sels[3].value, tier = sels[4].value, n = 0;
+    T.forEach(function (t) {
+      var h = hay(t);
+      var ok = (!ind || t.industry === ind) && (!sty || t.style === sty) && (!col || t.color === col) && (!tier || t.tier === tier) &&
+        (!sec || t.sections.some(function (s) { return s.v === sec; })) && words.every(function (w) { return h.indexOf(w) > -1; });
+      grid.querySelector('[data-id="' + t.id + '"]').hidden = !ok; if (ok) n++;
+    });
+    var active = words.length || sels.some(function (s) { return s.value; });
+    featWrap.hidden = !!active;
+    D.getElementById('count').textContent = active ? 'Showing ' + n + ' of ' + T.length + ' templates' : 'All ' + T.length + ' templates';
+    D.getElementById('empty').hidden = n > 0;
+    D.getElementById('clear').hidden = !active;
+    [].forEach.call(grid.querySelectorAll('.tcard:not([hidden]) .pv'), function (b) { fit(b); });
+  }
+  q.addEventListener('input', apply);
+  sels.forEach(function (s) { s.addEventListener('change', apply); });
+  function clearAll() { q.value = ''; sels.forEach(function (s) { s.value = ''; }); apply(); q.focus(); }
+  D.getElementById('clear').addEventListener('click', clearAll);
+  D.getElementById('clear2').addEventListener('click', clearAll);
+  apply();
+
+  /* ---------- full-size preview dialog ---------- */
+  var dlg = D.getElementById('dlg'), dFrame = D.getElementById('dFrame'), dStage = D.getElementById('dStage'), lastBtn = null;
+  function size(phone) { dStage.classList.toggle('phone', phone); D.getElementById('szD').setAttribute('aria-pressed', String(!phone)); D.getElementById('szP').setAttribute('aria-pressed', String(phone)); }
+  function openPreview(id, from) {
+    var t = byId[id]; if (!t) return; lastBtn = from || null;
+    D.getElementById('dTitle').textContent = t.name + ' · ' + (t.tier === 'pro' ? 'PRO' : 'FREE');
+    D.getElementById('dOpen').href = builderHref(t);
+    dFrame.srcdoc = html(t); size(window.innerWidth < 700);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    D.getElementById('dClose').focus();
+  }
+  function closePreview() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close', function () { dFrame.removeAttribute('srcdoc'); if (lastBtn) lastBtn.focus(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closePreview(); });
+  D.getElementById('dClose').addEventListener('click', closePreview);
+  D.getElementById('szD').addEventListener('click', function () { size(false); });
+  D.getElementById('szP').addEventListener('click', function () { size(true); });
+  D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pv]'); if (b) openPreview(b.getAttribute('data-pv'), b); });
+})();
+</script>
+</body>
+</html>

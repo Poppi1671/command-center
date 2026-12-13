@@ -1,0 +1,627 @@
+<!doctype html><html><head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="tt-pv-top">/* Oct 12 2026: preview always in view. Wide: preview column sticks while you scroll the options. Narrow: preview sits on top and stays pinned. */
+@media (min-width:821px){.grid>.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.grid>.sheet .stage canvas{max-height:58vh}}
+@media (max-width:820px){.grid>.sheet{order:-1;position:sticky;top:0;z-index:20;max-height:52vh;overflow:auto;box-shadow:0 10px 24px rgba(0,0,0,.25)}.grid>.sheet .stage{min-height:0;padding:10px}.grid>.sheet .stage canvas{max-height:30vh}}
+</style>
+</head><body>
+<title>Print File Maker · Urban Canvas</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+@font-face{font-family:'TTPoppins';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAABDwAAwAAAAAH7gAABCfAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgADQKsyCmbQE2AiQDgwQLgUQABCAFgwIHIBvwF6OinLDmEPzVAW9Ib3RjiBIVa8XYCmU4oaBQnIGv4Ln9M8CwI85z1stS+jJCkll4vvb7nd23z+8Xc5KGbtE9NJJ1SvJKYjoha0gMoVD5w/Pb7Jno0tlFhiCoKKUiEiUYMwGxE6tWLnRpLr6Lsk7ZrstVFP3T34PuPe8JRChCmXAgHAqGoFOQmpa0JP1+5PY5g5y82c0VbbTprWiXhQ8n6oEW6ohK0Xr9ibge28+HCnXi0TXbl4qEUDdPosa7Sf6H1/7fXGlnrsQOUd6r0KdU2WNuJjT5uxssJDmi7JWyKRxgkVTl1bMmTI4LQA7I6BOurVCa1Q1xqZetB8Euq1rLDl9W29mBMHpU/HxkFAiU+bJ4e09QADsGMAYAbMIEHCu/83dXJYlvQxkbEsG0bs55C2ygfxcBLNxS1BfSEm+DPPsqT7c198kXgz38NV7P/1HZt6gy6DD9qr+GutlxGlgsTaA+h1irY4MVXOKS67Lv888Q7K/wW8c3gPsDBB8ATYD+BvTL3Cw2TRmPtUSL69d8i34uniipoKsNvoiwDUM2DG34sZ0S20wlFa8YUzZBLowr+hIOPet4PKmZ5i6jTmkitGqUBFaSFWWxNcbJCz1iZ8V8vxxmBgd16XRoGwnistJPy2p/5Dm7K8UPPOO5VUuJyJ410sN1rouzWIuEppWOy9iLR9DpTOKevGDSkPIG9IEI8cN/OHvQ4obSK1kwsNqWTRghMISrfiz9xFwDKRj5/KwaAt/SrBz41YhbnIFkoVIFOJg8vuOSXtXX8eEaujvhbOykxyCFQumT5Boe6cXAE5DSookz8pJh8e3asaBBGiyFytdPXiQCLlMrsatyhpdQWvcE27YZN4k5vz54JtYCkN6oC1OV5zn7Sq36mqR7c0LAt79TfQRL+S57sYHAmKltgNDYMH1gxUyAwEhORBJGSMqgyLPaCP/Y5xryZ7i6SfEAbmHtwb+tuw2ePxuTfIrw4YXKmSbFMsjOidONd6Lq3EL2zGgxwdmZgBUuCm5vaEPIPeIIgcCJkRlFp04kGquvlh0jWiwqm295Jrj6fTr7yc4ZpVZCtkpZheqVUkvPi7M7GWhEi2J9f0mUC2mbxBgb/7ftcFA6wtZIQeZeDuDj7JI5igluAyFfn6/DhmKCGVrBQzbYIoFB+D4SjoFVBZkmHQex7YMQL/mtJOuO0yRoC0bWiNlOqTiJOdlx2EcGeNwHl0tr5Yn9oh3KoEWaYOPoe8hc5WuLzZyNNRrH7obcJbnvjMNxVj3dZkNI4gHvraJy4CGCJBxpoazommYFNEOK2NSBPyHnRDGwpvPPWPn4jAdXxVcTR7stHlsDTgXFJNKuq2Om8yXS2RUKKV8WNs0I1GQlaUD3l9IuV57K5hHC7SOPgH33HRBczlJUdffEJEP2MnJhmwXfvuLD0LEfcc2ypNIdKKPUarPbyB3vkx3NRyy2t0SyT7y05mIzBA8+uMVJNeS44lRURXemEc3S1LJw1+NI9UrSX4O2BkksQShRZSYicDxUwg55gB7FmhYINUKqvm1e5toUSy1Yh3mFuKayyHLy5EAEebRcGvQiuSfeu0xYjCBFeNuSTUx94uI2HtuK6jPiJr+b1IEbH+zfNQgu2PqvbuuBAxcsEaump6tDInlvr9jsxo5TPxETopztSvy6okZVAqqLpueAPm6SQwIPPtltSqtTI1DFvmjrL4ktKbTt/8tsqBpoSLAIbdAopl0t62wD0Z2ug1ohkpvRUgP3TuY3kW+nlM52UhwW/BqENolyjKHBQfvC1Z5xsXM801N2+Sv/l6v0Gh20Fqfy+gRKy3QmVbTu6JwqcDsSWW3ivmAWSfMWS58EweTaKc7E1iI3hcwDnxg6XRGdVX9J6YRRMU4vfyFArbwerrMtIubByMTKLvLVO5PrUKGTjaKbTHl5ug8luMscadFCFl34Pnu0TXKGHlJs0X2XnC5v6DtFvNwGR7RjMe0IeBsGLJf7r7hY1oPwdC7wy0mvlurhIf9tewCTK31weLTahuGjfpv2CEyu8+qHWZOzD3ESSAbpKYXhQkspW5ZrZ8q3Sp1OJuwSOaWE8ORxyR0FubZSttQAq8m1TZ1R/rld5qoJ4stiizyu/dZ74qnPUG2Ityf4MAB8S1PU8fHJaqk0uaGUssmdzacmytV7k3hcgtuGQB6RWpUMpOvCfq4pCPKNBG50A2p2ZHpcp7SKwk6PjuEb+QG7tUEksjQTx+WtJeLla0aW/ebu/sHV5eDvByadC+iJEF51IHjfxHgjdfsWQXBU6CgpGHcHvinLCzkwVYTSpe5zMOhLAoeHCryy9A77weq/HITztKHhmWzw5X0xLqpNHcg8jfQUsGU6LKcWVYtk5map3U0VbqbMpIi8WlQNnK7Tqzxaq/quA3SHQ8dGjx0aOnR89Pgh8GpnoW8Bwxekw/Lh9zo+7fBdyYSdGmAC274fHLSmDn2ufqg7G53P46FCDnd1ki2BYHv+Y3GBZ/hul/PHmCB2LCBDUqwXldCQqaGh+ygTFgpuSTGVV1Vdk5m3YbpYtar3dROgVbaWlQiNZJqGHhMtM1u3RKt5kfS0fKqweqDCqnJy+XMcfCqE8AvHv9effB0bXBUUKgrYCwimHua3p+Zlg7IWqGX5hr2f9gEcl95DFXihhJkcbF5URWtXtaSCFpWB35t2FoG/QCK+wAUeMU4c/xf0M8pDGMRMYJTJ4KTMyrqiuPCC4gjRcNXpk+bG2T6hLpyyNnZ3zakWPIFHxATj8C548FnzXnP4Ez9s4w3An8ujhSWVUOTyYoqE0mgk8aSGoY0QCHS1VKFQOGiCSP89jX0JPYTDHyHhH0NDP8HbftuIRbUTCDkoTCsOvOgQUdGpxjRhAJ6dRaEbhPGsgmKmaLBi5ngLbl+hOj3ByKRnhO+qNztiCGQMJhiHDiYAq+ZfLprBZ369WAmUIbYStuI/azGIDD9D/yFAxc3mIl1arSEbWMdvsZ5jiSQhpCB1YHB10Ig3LSOfLip8mOD/9yvbDyel7clVhm8oVYmpXOTJaTWKEq9IEsUxm3NFMYoLbT3o9wGrMHACqVZStt7UWjydp58vrulrb8oSBXnmZ6BqS6fUqSP5W/tfvs2HpXCLnwICtQEYhpAS4BYAntfZIuuOf1r84dPopPKLpQQgSBuXFpFUqysUmFl51RmKSLZ07SdGMeq74ODvUcX7DtwOCbFH129vBP4/akb3aHUNR1t9ShaECViiOKMgJSWjQExMwAoXfEqOtjTo9mg1IwZwfHFCrd1l0Gt3T6oLYWaYEpmXm5GRl5ch3SYFdykDt9puDVt1HzIf6ga2i92+g0vtS96QGay+EsgPJsiz8pMzDPkpUaoo5rnG8t14bUEvJ8kwqtWOGAza0RGtoXGqxisP7Fw0QwHLAiAz5LTMCdx178EMXi1eLqqvMha1N5QfwLAC/dxCL4P/H1BpyyGUe+SfV6s9csDd1qttve0eAHWj2QxN7Bjv2TkxCZl/+e7WN7fAMcjnyNGtMJ9jxyEQajuenD6u16ePsZaVZbW0MW/w2vGx88u3ZxelpGYXKpTZBWnyk1YCxa6w7LIIlfEjZHZRlDEYOTGX1J9QqE/E1COpgFilqa4KzZJaURs7yCYMzRLqrn2VCsWrgfENdkh7DPaTl7+N7Eh+YkGC64hLncmIf4RCPMIbwWPbGmJshgV3mnY2JPSYn2dAyCOOsxIZIY3J7C8sLbeh1plza5aC/SR+ga84LhxXxcpbEUexWBllDDGgLXbPUyHqfDe4tTgeFcFhsaI4UePQWJrY1BEtl7ewhS1pY+CvxbeLS/1bnD645tAawI4xTy/+WfR72e9/Hl2cyf5c/3mh6nPOZ/BwYKlh6Zur2beSfuz7t+7fby5n3EkGWxef/38XuntGfdMZ0hECXvTi+p62oA9jajvAk7Ohp0/U14vJBN/Mj7H89r8wvcOn24MBP49PPfOcfOo5tVUBTiPG88fB+58rn2a3A68CtqmIx2Mm4SvFEA4SdzxcC5NbxGe3qEYi+XFkMj+WzebHc8U4NgA2Gnw4L8UlNZVqsfkiPo+pxnUkQjchmxcd/FjKSWGLdloQzwZeBXxTI0+W21fgkjVdFIMPi+VybXv4mKJpl4z+IoOskcc3qVGcJ0yL3WIF3YQkVUdGeJ0XwpCt5Ek0u316KVZdQOTKmngCk1rNN/GLk0sbOPwGxSEM5jgWPVIAlLtT9kB7IgciHfQVxlKn5g2WJRibFJBA9fZWsSJWfX1cav1Q+bKs/U0nMNSHHHGHmmABqJAdELpsx/2/JJc1FvEP4Ok7icSddDx0E7IY1KDpQKdvgyPasJi2UXMiBQMH4UDOr2tRHtbrtamcDUjvCo9qCGzaf+/+G086tO/6v3fc7rmAuzduQjcB7TqltqGYfwBP6yGRemj4L10K4SD+RjmCGpVJPfp7FoMJXpDL7eFinYofVKPCwD1YCy/epFYJW1p5MpnluEylSmhp88IIm7gCDidGQCRF87kcNk4ALGzUeGY65y08Cd+eBNEh8fkMXFN5LI8qD17PDv5SJN/IkFRumYBrko9gMY1+vo0RWCyr0dd3AIsFtp81lLCTePZrnhWEg1LBGVgJMVpF3Y95EeSPcHZ3bVgU+zJiGARKog4ryK3W2yl3sUaCfF87u8OTr4h8w7n2RFqCDs0F5es3qFP1Wv1l7gC3C+oqHii+6lHhDbKxOChhMAlDY2fQqXlxwcCkioC+u7p/+nvsv/1vagZQn+O2YBfVudrcha1YKHEgdeBkWp+oD3QZhzXDczPeCw6njUOaobl591POoArrciNstsnruuep5pSmFHCp73n/0a477rf7D3QB7ZjFUrCXvRhmrwpS6tPUsX1w/698XGEiu3TfMIpAY6ml8Om+dukwoZvPgj+8L1atT1MF2atg9mKvwLMW4HYzdAQCOo+zgdJ6qMYt+LjBhNPSKXytpYYiCBslcvX5qofyWoOXLLoANlKXm+gfaNng40izi25aU6h/Hhpk0b/ymuyjG8CDiYHZgWQQ0PYAmlYTdj3UH3C2K1sXMSIvQJRv+PTlTc9dPdwkxPPWi+KQnqY56GgWwMzZ/fv5Y20D68/OyvoF4PtweQvAz9MfV375/6Nrbb2y4NIAFP7/yfRQb4DcGm+G7u+lu34noH5Zu+0Qp4tzG2GOjt/xJdglQkyx+l3DyhJfOeb88IyLMk8Q+96ybmFXzSsmIaVCNYFYD0UNInPDuy609DnsfW/JSMFhNIubD1F54nnpxHWNQ5sO772AzjDzkXgQGV3oM7gXw7M5D13Szxawp8wcY6wY2Bn1XWN6qMTc+xqz8+xvGY9+LVG7wVpC2mfVJ5AZRGv7nu9ZwfKCWNYzb+tGlrrigAxosIYEoziCuIWOr2Vc6ZH3HwndqkGcwPVNsR+H/7Zwidwbo1L254B1i2y6eOwpv72QvCBYsAXVv/GgflBYgH08NvIsKVqVLTgCyG2Da4MVdX3gDiBNUqLuJmmel0mWWbOTjLzHk2zBnAdz5OcAR5FiNUrl0jMo54+E8Gr7U0xwDkjArDjqFiojs9LCjBHIErSjVTAzzKAUBgiFdrli1w6HN65eLtCrkAmXLi9SAE9jOnDNLpT9BqspGzC5IySZxbgsP3NycRT4xJgoRSiBeBQ4BHN4FJnoAhJ4Q8BeWNPK04zGIQEAAA==) format('woff2')}
+/* Layout: a press-room work table — controls in a left rail, the print sheet on the right, spec line under it */
+:root{
+  --bg:#F3EFE8; --panel:#FFFDF9; --fg:#1C1815; --muted:#6A6058; --line:#DCD3C6; --gold:#9A7228; --go:#22C55E; --goInk:#0F1A12; --field:#FFFFFF; --warn:#B4442F;
+  --display:'TTAnton',Impact,'Arial Narrow',sans-serif; --body:'Figtree',system-ui,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15120F;--panel:#1F1B17;--fg:#F1EADC;--muted:#AFA395;--line:#3A332C;--gold:#D6B066;--field:#27221D;--warn:#F08A72;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120F;--panel:#1F1B17;--fg:#F1EADC;--muted:#AFA395;--line:#3A332C;--gold:#D6B066;--field:#27221D;--warn:#F08A72;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding:24px 16px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:20px}
+header h1{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.02em;margin:0;line-height:1.05;text-wrap:balance}
+header p{margin:.35rem 0 0;color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px}
+label,.lbl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;font:600 1rem var(--body);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:700 .9rem var(--body);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.go{font:800 1rem var(--body);background:var(--go);color:var(--goInk);border:2px solid var(--goInk);border-radius:999px;padding:.8rem 1.2rem;cursor:pointer;width:100%}
+.go:disabled{opacity:.5;cursor:wait}
+.status{font-size:.88rem;min-height:1.3em}
+.status.err{color:var(--warn)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;min-width:0}
+.pvbar{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}.stage.clear{background:repeating-conic-gradient(#d9d4cc 0 25%,#fff 0 50%) 0 0/22px 22px}
+.stage{border-radius:10px;min-height:280px;display:grid;place-items:center;padding:18px;overflow:hidden;transition:background .2s}
+.stage canvas{max-width:100%;max-height:520px;height:auto;width:auto;display:block}
+.spec{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.spec b{color:var(--fg);font-weight:600}
+.vtext{margin:8px 0 4px;padding:.6rem .8rem;border-left:4px solid #C9A24E;background:var(--field);border-radius:0 10px 10px 0;font:400 .92rem/1.45 Georgia,serif;color:var(--fg)}
+.vtext b{display:block;font:700 .72rem var(--body);letter-spacing:.1em;color:#C9A24E;margin-top:4px}
+.sug{display:grid;gap:6px;margin-top:8px}
+.sug button{display:grid;gap:2px;text-align:left;font:600 .85rem var(--body);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .6rem;cursor:pointer}
+.sug button[aria-pressed="true"]{border-color:#22C55E;box-shadow:0 0 0 2px #22C55E inset}
+.sug button small{font-weight:400;color:var(--muted);line-height:1.35}
+.note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style>
+<div class="wrap">
+  <header>
+    <h1><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" style="vertical-align:-8px;margin-right:10px"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#C9A24E" stroke-width="1.5"/><path d="M20 8 V32 M12 16 H28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 27 Q20 21 31 27" fill="none" stroke="#C9A24E" stroke-width="1.4" stroke-dasharray="2 2"/></svg>Print File Maker</h1>
+    <p>Type any word, pick a Bible verse or a quote, pick the product and garment color, and download a transparent 300&nbsp;DPI PNG in the same layout as the store. Use it for any order. Files can download to this computer or save straight into Library › Print files.</p>
+  </header>
+  <div class="grid">
+    <form class="rail" id="f" novalidate>
+      <div class="upedit"><button type="button" id="upEdit" style="width:100%;font:800 1rem var(--body);padding:.85rem 1rem;border-radius:12px;border:0;background:#C9A24E;color:#1C1815;cursor:pointer">⬆ Upload &amp; edit artwork</button><input type="file" id="upEditF" accept="image/png,image/jpeg,image/webp" hidden><div class="hint" id="upEditH">Customer art or an old file: opens it right here, ready to clean up and print.</div></div>
+      <div><label for="pick">Start from the store list</label><select id="pick"></select></div>
+      <div><label for="word">Word</label><input id="word" maxlength="24" autocomplete="off" value="GRATEFUL"><div class="hint">Prints in capitals, exactly as typed. Check the spelling.</div></div>
+      <div><span class="lbl" id="modeL">Design type</span><div class="seg" role="group" aria-labelledby="modeL" id="mode">
+        <button type="button" data-v="verse" aria-pressed="true">Word + Bible verse</button>
+        <button type="button" data-v="quote" aria-pressed="false">Word + quote</button>
+        <button type="button" data-v="image" aria-pressed="false">Customer image</button></div>
+        <div id="imgBox" hidden style="margin-top:8px"><label for="imgFile">Upload image</label><input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp"><div class="hint" id="imgName">PNG, JPG or WebP. Bigger is better (3000+ px wide for a full back). It is sized to the product you pick below.</div><span class="lbl" id="bgL" style="margin-top:10px;display:block">Background</span><div class="seg" role="group" aria-labelledby="bgL" id="imgBg"><button type="button" data-v="auto" aria-pressed="true">Transparent (auto)</button><button type="button" data-v="white" aria-pressed="false">Remove white</button><button type="button" data-v="black" aria-pressed="false">Remove black</button><button type="button" data-v="keep" aria-pressed="false">Keep as is</button></div><label for="imgTol" style="margin-top:8px">Removal strength <span id="imgTolV">28</span></label><input type="range" id="imgTol" min="4" max="90" value="28" style="width:100%"><div class="hint">Only the background touching the edges is removed, so white inside letters stays.</div></div></div>
+      <div id="quoteBox" hidden><label for="qsel">Suggested quotes</label><select id="qsel"></select><div id="qWrap" hidden style="margin-top:6px"><textarea id="qtext" rows="3" maxlength="140" style="width:100%;font:600 1rem var(--body);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:.6rem .7rem" placeholder="Type your quote (up to 140 characters)"></textarea>
+        <input id="qauth" maxlength="40" style="margin-top:6px" placeholder="Author line" value="DR. ROBERT D GRAHAM"></div><blockquote class="vtext" id="qview" aria-live="polite"></blockquote><div class="hint" id="qHint">Type ANY word: best matches from the quote bank first, then fresh originals made for your word. Lines by Dr. Robert D Graham are yours to print and sell.</div></div>
+      <div id="verseBox"><label for="vsel">Suggested Bible verses</label><select id="vsel"></select><div id="refWrap" hidden style="margin-top:6px"><input id="ref" maxlength="30" autocomplete="off" value="PSALM 107:1" aria-label="Your verse reference" placeholder="Type your verse, e.g. PSALM 23:1"></div><blockquote class="vtext" id="vtext" aria-live="polite"></blockquote><div class="hint" id="refHint">Best match first, the same list customers see on the store. Verse text: Berean Standard Bible; popularity data: OpenBible.info (CC BY).</div></div>
+      <div><span class="lbl" id="prodL">Product</span><div class="seg" role="group" aria-labelledby="prodL" id="prod">
+        <button type="button" data-v="apparel" aria-pressed="true">Crewneck / hoodie / tee</button>
+        <button type="button" data-v="mug" aria-pressed="false">Mug (15 oz)</button>
+        <button type="button" data-v="hard" aria-pressed="false">Tote</button>
+        <button type="button" data-v="hat" aria-pressed="false">Dad hat</button>
+        <button type="button" data-v="tum" aria-pressed="false">Tumbler</button>
+        <button type="button" data-v="jog" aria-pressed="false">Joggers (left pocket)</button>
+        <button type="button" data-v="sock" aria-pressed="false">Socks (print 2)</button></div></div>
+      <div id="plcBox"><span class="lbl" id="plcL">Placement</span><div class="seg" role="group" aria-labelledby="plcL" id="plc">
+        <button type="button" data-v="front" aria-pressed="true">Front</button>
+        <button type="button" data-v="back" aria-pressed="false">Full back</button>
+        <button type="button" data-v="backtall" aria-pressed="false">Full back · tall</button>
+        <button type="button" data-v="chest" aria-pressed="false">Left chest pocket</button></div>
+        <div class="hint" style="margin-top:4px">Front 11.8″ wide · Full back 12″ wide · Full back tall 12″ × up to 14″ (big stacked word + full verse or quote) · Left chest pocket 3.5″ (word + verse reference only, so it stays readable).</div></div>
+      <div><span class="lbl" id="colL">Garment color</span><div class="seg" role="group" aria-labelledby="colL" id="col">
+        <button type="button" data-v="black" aria-pressed="true">Black</button>
+        <button type="button" data-v="gray" aria-pressed="false">Heather gray</button>
+        <button type="button" data-v="white" aria-pressed="false">White</button></div></div>
+      <div><span class="lbl" id="styL">Print style</span><div class="seg" role="group" aria-labelledby="styL" id="sty">
+        <button type="button" data-v="std" aria-pressed="true">As store</button>
+        <button type="button" data-v="dist" aria-pressed="false">Distressed</button>
+        <button type="button" data-v="reg" aria-pressed="false">Regular (clean)</button></div>
+        <div class="hint" style="margin-top:4px">As store = shirts distressed, everything else clean. Distressed or Regular applies to every product that has a design (tumbler stays as is).</div></div>
+      <div><span class="lbl">Print settings</span>
+        <label style="display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--fg)"><input type="checkbox" id="dtfsafe" checked style="width:auto;margin-top:3px"> DTF clean edges: no half-transparent pixels (sharper white underbase, no ghosting). Applies to shirts, totes, hats, joggers.</label>
+        <label style="display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--fg);margin-top:6px"><input type="checkbox" id="mirror" style="width:auto;margin-top:3px"> Mirror (sublimation: mugs, tumblers, socks). Leave off if your print software mirrors for you.</label>
+        <details style="margin-top:8px;font-size:.85rem;color:var(--muted)"><summary style="cursor:pointer;font-weight:700;color:var(--fg)">Press settings (starting points)</summary>
+          <p style="margin:.4rem 0"><b>Files:</b> 300 DPI, transparent PNG, RGB, sized to the print area. Print at 100% scale, never "fit to page".</p>
+          <p style="margin:.4rem 0"><b>DTF (Epson 8550 / 2800 / 15000 conversions):</b> print in your RIP with white underbase on, highest quality mode. Typical press: 300–325°F, 10–15 s, medium pressure; peel per your film (hot or cold); re-press 5–10 s with a cover sheet.</p>
+          <p style="margin:.4rem 0"><b>Sublimation (mugs, tumblers, white poly socks):</b> mirror on, sublimation ink and paper. Typical mug press: about 400°F for 180 s; tumbler per your wrap or oven guide.</p>
+          <p style="margin:.4rem 0">Always follow your film, ink and blank maker's numbers first; test one piece before a full run.</p></details></div>
+      <button class="go" type="submit" id="dl">Download 300 DPI PNG</button>
+      <button class="go" type="button" id="savelib" style="background:#1C1815;color:#F3ECDF;border-color:#1C1815">Save to Library › Print files</button>
+      <button class="go" type="button" id="saveall" style="background:transparent;color:var(--fg);border-color:var(--line)">Make all 7 products for this word (saves to Library)</button>
+      <div class="status" id="st" role="status"></div>
+    </form>
+    <section class="sheet" aria-label="Print preview">
+      <div class="pvbar"><div><span class="lbl" id="pvL">Preview background</span><div class="seg" role="group" aria-labelledby="pvL" id="pvbg"><button type="button" data-v="garment" aria-pressed="true">Garment color</button><button type="button" data-v="clear" aria-pressed="false">Transparent</button><button type="button" data-v="white" aria-pressed="false">White</button></div></div><div><span class="lbl" id="thL">Screen</span><div class="seg" role="group" aria-labelledby="thL" id="theme"><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div></div></div>
+      <div class="stage" id="stage"><canvas id="cv" aria-label="Print preview"></canvas></div>
+      <div class="spec" id="spec"></div>
+      <p class="note">Print style "As store": shirts carry the distressed texture used on the store photos; mug, tote, hat and others are clean. Pick Distressed or Regular to override. The background here is only a preview; the PNG is transparent.</p>
+    </section>
+  </div>
+</div>
+<script>
+window.TTPF_DL={save:function(o){ var u=URL.createObjectURL(o.data), a=document.createElement('a'); a.href=u; a.download=o.filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },2000); return Promise.resolve(); }};
+</script>
+<script>
+var __ttPF=function(VI,VT){
+var LIST=[["Featured", [["REDEEMED", "EPHESIANS 1:7"], ["CHOSEN", "1 PETER 2:9"], ["UNASHAMED", "ROMANS 1:16"], ["FORGIVEN", "1 JOHN 1:9"], ["NEW", "2 CORINTHIANS 5:17"]]], ["Who I am in Christ", [["SAVED", "EPHESIANS 2:8"], ["ADOPTED", "EPHESIANS 1:5"], ["FREE", "JOHN 8:36"], ["BELOVED", "1 JOHN 3:2"], ["CHILD OF GOD", "JOHN 1:12"], ["JUSTIFIED", "ROMANS 5:1"], ["RESTORED", "PSALM 23:3"], ["RENEWED", "2 CORINTHIANS 4:16"], ["TRANSFORMED", "ROMANS 12:2"], ["RANSOMED", "ISAIAH 35:10"], ["HEALED", "ISAIAH 53:5"], ["ROYALTY", "1 PETER 2:9"], ["HEIR", "ROMANS 8:17"], ["CONQUEROR", "ROMANS 8:37"], ["FEARFULLY MADE", "PSALM 139:14"], ["SET APART", "PSALM 4:3"], ["ACCEPTED", "EPHESIANS 1:6"], ["FOUND", "LUKE 15:24"], ["FRIEND OF GOD", "JAMES 2:23"], ["SON", "GALATIANS 4:7"], ["DAUGHTER", "MARK 5:34"], ["CALLED", "2 TIMOTHY 1:9"], ["OVERCOMER", "1 JOHN 5:4"], ["BORN AGAIN", "JOHN 3:3"], ["PRECIOUS", "ISAIAH 43:4"]]], ["Strength & courage", [["STRENGTH", "PHILIPPIANS 4:13"], ["STRONG", "JOSHUA 1:9"], ["COURAGE", "DEUTERONOMY 31:6"], ["FEARLESS", "2 TIMOTHY 1:7"], ["BOLD", "HEBREWS 4:16"], ["ARMOR", "EPHESIANS 6:11"], ["UNSHAKEN", "PSALM 16:8"], ["STEADFAST", "1 CORINTHIANS 15:58"], ["ARISE", "ISAIAH 60:1"], ["ROCK", "PSALM 18:2"], ["FORTRESS", "PSALM 91:2"], ["GOOD FIGHT", "1 TIMOTHY 6:12"], ["GIANT SLAYER", "1 SAMUEL 17:45"], ["LION", "REVELATION 5:5"], ["PRESS ON", "PHILIPPIANS 3:14"], ["RUN THE RACE", "HEBREWS 12:1"], ["MOUNTAIN MOVER", "MARK 11:23"], ["WATER WALKER", "MATTHEW 14:29"], ["TRIUMPH", "2 CORINTHIANS 2:14"], ["VICTORY", "1 CORINTHIANS 15:57"], ["GOLD", "JOB 23:10"], ["FEAR NOT", "ISAIAH 41:10"]]], ["Faith & trust", [["FAITH", "HEBREWS 11:1"], ["FAITHFUL", "1 CORINTHIANS 10:13"], ["TRUST", "PROVERBS 3:5"], ["BELIEVE", "MARK 9:23"], ["WALK BY FAITH", "2 CORINTHIANS 5:7"], ["MUSTARD SEED", "MATTHEW 17:20"], ["ANCHOR", "HEBREWS 6:19"], ["BLESSED", "JEREMIAH 17:7"], ["BE STILL", "PSALM 46:10"], ["FOLLOW", "JOHN 10:27"], ["SEEK", "JEREMIAH 29:13"], ["PRAY", "1 THESSALONIANS 5:17"], ["FAITH OVER FEAR", "MARK 4:40"], ["BUILT BY FAITH", "HEBREWS 11:3"], ["POSSIBLE", "MATTHEW 19:26"], ["GOD IS ABLE", "EPHESIANS 3:20"], ["PLANS", "JEREMIAH 29:11"], ["PURPOSE", "ROMANS 8:28"], ["ROOTED", "COLOSSIANS 2:7"], ["CORNERSTONE", "EPHESIANS 2:20"], ["LOOK UP", "PSALM 121:1"], ["DRAW NEAR", "JAMES 4:8"]]], ["Love, grace & mercy", [["LOVED", "JEREMIAH 31:3"], ["LOVE", "1 CORINTHIANS 13:13"], ["GRACE", "2 CORINTHIANS 12:9"], ["MERCY", "PSALM 23:6"], ["NEW MERCIES", "LAMENTATIONS 3:23"], ["COMPASSION", "LAMENTATIONS 3:22"], ["PATIENCE", "JAMES 1:4"], ["HUMBLE", "JAMES 4:10"], ["WALK HUMBLY", "MICAH 6:8"], ["PEACEMAKER", "MATTHEW 5:9"], ["SERVE", "JOSHUA 24:15"], ["SERVANT", "MATTHEW 25:21"], ["CHEERFUL GIVER", "2 CORINTHIANS 9:7"], ["UNITY", "PSALM 133:1"], ["ONE FLESH", "GENESIS 2:24"], ["THREEFOLD CORD", "ECCLESIASTES 4:12"], ["HEART", "PROVERBS 4:23"], ["INTEGRITY", "PROVERBS 11:3"]]], ["Peace, hope & joy", [["PEACE", "JOHN 14:27"], ["PERFECT PEACE", "ISAIAH 26:3"], ["HOPE", "ROMANS 15:13"], ["JOY", "NEHEMIAH 8:10"], ["JOYFUL", "PSALM 100:1"], ["REJOICE", "PHILIPPIANS 4:4"], ["GRATEFUL", "1 THESSALONIANS 5:18"], ["THANKFUL", "PSALM 100:4"], ["REST", "MATTHEW 11:28"], ["NEVER ALONE", "HEBREWS 13:5"], ["NOT FORGOTTEN", "ISAIAH 49:15"], ["COMFORT", "2 CORINTHIANS 1:3"], ["JOY COMETH", "PSALM 30:5"], ["STILL WATERS", "PSALM 23:2"], ["DELIVERED", "PSALM 34:4"], ["FAVOR", "PSALM 5:12"], ["HARVEST", "GALATIANS 6:9"], ["BEAUTIFUL", "ECCLESIASTES 3:11"], ["PRESENCE", "PSALM 16:11"], ["RAINBOW", "REVELATION 4:3"]]], ["Worship & praise", [["PRAISE", "PSALM 34:1"], ["WORSHIP", "JOHN 4:24"], ["AMEN", "2 CORINTHIANS 1:20"], ["GLORY", "PSALM 19:1"], ["HOLY", "1 PETER 1:16"], ["WORTHY", "REVELATION 4:11"], ["MAJESTY", "PSALM 93:1"], ["EXCELLENT", "PSALM 8:1"], ["TASTE AND SEE", "PSALM 34:8"], ["ALMIGHTY", "REVELATION 1:8"], ["IN THE BEGINNING", "GENESIS 1:1"], ["ABBA", "ROMANS 8:15"], ["REVIVAL", "PSALM 85:6"], ["SALVATION", "PSALM 27:1"]]], ["Names of Jesus", [["JESUS", "PHILIPPIANS 2:10"], ["KING OF KINGS", "REVELATION 19:16"], ["EMMANUEL", "MATTHEW 1:23"], ["SAVIOR", "LUKE 2:11"], ["SHEPHERD", "PSALM 23:1"], ["ALPHA AND OMEGA", "REVELATION 22:13"], ["JEHOVAH JIREH", "GENESIS 22:14"], ["PRINCE OF PEACE", "ISAIAH 9:6"], ["REDEEMER", "JOB 19:25"], ["RISEN", "MATTHEW 28:6"], ["CROSS", "1 CORINTHIANS 1:18"], ["IT IS FINISHED", "JOHN 19:30"], ["LIVING WATER", "JOHN 4:10"], ["BREAD OF LIFE", "JOHN 6:35"], ["TRUTH", "JOHN 8:32"], ["LIGHT", "MATTHEW 5:14"]]], ["Purpose, family & legacy", [["SHINE", "MATTHEW 5:16"], ["FISHERS OF MEN", "MATTHEW 4:19"], ["AMBASSADOR", "2 CORINTHIANS 5:20"], ["HERE AM I", "ISAIAH 6:8"], ["BLESSED TO BLESS", "GENESIS 12:2"], ["WISDOM", "JAMES 1:5"], ["LEGACY", "PROVERBS 13:22"], ["FATHER", "MATTHEW 6:9"], ["MOTHER", "PROVERBS 31:28"], ["VIRTUOUS", "PROVERBS 31:29"], ["PRICELESS", "PROVERBS 31:10"], ["CHURCH", "MATTHEW 16:18"], ["HEAVEN BOUND", "JOHN 14:2"]]], ["Work, business & wealth", [["DILIGENT", "PROVERBS 10:4"], ["HARD WORK", "PROVERBS 14:23"], ["WORK", "COLOSSIANS 3:23"], ["COMMIT", "PROVERBS 16:3"], ["PROVIDER", "PHILIPPIANS 4:19"], ["PROSPER", "3 JOHN 1:2"], ["STEWARD", "1 CORINTHIANS 4:2"], ["HEAD NOT TAIL", "DEUTERONOMY 28:13"], ["EXCELLENT SPIRIT", "DANIEL 6:3"], ["VISION", "HABAKKUK 2:2"], ["SMALL BEGINNINGS", "ZECHARIAH 4:10"], ["SOW AND REAP", "GALATIANS 6:7"], ["GIVE", "LUKE 6:38"], ["CONTENT", "PHILIPPIANS 4:11"], ["SEEK FIRST", "MATTHEW 6:33"], ["SKILLED", "PROVERBS 22:29"], ["ABUNDANCE", "JOHN 10:10"], ["WEALTH", "DEUTERONOMY 8:18"]]], ["Healing & hard seasons", [["BROKENHEARTED", "PSALM 34:18"], ["TEARS", "PSALM 56:8"], ["MOURN", "MATTHEW 5:4"], ["SURVIVOR", "2 CORINTHIANS 4:9"], ["STILL STANDING", "EPHESIANS 6:13"], ["NOT ALONE", "DEUTERONOMY 31:8"], ["ONE DAY AT A TIME", "MATTHEW 6:34"], ["CAST YOUR CARES", "1 PETER 5:7"], ["REFUGE", "PSALM 46:1"], ["WAY MAKER", "ISAIAH 43:19"], ["BEAUTY FOR ASHES", "ISAIAH 61:3"], ["RESTORE", "JOEL 2:25"], ["REFINED", "1 PETER 1:7"], ["SUFFICIENT", "2 CORINTHIANS 12:9"], ["TESTIMONY", "REVELATION 12:11"], ["PRODIGAL", "LUKE 15:20"], ["CLEAN HEART", "PSALM 51:10"], ["WEARY", "GALATIANS 6:9"], ["RENEWED STRENGTH", "ISAIAH 40:31"], ["LIFTED", "PSALM 40:2"]]], ["Team, sports & youth", [["TEAM", "ECCLESIASTES 4:9"], ["IRON SHARPENS IRON", "PROVERBS 27:17"], ["FINISH STRONG", "2 TIMOTHY 4:7"], ["PRIZE", "1 CORINTHIANS 9:24"], ["TRAIN", "1 TIMOTHY 4:8"], ["EXAMPLE", "1 TIMOTHY 4:12"], ["ENDURANCE", "ROMANS 5:3"], ["DISCIPLINE", "HEBREWS 12:11"], ["SELF CONTROL", "GALATIANS 5:23"], ["WINGS", "ISAIAH 40:31"], ["NEVER GIVE UP", "GALATIANS 6:9"], ["THIS IS THE DAY", "PSALM 118:24"], ["GAME DAY", "PSALM 118:24"], ["RUN", "ISAIAH 40:31"], ["STRONG AND COURAGEOUS", "JOSHUA 1:9"], ["GIVE IT ALL", "COLOSSIANS 3:23"]]], ["Marriage, home & people", [["MY HOUSE", "JOSHUA 24:15"], ["LOVE IS PATIENT", "1 CORINTHIANS 13:4"], ["HUSBAND", "EPHESIANS 5:25"], ["WIFE", "PROVERBS 18:22"], ["GRANDMA", "2 TIMOTHY 1:5"], ["GRANDCHILDREN", "PROVERBS 17:6"], ["CHILDREN", "PSALM 127:3"], ["TRAIN UP A CHILD", "PROVERBS 22:6"], ["BROTHER", "PROVERBS 17:17"], ["FRIEND", "PROVERBS 18:24"], ["NEIGHBOR", "MARK 12:31"], ["PASTOR", "JEREMIAH 3:15"], ["TOGETHER", "HEBREWS 10:25"], ["KIND", "EPHESIANS 4:32"], ["FORGIVE", "COLOSSIANS 3:13"]]], ["Holidays & seasons", [["THANKSGIVING", "PSALM 107:1"], ["CHRISTMAS", "LUKE 2:11"], ["GOOD NEWS", "LUKE 2:10"], ["JOY TO THE WORLD", "PSALM 98:4"], ["GIFT", "JAMES 1:17"], ["HE IS RISEN", "LUKE 24:6"], ["RESURRECTION", "JOHN 11:25"], ["NEW YEAR", "ISAIAH 43:18"], ["SEASONS", "ECCLESIASTES 3:1"], ["BIRTHDAY", "PSALM 118:24"]]], ["Identity & mindset", [["MASTERPIECE", "EPHESIANS 2:10"], ["WONDERFULLY MADE", "PSALM 139:14"], ["NEW CREATION", "2 CORINTHIANS 5:17"], ["RENEW YOUR MIND", "ROMANS 12:2"], ["THINK ON THESE", "PHILIPPIANS 4:8"], ["SOUND MIND", "2 TIMOTHY 1:7"], ["CHAMPION", "ROMANS 8:37"], ["SALT", "MATTHEW 5:13"], ["CITY ON A HILL", "MATTHEW 5:14"], ["WARRIOR", "EXODUS 15:3"], ["ROYAL PRIESTHOOD", "1 PETER 2:9"], ["KINGDOM", "MATTHEW 6:33"], ["QUEEN", "ESTHER 4:14"], ["FOR SUCH A TIME", "ESTHER 4:14"], ["KING", "PROVERBS 21:1"], ["UNSTOPPABLE", "ROMANS 8:31"], ["GOD IS FOR ME", "ROMANS 8:31"], ["NO WEAPON", "ISAIAH 54:17"]]]];
+var INK={dark:['rgb(236,226,206)','rgb(201,162,78)'],light:['rgb(28,24,21)','rgb(150,110,36)']};
+var BG={black:'#1B1917',gray:'#A9A7A3',white:'#F4F2EE'};
+var st={prod:'apparel',col:'black',sty:'std',plc:'front'};
+function DS(def){ return st.sty==='dist'?true:(st.sty==='reg'?false:def); }
+function styTag(){ return st.sty==='dist'?'_distressed':(st.sty==='reg'?'_regular':''); }
+var $=function(id){return document.getElementById(id)};
+var pick=$('pick'), word=$('word'), ref=$('ref'), cv=$('cv');
+// list
+var o0=document.createElement('option'); o0.value=''; o0.textContent='Custom (type below)'; pick.appendChild(o0);
+var n=0, flat=[];
+LIST.forEach(function(g){ var og=document.createElement('optgroup'); og.label=g[0]; g[1].forEach(function(p){ n++; flat.push(p); var o=document.createElement('option'); o.value=String(n-1); o.textContent=n+'. '+p[0]+' — '+p[1]; og.appendChild(o); }); pick.appendChild(og); });
+pick.addEventListener('change',function(){ if(pick.value==='') return;
+  if(st.mode==='quote'){ var qp=qflat[+pick.value]; word.value=qp[0]; qOwn=false; setQ(QUOTES[qp[1]]); showQ(false); draw(); return; }
+  var p=flat[+pick.value]; word.value=p[0]; ref.value=p[1]; refAuto=false; showSug(); draw(); });
+var qflat=[];
+function fillPick(mode){ pick.innerHTML=''; var o=document.createElement('option'); o.value=''; o.textContent='Custom (type below)'; pick.appendChild(o); var k=0;
+  if(mode==='quote'){ qflat=[]; QLIST.forEach(function(g){ var og=document.createElement('optgroup'); og.label=g[0]; g[1].forEach(function(p){ k++; qflat.push(p); var q=QUOTES[p[1]], op=document.createElement('option'); op.value=String(k-1); op.textContent=k+'. '+p[0]+' — '+q[0]; og.appendChild(op); }); pick.appendChild(og); }); }
+  else { LIST.forEach(function(g){ var og=document.createElement('optgroup'); og.label=g[0]; g[1].forEach(function(p){ k++; var op=document.createElement('option'); op.value=String(k-1); op.textContent=k+'. '+p[0]+' — '+p[1]; og.appendChild(op); }); pick.appendChild(og); }); }
+  pick.value=''; }
+function seg(id,key){ $(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st[key]=b.dataset.v; $(id).querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); draw(); }); }
+seg('prod','prod'); seg('col','col');seg('sty','sty');seg('plc','plc');
+function plcTag(p){ return (p||st.prod)==='apparel'?({back:'-BACK',backtall:'-BACK-TALL',chest:'-LEFT-CHEST'}[st.plc]||''):''; }
+function tallBack(w,body,foot,ink,distress,footFont){
+  var S=9, c=ctx2(700*S,1100*S), g=c.getContext('2d'), cx=c.width/2, top=40*S, inkc=INK[ink][0], gold=INK[ink][1], MW=600*S;
+  g.fillStyle=gold; var cw=12*S, ch=70*S;
+  g.fillRect(cx-cw/2,top,cw,ch+1); g.fillRect(cx-29*S,top+18*S,58*S,cw);
+  g.fillRect(cx-96*S,top+23*S,50*S,2*S+1); g.fillRect(cx+46*S,top+23*S,50*S,2*S+1);
+  g.fillStyle=inkc; g.textAlign='center'; g.textBaseline='alphabetic';
+  var fs=210*S; g.font=fs+'px TTAnton'; var lines=[w];
+  if(g.measureText(w).width>MW && w.indexOf(' ')>0){ lines=balLines(g,w,MW); }
+  var widest=function(){ return Math.max.apply(null,lines.map(function(l){ return g.measureText(l).width; })); };
+  while(widest()>MW && fs>60*S){ fs-=4*S; g.font=fs+'px TTAnton'; }
+  var y=top+ch+34*S; lines.forEach(function(l){ var base=y+0.859*fs; g.fillText(l,cx,base); y=base+fs*0.12; });
+  if(distress) speckle(c,S); g.fillStyle=inkc;
+  var by=y+22*S; MINU=99;
+  if(body){ var BW=470*S, txt='“'+body.toUpperCase()+'”', qs=40*S; g.font='700 '+qs+'px TTCinzel'; var bl=wrapLines(g,txt,BW);
+    while(bl.length>7 && qs>16*S){ qs-=S; g.font='700 '+qs+'px TTCinzel'; bl=wrapLines(g,txt,BW); }
+    by+=10*S; bl.forEach(function(l){ by+=qs*1.32; g.fillText(l,cx,by); }); MINU=qs/S; by+=30*S; }
+  if(foot){ g.fillStyle=gold; g.fillRect(cx-54*S,by,108*S,2*S+1); g.fillStyle=inkc; var fz=(footFont==='p'?16:26)*S; g.font='700 '+fz+'px '+(footFont==='p'?'TTPoppins':'TTCinzel'); g.textAlign='left'; spaced(g,foot.toUpperCase(),cx,by+18*S+0.7*fz,(footFont==='p'?6:4)*S); MINU=Math.min(MINU,fz/S); }
+  return trim(c,6*S); }
+function apparelPlc(f,small,tall){ if(st.plc==='back') return sized(f(),3560,4160); if(st.plc==='backtall') return sized(tall(),3560,4160); if(st.plc==='chest') return sized(small(),1010,1010); return f(); }
+var refAuto=false, sugT=null, VTU={}; Object.keys(VT).forEach(function(k){ VTU[k.toUpperCase()]=VT[k]; });
+var SUF=[['ies','y'],['ness',''],['ing',''],['ed',''],['es',''],['s',''],['ly',''],['ful','']];
+var FALL=['Philippians 4:13','Jeremiah 29:11','Proverbs 3:5'];
+var BR={"hustle": "diligent", "hustler": "diligent", "grind": "labor", "grinding": "labor", "boss": "master", "ceo": "steward", "entrepreneur": "diligent", "business": "diligent", "motivation": "strength", "motivated": "strength", "goals": "plans", "goal": "plans", "success": "prosper", "successful": "prosper", "money": "riches", "cash": "riches", "rich": "riches", "invest": "steward", "investor": "steward", "savings": "store", "budget": "steward", "career": "work", "job": "work", "bossup": "diligent", "level": "grow", "levelup": "grow", "mindset": "mind", "focus": "mind", "focused": "mind", "positive": "rejoice", "positivity": "rejoice", "vibes": "joy", "vibe": "joy", "happy": "joy", "happiness": "joy", "smile": "cheerful", "fun": "joy", "gym": "train", "fitness": "train", "workout": "train", "athlete": "race", "sports": "race", "sport": "race", "football": "race", "basketball": "race", "baseball": "race", "soccer": "race", "track": "race", "coach": "teach", "player": "race", "mvp": "crown", "goat": "crown", "legend": "crown", "team": "together", "teamwork": "together", "squad": "together", "crew": "together", "family": "family", "fam": "family", "bestie": "friend", "bff": "friend", "homie": "friend", "beast": "lion", "savage": "lion", "unstoppable": "overcome", "relentless": "persevere", "grit": "endure", "resilient": "endure", "resilience": "endure", "tough": "strong", "survivor": "overcome", "fighter": "fight", "warrior": "warrior", "anxiety": "anxious", "depression": "brokenhearted", "depressed": "brokenhearted", "sad": "brokenhearted", "grief": "mourn", "loss": "mourn", "cancer": "heal", "sick": "heal", "illness": "heal", "therapy": "heal", "recovery": "restore", "sober": "sober", "addiction": "free", "clean": "clean", "nurse": "heal", "doctor": "physician", "teacher": "teach", "student": "wisdom", "school": "wisdom", "college": "wisdom", "graduate": "wisdom", "graduation": "wisdom", "education": "knowledge", "smart": "wise", "veteran": "soldier", "military": "soldier", "army": "soldier", "navy": "soldier", "marine": "soldier", "police": "protect", "firefighter": "fire", "hero": "mighty", "heroes": "mighty", "birthday": "day", "christmas": "born", "xmas": "born", "easter": "risen", "thanksgiving": "thanks", "valentine": "love", "valentines": "love", "mothers": "mother", "fathers": "father", "newyear": "new", "queen": "queen", "king": "king", "royal": "royal", "royalty": "royal", "melanin": "wonderfully", "culture": "nation", "heritage": "inheritance", "legacy": "inheritance", "generational": "generations", "church": "church", "pastor": "shepherd", "choir": "sing", "music": "sing", "singer": "sing", "usher": "doorkeeper", "ministry": "minister", "mission": "go", "missionary": "go", "outreach": "go", "volunteer": "serve", "nonprofit": "serve", "charity": "give", "donate": "give", "fundraiser": "give", "coffee": "morning", "morning": "morning", "tired": "weary", "sleep": "rest", "selfcare": "rest", "stress": "stress", "calm": "still", "chill": "still", "quiet": "still", "brave": "brave", "bold": "bold", "confidence": "confidence", "confident": "confidence", "enough": "sufficient", "worthy": "worthy", "beautiful": "beautiful", "pretty": "beautiful", "handsome": "beautiful", "wife": "wife", "husband": "husband", "marriage": "marriage", "couple": "one", "wedding": "wedding", "baby": "child", "newborn": "child", "kids": "children", "grandma": "grandmother", "grandpa": "grandchildren", "nana": "grandmother", "dream": "vision", "dreams": "vision", "dreamer": "vision", "vision": "vision", "plan": "plans", "future": "future", "hope": "hope", "win": "victory", "winner": "victory", "winning": "victory", "champ": "champion", "consistency": "steadfast", "consistent": "steadfast", "awesome": "wonderful", "amazing": "wonderful", "selfie": "beautiful"};
+var STOP={the:1,and:1,for:1,but:1,you:1,your:1,are:1,our:1,with:1,from:1,that:1,this:1,not:1,all:1,its:1,his:1,her:1,was:1,who:1};
+function hit1(w){ if(!w) return null; var tries=[w]; SUF.forEach(function(p){ if(w.length>p[0].length+2 && w.slice(-p[0].length)===p[0]) tries.push(w.slice(0,-p[0].length)+p[1]); });
+  for(var i=0;i<tries.length;i++){ if(VI.c[tries[i]]) return {refs:VI.c[tries[i]],src:'picked'}; }
+  for(var j=0;j<tries.length;j++){ var st=VI.w[tries[j]]||(VI.s[tries[j]]?tries[j]:null); if(st&&VI.s[st]) return {refs:VI.s[st],src:'ranked'}; }
+  return null; }
+function hitAny(w){ var r=hit1(w); if(r) return r; if(BR[w]){ r=hit1(BR[w]); if(r) return {refs:r.refs,src:'related'}; } return null; }
+function lookup(w){ var raw=(w||'').toLowerCase().replace(/[^a-z ]/g,' ').trim(); w=raw.replace(/ /g,''); if(!w) return {refs:[],src:''};
+  var mine=[]; flat.forEach(function(p){ if(p[0].toLowerCase().replace(/[^a-z]/g,'')===w) mine.push(p[1]); });
+  var r=hitAny(w); if(r) return {refs:mine.concat(r.refs),src:r.src};
+  var parts=raw.split(/\s+/).filter(function(x){ return x.length>2&&!STOP[x]; }).sort(function(a,b){ return b.length-a.length; }), acc=[];
+  parts.forEach(function(x){ var h=hitAny(x); if(h) acc=acc.concat(h.refs.slice(0,4)); });
+  if(acc.length) return {refs:mine.concat(acc),src:'phrase'};
+  if(w.length>=4){ var pre=w.slice(0,Math.max(4,w.length-2)), keys=Object.keys(VI.c).concat(Object.keys(VI.w)); for(var k=0;k<keys.length;k++){ if(keys[k].indexOf(pre)===0){ var h2=hit1(keys[k]); if(h2) return {refs:mine.concat(h2.refs),src:'close'}; } } }
+  return {refs:mine.concat(FALL),src:mine.length?'list':'fallback'}; }
+function upref(r){ return r.toUpperCase(); }
+function vShort(t){ return t.length>70 ? t.slice(0,68).replace(/\s+\S*$/,'')+'…' : t; }
+function showVText(){ var r=clean(ref.value), t=VTU[r]||'', box=$('vtext'); box.innerHTML=''; box.appendChild(document.createTextNode(t?'“'+t+'”':(r?'We print the reference exactly as typed.':'Pick a verse above.'))); var b=document.createElement('b'); b.textContent=r||'YOUR VERSE'; box.appendChild(b); }
+function showSug(){ var res=lookup(word.value), vs=$('vsel'), seen={}, list=[];
+  res.refs.forEach(function(r){ var k=upref(r); if(!seen[k]){ seen[k]=1; list.push(k); } }); list=list.slice(0,8);
+  if(refAuto&&list.length) ref.value=list[0];
+  var cr=clean(ref.value); vs.innerHTML='';
+  list.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k+(VTU[k]?' — '+vShort(VTU[k]):''); vs.appendChild(o); });
+  var oo=document.createElement('option'); oo.value='__own'; oo.textContent='Type my own verse reference'; vs.appendChild(oo);
+  if(cr&&list.indexOf(cr)>=0){ vs.value=cr; $('refWrap').hidden=true; } else { vs.value='__own'; $('refWrap').hidden=false; }
+  $('refHint').textContent=res.src==='fallback'?'No verse uses that exact word, so these are well-loved verses. Or pick "Type my own verse reference".':(res.src==='related'?'That word is not in the Bible, so these verses match its meaning. ':res.src==='phrase'?'Matched the words in your phrase. ':res.src==='close'?'Closest spelling match. ':'')+'Best match first. Verse text: Berean Standard Bible; popularity data: OpenBible.info (CC BY).';
+  showVText();
+}
+$('vsel').addEventListener('change',function(){ var v=this.value; refAuto=false; pick.value='';
+  if(v==='__own'){ $('refWrap').hidden=false; ref.focus(); } else { $('refWrap').hidden=true; ref.value=v; }
+  showVText(); draw(); });
+word.addEventListener('input',function(){ pick.value=''; refAuto=true; clearTimeout(sugT); sugT=setTimeout(function(){ showSug(); draw(); },300); });
+ref.addEventListener('input',function(){ pick.value=''; refAuto=false; showVText(); draw(); });
+function clean(s){ return (s||'').toUpperCase().replace(/\s+/g,' ').trim(); }
+function ctx2(w,h){ var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
+function spaced(g,text,cx,y,tr){ var ws=[],tw=0; for(var i=0;i<text.length;i++){ var w=g.measureText(text[i]).width; ws.push(w); tw+=w; } tw+=tr*(text.length-1); var x=cx-tw/2; for(var j=0;j<text.length;j++){ g.fillText(text[j],x,y); x+=ws[j]+tr; } return tw; }
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fitSize(g,w){ var s=150; while(true){ g.font=s+'px TTAnton'; if(g.measureText(w).width<=400||s<40) break; s-=4; } return Math.min(s,132); }
+function trim(c,pad){ var g=c.getContext('2d'), d=g.getImageData(0,0,c.width,c.height).data, W=c.width, H=c.height, x0=W,y0=H,x1=-1,y1=-1;
+  for(var y=0;y<H;y++){ var row=y*W*4; for(var x=0;x<W;x++){ if(d[row+x*4+3]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } } }
+  if(x1<0) return c; var o=ctx2(x1-x0+1+2*pad,y1-y0+1+2*pad); o.getContext('2d').drawImage(c,pad-x0,pad-y0); return o; }
+var MINU=99;
+function full(w,r,ink,distress,noTag){
+  var S=9, c=ctx2(700*S,420*S), g=c.getContext('2d'), cx=c.width/2, top=40*S, inkc=INK[ink][0], gold=INK[ink][1];
+  g.fillStyle=gold; var cw=10*S, ch=58*S;
+  g.fillRect(cx-cw/2,top,cw,ch+1); g.fillRect(cx-24*S,top+15*S,48*S,cw);
+  g.fillRect(cx-78*S,top+19*S,40*S,2*S+1); g.fillRect(cx+38*S,top+19*S,40*S,2*S+1);
+  var fs=fitSize(g,w)*S; g.font=fs+'px TTAnton'; g.fillStyle=inkc; g.textAlign='center'; g.textBaseline='alphabetic';
+  var wy=top+ch+18*S, base=wy+0.859*fs; g.fillText(w,cx,base);
+  var m=g.measureText(w), bottom=base+(m.actualBoundingBoxDescent||0);
+  if(distress) speckle(c,S);
+  g.fillStyle=inkc; var vy=bottom+22*S; g.textAlign='left'; g.font='700 '+(26*S)+'px TTCinzel'; spaced(g,r,cx,vy+0.7*26*S,4*S); MINU=26;
+  var ly=vy+44*S; g.fillStyle=gold; g.fillRect(cx-44*S,ly,88*S,2*S+1);
+  if(!noTag){ g.font='700 '+(13*S)+'px TTPoppins'; spaced(g,'TRUTH YOU CAN WEAR',cx,ly+14*S+0.705*13*S,5*S); MINU=13; }
+  return trim(c,6*S);
+}
+function speckle(c,S){
+  var lw=Math.ceil(c.width/S), lh=Math.ceil(c.height/S), n=ctx2(lw,lh), ng=n.getContext('2d'), id=ng.createImageData(lw,lh), rnd=mulberry(3);
+  for(var i=0;i<lw*lh;i++){ var v=rnd()*255; id.data[i*4]=v; id.data[i*4+1]=v; id.data[i*4+2]=v; id.data[i*4+3]=255; }
+  ng.putImageData(id,0,0);
+  var b=ctx2(lw,lh), bg=b.getContext('2d'); bg.filter='blur(1.1px)'; bg.drawImage(n,0,0);
+  var up=ctx2(c.width,c.height), ug=up.getContext('2d'); ug.imageSmoothingEnabled=true; ug.imageSmoothingQuality='high'; ug.drawImage(b,0,0,c.width,c.height);
+  var u=ug.getImageData(0,0,c.width,c.height).data, g=c.getContext('2d'), img=g.getImageData(0,0,c.width,c.height), d=img.data;
+  var hist=new Uint32Array(256), tot=0; for(var k=0;k<u.length;k+=4){ if(d[k+3]){ hist[u[k]]++; tot++; } }
+  var acc=0, thr=0; for(var t=0;t<256;t++){ acc+=hist[t]; if(acc>=tot*0.143){ thr=t; break; } }
+  var hole=(document.getElementById('dtfsafe')&&document.getElementById('dtfsafe').checked)?0:0.55; for(var q=0;q<d.length;q+=4){ if(d[q+3] && u[q]<thr) d[q+3]=Math.round(d[q+3]*hole); }
+  g.putImageData(img,0,0);
+}
+function sized(f,tw,maxh){ var k=Math.min(tw/f.width,maxh/f.height); LEGK=k; var c=ctx2(f.width*k+40,f.height*k+40), g=c.getContext('2d'); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(f,20,20,f.width*k,f.height*k); return c; }
+function jogFile(w,r,ink){ return sized(full(w,r,ink,DS(false),true),1050,700); }
+function sockFile(w,r,ink){ return sized(full(w,r,ink,DS(false),true),750,500); }
+function mugFile(w,r,ink){ return sized(full(w,r,ink,DS(false)),1290,900); }
+function hatFull(w,r,ink){ var f=full(w,r,ink,DS(false),true), k=Math.min(1200/f.width,690/f.height); LEGK=k; var c=ctx2(f.width*k+40,f.height*k+40), g=c.getContext('2d'); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(f,20,20,f.width*k,f.height*k); return c; }
+function hat(w,col){
+  var c=ctx2(10,10), g=c.getContext('2d'); g.font='400px TTAnton'; var m=g.measureText(w), iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight, ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  var k=Math.min(1200/iw,375/ih), fs=400*k; c=ctx2(iw*k+40,ih*k+40); g=c.getContext('2d'); g.font=fs+'px TTAnton'; g.fillStyle=col; g.textAlign='center'; g.textBaseline='alphabetic';
+  g.fillText(w,c.width/2,20+m.actualBoundingBoxAscent*k); return trim(c,20);
+}
+function tumbler(w,r,ink){
+  var col=INK[ink][0], S=2100/330, c=ctx2(10,10), g=c.getContext('2d'); g.font='300px TTAnton';
+  var m=g.measureText(w), iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight, ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  var k=Math.min(330*S/iw,78*S/ih), fs=300*k;
+  var rf=20*S, tr=3*S; g.font='700 '+rf+'px TTCinzel'; var rw=0; for(var i=0;i<r.length;i++) rw+=g.measureText(r[i]).width; rw+=tr*(r.length-1);
+  var ww=iw*k, wh=ih*k, rs=Math.min(1,ww/rw), rh=0.7*rf*rs, gap=14*S, H=wh+gap+rh, W=Math.max(ww,rw*rs);
+  var b=ctx2(W+80,H+80), bg=b.getContext('2d'); bg.fillStyle=col; bg.textAlign='center'; bg.textBaseline='alphabetic';
+  bg.font=fs+'px TTAnton'; bg.fillText(w,b.width/2,40+m.actualBoundingBoxAscent*k);
+  bg.save(); bg.translate(b.width/2,40+wh+gap+rh); bg.scale(rs,rs); bg.textAlign='left'; bg.font='700 '+rf+'px TTCinzel'; spaced(bg,r,0,0,tr); bg.restore();
+  var o=ctx2(b.height,b.width), og=o.getContext('2d'); og.translate(0,o.height); og.rotate(-Math.PI/2); og.drawImage(b,0,0);
+  return trim(o,20);
+}
+
+var QLIST=[["Discipline & excellence", [["DISCIPLINE", 0], ["DISCIPLINE WINS", 1], ["EXCELLENCE", 3], ["PROGRESS", 4], ["PROVEN EXCELLENT", 8], ["DAILY", 9], ["TODAY", 10], ["GRIND", 13], ["HUSTLE", 33], ["CONSISTENT", 50], ["FOCUS", 51], ["STANDARD", 52], ["HABITS", 53], ["EARLY", 54], ["LEVEL UP", 55], ["NO EXCUSES", 56], ["GOALS", 57], ["WORK ETHIC", 58], ["DO IT ANYWAY", 59], ["MASTERY", 60], ["DETAILS", 61], ["FINISH", 62], ["PRACTICE", 63], ["MOTIVATED", 64], ["GRIT", 65], ["RELENTLESS", 66], ["UNSTOPPABLE", 67], ["EXECUTE", 68], ["PROOF", 69]]], ["Faith & courage", [["BUILT BY FAITH", 5], ["FAITH OVER FEAR", 11], ["COURAGE", 24], ["BOLD", 25], ["HOPE", 26], ["EXPECT GREAT", 42], ["FAITH", 70], ["PRAY", 71], ["BELIEVE", 72], ["TRUST GOD", 73], ["FEARLESS", 74], ["BRAVE", 75], ["GOD'S TIMING", 76], ["FAVOR", 77], ["ANOINTED", 78], ["CALLED", 79], ["MIRACLE", 80], ["PRAYED UP", 81], ["KINGDOM", 82], ["TESTIMONY", 83], ["STILL HERE", 84], ["WALK IN FAITH", 85]]], ["Strength & resilience", [["KINGS", 2], ["PRESSURE", 14], ["STRONG", 23], ["COMEBACK", 34], ["RISE", 35], ["PERSEVERE", 41], ["STRUGGLE", 39], ["RESILIENT", 86], ["SURVIVOR", 87], ["WARRIOR", 88], ["FIGHTER", 89], ["BEAST MODE", 90], ["NEVER QUIT", 91], ["KEEP GOING", 92], ["BREAKTHROUGH", 93], ["OVERCOME", 94], ["SCARS", 95], ["STORM", 96], ["TOUGH", 97], ["STRENGTH", 98], ["RECOVERY", 99], ["SOBER", 100], ["PRESS ON", 101]]], ["Royalty & leadership", [["ROYALTY", 6], ["HUMBLE", 12], ["LEADER", 29], ["SERVE", 30], ["CHARACTER", 40], ["KING", 102], ["QUEEN", 103], ["CROWN", 104], ["BOSS", 105], ["CEO", 106], ["ENTREPRENEUR", 107], ["INFLUENCE", 108], ["INTEGRITY", 109], ["HONOR", 110], ["RESPECT", 111], ["VISION", 112], ["COACH", 113], ["MENTOR", 114], ["TEACHER", 115], ["PASTOR", 116], ["VETERAN", 117], ["HERO", 118], ["NURSE", 119], ["LEGEND", 120], ["GOAT", 121]]], ["Family & legacy", [["LEGACY", 15], ["FAMILY", 16], ["RAISED BY LOVE", 17], ["MOM", 46], ["DAD", 47], ["TEAM", 48], ["ONE TEAM", 49], ["MOTHER", 122], ["FATHER", 123], ["GRANDMA", 124], ["GRANDPA", 125], ["SON", 126], ["DAUGHTER", 127], ["BROTHER", 128], ["SISTER", 129], ["MARRIAGE", 130], ["HUSBAND", 131], ["WIFE", 132], ["GENERATIONS", 133], ["GENERATIONAL WEALTH", 134], ["HOME", 135], ["REUNION", 136], ["ROOTS", 137], ["HERITAGE", 138], ["FRIENDS", 139]]], ["Gratitude, joy & peace", [["BLESSED", 18], ["GRATEFUL", 19], ["JOY", 20], ["PEACE", 21], ["REST", 22], ["HEALING", 27], ["PATIENCE", 28], ["THANKFUL", 140], ["HAPPY", 141], ["SMILE", 142], ["GOOD VIBES", 143], ["POSITIVE", 144], ["CALM", 145], ["SELF CARE", 146], ["MENTAL HEALTH", 147], ["KINDNESS", 148], ["LOVE", 149], ["FORGIVE", 150], ["SUNSHINE", 151], ["BIRTHDAY", 152], ["CELEBRATE", 153], ["CHRISTMAS", 154], ["THANKSGIVING", 155], ["EASTER", 156], ["NEW YEAR", 157]]], ["Wealth & purpose", [["PURPOSE", 31], ["WEALTH", 32], ["HELP", 7], ["PURPOSE", 158], ["PROSPER", 159], ["INVEST", 160], ["SAVE", 161], ["BUILD", 162], ["OWN IT", 163], ["SIDE HUSTLE", 164], ["SMALL BUSINESS", 165], ["DREAM", 166], ["SUCCESS", 167], ["GROWTH", 168], ["CHANGE", 169], ["GIVE", 170], ["SERVE", 171], ["COMMUNITY", 172], ["VOLUNTEER", 173], ["MISSION", 174], ["WISDOM", 175], ["LEARN", 176], ["GRADUATE", 177]]], ["Team & sports", [["TEAM", 178], ["GAME DAY", 179], ["CHAMPION", 180], ["ATHLETE", 181], ["HEART", 182], ["HUSTLE", 183], ["DEFENSE", 184], ["GRIND SEASON", 185], ["WIN", 186], ["GYM", 187], ["FITNESS", 188], ["FAMILY TEAM", 189], ["BAND", 190], ["CHEER", 191], ["SPIRIT", 192]]], ["Classic sayings", [["WELL DONE", 36], ["DILIGENCE", 37], ["TIME", 38], ["ENTHUSIASM", 43], ["LITTLE BY LITTLE", 44], ["STEADY", 45], ["PERSISTENCE", 193], ["PATIENCE", 194], ["FIRST STEP", 195], ["GREATNESS", 196], ["DEEDS", 197], ["HOPE", 198], ["CAPTAIN", 199], ["MOUNTAINS", 200], ["KNOWLEDGE", 201], ["COURAGE", 202], ["BEST DAY", 203]]]];
+var QUOTES=[
+["Discipline is choosing what you want most over what you want now.", "DR. ROBERT D GRAHAM", "discipline focus habit goal"],
+["Discipline wins when motivation clocks out.", "DR. ROBERT D GRAHAM", "discipline work grind"],
+["Kings don't quit. They regroup, then rise.", "DR. ROBERT D GRAHAM", "king royalty quit comeback rise"],
+["Excellence is a habit, not a mood.", "DR. ROBERT D GRAHAM", "excellence habit discipline"],
+["Progress over perfection. Every single day.", "DR. ROBERT D GRAHAM", "progress growth perfection daily"],
+["Built by faith. Finished by work.", "DR. ROBERT D GRAHAM", "faith work build"],
+["Walk like royalty, serve like a servant.", "DR. ROBERT D GRAHAM", "royalty walk serve humble leader"],
+["Helping people help themselves.", "DR. ROBERT D GRAHAM", "help community serve give"],
+["Proven excellent. Still improving.", "DR. ROBERT D GRAHAM", "excellence proven growth"],
+["Small steps, taken daily, build big lives.", "DR. ROBERT D GRAHAM", "progress daily growth consistency"],
+["Your future is built by what you do today.", "DR. ROBERT D GRAHAM", "future today work legacy"],
+["Fear is loud. Faith is louder.", "DR. ROBERT D GRAHAM", "fear faith courage bold"],
+["Stay humble. Stay hungry. Stay ready.", "DR. ROBERT D GRAHAM", "humble hungry hustle ready"],
+["Grind in silence. Let the results talk.", "DR. ROBERT D GRAHAM", "grind hustle work quiet success"],
+["Pressure makes diamonds. Keep pressing.", "DR. ROBERT D GRAHAM", "pressure strength press endure"],
+["Legacy is what you leave in people, not things.", "DR. ROBERT D GRAHAM", "legacy family people father mother"],
+["Family first. Always.", "DR. ROBERT D GRAHAM", "family love home"],
+["Raised by love. Built by faith.", "DR. ROBERT D GRAHAM", "family mother father love faith"],
+["Blessed beyond measure, thankful beyond words.", "DR. ROBERT D GRAHAM", "blessed grateful thankful gratitude"],
+["Grateful for the little things. They add up.", "DR. ROBERT D GRAHAM", "grateful thankful joy"],
+["Joy is a choice I make every morning.", "DR. ROBERT D GRAHAM", "joy morning happy choice"],
+["Peace is a quiet kind of strength.", "DR. ROBERT D GRAHAM", "peace calm strength rest"],
+["Rest is not quitting. It is reloading.", "DR. ROBERT D GRAHAM", "rest peace recharge"],
+["Strong is not loud. Strong is steady.", "DR. ROBERT D GRAHAM", "strong strength steady"],
+["Courage is fear that said its prayers.", "POPULAR SAYING", "courage fear prayer bold"],
+["Bold enough to start. Humble enough to learn.", "DR. ROBERT D GRAHAM", "bold start learn humble"],
+["Hope is the anchor that holds in every storm.", "DR. ROBERT D GRAHAM", "hope anchor storm faith"],
+["Healing takes time. So does growing.", "DR. ROBERT D GRAHAM", "healing grief growth patience"],
+["Patience is power under control.", "DR. ROBERT D GRAHAM", "patience power control"],
+["Lead by example. Speak by action.", "DR. ROBERT D GRAHAM", "leader leadership example boss"],
+["Leaders serve first.", "DR. ROBERT D GRAHAM", "leader serve servant boss"],
+["Money is a tool. Purpose is the plan.", "DR. ROBERT D GRAHAM", "money wealth purpose business"],
+["Build wealth. Build people. Build legacy.", "DR. ROBERT D GRAHAM", "wealth money legacy business"],
+["Hustle with integrity.", "DR. ROBERT D GRAHAM", "hustle integrity business work"],
+["Your comeback is stronger than your setback.", "DR. ROBERT D GRAHAM", "comeback setback rise resilience"],
+["Fall down seven times. Stand up eight.", "JAPANESE PROVERB", "resilience comeback rise persevere"],
+["Well done is better than well said.", "BENJAMIN FRANKLIN", "work action excellence done"],
+["Diligence is the mother of good luck.", "BENJAMIN FRANKLIN", "diligence work luck hustle"],
+["Lost time is never found again.", "BENJAMIN FRANKLIN", "time focus discipline"],
+["If there is no struggle, there is no progress.", "FREDERICK DOUGLASS", "struggle progress growth"],
+["Character, not circumstances, makes the man.", "BOOKER T. WASHINGTON", "character man integrity"],
+["By perseverance the snail reached the ark.", "CHARLES SPURGEON", "perseverance patience faith"],
+["Expect great things from God. Attempt great things for God.", "WILLIAM CAREY", "faith bold purpose great"],
+["Nothing great was ever achieved without enthusiasm.", "RALPH WALDO EMERSON", "enthusiasm passion great"],
+["Little by little does the trick.", "AESOP", "progress patience consistency"],
+["Slow and steady wins the race.", "AESOP", "patience steady race consistency"],
+["Mom: the first teacher, the forever friend.", "DR. ROBERT D GRAHAM", "mother mom teacher love"],
+["Dad: the quiet hero who never clocks out.", "DR. ROBERT D GRAHAM", "father dad hero"],
+["Teamwork makes the dream work.", "POPULAR SAYING", "team teamwork church group"],
+["One team. One heart. One mission.", "DR. ROBERT D GRAHAM", "team unity church group mission"],
+["Consistency beats talent when talent takes a day off.", "DR. ROBERT D GRAHAM", "consistent consistency habit daily talent"],
+["Focus is saying no to a thousand good things.", "DR. ROBERT D GRAHAM", "focus discipline goal priority"],
+["Raise your standard and your habits will follow.", "DR. ROBERT D GRAHAM", "standard excellence habit level"],
+["Your habits are writing your future in pencil.", "DR. ROBERT D GRAHAM", "habit habits future daily"],
+["Early mornings build quiet empires.", "DR. ROBERT D GRAHAM", "early morning grind hustle"],
+["Level up in private. Show up in public.", "DR. ROBERT D GRAHAM", "level up growth grind quiet"],
+["No excuses. Only adjustments.", "DR. ROBERT D GRAHAM", "excuse excuses discipline adjust"],
+["Goals without discipline are just wishes.", "DR. ROBERT D GRAHAM", "goal goals dream discipline plan"],
+["Work ethic is the one thing nobody can hand you.", "DR. ROBERT D GRAHAM", "work ethic hustle grind"],
+["Tired? Do it anyway. Proud later.", "DR. ROBERT D GRAHAM", "tired anyway motivation gym"],
+["Mastery is a thousand boring days in a row.", "DR. ROBERT D GRAHAM", "mastery practice skill craft"],
+["Excellence lives in the details nobody claps for.", "DR. ROBERT D GRAHAM", "detail details excellence quality"],
+["Starting is common. Finishing is royal.", "DR. ROBERT D GRAHAM", "finish start complete done"],
+["Practice like you've never won.", "DR. ROBERT D GRAHAM", "practice train sport athlete"],
+["Motivation starts it. Discipline finishes it.", "DR. ROBERT D GRAHAM", "motivation motivated discipline"],
+["Grit is grace with its sleeves rolled up.", "DR. ROBERT D GRAHAM", "grit tough resilient work"],
+["Relentless is a decision, not a personality.", "DR. ROBERT D GRAHAM", "relentless unstoppable drive"],
+["Unstoppable is just faith that kept walking.", "DR. ROBERT D GRAHAM", "unstoppable faith keep going"],
+["Ideas are cheap. Execution is priceless.", "DR. ROBERT D GRAHAM", "execute execution idea business"],
+["Don't tell them. Show them. Let the work be proof.", "DR. ROBERT D GRAHAM", "proof prove show work"],
+["Faith doesn't make it easy. It makes it possible.", "DR. ROBERT D GRAHAM", "faith possible hard"],
+["Pray first. Plan second. Push always.", "DR. ROBERT D GRAHAM", "pray prayer plan push"],
+["Believe it before you see it.", "DR. ROBERT D GRAHAM", "believe faith vision"],
+["Trust God with the parts you can't control.", "DR. ROBERT D GRAHAM", "trust god control faith"],
+["Fearless isn't no fear. It's faith on its feet.", "DR. ROBERT D GRAHAM", "fearless fear brave courage"],
+["Be brave enough to be a beginner.", "DR. ROBERT D GRAHAM", "brave courage begin start"],
+["God's timing is never late, just different.", "DR. ROBERT D GRAHAM", "timing wait patience god"],
+["Favor finds those who keep showing up.", "DR. ROBERT D GRAHAM", "favor blessed showing up"],
+["Anointed for the assignment. Built for the battle.", "DR. ROBERT D GRAHAM", "anointed assignment battle calling"],
+["You were called, not cast aside.", "DR. ROBERT D GRAHAM", "called purpose chosen"],
+["Miracles meet people who keep moving.", "DR. ROBERT D GRAHAM", "miracle faith moving"],
+["Prayed up. Suited up. Showed up.", "DR. ROBERT D GRAHAM", "pray prayer ready game day"],
+["Kingdom first. Everything else follows.", "DR. ROBERT D GRAHAM", "kingdom god first priority"],
+["Every test is a testimony in progress.", "DR. ROBERT D GRAHAM", "test testimony trial"],
+["Still here. Still standing. Still believing.", "DR. ROBERT D GRAHAM", "still here standing survivor"],
+["Walk in faith even when the road is dark.", "DR. ROBERT D GRAHAM", "walk faith dark road"],
+["Bent, not broken. Bruised, not beaten.", "DR. ROBERT D GRAHAM", "resilient resilience broken beaten"],
+["A survivor is a story still being written.", "DR. ROBERT D GRAHAM", "survivor survive cancer story"],
+["Warriors aren't born. They're made in the storm.", "DR. ROBERT D GRAHAM", "warrior storm fight battle"],
+["Fighters don't wait for easy. They train for hard.", "DR. ROBERT D GRAHAM", "fighter fight boxing train"],
+["Quiet person. Loud results.", "DR. ROBERT D GRAHAM", "beast mode gym results"],
+["Quitting is easy. That's why I never do it.", "DR. ROBERT D GRAHAM", "never quit give up persist"],
+["Keep going. Your breakthrough is closer than your doubt.", "DR. ROBERT D GRAHAM", "keep going breakthrough doubt"],
+["Breakthrough comes to those who break through.", "DR. ROBERT D GRAHAM", "breakthrough push press"],
+["What tried to break me only built me.", "DR. ROBERT D GRAHAM", "overcome overcomer break build"],
+["My scars are proof that God heals.", "DR. ROBERT D GRAHAM", "scars healed healing proof"],
+["Storms don't last. Strong people do.", "DR. ROBERT D GRAHAM", "storm strong last"],
+["Tough times build tough people. Stay tough.", "DR. ROBERT D GRAHAM", "tough hard times"],
+["Strength grows in the moments you think you can't.", "DR. ROBERT D GRAHAM", "strength strong grow"],
+["Recovery is a win you earn one day at a time.", "DR. ROBERT D GRAHAM", "recovery sober clean day"],
+["Sober and grateful. Clear eyes, full heart.", "DR. ROBERT D GRAHAM", "sober recovery grateful"],
+["Pressed, not crushed. Pressing on.", "DR. ROBERT D GRAHAM", "press on pressed crushed"],
+["A king protects, provides and prays.", "DR. ROBERT D GRAHAM", "king man protect provide"],
+["Queens fix each other's crowns.", "DR. ROBERT D GRAHAM", "queen women sister crown"],
+["Wear your crown. You earned it on your knees.", "DR. ROBERT D GRAHAM", "crown royalty pray"],
+["A real boss builds other bosses.", "DR. ROBERT D GRAHAM", "boss business leader ceo"],
+["Chief Everything Officer. Building it from the ground up.", "DR. ROBERT D GRAHAM", "ceo boss business founder entrepreneur"],
+["Entrepreneur: willing to do today what others won't.", "DR. ROBERT D GRAHAM", "entrepreneur business founder hustle"],
+["Influence is earned in the small moments.", "DR. ROBERT D GRAHAM", "influence leader leadership"],
+["Integrity is doing it right when nobody is watching.", "DR. ROBERT D GRAHAM", "integrity character honest"],
+["Honor your word. It's the only signature that matters.", "DR. ROBERT D GRAHAM", "honor word promise integrity"],
+["Respect is built the same way as a house: one brick at a time.", "DR. ROBERT D GRAHAM", "respect build character"],
+["Vision sees the finish line before the first step.", "DR. ROBERT D GRAHAM", "vision dream plan future"],
+["A great coach sees the champion before the trophy.", "DR. ROBERT D GRAHAM", "coach team sport champion"],
+["Mentors light the path they had to find in the dark.", "DR. ROBERT D GRAHAM", "mentor teach guide"],
+["Teachers plant seeds that bloom for a lifetime.", "DR. ROBERT D GRAHAM", "teacher school educator teach"],
+["Shepherd hearts. Feed souls. Lead with love.", "DR. ROBERT D GRAHAM", "pastor church shepherd minister"],
+["Served with honor. Living with pride.", "DR. ROBERT D GRAHAM", "veteran military army navy marine service"],
+["Heroes run toward what others run from.", "DR. ROBERT D GRAHAM", "hero firefighter police nurse first responder"],
+["Nurses: hands that heal, hearts that hold.", "DR. ROBERT D GRAHAM", "nurse nursing healthcare medical"],
+["Legends are just people who refused to fade.", "DR. ROBERT D GRAHAM", "legend goat great"],
+["Greatness is a habit, not a title.", "DR. ROBERT D GRAHAM", "goat greatness great champion"],
+["A mother's prayers outlive every storm.", "DR. ROBERT D GRAHAM", "mother mom prayer mama"],
+["A father's footsteps become his children's path.", "DR. ROBERT D GRAHAM", "father dad children path"],
+["Grandma: where love comes with extra cookies.", "DR. ROBERT D GRAHAM", "grandma grandmother nana"],
+["Grandpa: wisdom with a smile.", "DR. ROBERT D GRAHAM", "grandpa grandfather papa"],
+["Son: my greatest assignment.", "DR. ROBERT D GRAHAM", "son boy child"],
+["Daughter: my answered prayer.", "DR. ROBERT D GRAHAM", "daughter girl child"],
+["Brothers by blood or by bond, ride or die.", "DR. ROBERT D GRAHAM", "brother brothers bond"],
+["Sisters: built-in best friends for life.", "DR. ROBERT D GRAHAM", "sister sisters friend"],
+["Two hearts, one covenant, zero quitting.", "DR. ROBERT D GRAHAM", "marriage married wedding husband wife"],
+["A good husband leads with love and listens with patience.", "DR. ROBERT D GRAHAM", "husband man marriage"],
+["A good wife is a crown, not a trophy.", "DR. ROBERT D GRAHAM", "wife woman marriage"],
+["Build something your grandchildren will thank you for.", "DR. ROBERT D GRAHAM", "generations generational legacy grandchildren"],
+["Generational wealth starts with generational wisdom.", "DR. ROBERT D GRAHAM", "generational wealth money legacy wisdom"],
+["Home is where the prayers are.", "DR. ROBERT D GRAHAM", "home house family"],
+["Different branches. Same roots.", "DR. ROBERT D GRAHAM", "reunion family roots tree"],
+["Strong roots grow tall trees.", "DR. ROBERT D GRAHAM", "roots family heritage"],
+["Proud of where I'm from. Focused on where I'm going.", "DR. ROBERT D GRAHAM", "heritage culture pride"],
+["Real friends are family you choose.", "DR. ROBERT D GRAHAM", "friend friends friendship"],
+["Thankful hearts see more blessings.", "DR. ROBERT D GRAHAM", "thankful thanksgiving grateful"],
+["Happy is a habit. Practice it daily.", "DR. ROBERT D GRAHAM", "happy happiness joy"],
+["Smile. Somebody is praying for what you have.", "DR. ROBERT D GRAHAM", "smile grateful happy"],
+["Good vibes. Good people. Good God.", "DR. ROBERT D GRAHAM", "good vibes positive"],
+["Stay positive. Work hard. Make it happen.", "DR. ROBERT D GRAHAM", "positive positivity mindset"],
+["Calm is a superpower.", "DR. ROBERT D GRAHAM", "calm peace quiet"],
+["Self care is not selfish. Empty cups pour nothing.", "DR. ROBERT D GRAHAM", "self care rest health"],
+["Strong minds still need rest. Check on your people.", "DR. ROBERT D GRAHAM", "mental health mind anxiety depression"],
+["Kindness costs nothing and changes everything.", "DR. ROBERT D GRAHAM", "kind kindness nice"],
+["Love loud. Forgive fast. Live free.", "DR. ROBERT D GRAHAM", "love forgive free"],
+["Forgiveness sets two people free.", "DR. ROBERT D GRAHAM", "forgive forgiveness free"],
+["Be the sunshine in somebody's storm.", "DR. ROBERT D GRAHAM", "sunshine sun light kind"],
+["Another year blessed. Another chapter written.", "DR. ROBERT D GRAHAM", "birthday year blessed celebrate"],
+["Celebrate every win. Small ones count too.", "DR. ROBERT D GRAHAM", "celebrate party win"],
+["The best gift was wrapped in a manger.", "DR. ROBERT D GRAHAM", "christmas jesus gift holiday"],
+["Gather. Give thanks. Repeat.", "DR. ROBERT D GRAHAM", "thanksgiving thankful family"],
+["The tomb is empty. Hope is full.", "DR. ROBERT D GRAHAM", "easter risen resurrection hope"],
+["New year. Same God. Bigger faith.", "DR. ROBERT D GRAHAM", "new year resolution faith"],
+["Purpose over paycheck. The paycheck follows.", "DR. ROBERT D GRAHAM", "purpose money paycheck job"],
+["Prosper on purpose.", "DR. ROBERT D GRAHAM", "prosper prosperity wealth"],
+["Invest in yourself first. It pays the best interest.", "DR. ROBERT D GRAHAM", "invest investing investor money"],
+["Save like a pro. Give like a king.", "DR. ROBERT D GRAHAM", "save saving money give"],
+["Don't wait for a seat at the table. Build the table.", "DR. ROBERT D GRAHAM", "build builder business table"],
+["Own your time. Own your work. Own your future.", "DR. ROBERT D GRAHAM", "own ownership business future"],
+["Nine to five pays the bills. Five to nine builds the dream.", "DR. ROBERT D GRAHAM", "side hustle business dream"],
+["Support small business. Support big dreams.", "DR. ROBERT D GRAHAM", "small business shop local"],
+["Dream it. Plan it. Pray it. Do it.", "DR. ROBERT D GRAHAM", "dream plan pray do"],
+["Success is rented and the rent is due daily.", "DR. ROBERT D GRAHAM", "success win rent daily"],
+["Growth is uncomfortable. So is staying the same.", "DR. ROBERT D GRAHAM", "growth grow uncomfortable change"],
+["Change your habits. Change your harvest.", "DR. ROBERT D GRAHAM", "change habit harvest"],
+["Givers never run empty.", "DR. ROBERT D GRAHAM", "give giving generous"],
+["Serve people well and success will find you.", "DR. ROBERT D GRAHAM", "serve service people volunteer"],
+["Strong communities are built one neighbor at a time.", "DR. ROBERT D GRAHAM", "community neighbor outreach local"],
+["Volunteers don't get paid. They get purpose.", "DR. ROBERT D GRAHAM", "volunteer serve outreach nonprofit"],
+["On a mission. Not in competition.", "DR. ROBERT D GRAHAM", "mission purpose focus"],
+["Wisdom is knowing what to ignore.", "DR. ROBERT D GRAHAM", "wisdom wise smart"],
+["Never stop learning. Never stop earning.", "DR. ROBERT D GRAHAM", "learn learning education earn"],
+["Graduated, grateful and just getting started.", "DR. ROBERT D GRAHAM", "graduate graduation class school college"],
+["Together is the only way we win.", "DR. ROBERT D GRAHAM", "team teamwork together"],
+["Game day. Pray up. Lace up. Show up.", "DR. ROBERT D GRAHAM", "game day sport football basketball"],
+["Champions are made when no one is watching.", "DR. ROBERT D GRAHAM", "champion win trophy athlete"],
+["Train the body. Guard the mind. Trust God.", "DR. ROBERT D GRAHAM", "athlete sport train body"],
+["Heart wins games that talent can't.", "DR. ROBERT D GRAHAM", "heart sport game talent"],
+["Hustle beats talent when talent doesn't hustle.", "DR. ROBERT D GRAHAM", "hustle effort sport"],
+["Defense wins championships. Discipline wins seasons.", "DR. ROBERT D GRAHAM", "defense football basketball"],
+["Off season is grind season.", "DR. ROBERT D GRAHAM", "grind season off season train"],
+["Win the day. The rest takes care of itself.", "DR. ROBERT D GRAHAM", "win day victory"],
+["The gym is my therapy and the weights don't talk back.", "DR. ROBERT D GRAHAM", "gym fitness workout lift"],
+["Strong body. Strong mind. Strong faith.", "DR. ROBERT D GRAHAM", "fitness health workout body"],
+["Same team. Same dream. Same jersey.", "DR. ROBERT D GRAHAM", "jersey family team"],
+["One sound. One squad. One heartbeat.", "DR. ROBERT D GRAHAM", "band music drum squad"],
+["Loud. Proud. Faithful.", "DR. ROBERT D GRAHAM", "cheer cheerleader spirit"],
+["School spirit never graduates.", "DR. ROBERT D GRAHAM", "spirit school pride"],
+["Energy and persistence conquer all things.", "BENJAMIN FRANKLIN", "persistence energy conquer persist"],
+["He that can have patience can have what he will.", "BENJAMIN FRANKLIN", "patience wait"],
+["The journey of a thousand miles begins with one step.", "LAO TZU", "journey step start begin"],
+["Be not afraid of greatness.", "WILLIAM SHAKESPEARE", "greatness great fear afraid"],
+["Our deeds determine us, as much as we determine our deeds.", "GEORGE ELIOT", "deeds action character"],
+["Hope is the thing with feathers.", "EMILY DICKINSON", "hope feathers bird"],
+["I am the master of my fate, I am the captain of my soul.", "WILLIAM ERNEST HENLEY", "captain master fate soul invictus"],
+["Patience and diligence, like faith, remove mountains.", "WILLIAM PENN", "patience diligence faith mountain"],
+["Knowledge is power.", "FRANCIS BACON", "knowledge power learn education"],
+["Courage is resistance to fear, mastery of fear, not absence of fear.", "MARK TWAIN", "courage fear brave"],
+["Write it on your heart that every day is the best day in the year.", "RALPH WALDO EMERSON", "day best today heart"]
+];
+var QT=["{W} is a habit, not a mood.", "Choose {w}. Every single day.", "{W} isn't given. It's built.", "Walk in {w}. Live in {w}. Leave a legacy of {w}.", "Built on {w}. Driven by purpose.", "Less talk. More {w}.", "Protect your {w} like it's priceless.", "Faith, family and {w}.", "{W}: proven daily, not just spoken.", "Wear your {w} like a crown.", "{W} over everything.", "Pray for {w}. Then work for it."], GENQ=[];
+function qFind(w){ w=(w||'').toLowerCase().replace(/[^a-z ]/g,'').trim(); var words=w.split(/\s+/).filter(Boolean), out=[];
+  var xw=[]; words.forEach(function(x){ xw.push(x); if(BR[x]) xw.push(BR[x]); });
+  QUOTES.forEach(function(q,i){ var hay=(q[2]+' '+q[0]).toLowerCase(), sc=0; xw.forEach(function(x){ if(x.length<3) return; var st=x.replace(/(ing|ed|es|s|ly|ness|ful)$/,''); if(q[0].toLowerCase().indexOf(x)>-1) sc+=3; if((' '+q[2]+' ').indexOf(' '+x+' ')>-1) sc+=5; else if(st.length>2&&hay.indexOf(st)>-1) sc+=2; }); if(sc) out.push([sc,i]); });
+  out.sort(function(a,b){ return b[0]-a[0]; }); var r=out.map(function(x){ return QUOTES[x[1]]; }).slice(0,7);
+  GENQ=[]; if(w){ var lw=w.replace(/\s+/g,' '), tw=lw.charAt(0).toUpperCase()+lw.slice(1); QT.forEach(function(t){ GENQ.push([t.replace(/\{W\}/g,tw).replace(/\{w\}/g,lw),'DR. ROBERT D GRAHAM','']); }); }
+  if(!w&&r.length<3) [0,4,2].forEach(function(i){ if(r.indexOf(QUOTES[i])<0) r.push(QUOTES[i]); });
+  return r; }
+function setQ(q){ $('qtext').value=q[0]; $('qauth').value=q[1]; }
+function showQView(){ var box=$('qview'), t=($('qtext').value||'').trim(), a=($('qauth').value||'').trim(); box.innerHTML=''; box.appendChild(document.createTextNode(t?'“'+t+'”':'Pick a quote above.')); var b=document.createElement('b'); b.textContent=a||'AUTHOR'; box.appendChild(b); }
+function showQ(auto){ var qs=$('qsel'), list=qFind(word.value); qs.innerHTML='';
+  if(auto&&!qOwn){ if(list.length) setQ(list[0]); else if(GENQ.length) setQ(GENQ[0]); }
+  var cur=($('qtext').value||'').trim(), hit='';
+  var g1=document.createElement('optgroup'); g1.label=list.length?'Best matches':'No exact match yet'; list.forEach(function(q){ var i=QUOTES.indexOf(q), o=document.createElement('option'); o.value=String(i); o.textContent=vShort(q[0])+' — '+q[1]; g1.appendChild(o); if(q[0]===cur) hit=String(i); }); if(list.length) qs.appendChild(g1);
+  if(GENQ.length){ var g2=document.createElement('optgroup'); g2.label='Made for '+word.value.trim().toUpperCase()+' (originals)'; GENQ.forEach(function(q,j){ var o=document.createElement('option'); o.value='g'+j; o.textContent=vShort(q[0])+' — '+q[1]; g2.appendChild(o); if(q[0]===cur) hit='g'+j; }); qs.appendChild(g2); }
+  var oo=document.createElement('option'); oo.value='__own'; oo.textContent='Type my own quote'; qs.appendChild(oo);
+  if(hit!==''&&!qOwn){ qs.value=hit; $('qWrap').hidden=true; } else { qs.value='__own'; $('qWrap').hidden=false; }
+  showQView(); }
+var qOwn=false;
+$('qsel').addEventListener('change',function(){ pick.value=''; if(this.value==='__own'){ qOwn=true; $('qWrap').hidden=false; $('qtext').focus(); showQView(); return; } qOwn=false; $('qWrap').hidden=true; setQ(this.value.charAt(0)==='g'?GENQ[+this.value.slice(1)]:QUOTES[+this.value]); showQView(); draw(); });
+$('qtext').addEventListener('input',function(){ qOwn=true; pick.value=''; showQView(); draw(); }); $('qauth').addEventListener('input',function(){ showQView(); draw(); });
+word.addEventListener('input',function(){ if(st.mode==='quote'){ qOwn=false; clearTimeout(sugT); sugT=setTimeout(function(){ showQ(true); draw(); },320); } });
+st.mode='verse';
+$('mode').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var m=b.dataset.v;
+  st.mode=m; $('mode').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  $('imgBox').hidden=m!=='image'; $('quoteBox').hidden=m!=='quote'; $('verseBox').hidden=m!=='verse'; if(m==='image'){ draw(); return; } fillPick(m); if(m==='quote'){ qOwn=false; showQ(true); } else showSug(); draw(); });
+function wrapLines(g,text,maxw){ var ws=text.split(/\s+/), lines=[], ln=''; ws.forEach(function(w){ var t=ln?ln+' '+w:w; if(g.measureText(t).width>maxw&&ln){ lines.push(ln); ln=w; } else ln=t; }); if(ln) lines.push(ln); return lines; }
+function balLines(g,text,maxw){ var ws=text.split(/\s+/), best=null;
+  for(var n=1;n<=4;n++){ var total=g.measureText(text).width, tgt=total/n, lines=[], ln='';
+    ws.forEach(function(w){ var t=ln?ln+' '+w:w; if(ln && g.measureText(t).width>tgt*1.08 && lines.length<n-1){ lines.push(ln); ln=w; } else ln=t; }); if(ln) lines.push(ln);
+    var mx=Math.max.apply(null,lines.map(function(l){ return g.measureText(l).width; }));
+    if(mx<=maxw){ best=lines; break; } best=lines; }
+  return best; }
+function fullQuote(w,q,a,ink,distress,small){
+  var S=9, c=ctx2(700*S,560*S), g=c.getContext('2d'), cx=c.width/2, top=40*S, inkc=INK[ink][0], gold=INK[ink][1];
+  g.fillStyle=gold; var cw=10*S, ch=58*S;
+  g.fillRect(cx-cw/2,top,cw,ch+1); g.fillRect(cx-24*S,top+15*S,48*S,cw);
+  g.fillRect(cx-78*S,top+19*S,40*S,2*S+1); g.fillRect(cx+38*S,top+19*S,40*S,2*S+1);
+  var fs=fitSize(g,w)*S; g.font=fs+'px TTAnton'; g.fillStyle=inkc; g.textAlign='center'; g.textBaseline='alphabetic';
+  var wy=top+ch+18*S, base=wy+0.859*fs; g.fillText(w,cx,base);
+  var m=g.measureText(w), bottom=base+(m.actualBoundingBoxDescent||0), ww=Math.max(m.width, 330*S), maxw=Math.min(ww, 420*S);
+  if(distress) speckle(c,S); g.fillStyle=inkc;
+  if(small){ MINU=99; return trim(c,6*S); }
+  var txt='“'+q.toUpperCase()+'”', qs=22*S; g.font='700 '+qs+'px TTCinzel'; var lines=balLines(g,txt,maxw);
+  while((lines.length>4 || Math.max.apply(null,lines.map(function(l){return g.measureText(l).width;}))>maxw) && qs>12*S){ qs-=S; g.font='700 '+qs+'px TTCinzel'; lines=balLines(g,txt,maxw); }
+  var y=bottom+20*S; lines.forEach(function(l){ y+=qs*1.22; g.fillText(l,cx,y); }); MINU=qs/S;
+  var ly=y+20*S; g.fillStyle=gold; g.fillRect(cx-44*S,ly,88*S,2*S+1);
+  if(a){ g.font='700 '+(13*S)+'px TTPoppins'; g.textAlign='left'; spaced(g,a.toUpperCase(),cx,ly+14*S+0.705*13*S,5*S); MINU=Math.min(MINU,13); }
+  return trim(c,6*S); }
+var DTFP={apparel:1,hard:1,hat:1,jog:1}; var LEGK=1;
+function post(c){ var o=c;
+  if(document.getElementById('dtfsafe').checked && DTFP[st.prod]){ var g=o.getContext('2d'), im=g.getImageData(0,0,o.width,o.height), d=im.data; for(var i=3;i<d.length;i+=4){ d[i]=d[i]<128?0:255; } g.putImageData(im,0,0); }
+  if(document.getElementById('mirror').checked){ var m=ctx2(o.width,o.height), mg=m.getContext('2d'); mg.translate(o.width,0); mg.scale(-1,1); mg.drawImage(o,0,0); o=m; }
+  return o; }
+document.getElementById('dtfsafe').addEventListener('change',function(){ draw(); }); document.getElementById('mirror').addEventListener('change',function(){ draw(); });
+var cur=null, busy=false;
+var FULLW=0; function sizedTrack(){}
+function render(){ if(st.mode==='image') return imgRender(); var w=clean(word.value)||'YOUR WORD', r=clean(ref.value)||'YOUR VERSE', ink=st.col==='black'?'dark':'light';
+  if(st.mode==='quote'){ var q=($('qtext').value||'Your quote here').trim(), a=($('qauth').value||'').trim(), F=function(d){ return fullQuote(w,q,a,ink,DS(d)); };
+    if(st.prod==='apparel') return apparelPlc(function(){ return F(true); },function(){ return fullQuote(w,q,a,ink,DS(true),true); },function(){ return tallBack(w,q,a,ink,DS(true),'p'); }); if(st.prod==='hard') return F(false); if(st.prod==='mug') return sized(F(false),1290,900); if(st.prod==='hat') return sized(fullQuote(w,q,a,ink,DS(false),true),1200,690); if(st.prod==='jog') return sized(fullQuote(w,q,a,ink,DS(false),true),1050,700); if(st.prod==='sock') return sized(fullQuote(w,q,a,ink,DS(false),true),750,500); return tumbler(w,(a||'').toUpperCase().slice(0,30),ink); }
+  if(st.prod==='apparel') return apparelPlc(function(){ return full(w,r,ink,DS(true)); },function(){ return full(w,r,ink,DS(true),true); },function(){ return tallBack(w,VTU[r]||'',r,ink,DS(true),'c'); });
+  if(st.prod==='mug') return mugFile(w,r,ink);
+  if(st.prod==='hard') return full(w,r,ink,DS(false));
+  if(st.prod==='hat') return hatFull(w,r,ink);
+  if(st.prod==='jog') return jogFile(w,r,ink);
+  if(st.prod==='sock') return sockFile(w,r,ink);
+  return tumbler(w,r,ink); }
+function legText(isT){ if(st.mode==='image'){ if(!IMGSRC) return '<span>Upload an image to see its print quality</span>'; var dq=Math.round(300/Math.max(LEGK,0.0001)), okq=dq>=250, mid=dq>=150; return '<span>Image quality <b style="color:'+(okq?'#16a34a':mid?'#d97706':'#dc2626')+'">'+(dq>=300?'300+ DPI ✓ prints sharp':dq+' DPI '+(okq?'✓ prints sharp':mid?'a little soft up close':'✗ too small, will print blurry'))+'</b></span>'; } if(isT||MINU>=99) return '<span>Smallest letters <b style="color:#16a34a">large, prints clean ✓</b></span>';
+  var sub={mug:1,tum:1,sock:1}[st.prod], min=sub?0.06:0.10, capIn=MINU*9*LEGK*0.7/300, ok=capIn>=min;
+  return '<span>Smallest letters <b style="color:'+(ok?'#16a34a':'#dc2626')+'">'+capIn.toFixed(2)+'″ tall '+(ok?'✓ prints clean ('+(sub?'sublimation':'DTF')+' min '+min.toFixed(2)+'″)':'✗ too small for '+(sub?'sublimation':'DTF')+'; shorten the text')+'</b></span>'; }
+var tmr=null;
+function draw(){ clearTimeout(tmr); tmr=setTimeout(function(){
+  LEGK=1; MINU=99; var isT=(st.prod==='tum'); cur=post(render()); cv.width=cur.width; cv.height=cur.height; cv.getContext('2d').drawImage(cur,0,0);
+  $('stage').style.background=PV==='clear'?'':(PV==='white'?'#FFFFFF':BG[st.col]); $('stage').classList.toggle('clear',PV==='clear');
+  $('plcBox').hidden=st.prod!=='apparel'; var names={apparel:'Crewneck / hoodie / tee'+({back:' · full back',backtall:' · full back (tall)',chest:' · left chest pocket'}[st.plc]||' · front'),mug:'Mug (15 oz)',hard:'Tote',hat:'Dad hat',tum:'Tumbler',jog:'Joggers (left pocket)',sock:'Socks (print 2)'};
+  $('spec').innerHTML='<span>Size <b>'+(cur.width/300).toFixed(2)+'″ × '+(cur.height/300).toFixed(2)+'″</b></span><span>Pixels <b>'+cur.width+' × '+cur.height+'</b></span><span>Resolution <b>300 DPI</b></span><span>For <b>'+names[st.prod]+', '+({black:'black',gray:'heather gray',white:'white'})[st.col]+'</b></span>'+legText(isT);
+ },120); }
+// PNG with 300 DPI (pHYs chunk)
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t})();
+function crc(buf){var c=0xFFFFFFFF;for(var i=0;i<buf.length;i++)c=CRC[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function withDpi(ab){ var src=new Uint8Array(ab), ppm=11811, ch=new Uint8Array(21), dv=new DataView(ch.buffer);
+  dv.setUint32(0,9); ch.set([112,72,89,115],4); dv.setUint32(8,ppm); dv.setUint32(12,ppm); ch[16]=1; dv.setUint32(17,crc(ch.subarray(4,17)));
+  var out=new Uint8Array(src.length+21); out.set(src.subarray(0,33),0); out.set(ch,33); out.set(src.subarray(33),54); return out; }
+var dl=null; Promise.resolve(window.TTPF_DL).then(function(x){dl=x; if(!dl){ $('st').textContent='Downloads work when this page is opened in claude.ai.'; }});
+$('f').addEventListener('submit',function(e){ e.preventDefault(); if(busy||!cur) return; if(st.mode==='image'&&!IMGSRC){ $('st').className='status err'; $('st').textContent='Upload an image first.'; return; }
+  if(!dl){ $('st').className='status err'; $('st').textContent='Downloads are not available in this view. Open the page in claude.ai.'; return; }
+  busy=true; $('dl').disabled=true; $('st').className='status'; $('st').textContent='Preparing file…';
+  var w=(st.mode==='image'?'ART-'+IMGNAME:(clean(word.value).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'WORD')), ink=st.col==='black'?'dark':'light';
+  var fname=w+(st.mode==='quote'?'_QUOTE':'')+'_'+({apparel:'apparel'+plcTag('apparel'),mug:'mug',hard:'tote',hat:'hat',tum:'tumbler',jog:'joggers-pocket',sock:'socks-print-x2'})[st.prod]+'_'+ink+styTag()+'.png';
+  cur.toBlob(function(b){ b.arrayBuffer().then(function(ab){ return dl.save({filename:fname,data:new Blob([withDpi(ab)],{type:'image/png'})}); })
+    .then(function(){ $('st').textContent='Saved '+fname; })
+    .catch(function(err){ $('st').className='status err'; $('st').textContent= err&&err.code==='declined' ? 'Download cancelled.' : 'Could not save the file ('+((err&&err.code)||'error')+'). Try again.'; })
+    .then(function(){ busy=false; $('dl').disabled=false; }); },'image/png');
+});
+(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('100px TTAnton'),document.fonts.load('700 26px TTCinzel'),document.fonts.load('700 13px TTPoppins')]):Promise.resolve()).then(function(){ showSug(); draw(); },function(){ showSug(); draw(); });
+
+// ---- Command Center additions: URL presets, Save to Library, Make all products ----
+(function(){
+  var q=new URLSearchParams(location.search), qp={apparel:1,mug:1,hard:1,hat:1,tum:1,jog:1,sock:1};
+  var map={crew:'apparel',hood:'apparel',tee:'apparel',mug:'mug',tote:'hard',hat:'hat',tum:'tum',jog:'jog',sock:'sock',xhood:'apparel',xcrew:'apparel',xtee:'apparel',xpant:'jog'};
+  if(q.get('word')){ word.value=clean(q.get('word')).slice(0,24); pick.value=''; }
+  if(q.get('ref')){ ref.value=clean(q.get('ref')).slice(0,30); refAuto=false; } else if(q.get('word')) refAuto=true;
+  var pr=map[q.get('g')||'']||q.get('prod'); if(pr&&qp[pr]){ st.prod=pr; $('prod').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===pr?'true':'false')}); }
+  var pl=q.get('plc')||({back:'back',front:'front',chest:'chest',chestback:'back'})[q.get('side')||'']; if(pl&&{front:1,back:1,backtall:1,chest:1}[pl]){ st.plc=pl; $('plc').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===pl?'true':'false')}); }
+  var co=q.get('color'); if(co&&BG[co]){ st.col=co; $('col').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===co?'true':'false')}); }
+})();
+function ttKey(){ try{ return sessionStorage.getItem('ttDesk')||''; }catch(e){ return ''; } }
+function ttName(prod){ var w=(st.mode==='image'?'ART-'+IMGNAME:(clean(word.value).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'WORD')), ink=st.col==='black'?'dark':'light';
+  return w+(st.mode==='quote'?'_QUOTE':'')+(document.getElementById('mirror').checked?'_MIRROR':'')+'_'+({apparel:'apparel'+plcTag('apparel'),mug:'mug',hard:'tote',hat:'hat',tum:'tumbler',jog:'joggers-pocket',sock:'socks-print-x2'})[prod]+'_'+ink+styTag()+'.png'; }
+function ttUpload(blob,name){ var fd=new FormData(); fd.append('a','upload'); fd.append('dir','1_Print_Files'); fd.append('f',blob,name);
+  return fetch('/api/library.php?a=upload',{method:'POST',headers:{'X-TT-Key':ttKey()},body:fd}).then(function(r){ return r.json(); }).then(function(j){ if(j.error) throw new Error(j.error); return j; }); }
+function ttBlob(c){ return new Promise(function(res){ c.toBlob(function(b){ b.arrayBuffer().then(function(ab){ res(new Blob([withDpi(ab)],{type:'image/png'})); }); },'image/png'); }); }
+$('savelib').addEventListener('click',function(){ if(!cur) return; if(st.mode==='image'&&!IMGSRC){ $('st').className='status err'; $('st').textContent='Upload an image first.'; return; } if(!ttKey()){ $('st').className='status err'; $('st').textContent='Open this from the Command Center (logged in) to save to the Library.'; return; }
+  var b=this; b.disabled=true; $('st').className='status'; $('st').textContent='Saving to Library…'; var nm=ttName(st.prod);
+  ttBlob(cur).then(function(bl){ return ttUpload(bl,nm); }).then(function(j){ $('st').textContent='Saved to Library › Print files: '+((j.saved&&j.saved[0]&&j.saved[0].name)||nm); })
+   .catch(function(e){ $('st').className='status err'; $('st').textContent='Could not save: '+e.message; }).then(function(){ b.disabled=false; }); });
+$('saveall').addEventListener('click',function(){ if(!ttKey()){ $('st').className='status err'; $('st').textContent='Open this from the Command Center (logged in) to save to the Library.'; return; }
+  var b=this, keep=st.prod, prods=['apparel','mug','hard','hat','tum','jog','sock'], n=0; b.disabled=true; $('st').className='status';
+  prods.reduce(function(p,pr){ return p.then(function(){ n++; $('st').textContent='Making '+n+' of 7…'; st.prod=pr; cur=post(render()); return ttBlob(cur).then(function(bl){ return ttUpload(bl,ttName(pr)); }); }); },Promise.resolve())
+   .then(function(){ $('st').textContent='Saved all 7 print files for '+clean(word.value)+' to Library › Print files.'; })
+   .catch(function(e){ $('st').className='status err'; $('st').textContent='Stopped: '+e.message; })
+   .then(function(){ st.prod=keep; $('prod').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===keep?'true':'false')}); draw(); b.disabled=false; }); });
+
+// ---- Customer image, preview background, light/dark screen ----
+var IMGSRC=null, IMGNAME='IMAGE', IMGCACHE={k:'',c:null}, IMGBG='auto', PV='garment';
+function imgClean(){ var key=IMGBG+'|'+$('imgTol').value; if(IMGCACHE.k===key&&IMGCACHE.c) return IMGCACHE.c;
+  var s=IMGSRC, c=ctx2(s.width,s.height), g=c.getContext('2d'); g.drawImage(s,0,0);
+  if(IMGBG!=='keep'){ var W=c.width, H=c.height, im=g.getImageData(0,0,W,H), d=im.data, tol=(+$('imgTol').value)*2.2, ref=null;
+    if(IMGBG==='white') ref=[255,255,255]; else if(IMGBG==='black') ref=[0,0,0];
+    else { var cs=[0,W-1,(H-1)*W,(H-1)*W+W-1].map(function(p){ return [d[p*4],d[p*4+1],d[p*4+2],d[p*4+3]]; }); if(!cs.every(function(x){ return x[3]<10; })) ref=[0,1,2].map(function(k){ return Math.round(cs.reduce(function(a,x){ return a+x[k]; },0)/4); }); }
+    if(ref){ var seen=new Uint8Array(W*H), stk=new Int32Array(W*H), sp=0;
+      var push=function(p){ if(!seen[p]){ seen[p]=1; stk[sp++]=p; } };
+      var near=function(p){ var i=p*4; if(d[i+3]<10) return true; var a=d[i]-ref[0], b=d[i+1]-ref[1], e=d[i+2]-ref[2]; return Math.sqrt(a*a+b*b+e*e)<=tol; };
+      for(var x=0;x<W;x++){ push(x); push((H-1)*W+x); } for(var y=0;y<H;y++){ push(y*W); push(y*W+W-1); }
+      while(sp){ var p=stk[--sp]; if(!near(p)) continue; d[p*4+3]=0; var px=p%W, py=(p/W)|0; if(px>0) push(p-1); if(px<W-1) push(p+1); if(py>0) push(p-W); if(py<H-1) push(p+W); }
+      g.putImageData(im,0,0); } }
+  var t2=trim(c,0); IMGCACHE={k:key,c:t2}; return t2; }
+function imgRender(){ if(!IMGSRC){ var c=ctx2(1400,600), g=c.getContext('2d'); g.fillStyle=st.col==='white'?'#1C1815':'#F1EADC'; g.font='800 64px Figtree, sans-serif'; g.textAlign='center'; g.fillText('Upload an image on the left',700,320); LEGK=1; return c; }
+  var B={apparel:({back:[3560,4160],backtall:[3560,4160],chest:[1010,1010]}[st.plc]||[3600,4200]),hard:[3600,3600],mug:[1290,900],hat:[1200,690],jog:[1050,700],sock:[750,500],tum:[2790,1200]}[st.prod]; return sized(imgClean(),B[0],B[1]); }
+$('imgFile').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; IMGNAME=(f.name.replace(/\.[^.]+$/,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'IMAGE').slice(0,40); $('imgName').textContent='Opening '+f.name+'…';
+  var u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ var k=Math.min(1,6000/Math.max(im.width,im.height)), c=ctx2(im.width*k,im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); IMGSRC=c; IMGCACHE={k:'',c:null}; URL.revokeObjectURL(u); $('imgName').textContent=f.name+' · '+im.width+' × '+im.height+' px'; draw(); };
+  im.onerror=function(){ $('imgName').textContent='Could not open that file. Try a PNG or JPG.'; }; im.src=u; });
+$('imgBg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; IMGBG=b.dataset.v; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); draw(); });
+$('imgTol').addEventListener('input',function(){ $('imgTolV').textContent=this.value; }); $('imgTol').addEventListener('change',function(){ draw(); });
+$('pvbg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; PV=b.dataset.v; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); draw(); });
+function setTheme(t3){ document.documentElement.setAttribute('data-theme',t3); try{ localStorage.setItem('ttPfTheme',t3); }catch(e){} $('theme').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.v===t3?'true':'false'); }); }
+$('theme').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setTheme(b.dataset.v); });
+(function(){ var t4=null; try{ t4=localStorage.getItem('ttPfTheme'); }catch(e){} if(t4!=='light'&&t4!=='dark') t4=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; setTheme(t4); })();
+window.TTPF={full:full,fullQuote:fullQuote}; // used by the Store Builder
+};
+</script>
+
+
+<script>
+(function(){
+  var st=document.getElementById('st'); st.textContent='Loading the verse finder…';
+  function grab(t){ var k=t.indexOf('window.__VERSES_DATA='); if(k<0) throw new Error('no data'); var s=k+'window.__VERSES_DATA='.length, d=0, q=false, e=false;
+    for(var i=s;i<t.length;i++){ var c=t.charCodeAt(i); if(q){ if(e) e=false; else if(c===92) e=true; else if(c===34) q=false; continue; }
+      if(c===34) q=true; else if(c===123) d++; else if(c===125){ d--; if(d===0) return JSON.parse(t.slice(s,i+1)); } } throw new Error('bad data'); }
+  fetch('/index.html',{cache:'force-cache'}).then(function(r){ return r.text(); }).then(function(t){ var css=''; ['TTAnton','TTCinzel'].forEach(function(f){ var k=t.indexOf("@font-face{font-family:'"+f+"'"); if(k>-1){ var e=t.indexOf('}',t.indexOf("format('woff2')",k)); css+=t.slice(k,e+1); } }); var sty=document.createElement('style'); sty.textContent=css; document.head.appendChild(sty); var v=grab(t); return (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('100px TTAnton'),document.fonts.load('700 26px TTCinzel')]).catch(function(){}):Promise.resolve()).then(function(){ return v; }); }).then(function(v){ st.textContent=''; __ttPF(v.VI,v.VT); })
+    .catch(function(){ st.className='status err'; st.textContent='Could not load the verse list. Refresh the page.'; __ttPF({w:{},s:{},c:{}},{}); });
+})();
+</script>
+<script>/* Enter in a text box never downloads: it just applies what you typed */(function(){ var f=document.getElementById("f"); if(!f) return; f.addEventListener("keydown",function(e){ var t=e.target; if(e.key==="Enter" && t && t.tagName==="INPUT" && !/^(submit|button|checkbox|radio|file)$/.test(t.type)){ e.preventDefault(); try{ t.dispatchEvent(new Event("change",{bubbles:true})); }catch(x){} t.blur(); } },true); })();</script>
+<script>/* Upload & edit: stays right here in the Print File Maker (Customer image) */(function(){ var b=document.getElementById("upEdit"); if(!b) return; b.addEventListener("click",function(){ var m=document.querySelector("#mode button[data-v=image]"); if(m && m.getAttribute("aria-pressed")!=="true") m.click(); var f=document.getElementById("imgFile"); if(f){ f.scrollIntoView({block:"center"}); f.click(); } }); })();</script>
+<script src="rename.js?v=3"></script>
+<script src="theme-pack.js?v=3" defer></script></body></html>

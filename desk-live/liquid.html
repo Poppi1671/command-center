@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>3G's Liquid Design Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--lq-bg);color:var(--lq-ink);font:16px/1.6 var(--lq-sans)}
+.wrap{max-width:var(--lq-max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-bottom:var(--lq-hair)}
+.top a{color:var(--lq-mark);font-weight:700;text-decoration:none}
+.top .sp{flex:1}
+section{padding-block:var(--lq-section-s);border-bottom:var(--lq-hair)}
+h1.lq-h{font-size:clamp(38px,7vw,var(--lq-fs-display));line-height:1.05;margin:10px 0 14px}
+h2.lq-h{font-size:clamp(28px,4.4vw,var(--lq-fs-h2));line-height:1.15;margin:6px 0 10px}
+h3.lq-h{font-size:var(--lq-fs-h3);margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--lq-mute)}
+.grid{display:grid;gap:var(--lq-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.grid2{display:grid;gap:var(--lq-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.grid>*,.grid2>*{min-width:0}
+.sw{border:var(--lq-hair);border-radius:var(--lq-r);overflow:hidden;background:var(--lq-card)}
+.sw i{display:block;height:64px;border-bottom:var(--lq-hair)}
+.sw div{padding:10px 12px;font-size:13.5px}
+.sw b{display:block;font-size:14px}
+.sw code{font-size:12.5px;color:var(--lq-mute)}
+.copy{font:700 12px var(--lq-sans);border:var(--lq-hair);background:var(--lq-card);color:var(--lq-ink);border-radius:var(--lq-pill);padding:3px 10px;cursor:pointer;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.scale div{display:flex;gap:14px;align-items:baseline;border-bottom:var(--lq-hair);padding:8px 0;flex-wrap:wrap}
+.scale small{width:150px;flex:none;color:var(--lq-mute);font-size:13px;font-variant-numeric:tabular-nums}
+.box{background:var(--lq-w-gold);border:1px dashed var(--lq-gold);border-radius:4px;height:22px}
+.do,.dont{border-radius:var(--lq-r);padding:16px 18px;border:var(--lq-hair);background:var(--lq-card)}
+.do h4{color:var(--lq-buy);margin:0 0 6px}.dont h4{color:var(--lq-red);margin:0 0 6px}
+.do ul,.dont ul{margin:0;padding-left:18px}
+.src{border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);padding:var(--lq-pad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mini{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:var(--lq-hair);border-radius:var(--lq-pill);padding:2px 10px 2px 3px;background:var(--lq-bg)}
+.mini i{width:18px;height:18px;border-radius:50%;border:var(--lq-hair);display:inline-block}
+.hero-demo{border-radius:var(--lq-r);overflow:hidden;border:var(--lq-hair)}
+.hero-demo .in{padding:clamp(18px,4vw,40px)}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:18px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:520px;overflow:auto;margin:0}
+.steps{counter-reset:s;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.steps li{list-style:none;border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);padding:18px}
+.steps li::before{counter-increment:s;content:"Step " counter(s);display:block;font:700 11px var(--lq-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--lq-mark);margin-bottom:6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toc a{font:700 13px var(--lq-sans);color:var(--lq-ink);text-decoration:none;border:var(--lq-hair);border-radius:var(--lq-pill);padding:5px 12px;background:var(--lq-card)}
+.files li{margin:4px 0}
+.files a{color:var(--lq-mark);font-weight:700}
+dialog.lq-modal{padding:var(--lq-pad)}
+dialog::backdrop{background:rgba(20,17,13,.45)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lq-ink);color:var(--lq-bg);padding:10px 16px;border-radius:var(--lq-pill);font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/desk/">&larr; Command Center</a><a href="/desk/factory.html">Site Factory</a><span class="sp"></span><span class="mute" style="font-size:13px">3G's Web Solutions · web creation only</span></div>
+</div>
+
+<header class="lq-hero" aria-label="3G's Liquid">
+  <div class="wrap"><div class="lq-scrim">
+    <div class="lq-eyebrow">3G's Web Solutions · Site Factory design system</div>
+    <h1 class="lq-h">3G's Liquid. <em style="color:var(--lq-mark)">Every tool</em> in one place.</h1>
+    <p class="mute">The tokens, components, rules and Claude prompt behind the Liquid design style in the Site Factory. Command Center colors. Green only for buy buttons, gold for every other button.</p>
+    <div class="row"><a class="lq-btn" href="/desk/factory.html">Build a Liquid site</a><a class="lq-btn lq-btn--line" href="#prompt">Copy the Claude prompt</a></div>
+  </div></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="On this page">
+  <a href="#use">How to use</a><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing</a><a href="#shape">Shape and motion</a><a href="#comp">Components</a><a href="#rules">Rules</a><a href="#sources">Source styles</a><a href="#prompt">Claude prompt</a><a href="#files">Files</a>
+</nav>
+
+<section id="use">
+  <div class="lq-eyebrow">How to use</div>
+  <h2 class="lq-h">Build a Liquid client site in the Site Factory</h2>
+  <ol class="steps">
+    <li><b>Open the Site Factory</b> and pick the lead, the tier (Regular or Top tier) and the trade, like always.</li>
+    <li><b>Design style:</b> pick <b>3G's Liquid · light</b> or <b>3G's Liquid · dark</b>. The preview changes right away.</li>
+    <li><b>Build preview</b>, text the link, and publish after they say yes. The Liquid look is saved with the site.</li>
+  </ol>
+  <p class="mute" style="margin-top:14px">Liquid sets its own fonts (Noto Serif headlines, Manrope text), so the Font style picker is skipped when Liquid is on. House look keeps the template exactly as it was.</p>
+</section>
+
+<section id="color">
+  <div class="lq-eyebrow">Tokens · color</div>
+  <h2 class="lq-h">Command Center colors</h2>
+  <p class="mute">Neutrals carry the page. Gold is the brand. Green means buy. Red and amber are for status only. Tap a value to copy it.</p>
+  <h3 class="lq-h" style="margin-top:18px">Neutrals</h3>
+  <div class="grid" data-sw="--lq-bg:Page background:#FBF6EE|--lq-card:Card:#FFFFFF|--lq-ink:Ink (text):#1B1714|--lq-mute:Muted text:#6B6158|--lq-line:Hairline:#E7DDCF"></div>
+  <h3 class="lq-h" style="margin-top:22px">Brand and status (the only accents)</h3>
+  <div class="grid" data-sw="--lq-gold:Brand gold · every non-buy button:#C9A24E|--lq-gold-hi:Gold highlight:#F3D27A|--lq-mark:Deep gold · eyebrows and links:#A8812F|--lq-buy:Buy green · buy and submit only:#15803D|--lq-red:Red · errors:#B91C1C|--lq-amber:Amber · warnings:#B45309"></div>
+  <h3 class="lq-h" style="margin-top:22px">Washes (chips and status backgrounds)</h3>
+  <div class="grid" data-sw="--lq-w-gold:Gold wash:#FBF1DC|--lq-w-green:Green wash:#E8F5EC|--lq-w-red:Red wash:#FBEAEA|--lq-w-amber:Amber wash:#FDF0E3"></div>
+  <h3 class="lq-h" style="margin-top:22px">The liquid gradient</h3>
+  <p class="mute">Liquid gold: highlight gold, sand, brand gold and amber, soft and blurred, slowly moving. Use it on the hero or one section wash only. Never on buttons, cards or text.</p>
+  <div class="hero-demo"><div class="lq-hero" style="padding:0"><div class="in"><div class="lq-scrim" style="max-width:520px"><div class="lq-eyebrow">Hero band</div><h3 class="lq-h" style="font-size:32px">Text always sits on a scrim.</h3><a class="lq-btn" href="#comp">Gold action</a></div></div></div></div>
+</section>
+
+<section id="type">
+  <div class="lq-eyebrow">Tokens · type</div>
+  <h2 class="lq-h">Noto Serif headlines, Manrope for everything else</h2>
+  <p class="mute">Scale ratio 1.2 from 15px. Headlines are regular weight with -0.04em tracking. Eyebrows are 11px caps with 0.06em tracking.</p>
+  <div class="scale">
+    <div><small>Display · 77px</small><span class="lq-h" style="font-size:clamp(40px,8vw,77px);line-height:1">Built to ring.</span></div>
+    <div><small>H1 · 53.7px</small><span class="lq-h" style="font-size:clamp(34px,6vw,53.7px)">Kind, gentle, on time.</span></div>
+    <div><small>H2 · 37.3px</small><span class="lq-h" style="font-size:37.3px">Everything in one office.</span></div>
+    <div><small>H3 · 25.9px</small><span class="lq-h" style="font-size:25.9px">Cleanings and checkups</span></div>
+    <div><small>H4 · 21.6px Manrope</small><span style="font:700 21.6px var(--lq-sans)">Same-day callbacks</span></div>
+    <div><small>Body · 18px Manrope</small><span style="font-size:18px">We call you back the same business day.</span></div>
+    <div><small>Small · 15px</small><span style="font-size:15px">Open Monday to Friday, 9 to 5.</span></div>
+    <div><small>Eyebrow · 11px caps</small><span class="lq-eyebrow">Request a visit</span></div>
+  </div>
+</section>
+
+<section id="space">
+  <div class="lq-eyebrow">Tokens · spacing</div>
+  <h2 class="lq-h">4px base, generous whitespace</h2>
+  <div class="scale">
+    <div><small>4px · --lq-1</small><div class="box" style="width:4px"></div></div>
+    <div><small>8px · --lq-2</small><div class="box" style="width:8px"></div></div>
+    <div><small>14px · element gap</small><div class="box" style="width:14px"></div></div>
+    <div><small>18px · element gap</small><div class="box" style="width:18px"></div></div>
+    <div><small>28px · card padding</small><div class="box" style="width:28px"></div></div>
+    <div><small>46px · section (small)</small><div class="box" style="width:46px"></div></div>
+    <div><small>80px · section</small><div class="box" style="width:80px"></div></div>
+    <div><small>1200px · content max</small><span class="mute">Content never runs wider than 1200px.</span></div>
+  </div>
+</section>
+
+<section id="shape">
+  <div class="lq-eyebrow">Tokens · shape and motion</div>
+  <h2 class="lq-h">Pill or 7px. Hairlines, never shadows.</h2>
+  <div class="grid2">
+    <div class="lq-card"><h3 class="lq-h">Radius</h3><p>Buttons and tags: <b>75px pill</b>. Cards and inputs: <b>7px</b>. Nothing in between.</p><div class="row"><span class="lq-chip lq-chip--gold">Pill tag</span><span style="display:inline-block;width:70px;height:40px;border:var(--lq-hair);border-radius:7px"></span></div></div>
+    <div class="lq-card"><h3 class="lq-h">Borders</h3><p>1px hairline in the line color. <b>No box shadows anywhere.</b></p></div>
+    <div class="lq-card"><h3 class="lq-h">Motion</h3><p>Easing <code>cubic-bezier(0.19, 1, 0.22, 1)</code>. 0.8s for movement, 0.4s for color. Turned off for anyone who asks their device to reduce motion.</p><button class="lq-btn lq-btn--line" type="button" id="motionDemo">Watch the easing</button></div>
+  </div>
+</section>
+
+<section id="comp">
+  <div class="lq-eyebrow">Components</div>
+  <h2 class="lq-h">Every piece, ready to use</h2>
+  <div class="grid2">
+    <div class="lq-card"><h3 class="lq-h">Buttons</h3><p class="mute">Gold for every action. Green only for buy, checkout, pay or the final submit.</p><div class="row"><a class="lq-btn" href="#comp">Request a visit</a><a class="lq-btn lq-btn--line" href="#comp">See services</a><a class="lq-btn lq-btn--buy" href="#comp">Buy now</a></div><p class="mute" style="margin-top:10px;font-size:13px"><code>.lq-btn</code> · <code>.lq-btn--line</code> · <code>.lq-btn--buy</code></p></div>
+    <div class="lq-card"><h3 class="lq-h">Chips and status</h3><p class="mute">A wash with matching accent text.</p><div class="row"><span class="lq-chip lq-chip--gold">New</span><span class="lq-chip lq-chip--green">Paid</span><span class="lq-chip lq-chip--amber">Pending</span><span class="lq-chip lq-chip--red">Failed</span></div></div>
+    <div class="lq-card"><h3 class="lq-h">Inputs</h3><label for="dName" style="font-weight:700;font-size:14px">Your name</label><input id="dName" class="lq-input" placeholder="Jordan Lee" style="margin:6px 0 10px"><label for="dSel" style="font-weight:700;font-size:14px">Service</label><select id="dSel" class="lq-input" style="margin-top:6px"><option>Cleanings and checkups</option><option>Whitening</option></select></div>
+    <div class="lq-card"><h3 class="lq-h">Card</h3><div class="lq-eyebrow">Most asked for</div><p style="margin-top:6px"><b>Exam, X-rays and cleaning</b><br><span class="mute">Your full first visit, one simple price.</span></p><a class="lq-btn" href="#comp">Request a visit</a></div>
+    <div class="lq-card"><h3 class="lq-h">Navigation</h3><div class="lq-nav"><b class="lq-h" style="font-size:18px">Your Business</b><a href="#comp">Services</a><a href="#comp">Hours</a></div></div>
+    <div class="lq-card"><h3 class="lq-h">Tabs</h3><div class="lq-tabs" role="tablist"><button class="lq-tab" role="tab" aria-selected="true" id="t1">Overview</button><button class="lq-tab" role="tab" aria-selected="false" id="t2">Pricing</button><button class="lq-tab" role="tab" aria-selected="false" id="t3">FAQ</button></div><p id="tabOut" class="mute" style="margin-top:10px">Overview: what the business does, in one line.</p></div>
+    <div class="lq-card" style="overflow-x:auto"><h3 class="lq-h">Table</h3><table class="lq-table"><thead><tr><th>Day</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>Monday</td><td>9 am to 5 pm</td><td><span class="lq-chip lq-chip--green">Open</span></td></tr><tr><td>Saturday</td><td>Closed</td><td><span class="lq-chip lq-chip--amber">Closed</span></td></tr></tbody></table></div>
+    <div class="lq-card"><h3 class="lq-h">Modal</h3><p class="mute">Flat panel, hairline border, 7px corners.</p><button class="lq-btn lq-btn--line" type="button" id="openModal">Open the modal</button></div>
+  </div>
+  <dialog class="lq-modal" id="demoModal" aria-labelledby="mTitle"><h3 class="lq-h" id="mTitle">Request a visit</h3><p class="mute">We call you back the same business day.</p><div class="row"><button class="lq-btn lq-btn--buy" type="button" id="mOk">Send my request</button><button class="lq-btn lq-btn--line" type="button" id="mClose">Close</button></div></dialog>
+</section>
+
+<section id="rules">
+  <div class="lq-eyebrow">Rules</div>
+  <h2 class="lq-h">Do and don't</h2>
+  <div class="grid2">
+    <div class="do"><h4>Do</h4><ul>
+      <li>One liquid hero per page. Keep the rest flat and neutral.</li>
+      <li>Left-align body text. Let the words lead, with generous whitespace.</li>
+      <li>Green only on buy, checkout, pay and the final submit button.</li>
+      <li>Gold on every other button.</li>
+      <li>Put text over the gradient only on a scrim.</li>
+      <li>Use real photos for products and people.</li>
+      <li>Meet WCAG AA contrast in both light and dark.</li>
+    </ul></div>
+    <div class="dont"><h4>Don't</h4><ul>
+      <li>No box shadows anywhere.</li>
+      <li>No gradient on buttons, cards or text.</li>
+      <li>No radius between 7px and the 75px pill.</li>
+      <li>No new accent hues beyond gold, green, red and amber.</li>
+      <li>Never put body text directly on the gradient.</li>
+      <li>Never copy another brand's look one to one.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="lq-eyebrow">Source styles</div>
+  <h2 class="lq-h">Where Liquid came from</h2>
+  <p class="mute">Two "liquid" styles from Refero Styles (styles.refero.design, a gallery of 2,000+ site design systems). We kept their structure and set our own Command Center colors on it, so 3G's sites never copy another brand. Their original values are listed for reference only.</p>
+  <div class="grid2">
+    <div class="src">
+      <div class="lq-eyebrow">A · monopo saigon</div><h3 class="lq-h">Liquid iridescence behind editorial silence</h3>
+      <div class="chips" data-mini="#000000 Obsidian|#181818 Inkstone|#636363 Slate Pill|#6d6d6d Felt Gray|#808080 Pewter|#9a9a9a Ash Mist|#ffffff Paper"></div>
+      <p><b>Palette:</b> strictly grayscale. Color only in one iridescent hero gradient (green into amber into oxblood), as media.</p>
+      <p><b>Type:</b> Roobert 300/400/600 (fallback Inter or Söhne), Raleway 400 for rare heading accents, system-ui for fine print. Scale 1.2 from 15px. Display 225px/400, line-height 1.25 (0.70 to 0.76 on big sizes). Heading 78px/300, subheading 45px, label 11px.</p>
+      <p><b>Spacing:</b> 4px base, max width 1078px, section gap 46px, card padding 34px, element gap 14px.</p>
+      <p><b>Shape:</b> buttons and tags 75px pill, everything else 0px. No shadows, 1px hairlines.</p>
+      <p><b>Motion:</b> cubic-bezier(0.19, 1, 0.22, 1), 0.8 to 1.25s.</p>
+      <p><b>Do:</b> one iridescent hero per page, left-aligned body, text-dominant. <b>Don't:</b> chromatic UI color, gradients on controls, radius between 1px and 74px, weights 600+ above 45px.</p>
+      <p class="mute" style="font-size:13px">styles.refero.design/style/3e52dd36-6ab1-48c6-bc40-47ef6d33abc2</p>
+    </div>
+    <div class="src">
+      <div class="lq-eyebrow">B · Vetric</div><h3 class="lq-h">Iridescent prism refracting clarity</h3>
+      <div class="chips" data-mini="#090a1e Midnight Ink|#222222 Carbon Nav|#c3dae3 Mist Blue|#e0e0e0 Ash Border|#ffffff Paper White|#2969ff Prism blue|#f75cc3 Prism pink|#ffd363 Prism yellow|#5ab040 Prism green|#e5f5ff Sky|#eaffed Mint|#fff3fb Blush|#fffdea Cream"></div>
+      <p><b>Palette:</b> Midnight Ink for text and the main button, four prism accents, four matching washes.</p>
+      <p><b>Type:</b> Noto Serif 400/500 headlines (77px display, -0.05em to -0.04em). Manrope 400 to 700 for UI and body (18px body, 11px eyebrow caps, 0.06em tracking).</p>
+      <p><b>Spacing:</b> 4px base, max width 1200px, section gap 80px, card padding 28px, element gap 14 to 18px.</p>
+      <p><b>Shape:</b> cards, badges and buttons 7px; feature cards 24.5px. No shadows, 1px borders.</p>
+      <p><b>Do:</b> gradient only as a section wash, pastel washes keyed to accents, one icon color. <b>Don't:</b> shadows, 9999px buttons, a fifth hue, body text on gradient without a scrim.</p>
+      <p class="mute" style="font-size:13px">styles.refero.design/style/d51a3a30-965c-427e-9e40-ff177786889f</p>
+    </div>
+    <div class="src">
+      <div class="lq-eyebrow">C · 3G's Liquid (what we built)</div><h3 class="lq-h">A's structure, B's type, our colors</h3>
+      <p>Neutral interface with one moving liquid hero, pill buttons and patient easing, from A. Noto Serif and Manrope, 7px cards and the 1200px grid, from B. Command Center colors instead of either palette, and Robert's button rule: green for buy, gold for everything else. Every value is a CSS variable, so the Command Center can theme it.</p>
+      <p><b>More liquid styles in the gallery (not pulled yet):</b> Liquid Death, Deta Surf, Lusion, Martin Laxenaire, Vivid+Co. With the Refero connector added to Claude, any of the 2,000+ styles can be pulled on demand and turned into a 3G's version.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="lq-eyebrow">Claude prompt</div>
+  <h2 class="lq-h">Apply Liquid to any 3G's build</h2>
+  <p class="mute">Paste this into Claude when you want it to restyle a 3G's site or tool with Liquid. It already carries our colors and button rules.</p>
+  <div class="row" style="margin-bottom:10px"><button class="lq-btn" type="button" id="copyPrompt">Copy the prompt</button></div>
+<pre id="promptText">You are working on a 3G's Web Solutions website or tool. Apply the "3G's Liquid" visual system. First read the existing code and report the stack, the current theme or token files, and the main layout components. Do not break existing behavior or data flows. Make changes in small steps and show a diff summary after each.
+
+1. Design tokens. Create or update one central token file (CSS variables, plus Tailwind theme mapping if Tailwind is used):
+   - Neutrals (Command Center colors): --lq-bg #FBF6EE, --lq-card #FFFFFF, --lq-ink #1B1714, --lq-mute #6B6158, --lq-line #E7DDCF. Dark mode: --lq-bg #14110D, --lq-card #1E1A15, --lq-ink #F5EBDA, --lq-mute #B9AE9C, --lq-line #3A3229.
+   - Accents (use only these): brand gold --lq-gold #C9A24E (every non-buy button), deep gold --lq-mark #A8812F (eyebrows, links), buy green --lq-buy #15803D (ONLY buy, checkout, pay and final submit buttons), red --lq-red #B91C1C and amber --lq-amber #B45309 (status only). Washes: gold #FBF1DC, green #E8F5EC, red #FBEAEA, amber #FDF0E3.
+   - Gradient --lq-liquid: sweeping highlight gold #F3D27A, sand #E7C9A0, brand gold #C9A24E and amber #B45309 over cream, soft and blurred. Use only on the hero or one section wash, never on buttons, cards or text.
+   - Type: Manrope for UI and body (16-18px body, 11px uppercase eyebrow with 0.06em tracking), Noto Serif 400 for large headlines with -0.04em tracking. Scale ratio 1.2 from 15px.
+   - Spacing: 4px base; card padding 28px; element gap 14-18px; section gap 46-80px; content max width 1200px.
+   - Radius: buttons and tags pill (75px); cards 7px; inputs 7px. Nothing in between.
+   - Motion: cubic-bezier(0.19, 1, 0.22, 1), 0.8s for transforms, 0.4s for color.
+   - No box-shadows anywhere. Use 1px hairline borders.
+2. Components. Restyle buttons (gold pill for every action; outline pill for secondary; green pill only for buy/checkout/pay/final submit), cards, inputs, badges and status chips (wash plus matching accent text), nav, tables, modals and tabs. One icon color at a time.
+3. Layout. Add a single liquid-gradient hero band to the page header with a serif headline and a clear primary action. Keep the rest of the interface flat and neutral, left-aligned, with generous whitespace. Use real photos only.
+4. Accessibility. Meet WCAG AA contrast in light and dark; never put body text on the gradient without a scrim; respect prefers-reduced-motion by disabling the gradient animation.
+5. Deliver: the token file, updated components, a short style guide page showing every token and component, and a list of any files you could not safely change.
+Ask me before changing any data logic, routes or auth.</pre>
+</section>
+
+<section id="files">
+  <div class="lq-eyebrow">Files</div>
+  <h2 class="lq-h">What powers Liquid</h2>
+  <ul class="files">
+    <li><a href="liquid/liquid-tokens.css">liquid-tokens.css</a>: the central token file and the <code>lq-</code> components.</li>
+    <li><a href="liquid/liquid-site.css">liquid-site.css</a>: the layer the Site Factory adds to Regular and Top tier sites when Liquid is picked.</li>
+    <li><a href="liquid/tailwind.liquid.js">tailwind.liquid.js</a>: the same tokens as a Tailwind theme, for builds that use Tailwind.</li>
+    <li><b>Site Factory</b> (<code>/desk/factory.html</code>): new Design style picker. The choice is saved with each site.</li>
+  </ul>
+  <h3 class="lq-h" style="margin-top:18px">Not changed, on purpose</h3>
+  <ul class="files">
+    <li>Site Factory data, routes and sign-in: unchanged.</li>
+    <li>The server side of the Site Factory (<code>sitefactory.php</code>): unchanged. Liquid is added in the page before saving.</li>
+    <li>Sites already built: unchanged until they are rebuilt with Liquid picked.</li>
+    <li>The Command Center's own look: unchanged. Liquid is for client web creation only.</li>
+  </ul>
+</section>
+<p class="mute" style="padding-block:24px;font-size:13px">3G's Web Solutions · (877) 864-3748 · Built for 3G's web creation only.</p>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+  var D=document;
+  function toast(t){var el=D.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(function(){el.hidden=true},1600)}
+  function copy(text,ok){try{navigator.clipboard.writeText(text).then(function(){toast(ok)},function(){toast('Select the text and copy it')})}catch(e){toast('Select the text and copy it')}}
+  [].forEach.call(D.querySelectorAll('[data-sw]'),function(g){
+    g.innerHTML=g.getAttribute('data-sw').split('|').map(function(x){var p=x.split(':');return '<div class="sw"><i style="background:var('+p[0]+')"></i><div><b>'+p[1]+'</b><code>'+p[0]+'</code><br><code>'+p[2]+'</code><br><button class="copy" type="button" data-c="'+p[2]+'">Copy '+p[2]+'</button></div></div>'}).join('')});
+  [].forEach.call(D.querySelectorAll('[data-mini]'),function(g){
+    g.innerHTML=g.getAttribute('data-mini').split('|').map(function(x){var i=x.indexOf(' ');return '<span class="mini"><i style="background:'+x.slice(0,i)+'"></i>'+x.slice(i+1)+' '+x.slice(0,i)+'</span>'}).join('')});
+  D.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.copy');if(c)copy(c.getAttribute('data-c'),'Copied '+c.getAttribute('data-c'))});
+  D.getElementById('copyPrompt').addEventListener('click',function(){copy(D.getElementById('promptText').textContent,'Prompt copied')});
+  var out={t1:'Overview: what the business does, in one line.',t2:'Pricing: simple, clear prices before anything starts.',t3:'FAQ: the five questions people ask most.'};
+  [].forEach.call(D.querySelectorAll('.lq-tab'),function(t){t.addEventListener('click',function(){[].forEach.call(D.querySelectorAll('.lq-tab'),function(x){x.setAttribute('aria-selected',x===t?'true':'false')});D.getElementById('tabOut').textContent=out[t.id]})});
+  var m=D.getElementById('demoModal');
+  D.getElementById('openModal').addEventListener('click',function(){if(m.showModal)m.showModal();else m.setAttribute('open','')});
+  D.getElementById('mClose').addEventListener('click',function(){m.close?m.close():m.removeAttribute('open')});
+  D.getElementById('mOk').addEventListener('click',function(){m.close?m.close():m.removeAttribute('open');toast('Demo only. Nothing was sent.')});
+  var md=D.getElementById('motionDemo');md.addEventListener('click',function(){md.style.transform=md.style.transform?'':'translateX(40px)'});
+})();
+</script>
+</body>
+</html>

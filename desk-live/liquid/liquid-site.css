@@ -1,0 +1,99 @@
+/* 3G's Liquid · site layer for the Site Factory (12/1/2026)
+   Applied when a site is built with Design style = 3G's Liquid. Sets html[data-lq="light"|"dark"].
+   Colors: Command Center palette. Buttons follow Robert's rule: buy/submit = green, every other button = gold.
+   Structure from the Liquid kit: one liquid hero, pill buttons, 7px cards and inputs, 1px hairlines, no shadows,
+   Noto Serif headlines (-0.04em), Manrope UI, 11px eyebrow caps (0.06em), easing cubic-bezier(0.19,1,0.22,1). */
+html[data-lq]{
+  --lq-gold:#C9A24E;--lq-mark:#A8812F;--lq-buy:#15803D;--lq-buy-ink:#fff;--lq-red:#B91C1C;--lq-amber:#B45309;
+  --lq-serif:"Noto Serif",Georgia,"Times New Roman",serif;--lq-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lq-ease:cubic-bezier(0.19,1,0.22,1);--lq-pill:75px;--lq-r:7px;--lq-max:1200px;--lq-pad:28px;--lq-gap:16px;
+  --lq-liquid:radial-gradient(60% 80% at 12% 20%,#F3D27A 0%,rgba(243,210,122,0) 60%),radial-gradient(55% 70% at 85% 15%,#E7C9A0 0%,rgba(231,201,160,0) 60%),radial-gradient(70% 90% at 70% 90%,#C9A24E 0%,rgba(201,162,78,0) 62%),radial-gradient(50% 60% at 25% 95%,#B45309 0%,rgba(180,83,9,0) 60%),linear-gradient(120deg,#FBF6EE,#F5EBDA 45%,#E9D3A6)}
+html[data-lq="light"]{
+  --lq-bg:#FBF6EE;--lq-card:#FFFFFF;--lq-ink:#1B1714;--lq-mute:#6B6158;--lq-line:#E7DDCF;--lq-scrim:rgba(251,246,238,.86);
+  --lq-w-gold:#FBF1DC;--lq-w-green:#E8F5EC;--lq-w-red:#FBEAEA;--lq-w-amber:#FDF0E3;color-scheme:light;
+  /* Regular template variables */
+  --cream:#FBF6EE;--cream2:#F5EBDA;--paper:#FFFFFF;--ink:#1B1714;--navy:#1B1714;--gold:#C9A24E;--gold2:#A8812F;--green:#15803D;--muted:#6B6158;--line:#E7DDCF;--sh:none}
+html[data-lq="dark"]{
+  --lq-bg:#14110D;--lq-card:#1E1A15;--lq-ink:#F5EBDA;--lq-mute:#B9AE9C;--lq-line:#3A3229;--lq-scrim:rgba(20,17,13,.78);--lq-buy:#1B7F3B;
+  --lq-w-gold:#2A2318;--lq-w-green:#14291B;--lq-w-red:#2C1616;--lq-w-amber:#2C1E12;color-scheme:dark;
+  --lq-liquid:radial-gradient(60% 80% at 12% 20%,rgba(243,210,122,.55) 0%,rgba(243,210,122,0) 60%),radial-gradient(55% 70% at 85% 15%,rgba(201,162,78,.45) 0%,rgba(201,162,78,0) 60%),radial-gradient(70% 90% at 70% 90%,rgba(180,83,9,.5) 0%,rgba(180,83,9,0) 62%),radial-gradient(50% 60% at 25% 95%,rgba(168,129,47,.55) 0%,rgba(168,129,47,0) 60%),linear-gradient(120deg,#14110D,#1E1A15 45%,#2A2318);
+  --cream:#14110D;--cream2:#1E1A15;--paper:#1E1A15;--ink:#F5EBDA;--navy:#F5EBDA;--gold:#C9A24E;--gold2:#F3D27A;--green:#1B7F3B;--muted:#B9AE9C;--line:#3A3229;--sh:none}
+/* Signature template variables (both of its own light and dark modes) */
+html[data-lq],html[data-lq].dark{--void:var(--lq-bg);--deep:var(--lq-bg);--deep2:var(--lq-card);--panel:var(--lq-card);--line:var(--lq-line);--line2:var(--lq-gold);--ice:var(--lq-gold);--gold:#C9A24E;--gold2:#F3D27A;--text:var(--lq-ink);--soft:var(--lq-ink);--mute:var(--lq-mute);--green:var(--lq-buy);--green2:var(--lq-buy);--red:var(--lq-red);--shadow:none;--f-display:var(--lq-serif);--f-body:var(--lq-sans);--d:var(--lq-serif);--b:var(--lq-sans)}
+
+/* Base */
+html[data-lq] body{background:var(--lq-bg)!important;color:var(--lq-ink);font-family:var(--lq-sans)!important;font-size:17px;line-height:1.6}
+html[data-lq] *{box-shadow:none!important;text-shadow:none!important}
+html[data-lq] h1,html[data-lq] h2,html[data-lq] h3{font-family:var(--lq-serif)!important;font-weight:400!important;letter-spacing:-.04em;color:var(--lq-ink);text-wrap:balance}
+html[data-lq] h4,html[data-lq] h5{font-family:var(--lq-sans)!important;font-weight:700}
+html[data-lq] em.g,html[data-lq] .g{color:var(--lq-mark)!important;-webkit-text-fill-color:var(--lq-mark)!important;background:none!important;font-style:italic}
+html[data-lq="dark"] em.g,html[data-lq="dark"] .g{color:#F3D27A!important;-webkit-text-fill-color:#F3D27A!important}
+html[data-lq] p,html[data-lq] li{color:inherit}
+html[data-lq] .lead,html[data-lq] .muted{color:var(--lq-mute)!important}
+html[data-lq] .eb,html[data-lq] .eyebrow{font:700 11px/1.4 var(--lq-sans)!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--lq-mark)!important}
+html[data-lq="dark"] .eb,html[data-lq="dark"] .eyebrow{color:#F3D27A!important}
+html[data-lq] .in{max-width:var(--lq-max)}
+html[data-lq] a,html[data-lq] button,html[data-lq] .btn,html[data-lq] .card{transition:transform .8s var(--lq-ease),background-color .4s var(--lq-ease),color .4s var(--lq-ease),border-color .4s var(--lq-ease)}
+html[data-lq] :focus-visible{outline:3px solid var(--lq-gold)!important;outline-offset:3px}
+
+/* Buttons: pill. Gold for everything, green only for buy/submit actions. */
+html[data-lq] body .btn.btn{border-radius:var(--lq-pill)!important;background:var(--lq-gold)!important;background-image:none!important;color:#1B1714!important;border:1px solid var(--lq-gold)!important;font:700 15px/1.2 var(--lq-sans)!important;letter-spacing:0}
+html[data-lq] body .btn.btn.line{background:transparent!important;color:var(--lq-ink)!important;border:1px solid var(--lq-gold)!important}
+html[data-lq] body .btn.btn:hover{transform:translateY(-1px)}
+html[data-lq] body .btn.btn[type="submit"],html[data-lq] body .btn.btn.green,html[data-lq] body .btn.btn.buy,html[data-lq] body #bookBtn.btn,html[data-lq] body .go.buy,html[data-lq] body [data-buy]{background:var(--lq-buy)!important;border-color:var(--lq-buy)!important;color:var(--lq-buy-ink)!important}
+
+/* Cards, panels, forms: 7px, hairline, flat */
+html[data-lq] .card,html[data-lq] .fcard,html[data-lq] .vcard,html[data-lq] .qpanel,html[data-lq] .rate,html[data-lq] .pcard,html[data-lq] .plan,html[data-lq] .item,html[data-lq] .shot,html[data-lq] .form,html[data-lq] details{border-radius:var(--lq-r)!important;border:1px solid var(--lq-line)!important;background:var(--lq-card)!important;color:var(--lq-ink)}
+html[data-lq] .card img,html[data-lq] .shot img{border-radius:var(--lq-r) var(--lq-r) 0 0}
+html[data-lq] .card>div,html[data-lq] .fcard{padding:var(--lq-pad)}
+html[data-lq] input,html[data-lq] select,html[data-lq] textarea{border-radius:var(--lq-r)!important;border:1px solid var(--lq-line)!important;background:var(--lq-card)!important;color:var(--lq-ink)!important;font-family:var(--lq-sans)!important}
+html[data-lq] input:focus,html[data-lq] select:focus,html[data-lq] textarea:focus{border-color:var(--lq-gold)!important}
+html[data-lq] label{color:var(--lq-ink)}
+
+/* Chips, badges, stats: pastel wash + matching accent text */
+html[data-lq] .tag,html[data-lq] .badge,html[data-lq] .open{border-radius:var(--lq-pill)!important;background:var(--lq-w-gold)!important;color:var(--lq-mark)!important;border:1px solid var(--lq-line)!important;font-family:var(--lq-sans)!important}
+html[data-lq="dark"] .tag,html[data-lq="dark"] .badge,html[data-lq="dark"] .open{color:#F3D27A!important}
+html[data-lq] .dot{background:var(--lq-buy)!important}
+html[data-lq] .stats,html[data-lq] .ticks{background:var(--lq-bg)!important;border-top:1px solid var(--lq-line);border-bottom:1px solid var(--lq-line)}
+html[data-lq] .st,html[data-lq] .stat{border-radius:var(--lq-r)!important;background:var(--lq-card)!important;border:1px solid var(--lq-line)!important}
+html[data-lq] .st b,html[data-lq] .stat b,html[data-lq] .num{font-family:var(--lq-serif)!important;font-weight:400!important;color:var(--lq-ink)!important}
+
+/* Nav */
+html[data-lq] .nav{background:var(--lq-bg)!important;border-bottom:1px solid var(--lq-line)!important;backdrop-filter:none!important}
+html[data-lq] .nav a,html[data-lq] .links a{color:var(--lq-ink)!important;font-family:var(--lq-sans)!important}
+html[data-lq] .brand{font-family:var(--lq-serif)!important;color:var(--lq-ink)!important}
+
+/* Tables */
+html[data-lq] table{border-collapse:collapse}
+html[data-lq] table td,html[data-lq] table th{border-bottom:1px solid var(--lq-line)!important;padding:10px 6px;color:var(--lq-ink)}
+
+/* Sections: flat, neutral, generous */
+html[data-lq] .band,html[data-lq] .band.alt,html[data-lq] .why,html[data-lq] .visit,html[data-lq] .final,html[data-lq] .req,html[data-lq] footer{background:var(--lq-bg)!important;background-image:none!important;color:var(--lq-ink)}
+html[data-lq] .band{padding-block:clamp(46px,7vw,80px)}
+html[data-lq] footer{border-top:1px solid var(--lq-line)}
+html[data-lq] footer a{color:var(--lq-mark)!important}
+
+/* THE liquid hero (one per page). Regular: the photo hero becomes a liquid band. Signature: the 3D stage gets a liquid wash. */
+html[data-lq] .scene.hero{background:var(--lq-liquid)!important;background-size:160% 160%!important;animation:lqflow 18s var(--lq-ease) infinite alternate}
+html[data-lq] .scene.hero picture,html[data-lq] .scene.hero .veil{display:none!important}
+html[data-lq] .scene.hero .copy{background:var(--lq-scrim);border:1px solid var(--lq-line);border-radius:var(--lq-r);padding:clamp(22px,4vw,40px);max-width:720px}
+html[data-lq] .scene.hero h1{font-size:clamp(40px,7vw,77px)!important;line-height:1.05}
+html[data-lq] .stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--lq-liquid);opacity:.38;mix-blend-mode:soft-light}
+html[data-lq] .sig-band{background:var(--lq-liquid)!important;background-size:160% 160%!important}
+html[data-lq] .sig-band *{color:var(--lq-ink)}
+/* Other scene sections keep their real photos, with a neutral scrim */
+html[data-lq] .scene:not(.hero) .veil{background:linear-gradient(90deg,var(--lq-scrim) 0%,var(--lq-scrim) 45%,transparent 80%)!important}
+@keyframes lqflow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){html[data-lq] .scene.hero,html[data-lq] .sig-band{animation:none!important}html[data-lq] *{transition:none!important}}
+/* Signature extras: ask card, photo frames, shaded sections, price picker */
+html[data-lq] .askcard,html[data-lq] .photo{border-radius:var(--lq-r)!important;border:1px solid var(--lq-line)!important;background:var(--lq-card)!important;color:var(--lq-ink)!important}
+html[data-lq] .askcard p{color:var(--lq-mute)!important}
+html[data-lq] .photo::after{display:none}
+html[data-lq] .shade{background:linear-gradient(180deg,var(--lq-scrim),var(--lq-bg))!important}
+html[data-lq] .final .bgimg{opacity:.18!important}
+html[data-lq] .qpanel select,html[data-lq] .fcard select,html[data-lq] .fcard textarea{background:var(--lq-card)!important;color:var(--lq-ink)!important}
+html[data-lq] .qprice{font-family:var(--lq-serif)!important;font-weight:400!important;color:var(--lq-ink)!important}
+html[data-lq] .qnote{color:var(--lq-mute)!important}
+/* Preview banner (removed on the live site) */
+html[data-lq] .sample{background:#1B1714!important;color:#F5EBDA!important}
+html[data-lq] .sample a{color:#F3D27A!important}

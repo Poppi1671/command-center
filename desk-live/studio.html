@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<script src="demo.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Studio · Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="">
+<style>
+:root{color-scheme:light;--bg:#F3EFE8;--panel:#FFFFFF;--ink:#1C1815;--mute:#7A6E60;--line:#E4DACB;--gold:#C9A24E;--gold2:#E8C473;--soft:#FBF7F0;--red:#B42318;--ok:#15803D;--warn:#B7791F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:12px;padding:12px;min-height:100vh}
+@media (max-width:1180px){.app{grid-template-columns:270px minmax(0,1fr)}.right{grid-column:1/-1}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.left,.right{grid-column:auto}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lt{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.lt button{flex:1 1 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 8px;font-weight:700;font-size:12.5px;cursor:pointer}
+.lt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;cursor:pointer;line-height:1.1}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:#a8812f;color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#F5EBDA}
+.btn.on{background:var(--gold2);border-color:var(--ink)}
+.btn.sm{padding:5px 8px;font-size:12px;border-radius:8px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+label.f{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:#fff}
+textarea{resize:vertical;min-height:54px}
+input[type=color]{width:100%;height:32px;border:1.5px solid var(--line);border-radius:9px;padding:2px;background:#fff}
+input[type=range]{width:100%}
+.row{display:flex;gap:6px;align-items:center}.row>*{flex:1}
+.hint{font-size:12px;color:var(--mute);margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-weight:700;font-size:12.5px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* stage */
+.mid{min-width:0;display:flex;flex-direction:column;gap:10px}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+.tb .sp{flex:1}
+.stagewrap{position:relative;background:#E9E3D8;border:1px solid var(--line);border-radius:14px;min-height:560px;display:grid;place-items:safe center;padding:18px 18px 44px;overflow:auto;max-height:calc(100vh - 120px);overflow:hidden}
+.board{position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.18)}
+.board .area{position:absolute;inset:0;border:1.5px dashed rgba(201,162,78,.95);pointer-events:none;z-index:5}
+.board.check{background-color:#fff!important;background-image:linear-gradient(45deg,#d9d4cc 25%,transparent 25%),linear-gradient(-45deg,#d9d4cc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9d4cc 75%),linear-gradient(-45deg,transparent 75%,#d9d4cc 75%)!important;background-size:20px 20px!important;background-position:0 0,0 10px,10px -10px,-10px 0!important}
+.dims{position:absolute;left:12px;bottom:10px;background:rgba(28,24,21,.85);color:#F5EBDA;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.modebar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#F5EBDA;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;display:none;gap:10px;align-items:center;z-index:10}
+.modebar.on{display:flex}
+.modebar .btn{padding:4px 10px}
+.drop{position:absolute;inset:0;background:rgba(201,162,78,.25);border:3px dashed var(--gold);border-radius:14px;display:none;place-items:center;font-weight:800;font-size:20px;z-index:20}
+.drop.on{display:grid}
+/* fonts / tiles */
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:330px;overflow:auto;padding-right:3px}
+.fonts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 6px;cursor:pointer;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fonts button:hover{border-color:var(--gold)}
+.fcat{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.icons button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px;cursor:pointer;aspect-ratio:1;display:grid;place-items:center}
+.icons svg{width:24px;height:24px}
+.els{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 10px}.els button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 4px 4px;cursor:pointer;font-size:10.5px;font-weight:700;color:var(--mute)}.els button:hover{border-color:var(--gold)}.els svg{width:100%;height:46px;display:block;margin-bottom:2px}
+@media (min-width:1181px){.mid{position:sticky;top:12px;align-self:start}}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tpl button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:5px;cursor:pointer;text-align:left}.tpl button span{display:block;font-size:11.5px;font-weight:700;margin-top:4px;line-height:1.2}
+.tpl{max-height:900px;overflow:auto;padding-right:3px}
+.tpl button b{display:block;font-size:13px;color:#E8C473}.tpl button span{font-size:11.5px;opacity:.85}
+.tpl button:hover{outline:2px solid var(--gold)}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.styles button{border:1px solid var(--line);border-radius:10px;padding:10px 6px;cursor:pointer;background:#2a2420;color:#fff;font-size:15px}
+/* layers */
+.layers{max-height:260px;overflow:auto}
+.ly{display:flex;align-items:center;gap:4px;padding:5px 6px;border:1px solid transparent;border-radius:8px;cursor:pointer;font-size:13px}
+.ly:hover{background:var(--soft)}
+.ly.sel{border-color:var(--gold);background:#FFF8E6}
+.ly .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly button{border:0;background:none;cursor:pointer;padding:2px 4px;font-size:13px;opacity:.75}
+.ly button:hover{opacity:1}
+/* preflight */
+.pf li{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f1eadf;font-size:13px}
+.pf ul{margin:0;padding:0}
+.pf i{font-style:normal;font-weight:900;width:18px;flex:none;text-align:center}
+.pf .ok i{color:var(--ok)}.pf .warn i{color:var(--warn)}.pf .bad i{color:var(--red)}.pf .info i{color:var(--mute)}
+.pf .fx{margin-left:auto;flex:none}
+.score{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-weight:800;margin-bottom:6px}
+.score.ok{background:#E7F6EC;color:var(--ok)}.score.warn{background:#FFF4DE;color:#8a5a00}.score.bad{background:#FDECEA;color:var(--red)}
+.ups{max-height:220px;overflow:auto;font-size:12.5px}
+.ups div{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #f1eadf}
+.status{font-size:12.5px;color:var(--mute);min-height:18px}
+.status.err{color:var(--red)}
+.sect{border-top:1px solid #f1eadf;margin-top:10px;padding-top:8px}
+.sect>b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+[hidden]{display:none!important}
+.kbd{font-size:11.5px;color:var(--mute);margin-top:6px}
+</style>
+<style id="ttStudioFix">#vGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow-x:hidden}#vGrid>*{min-width:0}#vGrid img{max-width:100%;height:auto}</style></head>
+<body>
+<div class="app">
+  <aside class="left">
+    <div class="card">
+      <div class="lt" id="ltabs" role="tablist">
+        <button data-p="size" aria-pressed="true">Size</button>
+        <button data-p="tpl" aria-pressed="false">Templates</button>
+        <button data-p="text" aria-pressed="false">Text</button>
+        <button data-p="ai" aria-pressed="false">✨ AI art</button>
+        <button data-p="pr" aria-pressed="false">📝 Prompts</button>
+        <button data-p="el" aria-pressed="false">Art library</button>
+        <button data-p="shape" aria-pressed="false">Shapes</button>
+        <button data-p="up" aria-pressed="false">Art &amp; uploads</button>
+      </div>
+      <div id="p-size">
+        <h3>What are you printing on?</h3>
+        <label class="f" for="prod">Product</label>
+        <select id="prod">
+          <option value="apparel">Tee / crewneck / hoodie</option>
+          <option value="tote">Tote bag · 12 × 12 in</option>
+          <option value="hat">Dad hat front · 3.6 × 2.4 in</option>
+          <option value="jog">Joggers pocket · 3.6 × 2.4 in</option>
+          <option value="mug">Mug 15 oz one side · 4.4 × 3 in</option>
+          <option value="mugwrap">Mug 15 oz full wrap · 8.5 × 3.5 in</option>
+          <option value="tum">Tumbler 20 oz wrap · 9.2 × 8.2 in</option>
+          <option value="sock">Socks (each) · 2.6 × 1.8 in</option>
+          <option value="custom">Custom size (sticker, banner, anything)</option>
+        </select>
+        <div id="garBox">
+          <label class="f">Garment</label><div class="seg" id="gar"><button data-v="tee" aria-pressed="true">T-shirt</button><button data-v="crew" aria-pressed="false">Crewneck</button><button data-v="hood" aria-pressed="false">Hoodie</button></div>
+          <label class="f">Placement</label><div class="seg" id="pl"><button data-v="back" aria-pressed="true">Back</button><button data-v="front" aria-pressed="false">Front</button><button data-v="chest" aria-pressed="false">Left chest</button></div>
+          <label class="f" for="gsize">Size</label>
+          <select id="gsize"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>2XL</option><option>3XL</option><option value="4XL">4XL (special order)</option><option value="5XL">5XL (special order)</option></select>
+        </div>
+        <div id="custBox" hidden><div class="grid2"><div><label class="f" for="cw">Width (in)</label><input type="number" id="cw" min="0.5" max="22" step="0.1" value="10"></div><div><label class="f" for="ch">Height (in)</label><input type="number" id="ch" min="0.5" max="40" step="0.1" value="10"></div></div></div>
+        <div class="hint" id="areaTxt"></div>
+        <label class="f">Garment / product color (preview only)</label>
+        <div class="seg" id="gcol">
+          <button data-v="#1B1917" aria-pressed="true">Black</button><button data-v="#FFFFFF" aria-pressed="false">White</button><button data-v="#A7A7A5" aria-pressed="false">Heather gray</button><button data-v="#1F2A44" aria-pressed="false">Navy</button><button data-v="#B3202A" aria-pressed="false">Red</button><button data-v="#2347A6" aria-pressed="false">Royal</button><button data-v="#23402B" aria-pressed="false">Forest</button><button data-v="#5B1F2B" aria-pressed="false">Maroon</button><button data-v="#F2B8C6" aria-pressed="false">Pink</button><button data-v="#D9C7A3" aria-pressed="false">Sand</button><button data-v="check" aria-pressed="false">Transparent</button>
+        </div>
+        <div class="row" style="margin-top:6px"><span class="hint" style="flex:0 0 auto">Other color</span><input type="color" id="gcust" value="#1B1917" style="height:28px"></div>
+        <div class="hint">Changing the size keeps your design and scales it to the new print area.</div>
+      </div>
+      <div id="p-tpl" hidden>
+        <h3>Start from a template</h3>
+        <input type="text" id="tplQ" placeholder="Search 180+ designs: faith, reunion, team, birthday…">
+        <div class="seg" id="tplCats" style="margin:6px 0 8px"></div>
+        <div class="tpl" id="tplList"></div>
+        <div class="hint">Every template is fully editable: click any piece to change the words, font or color.</div>
+      </div>
+      <div id="p-text" hidden>
+        <h3>Add text</h3>
+        <div class="grid2">
+          <button class="btn gold" id="addH">+ Big heading</button>
+          <button class="btn" id="addS">+ Subheading</button>
+          <button class="btn" id="addB">+ Small text</button>
+          <button class="btn" id="addA">+ Arched text</button>
+        </div>
+        <label class="f">Text styles</label>
+        <div class="styles" id="styleList"></div>
+        <label class="btn sm full" style="cursor:pointer;margin-top:8px">⬆ Upload your own font (.ttf, .otf, .woff)<input type="file" id="fontUp" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden></label>
+        <label class="f">Fonts <span style="text-transform:none;font-weight:600;letter-spacing:0">(click to apply to selected text)</span></label>
+        <div class="fonts" id="fontList"></div>
+      </div>
+      <div id="p-ai" hidden>
+        <h3>AI art generator</h3>
+        <div class="seg" id="aiEng"><button data-v="pro" aria-pressed="true">Pro (OpenAI)</button><button data-v="free" aria-pressed="false">Free (beta)</button></div>
+        <div class="hint" id="aiStat">Checking…</div>
+        <div class="seg" id="aiMode" style="margin-top:8px"><button data-v="text" aria-pressed="true">Describe it</button><button data-v="photo" aria-pressed="false">From a photo</button></div>
+        <div id="aiPhotoBox" hidden>
+          <div class="hint" style="margin-top:6px">Uses the selected image on the design, or upload one:</div>
+          <label class="btn sm full" style="cursor:pointer;margin-top:4px">Choose a photo<input type="file" id="aiPhoto" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <div class="hint" id="aiPhotoName"></div>
+          <label class="f">Turn it into</label>
+          <div class="seg" id="aiTurn"><button data-v="clean line art illustration, bold black outlines" aria-pressed="true">Line art</button><button data-v="bold cartoon illustration with thick outlines and flat colors" aria-pressed="false">Cartoon</button><button data-v="vintage engraved illustration, woodcut style" aria-pressed="false">Vintage engraving</button><button data-v="pop art comic style with halftone dots" aria-pressed="false">Pop art</button><button data-v="loving memorial portrait illustration, soft painted style" aria-pressed="false">Memorial portrait</button><button data-v="sports mascot logo illustration" aria-pressed="false">Mascot</button></div>
+        </div>
+        <div id="aiFind" style="border:1.5px solid var(--gold);background:#FFF8E6;border-radius:12px;padding:8px;margin-top:8px">
+          <b style="font-size:13px">💡 Idea finder</b> <span class="hint" id="ifCount"></span>
+          <input type="text" id="ifQ" placeholder="Search: nurse, trucker, dog mom, pickleball, Christmas…" style="margin-top:6px">
+          <div class="seg" id="ifTag" style="margin-top:6px"><button data-v="" aria-pressed="true">All</button><button data-v="hot" aria-pressed="false">🔥 Trending</button><button data-v="pop" aria-pressed="false">⭐ Popular demand</button><button data-v="q4" aria-pressed="false">🎄 Holiday season</button><button data-v="evg" aria-pressed="false">♾ Sells all year</button></div>
+          <select id="ifNiche" style="margin-top:6px"></select>
+          <div id="ifList" style="max-height:230px;overflow:auto;margin-top:6px;display:grid;gap:4px"></div>
+          <div class="hint" style="margin-top:4px">Tap an idea to load it, then Generate. Trending picks are hand-curated; ask Claude to refresh them anytime.</div>
+        </div>
+        <label class="f" for="aiPrompt">Describe the art</label>
+        <textarea id="aiPrompt" rows="3" placeholder="e.g. a lion wearing a gold crown, roaring, facing forward" spellcheck="true" lang="en-US"></textarea>
+        <div class="row" style="margin-top:4px"><button class="btn sm" id="aiIdea">💡 Give me an idea</button><label class="ck" style="font-size:12px;flex:1.4"><input type="checkbox" id="aiPrint" checked> Make it print-ready</label></div>
+        <label class="f">Style</label>
+        <div class="seg" id="aiStyle"></div>
+        <label class="f">Colors</label>
+        <div class="seg" id="aiCol"><button data-v="full" aria-pressed="true">Full color</button><button data-v="brand" aria-pressed="false">Gold, black &amp; cream</button><button data-v="one" aria-pressed="false">One color</button><button data-v="bw" aria-pressed="false">Black &amp; white</button></div>
+        <div class="grid2">
+          <div><label class="f" for="aiShape">Shape</label><select id="aiShape"><option value="1024x1024">Square</option><option value="1024x1536">Tall</option><option value="1536x1024">Wide</option></select></div>
+          <div><label class="f" for="aiN">How many</label><select id="aiN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        </div>
+        <div id="aiProOpts"><label class="f" for="aiQ">Quality</label><select id="aiQ"><option value="low">Draft · about 2¢ each</option><option value="medium" selected>Standard · about 5¢ each</option><option value="high">Best · about 17¢ each</option></select>
+          <label class="ck" style="font-size:12.5px"><input type="checkbox" id="aiTr" checked> Transparent background (ready for DTF)</label></div>
+        <label class="ck" style="font-size:12.5px"><input type="checkbox" id="aiAuto" checked> Remove any plain background automatically</label>
+        <button class="btn gold full" id="aiGo" style="margin-top:8px">✨ Generate</button>
+        <div class="status" id="aiSt"></div>
+        <div id="aiOut" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"></div>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Settings (Pro)</summary>
+          <label class="f" for="aiKey">OpenAI API key</label><input type="text" id="aiKey" placeholder="sk-…" autocomplete="off" style="-webkit-text-security:disc">
+          <label class="f" for="aiModel">Image model</label><input type="text" id="aiModel" placeholder="gpt-image-1.5">
+          <label class="f" for="aiTModel">Text model (for ✨ AI upgrade prompts)</label><input type="text" id="aiTModel" placeholder="gpt-4.1-mini">
+          <button class="btn sm dark" id="aiSave" style="margin-top:6px">Save settings</button>
+          <div class="hint">Get a key at platform.openai.com › API keys and add a few dollars of credit. The key is stored privately on your server, never in the page. Leave the model as is unless OpenAI releases a newer one.</div>
+        </details>
+        <div class="hint" style="margin-top:8px">Only print art you have the rights to. No brand logos, sports-team logos or cartoon characters.</div>
+      </div>
+      <div id="p-pr" hidden>
+        <h3>Image prompt generator</h3>
+        <div class="hint">Build detailed prompts for the AI art tab, Artistly, Canva, Midjourney or any image tool. Fill what you know; leave the rest on Auto.</div>
+        <label class="f" for="pUse">What it's for</label>
+        <select id="pUse"><option value="tee">T-shirt / hoodie graphic</option><option value="mock">Product mockup photo (shirt on a person)</option><option value="flat">Flat-lay product photo</option><option value="social">Social media post image</option><option value="logo">Logo / emblem</option><option value="poster">Flyer / poster art</option><option value="mug">Mug or tumbler wrap art</option></select>
+        <label class="f" for="pSub">Main subject</label><input type="text" id="pSub" placeholder="e.g. a lion wearing a crown" maxlength="160">
+        <div class="grid2">
+          <div><label class="f" for="pAct">Action / pose</label><input type="text" id="pAct" placeholder="Auto" maxlength="120"></div>
+          <div><label class="f" for="pSet">Setting</label><input type="text" id="pSet" placeholder="Auto" maxlength="120"></div>
+        </div>
+        <div class="grid2">
+          <div><label class="f" for="pSty">Style</label><select id="pSty"></select></div>
+          <div><label class="f" for="pMood">Mood</label><select id="pMood"></select></div>
+          <div><label class="f" for="pLight">Lighting</label><select id="pLight"></select></div>
+          <div><label class="f" for="pComp">Composition</label><select id="pComp"></select></div>
+          <div><label class="f" for="pPal">Colors</label><select id="pPal"></select></div>
+          <div><label class="f" for="pAr">Shape</label><select id="pAr"><option value="1:1">Square 1:1</option><option value="4:5">Portrait 4:5 (Instagram)</option><option value="9:16">Story 9:16</option><option value="2:3">Tall 2:3</option><option value="3:2">Wide 3:2</option><option value="16:9">Banner 16:9</option></select></div>
+        </div>
+        <label class="f" for="pExtra">Extra details</label><input type="text" id="pExtra" placeholder="e.g. gold laurel around it, roaring, faith theme" maxlength="200">
+        <label class="f" for="pNeg">Avoid</label><input type="text" id="pNeg" maxlength="200">
+        <div class="grid3" style="margin-top:8px"><button class="btn sm" id="pRand">🎲 Surprise me</button><button class="btn sm gold" id="pBuild">Build 3 prompts</button><button class="btn sm dark" id="pAI">✨ AI upgrade</button></div>
+        <div class="status" id="pSt"></div>
+        <div id="pOut"></div>
+        <div class="sect"><b>Saved prompts</b><div class="ups" id="pSaved"></div></div>
+      </div>
+      <div id="p-el" hidden>
+        <h3>Art library</h3>
+        <input type="text" id="elQ" placeholder="Search: laurel, cross, retro, banner…">
+        <div id="elList" style="margin-top:6px;max-height:640px;overflow:auto;padding-right:3px"></div>
+        <div class="hint">Every piece is vector art: sharp at any size. Click to add, then change its color, outline and settings on the right.</div>
+      </div>
+      <div id="p-shape" hidden>
+        <h3>Shapes &amp; icons</h3>
+        <div class="icons" id="iconList"></div>
+        <label class="f">Lines &amp; frames</label>
+        <div class="grid2">
+          <button class="btn sm" data-sh="line">Line</button><button class="btn sm" data-sh="dline">Double line</button>
+          <button class="btn sm" data-sh="rect">Rectangle</button><button class="btn sm" data-sh="rframe">Box frame</button>
+          <button class="btn sm" data-sh="circle">Circle</button><button class="btn sm" data-sh="ring">Circle frame</button>
+          <button class="btn sm" data-sh="tri">Triangle</button><button class="btn sm" data-sh="photo">Photo spot</button>
+        </div>
+      </div>
+      <div id="p-up" hidden>
+        <h3>Add artwork</h3>
+        <label class="btn gold full" style="cursor:pointer">Upload image or logo<input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml" multiple hidden></label>
+        <div class="hint">PNG, JPG, WebP or SVG. You can also drag files straight onto the design. Made it in Artistly, Canva or Kittl? Download it as a <b>PNG with a transparent background at the largest size</b>, then drop it here.</div>
+        <div class="sect"><b>🗄 My Art Vault</b> <button class="btn sm" id="vRefresh" style="float:right">Refresh</button>
+          <div class="row" style="margin-top:6px"><input type="text" id="vQ" placeholder="Search your artwork"><select id="vCol" style="flex:0 0 42%"></select></div>
+          <div id="vGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px;max-height:330px;overflow:auto"></div>
+          <div class="hint">Upload everything you own in Design Studio › Art Vault. Tap a piece to add it to the design at its real print size.</div></div>
+        <div class="sect"><b>Customer uploads</b> <button class="btn sm" id="upsRefresh" style="float:right">Refresh</button>
+          <div class="ups" id="ups"><span class="hint">Open the Command Center (logged in) to see uploads from the store's custom design page.</span></div></div>
+        <div class="sect"><b>My saved designs</b>
+          <div class="row" style="margin-top:6px"><input type="text" id="projName" placeholder="Design name" maxlength="40"><button class="btn sm dark" id="projSave" style="flex:0 0 auto">Save</button></div>
+          <div class="ups" id="projList"></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" id="projExport">Back up design (.json)</button><label class="btn sm" style="cursor:pointer">Open backup<input type="file" id="projImport" accept=".json,application/json" hidden></label></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="mid">
+    <div class="tb">
+      <button class="btn sm" id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button class="btn sm" id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+      <button class="btn sm" id="dup" title="Duplicate (Ctrl+D)">⧉ Duplicate</button>
+      <button class="btn sm" id="del" title="Delete">🗑 Delete</button>
+      <button class="btn sm" id="cH" title="Center left to right">⇔ Center</button>
+      <button class="btn sm" id="cV" title="Center top to bottom">⇕ Middle</button>
+      <button class="btn sm" id="fitW" title="Make the selection as wide as the print area">↔ Fill width</button>
+      <button class="btn sm" id="grp">Group</button>
+      <select id="alignSel" class="btn sm" style="width:auto;padding:5px 6px" title="Line up the selected pieces (one piece lines up to the print area)"><option value="">⫶ Align…</option><option value="l">Left edges</option><option value="ch">Centers (left–right)</option><option value="r">Right edges</option><option value="t">Top edges</option><option value="cv">Middles (up–down)</option><option value="b">Bottom edges</option><option value="dh">Space evenly across</option><option value="dv">Space evenly down</option></select>
+      <span class="row" style="flex:0 0 auto;gap:3px"><button class="btn sm" id="zOut" title="Zoom out">−</button><button class="btn sm" id="zFit" title="Fit to screen">Fit</button><button class="btn sm" id="zIn" title="Zoom in for detail">+</button></span>
+      <span class="sp"></span>
+      <button class="btn sm gold" id="mock" title="See it on a shirt and download a mockup for listings">👕 Mockup</button>
+      <button class="btn sm" id="cmp" title="Hold to see the original customer image">◐ Before / after</button>
+      <button class="btn sm" id="clearAll">New design</button>
+    </div>
+    <div class="stagewrap" id="stage">
+      <div class="modebar" id="modebar"><span id="modeTxt"></span><button class="btn sm gold" id="modeDone">Done</button></div>
+      <div class="board" id="board"><canvas id="c"></canvas><div class="area"></div></div>
+      <div class="dims" id="dims"></div>
+      <div class="drop" id="drop">Drop artwork to add it</div>
+    </div>
+    <div class="kbd">Tips: drag to move · corners to resize · Shift + arrows nudges 1/2 in · Delete removes · double-click text to type on the design · the gold dashed line is the max print area.</div>
+  </main>
+
+  <aside class="right">
+    <div class="card" id="props"><h3>Selected</h3><div id="propBody"></div></div>
+    <div class="card"><h3>Layers</h3><div class="layers" id="layers"></div></div>
+    <div class="card"><h3>Colors &amp; brand kits</h3>
+      <div class="hint">Every color in this design. Tap one to change it everywhere.</div>
+      <div id="dColors" class="row" style="flex-wrap:wrap;margin-top:6px"></div><input type="color" id="dColPick" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="grid2" style="margin-top:6px"><button class="btn sm" id="flipShirt" title="Swap light and dark colors so the design works on the other shirt color">◐ Flip for light/dark shirt</button><select id="palSel" class="btn sm" style="padding:5px 6px"><option value="">🎨 Try a palette…</option></select></div>
+      <label class="f" for="kitSel">Brand kit</label>
+      <div class="row"><select id="kitSel"></select><button class="btn sm gold" id="kitApply" style="flex:0 0 auto">Apply</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn sm" id="kitSave">Save this design’s look as a kit</button><button class="btn sm" id="kitDel" style="flex:0 0 auto">✕</button></div>
+      <div class="hint" id="kitInfo"></div>
+    </div>
+    <div class="card pf"><h3>Preflight check</h3><div id="pfBody"><span class="hint">Add something to the design to check it.</span></div>
+      <button class="btn full" id="pfRun" style="margin-top:8px">Run full print check</button></div>
+    <div class="card"><h3>Print file</h3>
+      <label class="ck"><input type="checkbox" id="oHard" checked> Clean hard edges (DTF: no half-see-through pixels)</label><br>
+      <label class="ck"><input type="checkbox" id="oDist"> Distressed / worn texture</label><br>
+      <label class="ck"><input type="checkbox" id="oMir"> Mirror (sublimation, if your software doesn't)</label>
+      <label class="f" for="fname">File name</label><input type="text" id="fname" maxlength="40" placeholder="e.g. SMITH-CHURCH-ORDER">
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn gold" id="dl">Download 300 DPI PNG</button>
+        <button class="btn dark" id="lib">Save to Library</button>
+        <button class="btn" id="toGang">Add to gang sheet</button>
+        <button class="btn" id="printNow">Print at actual size</button>
+      </div>
+      <button class="btn full" id="proofBtn" style="margin-top:6px;background:#FFF8E6;border-color:var(--gold)">📩 Send to customer for approval</button>
+      <div id="proofOut"></div>
+      <div class="status" id="st"></div>
+      <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;font-size:13px">Approval links sent</summary><div id="proofList" class="ups"></div></details>
+    </div>
+    <div class="card"><h3>Team names &amp; numbers</h3>
+      <div class="hint">One print file per person from this design. Put a name and/or number layer in the design first.</div>
+      <div class="grid2"><div><label class="f" for="rName">Name layer</label><select id="rName"></select></div><div><label class="f" for="rNum">Number layer</label><select id="rNum"></select></div></div>
+      <label class="f" for="rList">Roster (one per line: Name, Number)</label><textarea id="rList" rows="5" placeholder="GRAHAM, 23&#10;JOHNSON, 7&#10;SMITH, 12"></textarea>
+      <div class="grid2" style="margin-top:6px"><button class="btn sm gold" id="rGang">Make all → gang sheet</button><button class="btn sm dark" id="rLib">Make all → Library</button></div>
+      <div class="status" id="rSt"></div>
+    </div>
+  </aside>
+</div>
+<div id="mockM" hidden style="position:fixed;inset:0;background:rgba(20,16,12,.72);z-index:50;display:grid;place-items:center;padding:16px">
+  <div style="background:#fff;border-radius:16px;padding:14px;max-width:min(96vw,920px);width:100%;max-height:96vh;overflow:auto">
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:8px"><b style="flex:0 0 auto;font-size:16px">Mockup</b>
+      <div class="seg" id="mkG" style="flex:0 0 auto"><button data-v="tee" aria-pressed="true">T-shirt</button><button data-v="crew" aria-pressed="false">Crewneck</button><button data-v="hood" aria-pressed="false">Hoodie</button></div>
+      <div class="seg" id="mkC2" style="flex:0 0 auto"><button data-v="black" aria-pressed="true">Black</button><button data-v="gray" aria-pressed="false">Gray</button><button data-v="white" aria-pressed="false">White</button></div><div class="seg" id="mkS" hidden><button data-v="front" aria-pressed="true">Front</button><button data-v="back" aria-pressed="false">Back</button></div>
+      <span style="flex:1"></span><button class="btn sm gold" id="mkDl" style="flex:0 0 auto">Download mockup JPG</button><button class="btn sm" id="mkX" style="flex:0 0 auto">Close</button></div>
+    <canvas id="mkC" style="width:100%;height:auto;border-radius:12px;display:block"></canvas>
+    <div class="hint">The same real product photos your stores use, with your print placed at its true size. Great for approvals, listings, flyers and social posts.</div>
+    <div style="margin-top:10px"><b>Listing kit</b> <span class="hint">title, description and 13 tags for Etsy, Shopify or your store</span>
+      <textarea id="lkText" rows="9" style="margin-top:6px;font-size:12.5px"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn sm gold" id="lkCopy" style="flex:0 0 auto">Copy listing</button><button class="btn sm" id="lkRe" style="flex:0 0 auto">New wording</button><span class="hint" id="lkSt"></span></div></div>
+  </div>
+</div>
+<script src="vendor/fabric-5.3.0.min.js"></script>
+<script src="elements.js?v=1"></script>
+<script src="templates.js?v=1"></script><script src="store-designs.js?v=1"></script>
+<script src="vault-lib.js?v=4"></script>
+<script src="print-studio.js?v=5"></script>
+<script src="ideas.js?v=1"></script>
+<script src="ai.js?v=1"></script>
+<script src="prompts.js?v=1"></script>
+<script src="grow-studio.js?v=1"></script>
+<script src="studio-pro.js?v=1"></script>
+<script src="cf-tools-n3.js?v=1"></script>
+<script src="cf-media-n6.js?v=1"></script>
+<script src="cf-prompts.js?v=3"></script>
+<script src="cf-animate-n5.js?v=1"></script>
+<script src="cf-help-v2.js?v=1"></script>
+<script src="elements-lib.js?v=1"></script>
+<script src="ads.js?v=1"></script>
+<script src="rename.js?v=3"></script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>

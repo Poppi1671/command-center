@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>3G's Leads Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="liquid/liquid-tokens.css?v=1">
+<!--
+  3G's Leads board (VIEW ONLY). Approved by the owner as view-only: nothing on this page writes data.
+  Data (GET only, header X-TT-Key):
+    1. /api/sitefactory.php?a=today  -> 3G's Web leads (leads.json, biz=web, not archived) with the
+       Outreach Machine's own stage, trade (seg), town (city), phone, next follow-up date and last notes.
+    2. /api/crm.php (GET)            -> the CRM contact list (group leads, GGFG outreach, customers, manual).
+       Used for value + date added on web leads, and for every other business's contacts.
+  Stage mapping (raw stage text, lower-cased, first match wins):
+    New       : "" / new / not contacted / uncontacted / to contact
+    Contacted : contacted / sent / emailed / called / texted / voicemail / replied / follow...
+    Proposal  : proof (a preview or demo site was sent) / proposal / quote / booked / meeting / negotiat... / demo
+    Won       : won / paid / closed won / customer / signed / live
+    Lost      : lost / not interested / archived / dead / declined
+    Anything else -> New, with a small "Stage: <raw>" tag.
+  Why the raw Site Factory stage is used for web leads: the CRM's server-side mapper has no rule for
+  "proof", so the CRM files those leads under New. This board shows them under Proposal.
+  CRM deep link: the CRM has no per-contact URL, so "Open CRM" goes to /desk/ (CRM tab is there).
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{--lk:#7A5A17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lk:#F3D27A}}
+:root[data-theme="dark"]{--lk:#F3D27A}
+body{background:var(--lq-bg);color:var(--lq-ink);font:17px/1.55 var(--lq-sans);overflow-x:hidden}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px;border-bottom:var(--lq-hair)}
+.top a{color:var(--lk);font-weight:700;text-decoration:none;font-size:17px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+.top .sp{flex:1}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.card:focus-visible{outline:3px solid var(--lq-gold);outline-offset:3px}
+.lq-eyebrow{font-size:14px;color:var(--lk)}
+.lq-chip--gold{color:var(--lk)}
+h1.lq-h{font-size:clamp(36px,6vw,var(--lq-fs-h1));line-height:1.08;margin:18px 0 8px}
+.mute{color:var(--lq-mute)}
+.banner{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--lq-gold);background:var(--lq-w-gold);border-radius:var(--lq-r);padding:14px 16px;margin:14px 0;font-weight:700;font-size:18px}
+.banner span{font-weight:500;font-size:16px;display:block;color:var(--lq-ink)}
+.ctl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:end;margin:18px 0 8px}
+.ctl label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+select.lq-input{appearance:auto}
+.lq-input{font-size:17px;min-height:48px}
+.lq-btn{font-size:17px;min-height:48px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:17px;margin:10px 0 6px}
+.sum b{font-variant-numeric:tabular-nums}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:var(--lq-hair);border-radius:var(--lq-pill);background:var(--lq-card);color:var(--lq-ink);text-decoration:none;font-weight:700;font-size:16px}
+.jump a b{font-variant-numeric:tabular-nums;color:var(--lk)}
+details.map{border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);margin:10px 0 18px}
+details.map summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:48px;display:flex;align-items:center}
+details.map div{padding:0 16px 14px;font-size:16px}
+details.map ul{margin:6px 0;padding-left:20px}
+.board{display:grid;gap:16px;grid-template-columns:1fr;padding-bottom:40px}
+@media (min-width:1100px){.board{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}}
+.col{border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-bg);min-width:0;scroll-margin-top:12px}
+.col>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 14px 12px;border-bottom:var(--lq-hair);background:var(--lq-card);border-radius:var(--lq-r) var(--lq-r) 0 0}
+.col>header h2{font:400 24px/1.2 var(--lq-serif);letter-spacing:-.02em;margin:0}
+.col>header .n{font:800 18px var(--lq-sans);font-variant-numeric:tabular-nums;color:var(--lk)}
+.col>header .v{flex-basis:100%;font-size:15px;color:var(--lq-mute)}
+.col[data-c="won"]>header{border-top:3px solid var(--lq-buy)}
+.col[data-c="lost"]>header{border-top:3px solid var(--lq-red)}
+.col[data-c="proposal"]>header{border-top:3px solid var(--lq-gold)}
+.col[data-c="contacted"]>header{border-top:3px solid var(--lq-amber)}
+.col[data-c="new"]>header{border-top:3px solid var(--lq-line)}
+.list{list-style:none;margin:0;padding:12px;display:grid;gap:12px}
+.card{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:14px;min-width:0;overflow-wrap:anywhere}
+.card h3{font:800 18px/1.3 var(--lq-sans);margin:0 0 2px}
+.card .who{font-size:16px;margin:0 0 8px}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.card .lq-chip{font-size:14px}
+.chip-n{background:var(--lq-bg);color:var(--lq-ink)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:16px}
+.card dt{color:var(--lq-mute)}
+.card dd{margin:0;min-width:0}
+.card .ph{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.card .val{font-weight:800}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card .acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--lq-pill);border:1px solid var(--lq-gold);font-weight:700;font-size:16px;text-decoration:none;color:var(--lq-ink)}
+.card .acts a.pri{background:var(--lq-gold);color:#1B1714}
+.more{margin:0 12px 12px;width:calc(100% - 24px)}
+.empty{padding:16px;color:var(--lq-mute);font-size:16px}
+.msg{border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);padding:22px;margin:24px 0;font-size:18px}
+.gate{text-align:center;padding:60px 16px}
+.gate b{font:400 32px var(--lq-serif)}
+.gate a{display:inline-flex;margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{font-size:15px;padding-block:22px;border-top:var(--lq-hair)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/desk/">&larr; Command Center</a><a href="/desk/tools.html">Tools &amp; Resources</a><span class="sp"></span><span class="mute" style="font-size:15px">3G's Web Solutions · Leads board</span></div>
+</div>
+
+<main class="wrap" id="main">
+  <div id="gate" class="gate" hidden><b>Sign in first.</b><br><a class="lq-btn" href="/desk/?go=kanban">Sign in to the Command Center</a></div>
+
+  <div id="app" hidden>
+    <div class="lq-eyebrow" style="margin-top:22px">3G's Web Solutions · Command Center</div>
+    <h1 class="lq-h">Leads board</h1>
+    <p class="mute" style="max-width:68ch;margin:0">Every lead in one view, sorted by stage. Read straight from the CRM and the Outreach Machine.</p>
+
+    <div class="banner" role="note">
+      <div>View only. Moving leads here does not change them yet.<span>To change a stage, add a note or call a lead, use the CRM or the Outreach Machine in the Command Center.</span></div>
+    </div>
+
+    <form class="ctl" id="ctl" onsubmit="return false" role="search">
+      <div><label for="q">Search leads</label><input class="lq-input" id="q" type="search" placeholder="Name, business, town, phone" autocomplete="off"></div>
+      <div><label for="fb">Business</label><select class="lq-input" id="fb"></select></div>
+      <div><label for="fs">Trade or source</label><select class="lq-input" id="fs"></select></div>
+      <div><button class="lq-btn" id="reload" type="button" style="width:100%">Refresh</button></div>
+    </form>
+
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <nav class="jump" id="jump" aria-label="Jump to a column"></nav>
+
+    <details class="map">
+      <summary>How stages map</summary>
+      <div>
+        <p style="margin:0 0 6px">The CRM and the Outreach Machine use their own stage words. This board files them like this:</p>
+        <ul>
+          <li><b>New:</b> new, not contacted, to contact, or blank.</li>
+          <li><b>Contacted:</b> contacted, sent, emailed, called, texted, voicemail, replied, follow-up.</li>
+          <li><b>Proposal:</b> proof (a preview site was sent), proposal, quote, booked, meeting, demo.</li>
+          <li><b>Won:</b> won, paid, customer, signed, live.</li>
+          <li><b>Lost:</b> lost, not interested, archived, dead, declined.</li>
+        </ul>
+        <p style="margin:6px 0 0">Any stage word not on this list goes to <b>New</b> with a small "Stage:" tag so you can spot it. Web leads use the Outreach Machine's stage. The CRM files "proof" under New, so a few web leads sit in a different column there. Dollar values are estimates typed into the lead.</p>
+      </div>
+    </details>
+
+    <div id="status" class="msg" role="status">Loading leads…</div>
+    <div class="board" id="board" aria-label="Leads by stage"></div>
+  </div>
+
+  <footer class="mute">3G's Web Solutions · View-only board. Nothing on this page saves or sends anything.</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var D = document, $ = function(id){ return D.getElementById(id); };
+var K = ''; try { K = sessionStorage.getItem('ttDesk') || ''; } catch(e){}
+if (!K){ $('gate').hidden = false; return; }
+$('app').hidden = false;
+
+var COLS = [['new','New'],['contacted','Contacted'],['proposal','Proposal'],['won','Won'],['lost','Lost']];
+var PAGE = 30;
+var TRADES = {trades:'Trades',dentist:'Dentist',chiro:'Chiropractor',restaurant:'Restaurant'};
+var S = {all:[], q:'', fb:'', fs:'', shown:{}};
+try { var saved = JSON.parse(localStorage.getItem('ttKanbanF') || 'null'); if (saved){ S.fb = saved.fb || ''; S.fs = saved.fs || ''; } } catch(e){}
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function money(n){ n = +n || 0; return '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0}); }
+function nice(s){ if (!s) return ''; var d = new Date(String(s).length === 10 ? s + 'T12:00:00' : s); return isNaN(d) ? String(s) : d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); }
+function cap(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* Stage mapping. Returns {c: column key, known: bool}. Keep in sync with the comment in <head>. */
+function mapStage(raw){
+  var s = String(raw == null ? '' : raw).toLowerCase().trim();
+  if (s === '' || /^new\b|not contacted|uncontacted|to contact/.test(s)) return {c:'new', known:true};
+  if (/lost|not interested|archived|dead|declined/.test(s)) return {c:'lost', known:true};
+  if (/won|paid|closed won|customer|signed|^live/.test(s)) return {c:'won', known:true};
+  if (/proof|proposal|quote|booked|meeting|negotiat|demo/.test(s)) return {c:'proposal', known:true};
+  if (/contacted|sent|emailed|called|texted|voicemail|replied|follow/.test(s)) return {c:'contacted', known:true};
+  return {c:'new', known:false};
+}
+function townFrom(addr){ var p = String(addr || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); return p.length >= 3 ? p[p.length - 2] : ''; }
+
+/* GET only. This page never sends POST/PUT/DELETE. */
+function get(url){
+  return fetch(url, {method:'GET', headers:{'X-TT-Key':K}, cache:'no-store', credentials:'same-origin'}).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){ d = d || {}; d._status = r.status; return d; });
+  });
+}
+
+function load(){
+  $('status').hidden = false; $('status').textContent = 'Loading leads…';
+  Promise.all([
+    get('/api/sitefactory.php?a=today').catch(function(){ return {_fail:true}; }),
+    get('/api/crm.php').catch(function(){ return {_fail:true}; })
+  ]).then(function(res){
+    var sf = res[0], crm = res[1];
+    if ((sf._status === 401 || sf.err === 'locked') && (crm._status === 401 || crm._status === 403 || crm.error)){
+      $('app').hidden = true; $('gate').hidden = false; return;
+    }
+    var contacts = (crm.contacts || []).filter(function(c){ return c && !c.hidden; });
+    var byId = {}; contacts.forEach(function(c){ byId[c.id] = c; });
+    var out = [], webIds = {};
+    (sf.ok ? (sf.leads || []) : []).forEach(function(l){
+      var id = 'lead_' + l.id, c = byId[id] || {}; webIds[id] = 1;
+      var m = mapStage(l.stage), notes = l.notes || [];
+      out.push({id:id, biz:"3G's Web", org:l.org, name:l.contact, phone:l.phone, town:l.city,
+        group: TRADES[l.seg] || cap(l.seg) || 'Web lead', raw:l.stage, col:m.c, known:m.known,
+        next:l.next || c.next || '', last: notes.length ? notes[notes.length - 1] : '', added:c.created || '',
+        value:+c.value || 0, demo:l.demo || ''});
+    });
+    contacts.forEach(function(c){
+      if (webIds[c.id]) return;
+      var m = mapStage(c.stage);
+      var tag = (c.tags || []).filter(function(t){ return t && t !== 'fundraising' && t !== 'group order' && t !== 'customer'; })[0] || '';
+      out.push({id:c.id, biz:c.brand || c.source || 'Other', org:c.org, name:c.name, phone:c.phone, town:townFrom(c.address),
+        group: c.source + (tag ? ' · ' + cap(tag) : ''), raw:c.stage, col:m.c, known:m.known,
+        next:c.next || '', last: (c.notes && c.notes.length) ? (c.notes[c.notes.length - 1].text || '') : '', added:c.created || '',
+        value:+c.value || 0, demo:''});
+    });
+    if (!out.length){
+      $('status').textContent = (sf._fail && crm._fail) ? 'Could not reach the server. Check your connection and tap Refresh.' : 'No leads found yet.';
+      $('board').innerHTML = ''; return;
+    }
+    S.all = out; $('status').hidden = true;
+    fillFilters(); draw();
+  });
+}
+
+function opts(sel, list, allLabel, cur){
+  sel.innerHTML = '<option value="">' + esc(allLabel) + '</option>' + list.map(function(x){ return '<option value="' + esc(x[0]) + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[0]) + ' (' + x[1] + ')</option>'; }).join('');
+}
+function counts(arr, key){ var o = {}; arr.forEach(function(x){ var k = x[key]; if (k) o[k] = (o[k] || 0) + 1; }); return Object.keys(o).sort().map(function(k){ return [k, o[k]]; }); }
+function fillFilters(){
+  var bz = counts(S.all, 'biz');
+  if (S.fb && !bz.some(function(x){ return x[0] === S.fb; })) S.fb = '';
+  if (S.fb === '' && !S._picked && bz.some(function(x){ return x[0] === "3G's Web"; })) S.fb = "3G's Web";
+  opts($('fb'), bz, 'All businesses', S.fb);
+  fillSources();
+}
+function fillSources(){
+  var pool = S.all.filter(function(x){ return !S.fb || x.biz === S.fb; });
+  var gs = counts(pool, 'group');
+  if (S.fs && !gs.some(function(x){ return x[0] === S.fs; })) S.fs = '';
+  opts($('fs'), gs, 'All trades and sources', S.fs);
+}
+function save(){ try { localStorage.setItem('ttKanbanF', JSON.stringify({fb:S.fb, fs:S.fs})); } catch(e){} }
+
+function filtered(){
+  var q = S.q.toLowerCase().trim(), qd = q.replace(/\D/g, '');
+  return S.all.filter(function(x){
+    if (S.fb && x.biz !== S.fb) return false;
+    if (S.fs && x.group !== S.fs) return false;
+    if (q){
+      var hay = [x.org, x.name, x.town, x.group, x.biz, x.phone].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0 && !(qd.length >= 3 && String(x.phone || '').replace(/\D/g, '').indexOf(qd) > -1)) return false;
+    }
+    return true;
+  });
+}
+function sorter(a, b){
+  var an = /^\d{4}-\d\d-\d\d/.test(a.next) ? a.next : '9999', bn = /^\d{4}-\d\d-\d\d/.test(b.next) ? b.next : '9999';
+  if (an !== bn) return an < bn ? -1 : 1;
+  return String(a.org || a.name || '').localeCompare(String(b.org || b.name || ''));
+}
+
+function card(x){
+  var title = x.org || x.name || 'Unnamed lead';
+  var who = x.org && x.name ? x.name : '';
+  var chips = '<span class="lq-chip chip-n">' + esc(x.group) + '</span>';
+  if (!S.fb) chips += '<span class="lq-chip lq-chip--gold">' + esc(x.biz) + '</span>';
+  if (!x.known) chips += '<span class="lq-chip lq-chip--amber">Stage: ' + esc(x.raw) + '</span>';
+  var rows = '';
+  if (x.town) rows += '<dt>Town</dt><dd>' + esc(x.town) + '</dd>';
+  rows += '<dt>Phone</dt><dd class="ph">' + (x.phone ? esc(x.phone) : '<span class="mute">None on file</span>') + '</dd>';
+  if (x.next) rows += '<dt>Next</dt><dd>' + esc(/^\d{4}-\d\d-\d\d/.test(x.next) ? 'Follow up ' + nice(x.next) : x.next) + '</dd>';
+  if (x.last){ var t = String(x.last); if (t.length > 90) t = t.slice(0, 87) + '…'; rows += '<dt>Note</dt><dd>' + esc(t) + '</dd>'; }
+  if (x.added) rows += '<dt>Added</dt><dd>' + esc(nice(x.added)) + '</dd>';
+  if (x.value > 0) rows += '<dt>Value</dt><dd class="val">' + money(x.value) + ' <span class="mute" style="font-weight:500">estimate</span></dd>';
+  var acts = '<a class="pri" href="/desk/" aria-label="Open the CRM in the Command Center for ' + esc(title) + '">Open CRM</a>';
+  if (x.demo && /^https:\/\//.test(x.demo)) acts += '<a href="' + esc(x.demo) + '" target="_blank" rel="noopener" aria-label="Preview site for ' + esc(title) + ' (opens new tab)">Preview site</a>';
+  return '<li><article class="card" tabindex="0" draggable="false" aria-label="' + esc(title) + '"><h3>' + esc(title) + '</h3>' +
+    (who ? '<p class="who">' + esc(who) + '</p>' : '') + '<div class="chips">' + chips + '</div><dl>' + rows + '</dl><div class="acts">' + acts + '</div></article></li>';
+}
+
+function draw(){
+  var list = filtered(), by = {}, tot = 0, open = 0, hasVal = false;
+  COLS.forEach(function(c){ by[c[0]] = []; });
+  list.forEach(function(x){ by[x.col].push(x); if (x.value > 0){ hasVal = true; tot += x.value; if (x.col !== 'won' && x.col !== 'lost') open += x.value; } });
+  var sum = '<span><b>' + list.length + '</b> lead' + (list.length === 1 ? '' : 's') + ' shown</span>';
+  if (hasVal) sum += '<span>Open pipeline: <b>' + money(open) + '</b> <span class="mute">(estimates, New to Proposal)</span></span><span>All values: <b>' + money(tot) + '</b> <span class="mute">(estimates)</span></span>';
+  else sum += '<span class="mute">No dollar values on these leads yet.</span>';
+  $('sum').innerHTML = sum;
+  $('jump').innerHTML = COLS.map(function(c){ return '<a href="#col-' + c[0] + '">' + c[1] + ' <b>' + by[c[0]].length + '</b></a>'; }).join('');
+  $('board').innerHTML = COLS.map(function(c){
+    var arr = by[c[0]].sort(sorter), n = S.shown[c[0]] || PAGE, v = 0;
+    arr.forEach(function(x){ v += x.value; });
+    var body = arr.length ? '<ul class="list">' + arr.slice(0, n).map(card).join('') + '</ul>' : '<p class="empty">No leads here.</p>';
+    if (arr.length > n) body += '<button class="lq-btn lq-btn--line more" type="button" data-more="' + c[0] + '">Show ' + Math.min(PAGE, arr.length - n) + ' more (' + (arr.length - n) + ' hidden)</button>';
+    return '<section class="col" id="col-' + c[0] + '" data-c="' + c[0] + '" aria-labelledby="h-' + c[0] + '"><header><h2 id="h-' + c[0] + '">' + c[1] + '</h2><span class="n">' + arr.length + '<span class="sr"> leads</span></span>' +
+      (v > 0 ? '<span class="v">' + money(v) + ' estimated</span>' : '') + '</header>' + body + '</section>';
+  }).join('');
+}
+
+$('q').addEventListener('input', function(){ S.q = this.value; S.shown = {}; draw(); });
+$('fb').addEventListener('change', function(){ S.fb = this.value; S._picked = true; S.shown = {}; fillSources(); save(); draw(); });
+$('fs').addEventListener('change', function(){ S.fs = this.value; S.shown = {}; save(); draw(); });
+$('reload').addEventListener('click', load);
+$('board').addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-more]'); if (!b) return;
+  var k = b.getAttribute('data-more'); S.shown[k] = (S.shown[k] || PAGE) + PAGE; draw();
+  var col = $('col-' + k); if (col){ var cards = col.querySelectorAll('.card'); var f = cards[S.shown[k] - PAGE]; if (f) f.focus(); }
+});
+/* View only: block any drag that might suggest a move is saved. */
+$('board').addEventListener('dragstart', function(e){ e.preventDefault(); });
+if (S.fb) S._picked = true;
+load();
+})();
+</script>
+</body>
+</html>

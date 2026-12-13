@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposals · Command Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="toolkit/tk.css?v=1">
+<style>
+.layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-bottom:60px}
+@media (min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.pv{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.ed{display:grid;gap:18px}
+.ed h2{font-size:24px;margin:0 0 12px}
+.tpls{display:grid;gap:10px}
+.tpl{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;background:#fff;cursor:pointer;min-height:56px}
+.tpl input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--navy);flex:none}
+.tpl b{display:block;font-size:18px}
+.tpl span span{display:block;color:var(--mute);font-size:16px}
+.tpl:has(input:checked){border-color:var(--navy);background:var(--gold-soft)}
+.two{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.adl{display:grid;gap:10px}
+.adi{border:1px solid var(--line);border-radius:10px;padding:4px 12px 10px;background:#fff}
+.adi .check{font-weight:700}
+.adi .two{margin-top:4px}
+.drafts{display:grid;gap:10px}
+.jump{display:inline-block;font-weight:700;padding:12px 0}
+@media (min-width:1100px){.jump{display:none}}
+.pvbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.pvbar .btn{flex:1 1 auto}
+.warn{background:var(--gold-soft);border:2px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:16px}
+.warn b{display:block}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(13,31,45,.08);padding:clamp(16px,4vw,36px)}
+#measure{position:absolute;left:-9999px;top:0;width:7.6in;visibility:hidden}
+</style>
+<style id="qcss">
+/* Quote styles: used on screen, in print, and copied into the downloaded HTML file. --qs is the base size. */
+.q{--qs:16px;--n:#0D1F2D;--g:#D4AF37;--c:#F9F5EF;--m:#44505C;color:var(--n);font:400 var(--qs)/1.42 "Public Sans","Manrope",Arial,sans-serif;max-width:7.6in;margin:0 auto}
+.q--print{--qs:11.5pt}
+.q *{box-sizing:border-box}
+.q h1,.q h2{font-family:"Fraunces","Noto Serif",Georgia,serif;margin:0}
+.q .qh{display:flex;gap:calc(var(--qs)*.8);align-items:center;border-bottom:3px solid var(--g);padding-bottom:calc(var(--qs)*.6)}
+.q .qh img{width:calc(var(--qs)*3.4);height:calc(var(--qs)*3.4);border-radius:50%;border:2px solid var(--g);flex:none}
+.q .qb{flex:1;min-width:0}
+.q .qb b{display:block;font:600 calc(var(--qs)*1.3)/1.15 "Fraunces","Noto Serif",Georgia,serif}
+.q .qb span{display:block;color:var(--m);font-size:calc(var(--qs)*.86)}
+.q .qd{text-align:right;font-size:calc(var(--qs)*.86);color:var(--m);max-width:45%;overflow-wrap:anywhere}
+.q .qd b{display:block;color:var(--n);font-size:calc(var(--qs)*1.05)}
+.q .qo{font-size:calc(var(--qs)*1.9);line-height:1.12;font-weight:600;margin:calc(var(--qs)*.9) 0 calc(var(--qs)*.7);overflow-wrap:anywhere}
+.q h2{font:700 calc(var(--qs)*.8)/1.3 "Public Sans",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0 0 calc(var(--qs)*.25)}
+.q p{margin:0}
+.q .qs{margin-top:calc(var(--qs)*.75)}
+.q .qps{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--qs)*1)}
+.q .qps>div{border-left:4px solid var(--g);padding-left:calc(var(--qs)*.6)}
+.q ul.qi{margin:0;padding:0;list-style:none;columns:2;column-gap:calc(var(--qs)*1.4)}
+.q ul.qi li{break-inside:avoid;padding-left:calc(var(--qs)*1.1);position:relative;margin:0 0 calc(var(--qs)*.2)}
+.q ul.qi li:before{content:"";position:absolute;left:0;top:.45em;width:.55em;height:.55em;border-radius:50%;background:var(--g)}
+.q .qp{background:var(--c);border:2px solid var(--g);border-radius:10px;padding:calc(var(--qs)*.6) calc(var(--qs)*.8)}
+.q .qp table{width:100%;border-collapse:collapse}
+.q .qp td{padding:calc(var(--qs)*.22) 0;vertical-align:top}
+.q .qp td+td{text-align:right;white-space:nowrap;padding-left:calc(var(--qs)*.6);font-weight:700}
+.q .qp small{display:block;color:var(--m);font-size:calc(var(--qs)*.82)}
+.q .qp tr.tot td{border-top:2px solid var(--n);padding-top:calc(var(--qs)*.4);font-weight:800;font-size:calc(var(--qs)*1.12)}
+.q .qg{border:2px solid var(--n);border-radius:10px;padding:calc(var(--qs)*.45) calc(var(--qs)*.8);font-weight:700}
+.q .qx{font-weight:700}
+.q .qa{border-top:1px solid #CFC6B6;padding-top:calc(var(--qs)*.6)}
+.q .qsig{display:flex;gap:calc(var(--qs)*1.4);margin-top:calc(var(--qs)*1.3)}
+.q .qsig span{flex:1;border-top:1px solid var(--n);padding-top:4px;font-size:calc(var(--qs)*.82);color:var(--m)}
+.q .fill{background:#FFF1B8;outline:1px dashed #8A6D00;padding:0 3px;border-radius:3px;font-weight:700}
+@media (max-width:520px){.q .qps{grid-template-columns:1fr}.q ul.qi{columns:1}.q .qh{flex-wrap:wrap}.q .qd{text-align:left;max-width:none;width:100%}}
+.q.q--print .qps{grid-template-columns:1fr 1fr}.q.q--print ul.qi{columns:2}.q.q--print .qh{flex-wrap:nowrap}.q.q--print .qd{text-align:right;max-width:45%;width:auto}
+@page{size:Letter;margin:0.45in}
+@media print{
+  .q{--qs:11.5pt;max-width:none}
+  .q .qps{grid-template-columns:1fr 1fr}.q ul.qi{columns:2}.q .qh{flex-wrap:nowrap}.q .qd{text-align:right;max-width:45%;width:auto}
+  .q .fill{background:none;outline:0}
+}
+</style>
+<style>
+@media print{
+  html,body{background:#fff!important}
+  .top,.head,.ed,.pvbar,.warn,.jump,.toast,#measure{display:none!important}
+  .wrap,.layout,.pv{display:block;padding:0!important;margin:0!important;max-width:none!important;position:static!important;max-height:none!important;overflow:visible!important}
+  .paper{border:0;box-shadow:none;padding:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/desk/">&larr; Command Center</a><span class="sp"></span><span class="brand"><img src="https://3gswebsolutions.com/img/logo-sm.webp" alt="" width="36" height="36"><span class="bt">3G's Web Solutions</span></span></div></header>
+
+<div id="gate" class="gate card" hidden><b>Sign in first.</b><a href="/desk/?go=proposals">Tap here to sign in</a></div>
+
+<main id="app" class="wrap" hidden>
+  <div class="head">
+    <div class="eyebrow">Client toolkit</div>
+    <h1>Proposal maker</h1>
+    <p>Pick a package, fill in the client, and get a one-page quote to send. Your work saves on this device as you type.</p>
+    <a class="jump" href="#preview">Jump to the quote preview &darr;</a>
+  </div>
+
+  <div class="layout">
+    <form class="ed" id="ed" novalidate autocomplete="off">
+      <section class="card">
+        <h2>1. Package</h2>
+        <fieldset><legend class="sr">Choose a package</legend><div class="tpls" id="tpls"></div></fieldset>
+        <div class="row" style="margin-top:12px"><button class="btn btn--line" type="button" id="resetTpl">Reset this package to its defaults</button></div>
+      </section>
+
+      <section class="card">
+        <h2>2. Client</h2>
+        <div class="two">
+          <div class="field"><label class="lb" for="fClient">Client name</label><input class="in" id="fClient" maxlength="80" placeholder="e.g. Maria Lopez"></div>
+          <div class="field"><label class="lb" for="fBiz">Business</label><input class="in" id="fBiz" maxlength="120" placeholder="e.g. Lopez Plumbing"></div>
+        </div>
+        <div class="field"><label class="lb" for="fProblem">The problem we saw</label><textarea class="in" id="fProblem" maxlength="300" rows="2" placeholder="One or two lines. Example: Your site is slow on a phone and has no call button."></textarea></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Outcome and plan</h2>
+        <div class="field"><label class="lb" for="fHead">Outcome headline</label><input class="in" id="fHead" maxlength="120"><p class="hint">What the client gets, in their words. No promised numbers.</p></div>
+        <div class="field"><label class="lb" for="fSol">How we fix it</label><textarea class="in" id="fSol" maxlength="400" rows="3"></textarea></div>
+        <div class="field"><label class="lb" for="fInc">What is included</label><textarea class="in" id="fInc" rows="7" maxlength="1200" aria-describedby="fIncH"></textarea><p class="hint" id="fIncH">One item per line.</p></div>
+        <div class="field"><label class="lb" for="fTime">Timeline</label><input class="in" id="fTime" maxlength="160" placeholder="[FILL] how long from yes to live"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Price</h2>
+        <div class="field"><label class="lb" for="fSetup">Setup fee (one time, $)</label><input class="in" id="fSetup" inputmode="decimal" maxlength="12" placeholder="[FILL] setup fee"></div>
+        <fieldset class="field"><legend>Payment plan (optional)</legend>
+          <div class="two">
+            <div><label class="lb" for="fPlanN">Number of payments</label><input class="in" id="fPlanN" inputmode="numeric" maxlength="2" placeholder="Leave empty for none"></div>
+            <div><label class="lb" for="fPlanA">Amount each ($)</label><input class="in" id="fPlanA" inputmode="decimal" maxlength="12" placeholder="[FILL] per payment"></div>
+          </div>
+        </fieldset>
+        <div class="field"><label class="lb" for="fMonth">Monthly care plan ($ per month)</label><input class="in" id="fMonth" inputmode="decimal" maxlength="12" placeholder="[FILL] per month"></div>
+        <div class="field"><label class="lb" for="fCare">What the care plan includes</label><textarea class="in" id="fCare" rows="4" maxlength="600" aria-describedby="fCareH"></textarea><p class="hint" id="fCareH">One item per line.</p></div>
+        <fieldset class="field"><legend>Promises (listed for the website offer only)</legend>
+          <label class="check"><input type="checkbox" id="fGuar"><span>Show the <b>60-day Phone-Ring Guarantee</b></span></label>
+          <label class="check"><input type="checkbox" id="fSee"><span>Show <b>"We build it first. You see it before you pay."</b></span></label>
+          <p class="hint">These are listed for the Starter Stack website. Turn them on for other packages only if Robert says yes.</p>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>5. Optional add-ons</h2>
+        <p class="hint" style="margin:0 0 10px">No add-on prices are set yet. Fill them in only after you check your costs.</p>
+        <div class="adl" id="adl"></div>
+      </section>
+
+      <section class="card drafts">
+        <h2 style="margin:0">Drafts</h2>
+        <div class="row"><button class="btn" type="button" id="saveDraft">Save as a draft</button></div>
+        <div><label class="lb" for="draftSel">Open a saved draft</label><select class="in" id="draftSel"></select></div>
+        <div class="row"><button class="btn btn--line" type="button" id="openDraft">Open</button><button class="btn btn--line" type="button" id="delDraft">Delete this draft</button></div>
+        <p class="hint">Drafts are kept in this browser only.</p>
+      </section>
+    </form>
+
+    <section class="pv" id="preview" aria-labelledby="pvH" tabindex="-1">
+      <h2 id="pvH" class="sr">Quote preview</h2>
+      <div class="pvbar">
+        <button class="btn" type="button" id="dlBtn">Download as HTML file</button>
+        <button class="btn" type="button" id="copyBtn">Copy text</button>
+        <button class="btn" type="button" id="printBtn">Print / Save PDF</button>
+      </div>
+      <div class="warn" id="warn" role="status" aria-live="polite" hidden></div>
+      <div class="paper"><div id="quote"></div></div>
+    </section>
+  </div>
+  <div id="measure" aria-hidden="true"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="toolkit/tk.js?v=1"></script>
+<script src="toolkit/addons.js?v=1"></script>
+<script>
+(function(){
+  var $ = TK.$, esc = TK.esc;
+  if (!TK.gate()) return;
+
+  var PHONE = '(877) 864-3748', SITE = '3gswebsolutions.com', LOGO = 'https://3gswebsolutions.com/img/logo-sm.webp';
+  var GUARANTEE = '60-day Phone-Ring Guarantee';
+  var CARE = ['Hosting and your domain', 'Updates and fixes', 'Monthly call report', 'Month to month. Cancel any time.'];
+  // Prices come only from the 3G's price list. Booking Buildout and Trades Command Center prices approved by Robert 12/1/2026.
+  var TPLS = {
+    starter: { name: 'Starter Stack', sub: 'A fast website that makes the phone ring. $997 or 3 x $349, + $97/mo.',
+      d: { head: 'A fast website that makes your phone ring.',
+        sol: 'We build you a fast, phone-first website with a call button on every screen, so people who find you can reach you in one tap.',
+        inc: ['A fast, phone-first website for your business', 'Tap-to-call button on every page', 'Pages for your services and the areas you serve', 'Contact form that sends requests straight to you', 'Free hosting and domain', 'Google-ready setup: page titles, sitemap, Search Console'],
+        time: 'Live within 48 hours of your yes.', setup: '997', planN: '3', planA: '349', month: '97', care: CARE, guar: true, see: true } },
+    booking: { name: 'Booking Buildout', sub: 'Website plus online booking. $1,497 or 3 x $499, + $147/mo.',
+      d: { head: 'Let customers book you online, any time of day.',
+        sol: 'We build your website and add a simple booking flow, so customers can pick a time or send a request from their phone without waiting for a call back.',
+        inc: ['A fast, phone-first website for your business', 'Online booking or request form on your key pages', 'You choose the services, times and details you ask for', 'Confirmation to the customer and an alert to you', 'Tap-to-call button for people who would rather talk', 'Google-ready setup: page titles, sitemap, Search Console'],
+        time: 'Live within 5 business days of your yes.', setup: '1497', planN: '3', planA: '499', month: '147', care: ['Hosting and your domain', 'Booking system kept running and updated', 'Updates and fixes', 'Monthly report: calls and bookings', 'Month to month. Cancel any time.'], guar: false, see: true } },
+    trades: { name: 'Trades Command Center', sub: 'Website plus calls, leads and reviews for trades. $2,497 or 3 x $833, + $197/mo.',
+      d: { head: 'Every call, lead and review in one place, so fewer jobs slip away.',
+        sol: 'We build your website and connect it to a simple system that tracks calls and form leads, texts back missed callers, and asks customers for a Google review after each job.',
+        inc: ['A fast, phone-first website built for your trade', 'Tap-to-call and quote request on every page', 'Calls and form leads collected in one list', 'Text-back when you miss a call', 'Review request sent after each job', 'Monthly report: calls, leads and reviews'],
+        time: 'Live within 10 business days of your yes.', setup: '2497', planN: '3', planA: '833', month: '197', care: ['Hosting and your domain', 'Lead list, missed-call text-back and review requests kept running', 'Updates and fixes', 'Monthly report: calls, leads and reviews', 'Month to month. Cancel any time.'], guar: false, see: true } }
+  };
+  var ADDONS = window.TK_ADDONS || [];
+  var CUR = 'tkPropCur', DRAFTS = 'tkPropDrafts';
+
+  function pkgDefault(t){ var d = TPLS[t].d; return { head: d.head, sol: d.sol, inc: d.inc.join('\n'), time: d.time, setup: d.setup, planN: d.planN, planA: d.planA, month: d.month, care: d.care.join('\n'), guar: d.guar, see: d.see }; }
+  function fresh(){ var s = { tpl: 'starter', client: '', business: '', problem: '', addons: {}, pkg: {} }; Object.keys(TPLS).forEach(function(t){ s.pkg[t] = pkgDefault(t); }); return s; }
+  function sane(s){
+    var f = fresh();
+    if (!s || typeof s !== 'object' || !TPLS[s.tpl]) return f;
+    ['client', 'business', 'problem'].forEach(function(k){ if (typeof s[k] === 'string') f[k] = s[k]; });
+    f.tpl = s.tpl;
+    if (s.pkg) Object.keys(TPLS).forEach(function(t){ if (s.pkg[t] && typeof s.pkg[t] === 'object') Object.keys(f.pkg[t]).forEach(function(k){ if (typeof s.pkg[t][k] === typeof f.pkg[t][k]) f.pkg[t][k] = s.pkg[t][k]; }); });
+    if (s.addons && typeof s.addons === 'object') ADDONS.forEach(function(a){ var x = s.addons[a.id]; if (x && typeof x === 'object') f.addons[a.id] = { on: !!x.on, setup: String(x.setup || ''), month: String(x.month || '') }; });
+    return f;
+  }
+  var S = sane(TK.store.get(CUR, null));
+
+  // ---------- form ----------
+  $('tpls').innerHTML = Object.keys(TPLS).map(function(t){
+    return '<label class="tpl"><input type="radio" name="tpl" value="' + t + '"><span><b>' + esc(TPLS[t].name) + '</b><span>' + esc(TPLS[t].sub) + '</span></span></label>';
+  }).join('');
+  $('adl').innerHTML = ADDONS.map(function(a){
+    return '<div class="adi" data-id="' + esc(a.id) + '"><label class="check"><input type="checkbox" data-f="on"><span>' + esc(a.name) + '</span></label>' +
+      '<div class="two" data-prices hidden><div><label class="lb" for="as-' + esc(a.id) + '">Setup ($)</label><input class="in" id="as-' + esc(a.id) + '" data-f="setup" inputmode="decimal" maxlength="12" placeholder="[FILL] setup fee"></div>' +
+      '<div><label class="lb" for="am-' + esc(a.id) + '">Monthly ($)</label><input class="in" id="am-' + esc(a.id) + '" data-f="month" inputmode="decimal" maxlength="12" placeholder="[FILL] per month"></div></div>' +
+      '<p class="hint" data-prices hidden>' + esc(a.pricing_note) + '</p></div>';
+  }).join('');
+
+  var MAP = { fHead: 'head', fSol: 'sol', fInc: 'inc', fTime: 'time', fSetup: 'setup', fPlanN: 'planN', fPlanA: 'planA', fMonth: 'month', fCare: 'care', fGuar: 'guar', fSee: 'see' };
+  function toForm(){
+    document.querySelectorAll('input[name="tpl"]').forEach(function(r){ r.checked = r.value === S.tpl; });
+    $('fClient').value = S.client; $('fBiz').value = S.business; $('fProblem').value = S.problem;
+    var p = S.pkg[S.tpl];
+    Object.keys(MAP).forEach(function(id){ var el = $(id); if (el.type === 'checkbox') el.checked = !!p[MAP[id]]; else el.value = p[MAP[id]]; });
+    document.querySelectorAll('.adi').forEach(function(box){
+      var a = S.addons[box.dataset.id] || { on: false, setup: '', month: '' };
+      box.querySelector('[data-f="on"]').checked = a.on; box.querySelector('[data-f="setup"]').value = a.setup; box.querySelector('[data-f="month"]').value = a.month;
+      box.querySelectorAll('[data-prices]').forEach(function(x){ x.hidden = !a.on; });
+    });
+  }
+  function fromForm(){
+    var r = document.querySelector('input[name="tpl"]:checked'); if (r) S.tpl = r.value;
+    S.client = $('fClient').value; S.business = $('fBiz').value; S.problem = $('fProblem').value;
+    var p = S.pkg[S.tpl];
+    Object.keys(MAP).forEach(function(id){ var el = $(id); p[MAP[id]] = el.type === 'checkbox' ? el.checked : el.value; });
+    document.querySelectorAll('.adi').forEach(function(box){
+      var on = box.querySelector('[data-f="on"]').checked;
+      S.addons[box.dataset.id] = { on: on, setup: box.querySelector('[data-f="setup"]').value, month: box.querySelector('[data-f="month"]').value };
+      box.querySelectorAll('[data-prices]').forEach(function(x){ x.hidden = !on; });
+    });
+  }
+  var saveT;
+  $('ed').addEventListener('input', function(e){
+    if (e.target.name === 'tpl') return;
+    fromForm(); render(); clearTimeout(saveT); saveT = setTimeout(function(){ TK.store.set(CUR, S); }, 300);
+  });
+  $('ed').addEventListener('change', function(e){
+    if (e.target.name === 'tpl') { S.tpl = e.target.value; toForm(); }
+    else fromForm();
+    render(); TK.store.set(CUR, S);
+  });
+  $('ed').addEventListener('submit', function(e){ e.preventDefault(); });
+  $('resetTpl').addEventListener('click', function(){ S.pkg[S.tpl] = pkgDefault(S.tpl); toForm(); render(); TK.store.set(CUR, S); TK.toast(TPLS[S.tpl].name + ' reset to its defaults.'); });
+
+  // ---------- money and dates ----------
+  function money(v){ var s = String(v == null ? '' : v).replace(/[^0-9.]/g, ''); if (!s) return null; var n = parseFloat(s); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null; }
+  function fmt(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function longDate(d){ return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function expiry(){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 14); return d; }
+  function lines(s){ return String(s || '').split('\n').map(function(x){ return x.replace(/^\s*[-*•]\s*/, '').trim(); }).filter(Boolean); }
+
+  // Everything the quote needs, as plain values. FILL = still missing.
+  function model(){
+    var p = S.pkg[S.tpl], miss = [];
+    var setup = money(p.setup), month = money(p.month), planN = parseInt(String(p.planN).replace(/\D/g, ''), 10) || 0, planA = money(p.planA);
+    if (setup === null) miss.push('setup fee');
+    if (month === null) miss.push('monthly care plan');
+    if (planN > 0 && planA === null) miss.push('payment plan amount');
+    if (!p.time.trim()) miss.push('timeline');
+    if (!S.client.trim()) miss.push('client name');
+    if (!S.problem.trim()) miss.push('the problem we saw');
+    var ads = ADDONS.filter(function(a){ return S.addons[a.id] && S.addons[a.id].on; }).map(function(a){
+      var x = S.addons[a.id], s = money(x.setup), m = money(x.month);
+      if (s === null || m === null) miss.push(a.name + ' price');
+      return { name: a.name, setup: s, month: m };
+    });
+    var total = null, totalPlan = null;
+    var adsOk = ads.every(function(a){ return a.setup !== null && a.month !== null; });
+    var adSum = ads.reduce(function(t, a){ return t + (a.setup || 0) + (a.month || 0); }, 0);
+    if (setup !== null && month !== null && adsOk) total = setup + month + adSum;
+    if (planN > 0 && planA !== null && month !== null && adsOk) totalPlan = planA + month + adSum;
+    return { tpl: TPLS[S.tpl].name, client: S.client.trim(), business: S.business.trim(), problem: S.problem.trim(), head: p.head.trim(), sol: p.sol.trim(),
+      inc: lines(p.inc), care: lines(p.care), time: p.time.trim(), setup: setup, month: month, planN: planN, planA: planA, ads: ads,
+      total: total, totalPlan: totalPlan, guar: !!p.guar, see: !!p.see, today: longDate(new Date()), expires: longDate(expiry()), miss: miss };
+  }
+
+  // ---------- quote HTML ----------
+  function F(label){ return '<span class="fill">[FILL] ' + esc(label) + '</span>'; }
+  function M(n, label){ return n === null ? F(label) : esc(fmt(n)); }
+  function quoteHTML(m){
+    var h = '<article class="q" aria-label="Quote">';
+    h += '<header class="qh"><img src="' + LOGO + '" alt="3G\'s Web Solutions logo" width="54" height="54"><div class="qb"><b>3G\'s Web Solutions</b><span>' + PHONE + ' · ' + SITE + '</span></div>' +
+      '<div class="qd">Quote for<b>' + (m.client ? esc(m.client) : F('client name')) + '</b>' + (m.business ? esc(m.business) + '<br>' : '') + esc(m.today) + '</div></header>';
+    h += '<h1 class="qo">' + (m.head ? esc(m.head) : F('outcome headline')) + '</h1>';
+    h += '<section class="qps"><div><h2>What we saw</h2><p>' + (m.problem ? esc(m.problem) : F('the problem we saw')) + '</p></div>' +
+      '<div><h2>How we fix it</h2><p>' + (m.sol ? esc(m.sol) : F('how we fix it')) + '</p></div></section>';
+    h += '<section class="qs"><h2>What is included · ' + esc(m.tpl) + '</h2><ul class="qi">' + (m.inc.length ? m.inc.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') : '<li>' + F('what is included') + '</li>') + '</ul></section>';
+    h += '<section class="qs qp"><h2>Your price</h2><table>';
+    h += '<tr><td>Setup, one time' + (m.planN > 0 ? '<small>or ' + m.planN + ' monthly payments of ' + M(m.planA, 'per payment') + '</small>' : '') + '</td><td>' + M(m.setup, 'setup fee') + '</td></tr>';
+    h += '<tr><td>Care plan, per month' + (m.care.length ? '<small>' + esc(m.care.join(' · ')) + '</small>' : '') + '</td><td>' + M(m.month, 'per month') + '</td></tr>';
+    m.ads.forEach(function(a){ h += '<tr><td>Add-on: ' + esc(a.name) + '<small>Setup ' + M(a.setup, 'setup fee') + ', then per month</small></td><td>' + M(a.month, 'per month') + '</td></tr>'; });
+    h += '<tr class="tot"><td>First month total' + (m.planN > 0 ? '<small>Paid in full. On the payment plan: ' + (m.totalPlan === null ? F('fill prices first') : esc(fmt(m.totalPlan))) + '</small>' : '') + '</td><td>' + (m.total === null ? F('fill prices first') : esc(fmt(m.total))) + '</td></tr>';
+    h += '</table></section>';
+    h += '<section class="qs"><h2>Timeline</h2><p>' + (m.time ? esc(m.time) : F('how long from yes to live')) + '</p></section>';
+    if (m.guar) h += '<p class="qs qg">Backed by our ' + esc(GUARANTEE) + '.</p>';
+    h += '<p class="qs qx">This quote expires on ' + esc(m.expires) + '.</p>';
+    h += '<section class="qs qa"><p>' + (m.see ? '<b>We build it first. You see it before you pay.</b> ' : '') + 'To accept, reply “Yes” to this quote or call us at ' + PHONE + '.</p>' +
+      '<div class="qsig"><span>Accepted by</span><span>Date</span></div></section>';
+    return h + '</article>';
+  }
+  function quoteText(m){
+    var t = [], f = function(v, l){ return v === null ? '[FILL] ' + l : fmt(v); };
+    t.push("3G's Web Solutions · " + PHONE + ' · ' + SITE);
+    t.push('Quote for ' + (m.client || '[FILL] client name') + (m.business ? ', ' + m.business : '') + ' · ' + m.today, '');
+    t.push(m.head || '[FILL] outcome headline', '');
+    t.push('What we saw: ' + (m.problem || '[FILL] the problem we saw'));
+    t.push('How we fix it: ' + (m.sol || '[FILL] how we fix it'), '');
+    t.push('What is included (' + m.tpl + '):'); m.inc.forEach(function(x){ t.push('- ' + x); }); t.push('');
+    t.push('Your price:');
+    t.push('Setup, one time: ' + f(m.setup, 'setup fee') + (m.planN > 0 ? ' (or ' + m.planN + ' monthly payments of ' + f(m.planA, 'per payment') + ')' : ''));
+    t.push('Care plan: ' + f(m.month, 'per month') + ' per month' + (m.care.length ? '. Includes: ' + m.care.join('; ') : ''));
+    m.ads.forEach(function(a){ t.push('Add-on, ' + a.name + ': setup ' + f(a.setup, 'setup fee') + ', then ' + f(a.month, 'per month') + ' per month'); });
+    t.push('First month total: ' + f(m.total, 'fill prices first') + (m.planN > 0 ? ' paid in full, or ' + f(m.totalPlan, 'fill prices first') + ' on the payment plan' : ''), '');
+    t.push('Timeline: ' + (m.time || '[FILL] how long from yes to live'));
+    if (m.guar) t.push('Backed by our ' + GUARANTEE + '.');
+    t.push('This quote expires on ' + m.expires + '.', '');
+    t.push((m.see ? 'We build it first. You see it before you pay. ' : '') + 'To accept, reply "Yes" to this quote or call us at ' + PHONE + '.');
+    return t.join('\n');
+  }
+
+  // ---------- render ----------
+  var last = null;
+  function render(){
+    var m = model(); last = m;
+    $('quote').innerHTML = quoteHTML(m);
+    var ms = $('measure'); ms.innerHTML = quoteHTML(m); ms.firstChild.classList.add('q--print');
+    var tooLong = ms.firstChild.getBoundingClientRect().height > 10.05 * 96;   // Letter 11in minus 0.45in margins, in CSS px
+    var w = '';
+    if (m.miss.length) w += '<b>Still to fill before sending:</b>' + esc(m.miss.join(', ')) + '.';
+    if (tooLong) w += (w ? '<br>' : '') + '<b>Too long for one page.</b>Shorten the included list or the text so it prints on one page.';
+    $('warn').innerHTML = w; $('warn').hidden = !w;
+  }
+
+  // ---------- actions ----------
+  function slug(s){ return String(s || 'client').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'client'; }
+  $('dlBtn').addEventListener('click', function(){
+    var m = model();
+    var css = $('qcss').textContent;
+    var doc = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Quote for ' + esc(m.client || 'client') + ' · 3G\'s Web Solutions</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700;800&display=swap">' +
+      '<style>body{margin:0;background:#F9F5EF;padding:24px 16px}.sheet{background:#fff;max-width:8.5in;margin:0 auto;padding:clamp(16px,4vw,36px);border:1px solid #D9CFBF;border-radius:6px}' +
+      '@media print{body{background:#fff;padding:0}.sheet{border:0;padding:0;max-width:none}}' + css + '</style></head><body><div class="sheet">' + quoteHTML(m) + '</div></body></html>';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+    a.download = 'quote-' + slug(m.client) + '-' + new Date().toISOString().slice(0, 10) + '.html';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    TK.toast('Quote downloaded.');
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var txt = quoteText(model());
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} ta.remove();
+      TK.toast(ok ? 'Quote text copied.' : 'Could not copy. Use Download instead.');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function(){ TK.toast('Quote text copied.'); }, fallback); else fallback();
+  });
+  $('printBtn').addEventListener('click', function(){ render(); window.print(); });
+
+  // ---------- drafts ----------
+  function drafts(){ var d = TK.store.get(DRAFTS, []); return Array.isArray(d) ? d : []; }
+  function fillDrafts(sel){
+    var d = drafts(), s = $('draftSel');
+    s.innerHTML = d.length ? '' : '<option value="">No saved drafts yet</option>';
+    d.forEach(function(x){ s.insertAdjacentHTML('beforeend', '<option value="' + esc(x.id) + '">' + esc(x.label) + '</option>'); });
+    if (sel) s.value = sel;
+    $('openDraft').disabled = $('delDraft').disabled = !d.length;
+  }
+  $('saveDraft').addEventListener('click', function(){
+    fromForm();
+    var d = drafts(), id = 'd' + Date.now().toString(36);
+    var label = (S.client.trim() || 'No name') + ' · ' + TPLS[S.tpl].name + ' · ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    d.unshift({ id: id, label: label, state: JSON.parse(JSON.stringify(S)) });
+    if (d.length > 30) d.length = 30;
+    if (TK.store.set(DRAFTS, d)) { fillDrafts(id); TK.toast('Draft saved.'); } else TK.toast('Could not save. This browser is blocking storage.');
+  });
+  $('openDraft').addEventListener('click', function(){
+    var id = $('draftSel').value, x = drafts().filter(function(y){ return y.id === id; })[0];
+    if (!x) return;
+    S = sane(x.state); toForm(); render(); TK.store.set(CUR, S); TK.toast('Draft opened.');
+  });
+  $('delDraft').addEventListener('click', function(){
+    var id = $('draftSel').value; if (!id) return;
+    if (!confirm('Delete this draft? This cannot be undone.')) return;
+    TK.store.set(DRAFTS, drafts().filter(function(y){ return y.id !== id; })); fillDrafts(); TK.toast('Draft deleted.');
+  });
+
+  toForm(); render(); fillDrafts();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>

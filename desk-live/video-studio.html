@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="demo.js?v=2"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Studio</title>
+<style>
+:root{--gold:#C9A24E;--gold2:#b58d3c;--ink:#1a1209;--cream:#FBF6EC;--card:#fff;--line:#E6DCC8;--mut:#7A6E60;--purple:#2A1140}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+h1{margin:0;font-size:26px;letter-spacing:.3px}
+h2{margin:0 0 8px;font-size:19px}
+p.sub{margin:4px 0 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,a.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,a.btn:hover{background:var(--gold2)}
+button.ghost,a.btn.ghost{background:#fff}
+button.ghost:hover,a.btn.ghost:hover{background:#f3ead6}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.shot{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdf8}
+.shot b{display:block;margin-bottom:6px}
+.tag{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;font-size:12px;padding:2px 10px;margin-bottom:6px;letter-spacing:.5px}
+.note{background:#fff7e0;border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.steps li{margin:6px 0}
+.ok{color:#5a6b1e;font-weight:700;font-size:13px}
+.band{background:var(--purple);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px;letter-spacing:1px}
+@media(max-width:600px){h1{font-size:22px}}
+</style></head><body>
+<div class="wrap">
+<div>
+<div class="band">3G'S APPAREL GROUP &diams; EXCELLENCE IS A HABIT &diams; BUILT BY FAITH &diams; KINGS DON'T QUIT &diams; WALK LIKE ROYALTY</div>
+</div>
+<div class="card">
+<h1>&#127916; Video Studio</h1>
+<p class="sub">Make a 15-second vertical ad in minutes. Fill in four boxes, copy each shot into Video Express, and drop the finished video here to keep track of it.</p>
+<div class="row" style="margin-top:12px">
+<a class="btn" href="https://app.videoexpress.ai/" target="_blank" rel="noopener">Open Video Express</a>
+<a class="btn" href="https://app.artistly.ai/ai/image-designer-v6" target="_blank" rel="noopener">Open Artistly (T-shirt art)</a>
+<a class="btn ghost" href="art-editor.html" target="_self">Open the Design Editor</a>
+</div>
+</div>
+
+<div class="card">
+<h2>1. Build the ad</h2>
+<div class="grid">
+<div><label for="hero">Hero (your original character or product)</label><input id="hero" value="a regal lion wearing a gold crown, a neon paint-drip jacket and gold chains"></div>
+<div><label for="prod">Product shown</label><input id="prod" value="the Gods of Drip black tee"></div>
+<div><label for="hook">Hook line (6 words max)</label><input id="hook" value="Dress Like You Own The Block"></div>
+<div><label for="offer">Product name and price</label><input id="offer" value="Gods of Drip Tee - $29"></div>
+<div><label for="url">Store web address</label><input id="url" placeholder="yourstore.com"></div>
+<div><label for="set">Setting</label><select id="set"><option>a neon-lit city alley at night</option><option>a rooftop at sunset with the skyline behind</option><option>a dark studio with a single gold spotlight</option></select></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="go">Write my 3 shots</button><button class="ghost" id="copyall">Copy everything</button><span class="ok" id="msg"></span></div>
+</div>
+
+<div class="card" id="out" hidden>
+<h2>2. Paste each shot into Video Express</h2>
+<div class="note">In Video Express: set <b>Vertical 9:16</b> &rarr; Create with AI &rarr; Text To Video &rarr; paste &rarr; <b>uncheck "Share this in the public gallery"</b> &rarr; Create Video. Start all three; they render at the same time (about 4 minutes).</div>
+<div class="grid" style="margin-top:12px">
+<div class="shot"><span class="tag">HOOK 0-5s</span><textarea id="s1" readonly></textarea><div class="row" style="margin-top:8px"><button data-c="s1">Copy shot 1</button></div></div>
+<div class="shot"><span class="tag">PRODUCT 5-10s</span><textarea id="s2" readonly></textarea><div class="row" style="margin-top:8px"><button data-c="s2">Copy shot 2</button></div></div>
+<div class="shot"><span class="tag">OFFER + CREST 10-15s</span><textarea id="s3" readonly></textarea><div class="row" style="margin-top:8px"><button data-c="s3">Copy shot 3</button></div></div>
+</div>
+<h2 style="margin-top:16px">Text for the ad (Text Animations tool)</h2>
+<div class="grid">
+<div class="shot"><span class="tag">0-2s</span><textarea id="t1" readonly></textarea><button data-c="t1" style="margin-top:8px">Copy</button></div>
+<div class="shot"><span class="tag">5-8s</span><textarea id="t2" readonly></textarea><button data-c="t2" style="margin-top:8px">Copy</button></div>
+<div class="shot"><span class="tag">11-15s</span><textarea id="t3" readonly></textarea><button data-c="t3" style="margin-top:8px">Copy</button></div>
+</div>
+<p class="sub">Style: gold text on dark. Captions ON. Music: deep hip-hop beat, no vocals, no licensed tracks.</p>
+</div>
+
+<div class="card">
+<h2>The 15-second formula</h2>
+<table><tr><th>Shot</th><th>Seconds</th><th>Job</th></tr>
+<tr><td>Hook</td><td>0-5</td><td>Stop the scroll. Hero character, one strong move.</td></tr>
+<tr><td>Product</td><td>5-10</td><td>Show the real item. Start from the real product photo.</td></tr>
+<tr><td>Offer + crest</td><td>10-15</td><td>Name, price, store address, crest finish.</td></tr></table>
+<ol class="steps"><li>Make the shirt art in Artistly (T-Shirt Designs, High Quality, Private).</li><li>Build the three shots here and paste them into Video Express.</li><li>Drag the clips into order, add the text and beat, then export.</li><li>Log the finished ad below. Post it only after you approve it.</li></ol>
+</div>
+
+<div class="card">
+<h2>My finished ads</h2>
+<div class="grid">
+<div><label for="an">Ad name</label><input id="an" placeholder="Gods of Drip teaser"></div>
+<div><label for="al">Link or file name</label><input id="al" placeholder="Video Express > My Videos"></div>
+<div><label for="as">Status</label><select id="as"><option>Draft</option><option>Ready to post</option><option>Posted</option><option>Winner</option></select></div>
+</div>
+<div class="row" style="margin-top:10px"><button id="add">Add to list</button></div>
+<table style="margin-top:10px"><thead><tr><th>Ad</th><th>Where</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<p class="sub">Saved in this browser only.</p>
+</div>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function v(i){return ($(i).value||'').trim()}
+function build(){
+ var h=v('hero'),p=v('prod'),s=v('set'),u=v('url')||'our store';
+ $('s1').value='Slow cinematic push-in on '+h+', standing in '+s+'. He lifts his chin and the gold crown glints. Neon paint drips run down his jacket. Deep confident hip-hop beat, no spoken words.';
+ $('s2').value='Tracking shot of '+h+' walking confidently toward the camera in '+s+', wearing '+p+'. Bright paint splashes glow on the walls. Cinematic, shallow depth of field, deep hip-hop beat, no spoken words.';
+ $('s3').value='Extreme close-up of the face of '+h+', eyes opening and glowing gold, neon paint dripping in slow motion in front of the camera, then the camera pulls back as colorful paint splashes burst across a dark background. Epic finish, deep bass hit, no spoken words.';
+ $('t1').value=v('hook').toUpperCase();
+ $('t2').value=v('offer').toUpperCase();
+ $('t3').value='SHOP NOW - '+u.toUpperCase()+'\nWALK LIKE ROYALTY';
+ $('out').hidden=false;
+ $('msg').textContent='Done. Scroll down.';
+ $('out').scrollIntoView({behavior:'smooth'});
+}
+function copy(txt,ok){
+ function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else fb();
+}
+$('go').onclick=build;
+$('copyall').onclick=function(){
+ if($('out').hidden)build();
+ var all='SHOT 1 (0-5s)\n'+$('s1').value+'\n\nSHOT 2 (5-10s)\n'+$('s2').value+'\n\nSHOT 3 (10-15s)\n'+$('s3').value+'\n\nTEXT\n0-2s: '+$('t1').value+'\n5-8s: '+$('t2').value+'\n11-15s: '+$('t3').value;
+ copy(all,function(){$('msg').textContent='Copied all three shots and the text.'});
+};
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button[data-c]');if(!b)return;
+ copy($(b.getAttribute('data-c')).value,function(){var o=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=o},1200)});
+});
+var KEY='gd_video_ads';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+ var a=load();
+ $('list').innerHTML=a.length?a.map(function(x,i){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.l)+'</td><td>'+esc(x.s)+'</td><td><button class="ghost" data-d="'+i+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="4" class="sub">Nothing logged yet. Your first ad: the Gods of Drip teaser.</td></tr>';
+}
+$('add').onclick=function(){
+ if(!v('an'))return;
+ var a=load();a.push({n:v('an'),l:v('al'),s:$('as').value});save(a);$('an').value='';$('al').value='';draw();
+};
+$('list').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;var a=load();a.splice(+b.getAttribute('data-d'),1);save(a);draw()});
+draw();
+})();
+</script>
+<script src="theme-pack.js?v=3" defer></script></body></html>

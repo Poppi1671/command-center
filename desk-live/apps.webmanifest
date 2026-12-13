@@ -1,0 +1,17 @@
+{
+  "id": "/desk/apps.html",
+  "name": "3G Apps",
+  "short_name": "3G Apps",
+  "description": "Every app, Motion Card, store and site of Dr. Robert D. Graham, one tap each.",
+  "start_url": "/desk/apps.html?app=1",
+  "scope": "/desk/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1626",
+  "theme_color": "#0B1626",
+  "icons": [
+    {"src": "/desk/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/desk/app/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/desk/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

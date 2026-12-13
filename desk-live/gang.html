@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Studio · Gang sheet</title>
+<style>
+:root{color-scheme:light;--bg:#F3EFE8;--panel:#fff;--ink:#1C1815;--mute:#7A6E60;--line:#E4DACB;--gold:#C9A24E;--red:#B42318;--ok:#15803D}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:380px minmax(0,1fr);gap:12px;padding:12px}
+@media (max-width:900px){.app{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+h2{margin:0 0 4px;font-size:20px}h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute)}
+label.f{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 4px}
+input[type=number],input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:#a8812f}.btn.dark{background:var(--ink);color:#F5EBDA;border-color:var(--ink)}.btn.sm{padding:5px 8px;font-size:12px}.btn.full{width:100%}
+.items{max-height:520px;overflow:auto}
+.it{display:grid;grid-template-columns:56px 1fr 70px 56px 28px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #f1eadf}
+.it .th{width:56px;height:56px;border-radius:8px;background:#ddd repeating-conic-gradient(#d9d4cc 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center;overflow:hidden}
+.it .th img{max-width:100%;max-height:100%}
+.it .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .nm span{display:block;font-weight:500;color:var(--mute)}
+.it input{padding:4px 6px}
+.it button{border:0;background:none;cursor:pointer;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}.sum b{display:block;font-size:20px}.sum span{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.sheets{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sheet canvas{display:block;background:#fff repeating-conic-gradient(#e9e4dc 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid #cfc6b8}
+.sheet .cap{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;font-weight:700;font-size:13px}
+.status{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:6px}.status.err{color:var(--red)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:6px}.ck input{margin-top:3px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);margin-top:8px}.drop.on{border-color:var(--gold);background:#FFF8E6}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="card">
+      <h2>DTF gang sheet</h2>
+      <div class="hint">Lay out many print files on one roll of film, automatically packed to use the least film. Each file keeps its real print size at 300 DPI.</div>
+      <div class="grid2">
+        <div><label class="f" for="sw">Sheet width</label><select id="sw"><option value="22" selected>22 in (standard roll)</option><option value="24">24 in</option><option value="13">13 in (A3+)</option><option value="11.7">11.7 in (A3)</option><option value="custom">Custom…</option></select></div>
+        <div><label class="f" for="swc">Custom width (in)</label><input type="number" id="swc" min="4" max="60" step="0.1" value="22" disabled></div>
+        <div><label class="f" for="ml">Max sheet length</label><select id="ml"><option value="24">24 in</option><option value="36" selected>36 in</option><option value="48">48 in</option><option value="60">60 in (big file)</option></select></div>
+        <div><label class="f" for="gap">Space between (in)</label><input type="number" id="gap" min="0.05" max="2" step="0.05" value="0.25"></div>
+      </div>
+      <label class="ck"><input type="checkbox" id="rot" checked> Turn designs sideways when it saves film</label>
+      <label class="ck"><input type="checkbox" id="cut"> Add small cut marks (they will print)</label>
+      <div class="grid2" style="margin-top:6px"><div><label class="f" for="cost">Film cost per inch (optional)</label><input type="number" id="cost" min="0" step="0.01" placeholder="e.g. 0.35"></div><div><label class="f" for="mar">Edge margin (in)</label><input type="number" id="mar" min="0" max="2" step="0.05" value="0.25"></div></div>
+    </div>
+    <div class="card">
+      <h3>Print files on this sheet</h3>
+      <label class="btn gold full" style="cursor:pointer">Add PNG files<input type="file" id="files" accept="image/png,image/webp,image/jpeg" multiple hidden></label>
+      <div class="drop" id="drop">or drop files here · files sent from the Design studio show up here automatically</div>
+      <div class="items" id="items"></div>
+      <div class="hint" style="margin-top:6px">Width is the printed width in inches (height follows). Files from Print Studio already have the right size.</div>
+      <button class="btn sm" id="clear" style="margin-top:8px">Remove all</button>
+    </div>
+  </aside>
+  <main>
+    <div class="sum" id="sum"></div>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button class="btn gold" id="dl">Download sheet PNG (300 DPI)</button>
+      <button class="btn dark" id="lib">Save to Library</button>
+      <span class="status" id="st"></span>
+    </div>
+    <div class="sheets" id="sheets"></div>
+  </main>
+</div>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function mk(w, h){ var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+function key(){ try { return sessionStorage.getItem('ttDesk') || ''; } catch(e){ return ''; } }
+function status(t, err){ var s = $('st'); s.textContent = t || ''; s.className = 'status' + (err ? ' err' : ''); }
+var P = null; try { P = parent !== window ? parent : null; } catch(e){}
+var G = (P && (P.TTGANG = P.TTGANG || {items:[], seq:0})) || {items:[], seq:0};
+G.items = G.items || []; G.seq = G.seq || 0;
+var DPI = 300;
+
+/* read the DPI stored in a PNG (pHYs) so files keep their real size */
+function pngDpi(buf){ var u = new Uint8Array(buf); if (u[0] !== 0x89 || u[1] !== 0x50) return 0; var p = 8, dv = new DataView(buf);
+  while (p + 8 < u.length){ var len = dv.getUint32(p), t = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]); if (t === 'pHYs'){ var x = dv.getUint32(p + 8), unit = u[p + 16]; return unit === 1 ? Math.round(x * 0.0254) : 0; } if (t === 'IDAT') break; p += 12 + len; } return 0; }
+function trim(c){ var g = c.getContext('2d'), W = c.width, H = c.height, d = g.getImageData(0, 0, W, H).data, x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 8){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return c; var o = mk(x1 - x0 + 1, y1 - y0 + 1); o.getContext('2d').drawImage(c, -x0, -y0); return o; }
+function addCanvas(c, name, dpi){ c = trim(c); var w = c.width / (dpi || 300); G.items.push({id:++G.seq, name:name || 'File', c:c, w:Math.round(w * 100) / 100, qty:1, thumb:thumb(c)}); }
+function thumb(c){ var k = 112 / Math.max(c.width, c.height), t = mk(c.width * k, c.height * k), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/png'); }
+function addFiles(fs){ var list = [].slice.call(fs || []); status('Adding ' + list.length + ' file(s)…');
+  Promise.all(list.map(function(f){ return f.arrayBuffer().then(function(ab){ var dpi = /png/.test(f.type) ? pngDpi(ab) : 0; return createImageBitmap(new Blob([ab], {type:f.type})).then(function(bm){ var c = mk(bm.width, bm.height); c.getContext('2d').drawImage(bm, 0, 0); addCanvas(c, f.name.replace(/\.[^.]+$/, ''), dpi || 300); }); }).catch(function(){ status('Could not open ' + f.name, true); }); }))
+  .then(function(){ status(''); draw(); }); }
+function inbox(){ if (P && G.inbox && G.inbox.length){ G.inbox.forEach(function(x){ var c = mk(x.canvas.width, x.canvas.height); c.getContext('2d').drawImage(x.canvas, 0, 0); addCanvas(c, x.name, x.dpi); if (x.qty > 1) G.items[G.items.length - 1].qty = Math.min(500, Math.round(x.qty)); }); var n = G.inbox.length; G.inbox = []; status(n + ' file(s) added.'); } }
+
+/* settings */
+function sheetW(){ return $('sw').value === 'custom' ? Math.max(4, +$('swc').value || 22) : +$('sw').value; }
+$('sw').onchange = function(){ $('swc').disabled = this.value !== 'custom'; draw(); };
+['swc','ml','gap','rot','cut','cost','mar'].forEach(function(id){ $(id).addEventListener('change', draw); });
+
+/* pack: shelf packing, tallest first, optional rotation, split into sheets at the max length */
+function layout(){
+  var W = sheetW(), M = +$('mar').value || 0, gap = +$('gap').value || 0.25, maxL = +$('ml').value, use = W - 2 * M, rot = $('rot').checked, pieces = [], warn = [];
+  G.items.forEach(function(it){ var h = it.w * it.c.height / it.c.width; for (var q = 0; q < Math.max(0, it.qty | 0); q++) pieces.push({it:it, w:it.w, h:h, r:false}); });
+  pieces.forEach(function(p){ if (p.w > use && rot && p.h <= use){ var t = p.w; p.w = p.h; p.h = t; p.r = true; } if (p.w > use + 1e-6) warn.push(p.it.name); });
+  pieces = pieces.filter(function(p){ return p.w <= use + 1e-6 && p.h <= maxL - 2 * M; });
+  pieces.sort(function(a, b){ return b.h - a.h || b.w - a.w; });
+  var sheets = [], cur = null, shelf = null;
+  function newSheet(){ cur = {shelves:[], items:[], len:M}; sheets.push(cur); shelf = null; }
+  function newShelf(h){ var y = cur.shelves.length ? shelf.y + shelf.h + gap : M; if (y + h > maxL - M + 1e-6){ newSheet(); y = M; } shelf = {y:y, h:h, x:M}; cur.shelves.push(shelf); }
+  newSheet();
+  pieces.forEach(function(p){
+    if (rot && shelf){ // try sideways if it fits the current shelf only that way
+      var fitsN = shelf.x + p.w <= W - M + 1e-6 && p.h <= shelf.h + 1e-6, fitsR = shelf.x + p.h <= W - M + 1e-6 && p.w <= shelf.h + 1e-6 && !p.r && p.h <= use;
+      if (!fitsN && fitsR){ var t = p.w; p.w = p.h; p.h = t; p.r = true; }
+    }
+    if (!shelf || shelf.x + p.w > W - M + 1e-6 || p.h > shelf.h + 1e-6) newShelf(p.h);
+    p.x = shelf.x; p.y = shelf.y; shelf.x += p.w + gap; cur.items.push(p); cur.len = Math.max(cur.len, p.y + p.h + M);
+  });
+  sheets.forEach(function(s){ s.len = Math.ceil(s.len * 2) / 2; s.w = W; });
+  return {sheets:sheets.filter(function(s){ return s.items.length; }), warn:warn, total:pieces.length};
+}
+var L = null;
+function draw(){
+  inbox();
+  $('items').innerHTML = G.items.length ? G.items.map(function(it){ var h = it.w * it.c.height / it.c.width; return '<div class="it" data-id="' + it.id + '"><div class="th"><img src="' + it.thumb + '" alt=""></div><div class="nm" title="' + esc(it.name) + '">' + esc(it.name) + '<span>' + it.w.toFixed(2) + '″ × ' + h.toFixed(2) + '″ · ' + Math.round(it.c.width / it.w) + ' DPI</span></div><input type="number" data-k="w" step="0.1" min="0.3" value="' + it.w + '" title="Width (in)"><input type="number" data-k="qty" step="1" min="0" value="' + it.qty + '" title="How many"><button data-k="x" title="Remove">✕</button></div>'; }).join('') : '<div class="hint" style="padding:10px 0">No files yet. Add PNG print files, or use “Add to gang sheet” in the Design studio.</div>';
+  L = layout(); var tot = L.sheets.reduce(function(a, s){ return a + s.len; }, 0), used = 0;
+  L.sheets.forEach(function(s){ s.items.forEach(function(p){ used += p.w * p.h; }); });
+  var area = L.sheets.reduce(function(a, s){ return a + s.len * s.w; }, 0), cost = +$('cost').value;
+  $('sum').innerHTML = '<div><span>Designs</span><b>' + L.total + '</b></div><div><span>Sheets</span><b>' + L.sheets.length + '</b></div><div><span>Film length</span><b>' + tot.toFixed(1) + '″</b></div><div><span>' + (cost ? 'Film cost' : 'Film used well') + '</span><b>' + (cost ? '$' + (tot * cost).toFixed(2) : (area ? Math.round(used / area * 100) : 0) + '%') + '</b></div>';
+  if (L.warn.length) status('Too wide for this sheet even sideways: ' + L.warn.join(', ') + '. Make them narrower.', true);
+  var box = $('sheets'); box.innerHTML = '';
+  L.sheets.forEach(function(s, i){ var k = Math.min(18, 520 / s.len), c = mk(s.w * k, s.len * k), g = c.getContext('2d');
+    s.items.forEach(function(p){ g.save(); g.translate((p.x + p.w / 2) * k, (p.y + p.h / 2) * k); if (p.r) g.rotate(Math.PI / 2); var dw = (p.r ? p.h : p.w) * k, dh = (p.r ? p.w : p.h) * k; g.drawImage(p.it.c, -dw / 2, -dh / 2, dw, dh); g.restore(); g.strokeStyle = 'rgba(201,162,78,.9)'; g.setLineDash([3, 3]); g.strokeRect(p.x * k + .5, p.y * k + .5, p.w * k - 1, p.h * k - 1); });
+    var d = document.createElement('div'); d.className = 'sheet'; d.appendChild(c); var cap = document.createElement('div'); cap.className = 'cap'; cap.innerHTML = '<span>Sheet ' + (i + 1) + ' of ' + L.sheets.length + ' · ' + s.w + '″ × ' + s.len + '″ · ' + s.items.length + ' designs</span>'; d.appendChild(cap); box.appendChild(d); });
+}
+$('items').addEventListener('change', function(e){ var row = e.target.closest('.it'); if (!row) return; var it = G.items.filter(function(x){ return x.id === +row.dataset.id; })[0]; if (!it) return; var k = e.target.dataset.k; if (k === 'w') it.w = Math.max(0.3, +e.target.value || it.w); if (k === 'qty') it.qty = Math.max(0, Math.round(+e.target.value)); draw(); });
+$('items').addEventListener('click', function(e){ var b = e.target.closest('button[data-k=x]'); if (!b) return; var id = +b.closest('.it').dataset.id; G.items = G.items.filter(function(x){ return x.id !== id; }); draw(); });
+$('clear').onclick = function(){ if (G.items.length && confirm('Remove every file from this gang sheet?')){ G.items = []; draw(); } };
+$('files').onchange = function(){ addFiles(this.files); this.value = ''; };
+var dr = $('drop'); ['dragenter','dragover'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); dr.classList.add('on'); }); });
+document.addEventListener('dragleave', function(e){ if (!e.relatedTarget) dr.classList.remove('on'); });
+document.addEventListener('drop', function(e){ e.preventDefault(); dr.classList.remove('on'); addFiles(e.dataTransfer.files); });
+
+/* full-size render + PNG with 300 DPI */
+function render(s){ var W = Math.round(s.w * DPI), H = Math.round(s.len * DPI), c = mk(W, H), g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  s.items.forEach(function(p){ g.save(); g.translate((p.x + p.w / 2) * DPI, (p.y + p.h / 2) * DPI); if (p.r) g.rotate(Math.PI / 2); var dw = (p.r ? p.h : p.w) * DPI, dh = (p.r ? p.w : p.h) * DPI; g.drawImage(p.it.c, -dw / 2, -dh / 2, dw, dh); g.restore();
+    if ($('cut').checked){ g.fillStyle = '#000'; var m = 0.12 * DPI, t = Math.max(2, DPI / 100), x0 = p.x * DPI, y0 = p.y * DPI, x1 = (p.x + p.w) * DPI, y1 = (p.y + p.h) * DPI, o = 0.06 * DPI;
+      [[x0 - o - m, y0 - o, m, t], [x0 - o, y0 - o - m, t, m], [x1 + o, y0 - o, m, t], [x1 + o, y0 - o - m, t, m], [x0 - o - m, y1 + o, m, t], [x0 - o, y1 + o, t, m], [x1 + o, y1 + o, m, t], [x1 + o, y1 + o, t, m]].forEach(function(r){ g.fillRect(r[0], r[1], r[2], r[3]); }); } });
+  // DTF: no half-transparent pixels
+  var im = g.getImageData(0, 0, W, H), d = im.data; for (var i = 3; i < d.length; i += 4) if (d[i]) d[i] = d[i] >= 128 ? 255 : 0; g.putImageData(im, 0, 0);
+  return c; }
+var CRC = (function(){ var t = []; for (var n = 0; n < 256; n++){ var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function withDpi(ab){ var src = new Uint8Array(ab), ch = new Uint8Array(21), dv = new DataView(ch.buffer); dv.setUint32(0, 9); ch.set([112, 72, 89, 115], 4); dv.setUint32(8, 11811); dv.setUint32(12, 11811); ch[16] = 1; dv.setUint32(17, crc(ch.subarray(4, 17))); var out = new Uint8Array(src.length + 21); out.set(src.subarray(0, 33), 0); out.set(ch, 33); out.set(src.subarray(33), 54); return out; }
+function blobOf(c){ return new Promise(function(res, rej){ c.toBlob(function(b){ if (!b) return rej(new Error('the sheet is too big for this browser; use a shorter max length')); b.arrayBuffer().then(function(ab){ res(new Blob([withDpi(ab)], {type:'image/png'})); }); }, 'image/png'); }); }
+function name(s, i, n){ var d = new Date(); return 'GANG_' + s.w + 'x' + s.len + 'in_' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + (n > 1 ? '_sheet' + (i + 1) + 'of' + n : '') + '.png'; }
+function each(fn){ if (!L || !L.sheets.length){ status('Add some files first.', true); return; } var n = L.sheets.length, i = 0;
+  (function next(){ if (i >= n){ status('Done: ' + n + ' sheet' + (n > 1 ? 's' : '') + '.'); return; } status('Making sheet ' + (i + 1) + ' of ' + n + ' at full size…');
+    setTimeout(function(){ var s = L.sheets[i], c; try { c = render(s); } catch(e){ status('Could not build the sheet (' + e.message + '). Try a shorter max length.', true); return; }
+      blobOf(c).then(function(b){ c.width = c.height = 1; return fn(b, name(s, i, n)); }).then(function(){ i++; next(); }).catch(function(e){ status('Stopped: ' + e.message, true); }); }, 30); })(); }
+$('dl').onclick = function(){ each(function(b, nm){ var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); return new Promise(function(r){ setTimeout(r, 400); }); }); };
+$('lib').onclick = function(){ if (!key()){ status('Open this from the Command Center (logged in) to save to the Library.', true); return; }
+  fetch('/api/library.php?a=mkdir', {method:'POST', headers:{'X-TT-Key':key(), 'Content-Type':'application/json'}, body:JSON.stringify({dir:'1_Print_Files', name:'Gang_Sheets'})}).catch(function(){}).then(function(){
+    each(function(b, nm){ var fd = new FormData(); fd.append('a', 'upload'); fd.append('dir', '1_Print_Files/Gang_Sheets'); fd.append('f[]', b, nm); return fetch('/api/library.php?a=upload', {method:'POST', headers:{'X-TT-Key':key()}, body:fd}).then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); }); }); }); };
+window.TTGANG_API = {G:G, layout:layout, render:render, addCanvas:addCanvas, draw:draw};
+draw();
+})();
+</script>
+<script src="rename.js?v=3"></script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>

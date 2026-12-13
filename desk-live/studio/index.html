@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Creative Studio · 3G's Command Center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1A3A5C;--dark:#0D1F2D;--ink:#08141E;--gold:#D4AF37;--gold2:#E9CF7A;--green:#2E7D5E;--cream:#F9F5EF;--line:rgba(212,175,55,.28);--muted:#AFC0CF;--warn:#E0A43A;--bad:#E0614F;--ok:#4FBF8F}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d3f63 0%,transparent 60%),linear-gradient(180deg,var(--dark),var(--ink));color:var(--cream);font:400 17px/1.5 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;border-radius:10px;padding:11px 18px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1405;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--gold2)}
+button.small{padding:6px 12px;min-height:36px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button[disabled]{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;font:400 16px "Source Sans 3",sans-serif;background:#0b1a26;color:var(--cream);border:1px solid #2b4560;border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px;color:var(--gold2)}
+header.top{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(8,20,30,.75);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+header.top .crest{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,#8a6d16);display:grid;place-items:center;color:#1b1405;font:700 20px "Cormorant Garamond",serif;box-shadow:0 0 18px rgba(212,175,55,.35)}
+header.top h1{font-size:26px;line-height:1.1}
+header.top .sub{font-size:13px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+header.top .sp{flex:1}
+.who{font-size:14px;color:var(--muted);text-align:right}
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 73px)}
+nav.side{border-right:1px solid var(--line);padding:14px 10px;background:rgba(8,20,30,.45);overflow:auto}
+nav.side .grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 10px 6px}
+nav.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--cream);font-weight:600;padding:9px 12px;margin:2px 0}
+nav.side button:hover{border-color:var(--line);background:rgba(212,175,55,.06)}
+nav.side button[aria-current="page"]{border-color:var(--gold);background:rgba(212,175,55,.14);color:var(--gold2)}
+nav.side .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:#14283b;font-size:13px;color:var(--gold2)}
+main{padding:24px clamp(16px,3vw,36px);overflow:auto}
+.hero{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(135deg,rgba(26,58,92,.7),rgba(8,20,30,.6));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 65%);pointer-events:none}
+.hero h2{font-size:34px}
+.hero p{color:var(--muted);max-width:760px;margin:8px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(13,31,45,.8);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card h3{font-size:22px}
+.card .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--gold2);margin:6px 6px 0 0}
+.pill.ok{color:var(--ok);border-color:rgba(79,191,143,.5)}
+.pill.warn{color:var(--warn);border-color:rgba(224,164,58,.5)}
+.pill.off{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row > *{flex:0 0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin:6px 14px 6px 0;color:var(--cream)}.chk input{width:22px;height:22px;min-height:22px;margin:0;accent-color:#C9A24E}
+.fit{font-size:13px;margin-top:4px;color:var(--gold2)}.refimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#0b1a26;border:1px solid var(--line);display:block;margin-bottom:10px}.chkrow{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;margin:8px 0}.chkrow input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:#C9A24E;margin-top:3px}.fit.over{color:#ff9b8a;font-weight:700}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(13,31,45,.85);margin-top:18px}
+.panel h3{font-size:24px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #1f3448;vertical-align:top}
+th{color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #fff3;vertical-align:middle;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1a26;border:1px solid var(--gold);border-radius:12px;padding:12px 18px;font-weight:600;z-index:20;max-width:90vw}
+.toast.bad{border-color:var(--bad);color:#ffd6cf}
+.center{max-width:460px;margin:8vh auto;padding:0 16px}
+.muted{color:var(--muted)}
+.dept-status{font-size:14px;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.filters select,.filters input{width:auto;min-width:200px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.side{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:8px}nav.side .grp{display:none}nav.side button{width:auto;white-space:nowrap}.two{grid-template-columns:1fr}header.top h1{font-size:20px}header.top .sub,header.top .crest{display:none}header.top{gap:10px;padding:10px 12px}header.top .btn{padding:6px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/desk/" class="btn ghost small" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Back to the Command Center">← Command Center</a>
+  <div class="crest" aria-hidden="true">3G</div>
+  <div><h1>AI Creative Studio</h1><div class="sub">Built By Faith · Excellence Is A Habit</div></div>
+  <div class="sp"></div>
+  <div class="who" id="who"></div>
+</header>
+<div id="app" aria-live="polite"><div class="center"><p class="muted">Loading the Creative Studio…</p></div></div>
+
+<script>
+(function(){
+'use strict';
+var API='/api/cs/index.php?r=';
+var DESK='';try{DESK=sessionStorage.getItem('ttDesk')||''}catch(e){}
+var S={user:null,ws:[],types:[],streams:[],view:'home',wsId:null};
+
+/* ---------- helpers (all text goes in with textContent: nothing from the server is treated as HTML) ---------- */
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==='text')n.textContent=v;else if(k==='on')for(var ev in v)n.addEventListener(ev,v[ev]);else if(k==='style')n.style.cssText=v;else n.setAttribute(k,v===true?'':v)}(kids||[]).forEach(function(c){if(c==null)return;n.appendChild(typeof c==='string'?document.createTextNode(c):c)});return n}
+function $(id){return document.getElementById(id)}
+function toast(msg,bad){[].slice.call(document.querySelectorAll('.toast')).forEach(function(o){o.remove()});var t=el('div',{'class':'toast'+(bad?' bad':''),role:'status',text:msg});document.body.appendChild(t);setTimeout(function(){t.remove()},bad?6000:3200)}
+function api(route,body,opts){opts=opts||{};var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;var init={method:body!==undefined?'POST':'GET',headers:h,credentials:'same-origin',cache:'no-store'};
+  if(body instanceof FormData)init.body=body;else if(body!==undefined){h['Content-Type']='application/json';init.body=JSON.stringify(body)}
+  return fetch(API+route,init).then(function(r){return r.json().catch(function(){return {ok:false,err:'The server answered in an unexpected way.'}}).then(function(j){if(!j.ok&&!opts.quiet)toast(j.err||'Something went wrong.',true);j._status=r.status;return j})})
+  .catch(function(){if(!opts.quiet)toast('No connection to the server. Check your internet and try again.',true);return {ok:false,err:'offline'}})}
+function busy(btn,p){if(btn)btn.disabled=true;return p.finally(function(){if(btn)btn.disabled=false})}
+function when(ts){if(!ts)return '—';var d=new Date(ts*1000);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+var TYPE_LABEL={business:'Business',income_stream:'Income stream',store:'Store',nonprofit:'Nonprofit',web_project:'Web project',agency_client:'Agency client',experimental:'Experimental'};
+
+/* ---------- The twelve departments + platform areas. Status text is honest. ---------- */
+var DEPTS=[
+ ['hollywood','Hollywood Commercial Studio','Brief → concept → script → scenes → shot list → prompts → variations → continuity → handoff → QC → delivery.','Working now · production board, shot list, shot prompts · bible rules wait on your 4 documents'],
+ ['website','Cinematic Website Experience','Hero films, background video, poster frames, desktop/mobile compositions, reduced-motion versions.','Working now · hero films, poster frames, phone versions, embed code'],
+ ['marketing','Marketing Strategy Intelligence','Campaign strategy per workspace, built from your real data only.','Working now · Content Factory: strategy sheet'],
+ ['visual','Visual Production Studio','Image production with continuity checks on people, garments, products and logos.','Working now · references, prompt builder, continuity check'],
+ ['ecom','E-Commerce Creative Studio','Product creative, mockups from real product photos, print-ready files.','Working now · Content Factory: product launch kit'],
+ ['social','Social Content Factory','Platform-native versions of each piece, not just crops.','Working now · Content Factory: 11 platform versions'],
+ ['ads','Advertising Campaign Studio','Ad concepts, angles and variations tied to campaigns.','Working now · campaigns, creative pieces, approvals'],
+ ['nonprofit','Nonprofit Campaign Studio','Fundraising campaigns for GGFG partners and GRBH. No invented impact numbers or donors.','Working now · Content Factory: fundraiser kit'],
+ ['brand','Brand Development Studio','Brand kit per workspace: colors, fonts, voice, audience, taglines.','Working now · open any workspace'],
+ ['analytics','Campaign Intelligence & Analytics','Results from connected data only.','Working now · campaign results and the all-business report'],
+ ['agency','Agency Operations','Assignments, schedules, approvals, revisions, costs, deliverables, history.','Working now · review queue, versions, people and access'],
+ ['library','Creative Intelligence Library','Reusable scenes, shots, prompts and approved assets.','Working now · Prompt Library']
+];
+
+function shell(){
+  var app=$('app');app.textContent='';
+  var nav=el('nav',{'class':'side','aria-label':'Creative Studio sections'});
+  function nb(id,label,num){return el('button',{type:'button','aria-current':S.view===id?'page':null,on:{click:function(){go(id)}}},[num!=null?el('span',{'class':'num',text:String(num)}):null,label])}
+  nav.appendChild(el('div',{'class':'grp',text:'Command'}));
+  nav.appendChild(nb('home','Studio Home','★'));
+  nav.appendChild(nb('registry','Businesses & Clients','◆'));
+  nav.appendChild(nb('review','Review queue','!'));
+  nav.appendChild(nb('library','Prompt Library','✎'));
+  nav.appendChild(nb('mywork','My work','☑'));
+  nav.appendChild(nb('report','Report: all businesses','%'));
+  nav.appendChild(nb('kb','AI Knowledge','?'));
+  if(S.user.is_owner){nav.appendChild(nb('streams','Income Streams','$'));nav.appendChild(nb('people','People & Access','☰'));nav.appendChild(nb('audit','Audit Log','✓'))}
+  nav.appendChild(el('div',{'class':'grp',text:'12 Departments'}));
+  DEPTS.forEach(function(d,i){nav.appendChild(nb('dept:'+d[0],d[1],i+1))});
+  nav.appendChild(el('div',{'class':'grp',text:'Account'}));
+  nav.appendChild(nb('account','My password',null));
+  var main=el('main',{id:'main',tabindex:'-1'});
+  app.appendChild(el('div',{'class':'wrap'},[nav,main]));
+  $('who').textContent='';
+  $('who').appendChild(el('div',{text:S.user.display_name+(S.user.is_owner?' · Owner':'')}));
+  $('who').appendChild(el('button',{type:'button','class':'ghost small',text:'Sign out',on:{click:function(){api('auth.logout',{}).then(function(){location.reload()})}}}));
+  return main;
+}
+function go(view,wsId){S.view=view;if(wsId!==undefined)S.wsId=wsId;try{history.replaceState(null,'','#'+view+(S.wsId&&view==='ws'?'/'+S.wsId:'')+(S.campId&&view==='camp'?'/'+S.campId:''))}catch(e){}render()}
+
+function render(){
+  var main=shell();
+  var v=S.view;
+  if(v==='home')return vHome(main);
+  if(v==='registry')return vRegistry(main);
+  if(v==='ws')return vWorkspace(main);
+  if(v==='streams')return vStreams(main);
+  if(v==='people')return vPeople(main);
+  if(v==='audit')return vAudit(main);
+  if(v==='account')return vAccount(main);
+  if(v==='camp')return vCampaign(main);
+  if(v==='review')return vReview(main);
+  if(v==='library')return vLibrary(main);
+  if(v==='mywork')return vMyWork(main);
+  if(v==='report')return vReport(main);
+  if(v==='kb')return vKB(main);
+  if(v.indexOf('dept:')===0)return vDept(main,v.slice(5));
+  vHome(main);
+}
+
+function load(){return Promise.all([api('ws.list'),api('streams.list')]).then(function(r){if(r[0].ok){S.ws=r[0].workspaces;S.types=r[0].types}if(r[1].ok)S.streams=r[1].streams})}
+
+/* ---------- Views ---------- */
+function vHome(m){
+  var sumRow=el('div',{'class':'row',style:'margin-top:8px'});
+  var active=S.ws.filter(function(w){return w.status==='active'});
+  m.appendChild(el('section',{'class':'hero'},[el('h2',{text:'One studio. Every business. Built by faith.'}),
+    el('p',{text:'Every business, store, nonprofit and client has its own private workspace with its own brand kit, files and team access. Pick a workspace to start.'}),
+    el('div',{'class':'row',style:'margin-top:14px'},[el('span',{'class':'pill ok',text:active.length+' active workspaces'}),el('span',{'class':'pill',text:S.streams.filter(function(s){return s.status==='active'}).length+' income streams'}),el('span',{'class':'pill ok',text:'12 of 12 departments working · Hollywood rules wait on your documents'})]),sumRow]));
+  api('studio.summary',undefined,{quiet:true}).then(function(j){if(!j.ok)return;[[j.campaigns_active+' active campaigns','ok'],[j.assets_review+' waiting for review',j.assets_review?'warn':''],[j.assets_approved+' approved pieces','ok'],[j.library+' library items','']].forEach(function(x){sumRow.appendChild(el('span',{'class':'pill '+x[1],text:x[0]}))})});
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'How to use'}),el('ol',{style:'margin:6px 0 0 20px;padding:0;font-size:17px'},[
+    el('li',{text:'Open a workspace for the business you are working on.'}),
+    el('li',{text:'Fill in its brand kit: colors, fonts, voice and taglines. Every department uses it.'}),
+    el('li',{text:'Upload logos and real product photos into that workspace\'s Private files.'}),
+    el('li',{text:'Under People & Access, give each team member a role in only the workspaces they need.'}),
+    el('li',{text:'Rename your income streams under Income Streams, and link each workspace to one.'}),
+    el('li',{text:'Inside a workspace, start a Campaign. Make the brief, add creative pieces, send them for review, approve, then enter real results.'}),
+    el('li',{text:'Save your best prompts and hooks in the Prompt Library so every campaign can reuse them.'})])]));
+  m.appendChild(el('h3',{text:'Your workspaces',style:'margin-top:22px;font-size:26px'}));
+  m.appendChild(wsGrid(active.slice(0,12)));
+  m.appendChild(el('h3',{text:'Departments',style:'margin-top:26px;font-size:26px'}));
+  var g=el('div',{'class':'grid'});
+  DEPTS.forEach(function(d,i){g.appendChild(el('div',{'class':'card'},[el('h3',{text:(i+1)+'. '+d[1]}),el('p',{'class':'meta',text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]}),el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'ghost small',text:'Open',on:{click:function(){go('dept:'+d[0])}}})])]))});
+  m.appendChild(g);
+}
+function wsGrid(list){var g=el('div',{'class':'grid'});
+  if(!list.length)g.appendChild(el('p',{'class':'muted',text:'No workspaces here yet.'}));
+  list.forEach(function(w){var b=w.brand||{};var stream=S.streams.filter(function(s){return s.id===w.income_stream_id})[0];
+    g.appendChild(el('div',{'class':'card',style:b.primary?'border-left:6px solid '+b.primary:''},[el('h3',{text:w.name}),
+      el('div',{'class':'meta',text:(TYPE_LABEL[w.type]||w.type)+(stream?' · '+stream.name:'')}),
+      el('span',{'class':'pill '+(w.status==='active'?'ok':'off'),text:w.status}),w.my_role?el('span',{'class':'pill',text:'your role: '+w.my_role}):null,
+      el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'small',text:'Open workspace',on:{click:function(){go('ws',w.id)}}})])]))});
+  return g}
+
+function vRegistry(m){
+  m.appendChild(el('h2',{text:'Businesses & Clients',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Owner businesses, stores, nonprofits, web projects, agency clients and experiments. Each one is a private workspace.'}));
+  var ft=el('select',{'aria-label':'Filter by type'},[el('option',{value:'',text:'All types'})].concat(S.types.map(function(t){return el('option',{value:t,text:TYPE_LABEL[t]||t})})));
+  var fs=el('select',{'aria-label':'Filter by status'},[el('option',{value:'active',text:'Active'}),el('option',{value:'archived',text:'Archived'}),el('option',{value:'',text:'All'})]);
+  var q=el('input',{type:'search',placeholder:'Search by name','aria-label':'Search workspaces'});
+  var holder=el('div');
+  function draw(){holder.textContent='';var t=ft.value,s=fs.value,qq=q.value.toLowerCase();holder.appendChild(wsGrid(S.ws.filter(function(w){return(!t||w.type===t)&&(!s||w.status===s)&&(!qq||w.name.toLowerCase().indexOf(qq)>=0)})))}
+  [ft,fs].forEach(function(x){x.addEventListener('change',draw)});q.addEventListener('input',draw);
+  m.appendChild(el('div',{'class':'filters'},[ft,fs,q]));
+  m.appendChild(holder);draw();
+  if(S.user.is_owner){
+    var name=el('input',{id:'nw-name',maxlength:'120'}),type=el('select',{id:'nw-type'},S.types.map(function(t){return el('option',{value:t,text:TYPE_LABEL[t]||t})}));
+    var stream=streamSelect('nw-stream',null);
+    var btn=el('button',{type:'button',text:'Add workspace'});
+    btn.addEventListener('click',function(){if(!name.value.trim())return toast('Type a name first.',true);busy(btn,api('ws.create',{name:name.value,type:type.value,income_stream_id:stream.value||null}).then(function(j){if(j.ok){toast('Workspace added.');load().then(function(){go('ws',j.id)})}}))});
+    m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Add a business or client'}),el('div',{'class':'two'},[el('div',null,[el('label',{'for':'nw-name',text:'Name'}),name]),el('div',null,[el('label',{'for':'nw-type',text:'Type'}),type])]),el('label',{'for':'nw-stream',text:'Income stream (optional)'}),stream,el('div',{style:'margin-top:14px'},[btn])]));
+  }
+}
+function streamSelect(id,val){var s=el('select',{id:id},[el('option',{value:'',text:'— none —'})].concat(S.streams.map(function(x){return el('option',{value:String(x.id),text:x.name+(x.status!=='active'?' (archived)':'')})})));s.value=val?String(val):'';return s}
+
+function vWorkspace(m){
+  var w=S.ws.filter(function(x){return x.id===S.wsId})[0];
+  if(!w){m.appendChild(el('p',{text:'Workspace not found.'}));return}
+  var canEdit=w.my_role==='owner'||w.my_role==='manager', b=w.brand||{};
+  m.appendChild(el('div',{'class':'row'},[el('button',{type:'button','class':'ghost small',text:'← All workspaces',on:{click:function(){go('registry')}}})]));
+  m.appendChild(el('section',{'class':'hero',style:'margin-top:12px'+(b.primary?';border-left:8px solid '+b.primary:'')},[el('h2',{text:w.name}),el('p',{text:(TYPE_LABEL[w.type]||w.type)+' · your role: '+w.my_role+' · '+w.status})]));
+  // Details + brand kit
+  var f={};function inp(key,label,val,tag,ph){var id='f-'+key;var n=tag==='textarea'?el('textarea',{id:id,placeholder:ph||''}):el('input',{id:id,placeholder:ph||''});n.value=val||'';if(!canEdit)n.setAttribute('readonly','');f[key]=n;return el('div',null,[el('label',{'for':id,text:label}),n])}
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Details & brand kit'}),el('p',{'class':'muted',text:canEdit?'Edit and press Save. Colors use #RRGGBB.':'You can view this workspace. A manager or the owner can edit it.'}),
+    el('div',{'class':'two'},[inp('name','Name',w.name),w.my_role==='owner'?(function(){var s=streamSelect('f-stream',w.income_stream_id);f.stream=s;return el('div',null,[el('label',{'for':'f-stream',text:'Income stream'}),s])})():el('div')]),
+    inp('description','What this workspace is for',w.description,'textarea'),
+    el('div',{'class':'two'},[inp('primary','Primary color',b.primary,null,'#1A3A5C'),inp('secondary','Secondary color',b.secondary,null,'#0D1F2D'),inp('accent','Accent color (buttons)',b.accent,null,'#D4AF37'),inp('buy','Buy-button color',b.buy,null,'#2E7D5E'),inp('heading_font','Heading font',b.heading_font,null,'Cormorant Garamond'),inp('body_font','Body font',b.body_font,null,'Source Sans 3')]),
+    el('div',{'class':'row',style:'margin-top:8px'},['primary','secondary','accent','buy'].map(function(k){return b[k]?el('span',null,[el('span',{'class':'swatch',style:'background:'+b[k]}),k]):null})),
+    inp('voice','Brand voice',b.voice,'textarea'),inp('audience','Audience',b.audience,'textarea'),inp('taglines','Taglines and phrases',b.taglines,'textarea'),inp('notes','Brand notes',b.notes,'textarea')]);
+  if(canEdit){var sv=el('button',{type:'button',text:'Save workspace'});sv.addEventListener('click',function(){var body={id:w.id,name:f.name.value,description:f.description.value,brand:{}};['primary','secondary','accent','buy','heading_font','body_font','voice','audience','taglines','notes'].forEach(function(k){body.brand[k]=f[k].value});if(f.stream)body.income_stream_id=f.stream.value||null;
+      busy(sv,api('ws.update',body).then(function(j){if(j.ok){toast('Saved.');load().then(function(){go('ws',w.id)})}}))});
+    var row=el('div',{'class':'row',style:'margin-top:14px'},[sv]);
+    if(w.my_role==='owner'){var ar=el('button',{type:'button','class':'ghost',text:w.status==='active'?'Archive workspace':'Restore workspace'});ar.addEventListener('click',function(){busy(ar,api('ws.update',{id:w.id,status:w.status==='active'?'archived':'active'}).then(function(j){if(j.ok){toast('Updated.');load().then(function(){go('ws',w.id)})}}))});row.appendChild(ar)}
+    p.appendChild(row)}
+  m.appendChild(p);
+  m.appendChild(campaignsPanel(w));
+  m.appendChild(refsPanel(w));
+  // Files
+  var fp=el('div',{'class':'panel'},[el('h3',{text:'Private files'}),el('p',{'class':'muted',text:'Logos, product photos, scripts, audio and video for this workspace only. Stored off the public web.'})]);
+  var list=el('div');fp.appendChild(list);
+  if(w.my_role!=='viewer'){var fi=el('input',{type:'file',id:'f-up','aria-label':'Choose a file',accept:'image/png,image/jpeg,image/webp,image/gif,application/pdf,video/mp4,video/webm,audio/mpeg,audio/wav,text/plain,text/markdown'});var ub=el('button',{type:'button',text:'Upload'});
+    ub.addEventListener('click',function(){if(!fi.files[0])return toast('Choose a file first.',true);var fd=new FormData();fd.append('ws',String(w.id));fd.append('file',fi.files[0]);busy(ub,api('files.upload',fd).then(function(j){if(j.ok){toast('Uploaded.');fi.value='';drawFiles()}}))});
+    fp.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[fi,ub]))}
+  function drawFiles(){api('files.list&ws='+w.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.files.length){list.appendChild(el('p',{'class':'muted',text:'No files yet.'}));return}
+    var t=el('table',null,[el('thead',null,[el('tr',null,['Name','Type','Size','Added',''].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);
+    j.files.forEach(function(x){var dl=el('a',{href:API+'files.download&id='+x.id,text:'Download'});var cells=[el('td',{text:x.name}),el('td',{text:x.mime}),el('td',{text:(x.size/1024).toFixed(0)+' KB'}),el('td',{text:when(x.created_at)}),el('td',null,[dl])];
+      if(canEdit){var del=el('button',{type:'button','class':'ghost small',text:'Remove',style:'margin-left:8px'});del.addEventListener('click',function(){if(!confirm('Remove "'+x.name+'" from this workspace? (It stays in the server archive.)'))return;busy(del,api('files.delete',{id:x.id}).then(function(r){if(r.ok)drawFiles()}))});cells[4].appendChild(del)}
+      tb.appendChild(el('tr',null,cells))});list.appendChild(t)})}
+  drawFiles();m.appendChild(fp);
+  // Members
+  if(canEdit){var mp=el('div',{'class':'panel'},[el('h3',{text:'Who can open this workspace'})]);var ml=el('div');mp.appendChild(ml);m.appendChild(mp);
+    api('members.list&ws='+w.id).then(function(j){if(!j.ok)return;if(!j.members.length)ml.appendChild(el('p',{'class':'muted',text:'Only the owner. Add people under People & Access.'}));
+      j.members.forEach(function(x){ml.appendChild(el('div',{'class':'row',style:'margin:6px 0'},[el('strong',{text:x.display_name}),el('span',{'class':'pill',text:x.role}),x.status!=='active'?el('span',{'class':'pill off',text:'switched off'}):null]))})})}
+  // Recent activity
+  if(canEdit){var ap=el('div',{'class':'panel'},[el('h3',{text:'Recent activity'})]);m.appendChild(ap);api('audit.list&limit=15&ws='+w.id).then(function(j){if(j.ok)ap.appendChild(auditTable(j.entries))})}
+}
+
+function vStreams(m){
+  m.appendChild(el('h2',{text:'Income Streams',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Your income streams are settings, not code. Rename, reorder, add or archive them any time.'}));
+  var p=el('div',{'class':'panel'});m.appendChild(p);
+  var t=el('table',null,[el('thead',null,[el('tr',null,['Order','Name','Description','Color','Status',''].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);p.appendChild(t);
+  function rowFor(s){var o=el('input',{type:'number',value:String(s?s.sort:S.streams.length+1),'aria-label':'Order',style:'width:80px'}),n=el('input',{'aria-label':'Name',maxlength:'80'}),d=el('input',{'aria-label':'Description'}),c=el('input',{'aria-label':'Color',placeholder:'#D4AF37',style:'width:120px'}),st=el('select',{'aria-label':'Status'},[el('option',{value:'active',text:'Active'}),el('option',{value:'archived',text:'Archived'})]);
+    if(s){n.value=s.name;d.value=s.description||'';c.value=s.color||'';st.value=s.status}
+    var b=el('button',{type:'button','class':'small',text:s?'Save':'Add'});b.addEventListener('click',function(){var body={name:n.value,description:d.value,color:c.value,sort:parseInt(o.value||'0',10),status:st.value};if(s)body.id=s.id;busy(b,api('streams.save',body).then(function(j){if(j.ok){toast('Saved.');load().then(function(){go('streams')})}}))});
+    return el('tr',null,[el('td',null,[o]),el('td',null,[n]),el('td',null,[d]),el('td',null,[c]),el('td',null,[st]),el('td',null,[b])])}
+  S.streams.forEach(function(s){tb.appendChild(rowFor(s))});tb.appendChild(rowFor(null));
+}
+
+function vPeople(m){
+  m.appendChild(el('h2',{text:'People & Access',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Only you create accounts. There is no public sign-up and no client login. Give each person a role in each workspace they need.'}));
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Team'})]);var holder=el('div');p.appendChild(holder);m.appendChild(p);
+  api('users.list').then(function(j){if(!j.ok)return;var roles=j.roles;
+    j.users.forEach(function(u){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:u.display_name}),el('div',{'class':'meta',text:'@'+u.username+(u.is_owner?' · Owner (every workspace)':'')+' · last sign-in '+when(u.last_login)}),el('span',{'class':'pill '+(u.status==='active'?'ok':'off'),text:u.status})]);
+      if(!u.is_owner){
+        var ms=el('div',{style:'margin-top:8px'});u.memberships.forEach(function(x){var rm=el('button',{type:'button','class':'ghost small',text:'Remove'});rm.addEventListener('click',function(){busy(rm,api('members.remove',{ws:x.workspace_id,user_id:u.id}).then(function(r){if(r.ok)go('people')}))});ms.appendChild(el('div',{'class':'row',style:'margin:4px 0'},[el('span',{text:x.name}),el('span',{'class':'pill',text:x.role}),rm]))});box.appendChild(ms);
+        var wsSel=el('select',{'aria-label':'Workspace'},S.ws.map(function(w){return el('option',{value:String(w.id),text:w.name})})),rSel=el('select',{'aria-label':'Role'},roles.map(function(r){return el('option',{value:r,text:r})}));rSel.value='staff';
+        var gb=el('button',{type:'button','class':'small',text:'Give access'});gb.addEventListener('click',function(){busy(gb,api('members.set',{ws:parseInt(wsSel.value,10),user_id:u.id,role:rSel.value}).then(function(r){if(r.ok){toast('Access updated.');go('people')}}))});
+        var tg=el('button',{type:'button','class':'ghost small',text:u.status==='active'?'Switch off':'Switch on'});tg.addEventListener('click',function(){busy(tg,api('users.update',{id:u.id,status:u.status==='active'?'off':'active'}).then(function(r){if(r.ok)go('people')}))});
+        var pw=el('button',{type:'button','class':'ghost small',text:'Set new password'});pw.addEventListener('click',function(){var np=prompt('New password for '+u.display_name+' (12+ characters):');if(!np)return;busy(pw,api('users.update',{id:u.id,password:np}).then(function(r){if(r.ok)toast('Password changed. Their old sessions are signed out.')}))});
+        box.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[wsSel,rSel,gb,tg,pw]));
+      }
+      holder.appendChild(box)})});
+  var un=el('input',{id:'nu-u',maxlength:'40',autocomplete:'off'}),dn=el('input',{id:'nu-d',maxlength:'80'}),pw=el('input',{id:'nu-p',type:'password',autocomplete:'new-password'});
+  var add=el('button',{type:'button',text:'Create account'});add.addEventListener('click',function(){busy(add,api('users.create',{username:un.value,display_name:dn.value||un.value,password:pw.value}).then(function(j){if(j.ok){toast('Account created. Now give them access to a workspace.');go('people')}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Add a team member'}),el('div',{'class':'two'},[el('div',null,[el('label',{'for':'nu-u',text:'Username'}),un]),el('div',null,[el('label',{'for':'nu-d',text:'Full name'}),dn])]),el('label',{'for':'nu-p',text:'Starting password (12+ characters, hand it to them in person)'}),pw,el('div',{style:'margin-top:14px'},[add])]));
+}
+
+function auditTable(rows){var t=el('table',null,[el('thead',null,[el('tr',null,['When','Who','Action','Target'].map(function(h){return el('th',{text:h})}))])]);var tb=el('tbody');t.appendChild(tb);
+  if(!rows.length)tb.appendChild(el('tr',null,[el('td',{colspan:'4','class':'muted',text:'Nothing yet.'})]));
+  rows.forEach(function(r){tb.appendChild(el('tr',null,[el('td',{text:when(r.at)}),el('td',{text:r.actor}),el('td',{text:r.action}),el('td',{text:r.target})]))});return t}
+function vAudit(m){m.appendChild(el('h2',{text:'Audit Log',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Every change, sign-in, lockout and upload, newest first.'}));var p=el('div',{'class':'panel'});m.appendChild(p);api('audit.list&limit=200').then(function(j){if(j.ok)p.appendChild(auditTable(j.entries))})}
+
+function vAccount(m){
+  m.appendChild(el('h2',{text:'My password',style:'font-size:34px'}));
+  if(!S.user.id){m.appendChild(el('p',{'class':'muted',text:'You are signed in with the desk key. Create your owner account first.'}));return}
+  var c=el('input',{id:'pw-c',type:'password',autocomplete:'current-password'}),n=el('input',{id:'pw-n',type:'password',autocomplete:'new-password'});
+  var b=el('button',{type:'button',text:'Change password'});b.addEventListener('click',function(){busy(b,api('auth.password',{current:c.value,'new':n.value}).then(function(j){if(j.ok){toast('Password changed. Other devices are signed out.');c.value='';n.value=''}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('label',{'for':'pw-c',text:'Current password'}),c,el('label',{'for':'pw-n',text:'New password (12+ characters)'}),n,el('div',{style:'margin-top:14px'},[b])]));
+}
+
+function vDept(m,id){
+  var d=DEPTS.filter(function(x){return x[0]===id})[0];if(!d)return vHome(m);
+  m.appendChild(el('section',{'class':'hero'},[el('h2',{text:d[1]}),el('p',{text:d[2]}),el('span',{'class':'pill'+(d[3].indexOf('Working')===0?' ok':' warn'),text:d[3]})]));
+  var links={ecom:[['Print File Maker','/desk/print-files.html'],['Store Builder','/desk/dstore.html'],['Gang Sheet','/desk/gang.html']],social:[['Social','/desk/social.html'],['Post Bank','/desk/bank.html'],['Publish','/desk/publish.html']],visual:[['Design Studio','/desk/studio.html'],['Art Vault','/desk/vault.html']],hollywood:[['Video Studio','/desk/video-studio.html']],website:[['Site Factory','/desk/factory.html'],['Landing Pages','/desk/pages.html']],agency:[['Team','/desk/team.html'],['Activity log','/desk/activity.html']],brand:[]};
+  var p=el('div',{'class':'panel'},[el('h3',{text:'What works today'})]);
+  var FX='Open a workspace, open a campaign, then use the Content Factory.';var NEW={visual:['Pick a workspace, then Continuity references','registry'],marketing:['Pick a workspace, then a campaign','registry'],ecom:['Pick a workspace, then a campaign','registry'],social:['Pick a workspace, then a campaign','registry'],nonprofit:['Pick a workspace, then a campaign','registry'],library:['Open the Prompt Library','library'],agency:['Open the Review queue','review'],ads:['Pick a workspace, then Campaigns','registry'],analytics:['Open the all-business report','report'],hollywood:['Pick a workspace, then a campaign','registry'],website:['Pick a workspace, then a campaign','registry']};
+  if(NEW[id]){p.appendChild(el('p',{text:id==='visual'?'Each workspace keeps continuity references (people, garments, products, logos, settings, styles) with a real photo. Each campaign has a Visual Production prompt builder. Visual pieces must pass a continuity check before approval.':id==='marketing'?FX+' Strategy sheet: objective, offer, phases, day 3/7/14 checkpoints and your real results.':id==='ecom'?FX+' Product launch kit: listing with price and margin, launch checklist, 3 emails and ad angles.':id==='social'?FX+' Pick one piece and get a version for Instagram, Reels, Facebook, TikTok, YouTube Shorts, X, LinkedIn, Pinterest, Threads, email and text.':id==='nonprofit'?FX+' Fundraiser kit: flyer, outreach email, phone script, 3 follow-ups, group-order steps, timeline, thank-you and partnership ask.':id==='library'?'Save and reuse your best prompts, hooks, angles, captions and scenes.':id==='agency'?'Approve or send back creative pieces. Every version and decision is kept.':id==='ads'?'Each workspace has Campaigns: plan, brief, creative pieces with approvals, and results.':id==='hollywood'?'Each campaign has a production board: scenes, shots, a shot list to copy, and one video prompt per shot with its references kept the same.':id==='website'?'Each campaign has Cinematic Website: hero films from your real uploads, a readiness check, phone versions, a motion-off still and copy-paste code. Plus a website kit of 4 drafts.':'Results you type in from real reports, per campaign, and one report across every business you can see. Each campaign shows spend, revenue, ROAS, cost per order and click rate from the numbers you enter.'}));p.appendChild(el('button',{type:'button',text:NEW[id][0],on:{click:function(){go(NEW[id][1])}}}));if(links[id]&&links[id].length)p.appendChild(el('div',{'class':'row',style:'margin-top:10px'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  else if(id==='brand'){p.appendChild(el('p',{text:'Open any workspace to edit its brand kit: colors, fonts, voice, audience and taglines.'}));p.appendChild(el('button',{type:'button',text:'Open Businesses & Clients',on:{click:function(){go('registry')}}}))}
+  else if(links[id]&&links[id].length){p.appendChild(el('p',{'class':'muted',text:'These existing Command Center tools already cover part of this department:'}));p.appendChild(el('div',{'class':'row'},links[id].map(function(l){return el('a',{href:l[1],'class':'btn ghost',style:'text-decoration:none',text:l[0]})})))}
+  else p.appendChild(el('p',{'class':'muted',text:'This department is planned. It is not built yet, so nothing here produces work today.'}));
+  m.appendChild(p);
+  if(id==='hollywood')m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Still waiting on your source documents'}),el('p',{text:'The board works today. The Scene Director rules must follow your Hollywood Motion Picture Bible, Script Bible, Scene Variation Bible and Shot Prompt Library. Upload them to Google Drive and those rules will be built from them, not from guesses.'})]));
+}
+
+/* ---------- Phase 2 (12/08/2026): campaigns, assets + approvals, results, brief, review queue, prompt library ---------- */
+var KIND_LABEL={ad_copy:'Ad copy',video_script:'Video script',image_prompt:'Image prompt',video_prompt:'Video prompt',social_post:'Social post',email:'Email',landing_page:'Landing page',flyer:'Flyer',other:'Other'};
+var AST_LABEL={draft:'Draft',in_review:'Waiting for review',changes:'Changes asked',approved:'Approved',published:'Published'};
+var AST_PILL={draft:'',in_review:'warn',changes:'warn',approved:'ok',published:'ok'};
+var CAT_LABEL={image_prompt:'Image prompt',video_prompt:'Video prompt',ad_angle:'Ad angle',hook:'Hook',caption:'Caption',email:'Email',script:'Script',scene:'Scene',shot:'Shot',other:'Other'};
+var RANK={viewer:1,staff:2,producer:3,manager:4,owner:5};
+function can(role,min){return (RANK[role]||0)>=RANK[min]}
+function usd(c){return c==null?'—':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function field(id,label,node){node.id=id;return el('div',null,[el('label',{'for':id,text:label}),node])}
+function ta(v){var n=el('textarea');n.value=v||'';return n}
+function inp(v,ph,type){var n=el('input',{placeholder:ph||'',type:type||'text'});n.value=v==null?'':String(v);return n}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){toast('Copied.')},function(){toast('Select the text and copy it.',true)});toast('Select the text and copy it.',true)}
+
+function campaignsPanel(w){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Campaigns'}),el('p',{'class':'muted',text:'Each campaign holds its brief, its creative pieces with approvals, and its real results.'})]);
+  var list=el('div');p.appendChild(list);
+  api('campaigns.list&ws='+w.id).then(function(j){if(!j.ok)return;if(!j.campaigns.length){list.appendChild(el('p',{'class':'muted',text:'No campaigns yet.'}));return}
+    var g=el('div',{'class':'grid'});j.campaigns.forEach(function(c){var r=c.results;
+      g.appendChild(el('div',{'class':'card'},[el('h3',{text:c.name}),el('div',{'class':'meta',text:(c.start_date||'no start date')+(c.end_date?' to '+c.end_date:'')+' · budget '+(c.budget_cents?usd(c.budget_cents):'not set')}),
+        el('span',{'class':'pill '+(c.status==='active'?'ok':c.status==='done'?'off':'warn'),text:c.status}),el('span',{'class':'pill',text:c.assets.total+' pieces · '+c.assets.approved+' approved'}),
+        r.entries?el('span',{'class':'pill ok',text:'ROAS '+(r.roas==null?'—':r.roas+'x')}):null,
+        el('div',{style:'margin-top:10px'},[el('button',{type:'button','class':'small',text:'Open campaign',on:{click:function(){S.campId=c.id;go('camp')}}})])]))});list.appendChild(g)});
+  if(can(w.my_role,'staff')){var n=inp('','Example: Holiday Drop'),b=el('button',{type:'button',text:'Start campaign'});
+    b.addEventListener('click',function(){if(!n.value.trim())return toast('Type a campaign name first.',true);busy(b,api('campaigns.save',{ws:w.id,name:n.value}).then(function(j){if(j.ok){S.campId=j.id;go('camp')}}))});
+    p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[field('nc-name','New campaign name',n),el('div',{style:'align-self:end'},[b])]))}
+  return p}
+
+function vCampaign(m){
+  m.appendChild(el('p',{'class':'muted',text:'Loading campaign…'}));
+  api('campaigns.get&id='+S.campId).then(function(j){m.textContent='';if(!j.ok){m.appendChild(el('p',{text:'Campaign not found.'}));return}
+    var c=j.campaign,role=j.my_role,w=S.ws.filter(function(x){return x.id===c.workspace_id})[0]||{name:'',brand:{}};
+    m.appendChild(el('div',{'class':'row'},[el('button',{type:'button','class':'ghost small',text:'← '+w.name,on:{click:function(){go('ws',c.workspace_id)}}})]));
+    m.appendChild(el('section',{'class':'hero',style:'margin-top:12px'},[el('h2',{text:c.name}),el('p',{text:w.name+' · status: '+c.status+' · your role: '+role}),
+      el('div',{'class':'row',style:'margin-top:12px'},[el('span',{'class':'pill',text:c.assets.total+' creative pieces'}),el('span',{'class':'pill ok',text:c.assets.approved+' approved'}),el('span',{'class':'pill warn',text:c.assets.in_review+' waiting for review'})])]));
+    // Plan
+    var F={name:inp(c.name),goal:ta(c.goal),metric:inp(c.success_metric,'Example: 20 paid orders in 14 days'),audience:ta(c.audience),offer:ta(c.offer),channels:inp(c.channels,'Facebook, Instagram, email'),budget:inp(c.budget_cents?(c.budget_cents/100).toFixed(2):'','150'),start:inp(c.start_date,'','date'),end:inp(c.end_date,'','date')};
+    var st=el('select',null,['planning','active','paused','done'].map(function(s){return el('option',{value:s,text:s})}));st.value=c.status;
+    var edit=can(role,'staff');Object.keys(F).forEach(function(k){if(!edit)F[k].setAttribute('readonly','')});if(!can(role,'manager'))st.disabled=true;
+    var plan=el('div',{'class':'panel'},[el('h3',{text:'Campaign plan'}),el('div',{'class':'two'},[field('c-name','Name',F.name),field('c-metric','Success metric (one number)',F.metric)]),field('c-goal','Goal',F.goal),
+      el('div',{'class':'two'},[field('c-aud','Audience',F.audience),field('c-offer','Offer (who, pain, promise, price, guarantee)',F.offer)]),
+      el('div',{'class':'two'},[field('c-ch','Channels',F.channels),field('c-bud','Budget ($)',F.budget),field('c-st','Start date',F.start),field('c-en','End date',F.end),field('c-stat','Status (manager)',st)])]);
+    var row=el('div',{'class':'row',style:'margin-top:14px'});
+    if(edit){var sv=el('button',{type:'button',text:'Save plan'});sv.addEventListener('click',function(){var body={id:c.id,name:F.name.value,goal:F.goal.value,success_metric:F.metric.value,audience:F.audience.value,offer:F.offer.value,channels:F.channels.value,budget:F.budget.value,start_date:F.start.value,end_date:F.end.value};if(can(role,'manager'))body.status=st.value;busy(sv,api('campaigns.save',body).then(function(r){if(r.ok){toast('Saved.');go('camp')}}))});row.appendChild(sv)}
+    var bb=el('button',{type:'button','class':'ghost',text:'Make creative brief'});var briefBox=el('div');
+    bb.addEventListener('click',function(){busy(bb,api('campaigns.brief&id='+c.id).then(function(r){if(!r.ok)return;briefBox.textContent='';var t=ta(r.brief);t.style.minHeight='320px';t.setAttribute('readonly','');t.setAttribute('aria-label','Creative brief');
+      briefBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy brief',on:{click:function(){copyText(r.brief)}}})])]))}))});
+    row.appendChild(bb);plan.appendChild(row);plan.appendChild(briefBox);m.appendChild(plan);
+    m.appendChild(factoryPanel(c,role));
+    m.appendChild(visualPanel(c,role));
+    m.appendChild(websitePanel(c,role));
+    m.appendChild(boardPanel(c,role));
+    m.appendChild(assetsPanel(c,role));
+    m.appendChild(resultsPanel(c,role));
+  })}
+
+/* ---------- Phase 6 (12/08/2026): Content Factory. Drafts from the campaign; every [bracket] is filled by you; nothing invented. ---------- */
+var SPECS=null;function specs(){return SPECS?Promise.resolve(SPECS):api('factory.kits',undefined,{quiet:true}).then(function(j){SPECS=j.ok?j.channels:{};return SPECS})}
+function fitNote(channel,body,box){specs().then(function(sp){var s=null;Object.keys(sp).forEach(function(k){if(sp[k].label===channel)s=sp[k]});if(!s)return;
+  var m=/(?:CAPTION:|SCRIPT:)\n([\s\S]*?)\n\nCALL TO ACTION: ([^\n]*)/;var n=el('div',{'class':'fit',role:'status'});box.appendChild(n);
+  function upd(){var t=body.value,x=m.exec(t),len=x?x[1].replace(/\n\[trimmed to fit: finish this line\]/,'').length+1+x[2].length:t.length;if(channel==='Text message (SMS)'){var y=/\n\n([\s\S]*)$/.exec(t);len=y?y[1].length:t.length}
+    n.textContent=s.label+(x?' (caption + call to action)':'')+': '+len.toLocaleString()+' of '+s.max.toLocaleString()+' characters'+(len>s.max?' · too long, cut it down':'');n.className='fit'+(len>s.max?' over':'')}
+  body.addEventListener('input',upd);upd()})}
+function factoryPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Content Factory'}),el('p',{'class':'muted',text:'Turn this campaign into ready-to-edit drafts. Every [bracket] is something only you know. Nothing is invented, and every piece still goes through review. Running a kit again skips pieces that already exist.'})]);
+  if(!can(role,'staff')){p.appendChild(el('p',{'class':'muted',text:'Your role can read pieces but cannot make them.'}));return p}
+  function run(btn,body){busy(btn,api('factory.make',body).then(function(j){if(!j.ok)return;toast(j.made.length+' drafts added'+(j.skipped.length?' · '+j.skipped.length+' already there':'')+'.');if(j.made.length)go('camp')}))}
+  // 1. Social versions
+  var src=el('select',{id:'fx-src'}),chs=el('div',{role:'group','aria-label':'Platforms'}),sb=el('button',{type:'button',text:'Make platform versions'});
+  var soc=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Social: one piece, every platform'}),el('p',{'class':'muted',text:'Fits the text to each platform\'s length and format. Long text is cut at a sentence and flagged.'}),field('fx-src','Start from this piece',src),el('label',{text:'Platforms'}),chs,el('div',{style:'margin-top:10px'},[sb])]);
+  api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){if(!j.ok)return;var any=false;j.assets.forEach(function(a){if(a.title.indexOf(' · ')>0||!String(a.body||'').trim())return;any=true;src.appendChild(el('option',{value:String(a.id),text:a.title+' ('+(KIND_LABEL[a.kind]||a.kind)+')'}))});
+    if(!any){src.appendChild(el('option',{value:'',text:'Add a piece with text first (below)'}));src.disabled=true;sb.disabled=true}});
+  specs().then(function(sp){Object.keys(sp).forEach(function(k){var cb=el('input',{type:'checkbox',value:k,checked:true});chs.appendChild(el('label',{'class':'chk'},[cb,sp[k].label]))})});
+  sb.addEventListener('click',function(){var pick=[].slice.call(chs.querySelectorAll('input:checked')).map(function(x){return x.value});if(!src.value)return toast('Pick a piece first.',true);if(!pick.length)return toast('Pick at least one platform.',true);run(sb,{campaign:c.id,kit:'social',source:src.value,channels:pick})});
+  // 2. Fundraiser kit
+  var fb=el('button',{type:'button',text:'Make fundraiser kit'});fb.addEventListener('click',function(){run(fb,{campaign:c.id,kit:'fundraiser'})});
+  var fund=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Fundraiser kit (GGFG / GRBH)'}),el('p',{'class':'muted',text:'10 drafts: flyer, outreach email, phone script, 3 follow-ups, group-order steps, launch timeline, thank-you and partnership ask. Uses this campaign\'s goal, offer and dates. No upfront cost, zero risk, we only succeed when you do.'}),fb]);
+  // 3. Product launch kit with live margin
+  var pr=inp('','25','number'),bl=inp('','4.50','number'),pt=inp('','3.00','number'),sh=inp('','0','number'),mg=el('div',{'class':'fit',role:'status'});
+  [pr,bl,pt,sh].forEach(function(n){n.setAttribute('min','0');n.setAttribute('step','0.01');n.addEventListener('input',calc)});
+  function calc(){var P=+pr.value||0;if(!P){mg.textContent='Enter a price to see profit per order.';mg.className='fit';return}var fee=Math.round(P*2.9)/100+0.30,profit=P-(+bl.value||0)-(+pt.value||0)-(+sh.value||0)-fee,pct=Math.round(profit*100/P);
+    mg.textContent='Profit per order: $'+profit.toFixed(2)+' ('+pct+'% margin) after an estimated $'+fee.toFixed(2)+' card fee'+(pct<40?' · under 40%: raise the price or bundle':'');mg.className='fit'+(pct<40?' over':'')}
+  calc();var lb=el('button',{type:'button',text:'Make product launch kit'});lb.addEventListener('click',function(){run(lb,{campaign:c.id,kit:'launch',price:pr.value,blank:bl.value,print:pt.value,ship:sh.value})});
+  var launch=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Product launch kit'}),el('p',{'class':'muted',text:'4 drafts: listing with price and margin, launch checklist, 3-email flow and 3 ad angles.'}),
+    el('div',{'class':'two'},[field('fx-pr','Price ($)',pr),field('fx-bl','Blank cost ($)',bl),field('fx-pt','Print cost ($)',pt),field('fx-sh','Shipping you pay ($)',sh)]),mg,el('div',{style:'margin-top:10px'},[lb])]);
+  // 4. Strategy sheet
+  var vb=el('button',{type:'button','class':'ghost',text:'Show strategy sheet'}),kb=el('button',{type:'button',text:'Save as a piece'}),sBox=el('div');
+  vb.addEventListener('click',function(){busy(vb,api('factory.strategy&id='+c.id).then(function(r){if(!r.ok)return;sBox.textContent='';var t=ta(r.strategy);t.style.minHeight='360px';t.setAttribute('readonly','');t.setAttribute('aria-label','Strategy sheet');sBox.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy',on:{click:function(){copyText(r.strategy)}}})])]))}))});
+  kb.addEventListener('click',function(){run(kb,{campaign:c.id,kit:'strategy'})});
+  var strat=el('div',{'class':'card',style:'margin-top:12px'},[el('h3',{text:'Strategy sheet'}),el('p',{'class':'muted',text:'Objective, offer, 4 phases with dates, day 3/7/14 keep-fix-kill checkpoints, revenue ladder, and the real results you entered.'}),el('div',{'class':'row'},[vb,kb]),sBox]);
+  p.appendChild(el('div',{'class':'grid'},[soc,fund,launch,strat]));
+  return p}
+
+/* ---------- Phase 4 (12/08/2026): Visual Production & Continuity ---------- */
+var REF_LABEL={person:'Person',garment:'Garment',product:'Product',logo:'Logo',setting:'Setting',style:'Style'};
+function thumb(fileId,img){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;fetch(API+'files.download&id='+fileId,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)img.src=URL.createObjectURL(b)}).catch(function(){})}
+function refsPanel(w){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Continuity references'}),el('p',{'class':'muted',text:'What must look the same in every image and video: people, garments, products, logos, settings and styles. Add a real photo from Private files below.'})]);
+  var g=el('div',{'class':'grid'});p.appendChild(g);
+  function draw(){api('refs.list&ws='+w.id).then(function(j){g.textContent='';if(!j.ok)return;if(!j.refs.length){g.appendChild(el('p',{'class':'muted',text:'No references yet.'}));return}
+    j.refs.forEach(function(x){var img=el('img',{'class':'refimg',alt:x.file?'Reference photo: '+x.name:'No photo yet'});if(x.file)thumb(x.file.id,img);
+      var card=el('div',{'class':'card'},[img,el('span',{'class':'pill',text:REF_LABEL[x.kind]||x.kind}),el('h3',{text:x.name}),el('p',{text:'Keep: '+x.locked}),x.avoid?el('p',{'class':'muted',text:'Avoid: '+x.avoid}):null,el('div',{'class':'meta',text:x.file?'Photo: '+x.file.name:'No photo yet'})]);
+      if(can(w.my_role,'manager'))card.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive "'+x.name+'"? It is hidden, not deleted.'))return;busy(ev.target,api('refs.archive',{id:x.id}).then(function(r){if(r.ok)draw()}))}}}));
+      g.appendChild(card)})})}
+  draw();
+  if(can(w.my_role,'staff')){var k=el('select',null,Object.keys(REF_LABEL).map(function(x){return el('option',{value:x,text:REF_LABEL[x]})})),n=inp('','Example: Kings Don\'t Quit tee'),lk=ta(''),av=ta(''),ph=el('select');ph.appendChild(el('option',{value:'',text:'No photo yet'}));
+    lk.setAttribute('placeholder','Example: black heavyweight tee, gold crown centered on chest, 10 inches wide');av.setAttribute('placeholder','Example: white tee, crown off-center');
+    api('files.list&ws='+w.id).then(function(j){if(j.ok)j.files.forEach(function(f){if(String(f.mime).indexOf('image/')===0)ph.appendChild(el('option',{value:String(f.id),text:f.name}))})});
+    var b=el('button',{type:'button',text:'Add reference'});b.addEventListener('click',function(){if(!n.value.trim()||!lk.value.trim())return toast('Fill in the name and what must stay the same.',true);
+      busy(b,api('refs.save',{ws:w.id,kind:k.value,name:n.value,locked:lk.value,avoid:av.value,file_id:ph.value||null}).then(function(j){if(j.ok){toast('Reference added.');n.value='';lk.value='';av.value='';draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a reference',style:'font-size:20px'}),el('div',{'class':'two'},[field('rf-k','Kind',k),field('rf-n','Name',n)]),field('rf-l','What must stay the same',lk),field('rf-a','What to avoid',av),field('rf-p','Real reference photo',ph),el('div',{style:'margin-top:12px'},[b])]))}
+  return p}
+function visualPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Visual Production'}),el('p',{'class':'muted',text:'Build an image or video prompt. Pick references and their locked details and photos are written in. Saved prompts must pass a continuity check before approval.'})]);
+  if(!can(role,'staff')){p.appendChild(el('p',{'class':'muted',text:'Your role can read pieces but cannot make them.'}));return p}
+  var ty=el('select',null,[el('option',{value:'image',text:'Image'}),el('option',{value:'video',text:'Video'})]),asp=el('select',null,['4:5','1:1','9:16','16:9','2:3'].map(function(x){return el('option',{value:x,text:x})}));
+  var F={subject:ta(''),setting:inp('','City rooftop at dusk'),lighting:inp('','Golden hour backlight, soft rim light'),camera:inp('','85mm, chest-up, eye level'),style:inp('','Cinematic, true-to-life color'),mood:inp('','Confident, royal'),motion:inp('','Slow push-in; print rises at 2 seconds'),negatives:inp('','Anything else to avoid'),title:inp('','Example: Crown breakout')};
+  F.subject.setAttribute('placeholder','Who or what, doing what');
+  var mo=field('vp-mo','Motion (video)',F.motion);mo.style.display='none';ty.addEventListener('change',function(){mo.style.display=ty.value==='video'?'':'none';asp.value=ty.value==='video'?'9:16':'4:5'});
+  var rb=el('div',{role:'group','aria-label':'References to keep'});
+  api('refs.list&ws='+c.workspace_id).then(function(j){if(!j.ok)return;if(!j.refs.length){rb.appendChild(el('p',{'class':'muted',text:'No references yet. Add them on the workspace page.'}));return}j.refs.forEach(function(x){rb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id)}),REF_LABEL[x.kind]+' · '+x.name]))})});
+  var out=el('div');
+  function body(save){var refs=[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value});var o={campaign:c.id,type:ty.value,aspect:asp.value,refs:refs,save:save};Object.keys(F).forEach(function(k){o[k]=F[k].value});return o}
+  var pv=el('button',{type:'button','class':'ghost',text:'Preview prompt'}),sv=el('button',{type:'button',text:'Save prompt as a piece'});
+  pv.addEventListener('click',function(){if(!F.subject.value.trim())return toast('Describe the subject first.',true);busy(pv,api('visual.prompt',body(false)).then(function(j){if(!j.ok)return;out.textContent='';var t=ta(j.prompt);t.style.minHeight='300px';t.setAttribute('readonly','');t.setAttribute('aria-label','Prompt preview');out.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy prompt',on:{click:function(){copyText(j.prompt)}}})])]))}))});
+  sv.addEventListener('click',function(){if(!F.subject.value.trim())return toast('Describe the subject first.',true);busy(sv,api('visual.prompt',body(true)).then(function(j){if(j.ok){toast('Saved as a draft piece.');go('camp')}}))});
+  p.appendChild(el('div',{'class':'two'},[field('vp-ty','Type',ty),field('vp-as','Aspect ratio',asp)]));p.appendChild(field('vp-su','Subject',F.subject));
+  p.appendChild(el('div',{'class':'two'},[field('vp-se','Setting',F.setting),field('vp-li','Lighting',F.lighting),field('vp-ca','Camera',F.camera),field('vp-st','Style',F.style),field('vp-md','Mood',F.mood),mo,field('vp-ng','Also avoid',F.negatives),field('vp-ti','Piece title',F.title)]));
+  p.appendChild(el('label',{text:'Keep these references the same'}));p.appendChild(rb);
+  var aiLine=el('p',{'class':'muted',style:'margin-top:10px'});p.appendChild(aiLine);api('ai.status',undefined,{quiet:true}).then(function(j){if(!j.ok)return;aiLine.textContent=j.configured?'AI pictures: managers can press "Make image (AI)" on a saved image prompt. Used today: '+j.today+' of '+j.daily_limit+'. Studio estimate this month: $'+j.month_usd.toFixed(2)+'. It also counts toward the Pictures limit in Running Costs.':'AI pictures are off: no OpenAI key on the server yet. Add it in the Command Center: AI art › Settings.'});p.appendChild(el('div',{'class':'row',style:'margin-top:12px'},[pv,sv]));p.appendChild(out);
+  return p}
+function continuity(a,role,box,redraw,btn){busy(btn,api('visual.links&id='+a.id).then(function(j){if(!j.ok)return;box.textContent='';
+  var lc=j.last_check,st=j.current_passed?['ok','Continuity passed on version '+j.version]:lc&&lc.version===j.version&&!lc.passed?['warn','Continuity failed on version '+j.version]:['warn',j.refs.length?'Not checked yet on version '+j.version:'No references linked'];
+  var pnl=el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:'Continuity',style:'font-size:20px'}),el('span',{'class':'pill '+st[0],text:st[1]})]);
+  pnl.appendChild(el('p',{'class':'muted',text:j.refs.length?'Must match: '+j.refs.map(function(r){return REF_LABEL[r.kind]+' · '+r.name}).join(', '):'Link references to require a continuity check before approval.'}));
+  if(can(role,'staff')&&!(a.status==='in_review'&&!can(role,'manager'))){var lb=el('div',{role:'group','aria-label':'Linked references'});api('refs.list&ws='+a.workspace_id).then(function(r){if(!r.ok)return;var on={};j.refs.forEach(function(x){on[x.id]=1});r.refs.forEach(function(x){lb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id),checked:!!on[x.id]}),REF_LABEL[x.kind]+' · '+x.name]))})});
+    var sl=el('button',{type:'button','class':'ghost small',text:'Save links'});sl.addEventListener('click',function(){busy(sl,api('visual.link',{id:a.id,refs:[].slice.call(lb.querySelectorAll('input:checked')).map(function(x){return x.value})}).then(function(x){if(x.ok){toast('Links saved.');continuity(a,role,box,redraw,sl)}}))});
+    pnl.appendChild(el('label',{text:'Linked references'}));pnl.appendChild(lb);pnl.appendChild(sl)}
+  if(can(role,'manager')&&j.refs.length&&a.status!=='approved'&&a.status!=='published'){var rows=[];var form=el('div',{role:'group','aria-label':'Continuity checklist'});
+    j.checklist.forEach(function(item,i){var cb=el('input',{type:'checkbox',id:'cc-'+a.id+'-'+i}),nt=inp('','Note if it fails');rows.push([cb,nt]);form.appendChild(el('div',{'class':'chkrow'},[cb,el('div',null,[el('label',{'for':'cc-'+a.id+'-'+i,text:item,style:'margin:0;color:var(--cream);font-weight:600'}),nt])]))});
+    var sc=el('button',{type:'button',text:'Save check'});sc.addEventListener('click',function(){busy(sc,api('visual.check',{id:a.id,results:rows.map(function(r){return {ok:r[0].checked,note:r[1].value}})}).then(function(x){if(x.ok){toast(x.passed?'Passed. You can approve it now.':'Failed. Sent back with the failed items.',!x.passed);redraw()}}))});
+    pnl.appendChild(el('h3',{text:'Checklist (tick what passes)',style:'font-size:18px;margin-top:14px'}));pnl.appendChild(form);pnl.appendChild(sc)}
+  box.appendChild(pnl)}))}
+
+function assetsPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Creative pieces'}),el('p',{'class':'muted',text:'Draft → Waiting for review → Approved → Published. Changing an approved piece makes a new version that needs review again.'})]);
+  var list=el('div');p.appendChild(list);
+  function draw(){api('assets.list&ws='+c.workspace_id+'&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;if(!j.assets.length){list.appendChild(el('p',{'class':'muted',text:'No pieces yet.'}));return}
+    var slots=[];j.assets.forEach(function(a){var box=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:(KIND_LABEL[a.kind]||a.kind)+(a.channel?' · '+a.channel:'')+' · version '+a.version+' · '+when(a.updated_at)}),el('span',{'class':'pill '+AST_PILL[a.status],text:AST_LABEL[a.status]||a.status})]);
+      var body=ta(a.body);body.setAttribute('aria-label','Text of '+a.title);var locked=!can(role,'staff')||(a.status==='in_review'&&!can(role,'manager'));if(locked)body.setAttribute('readonly','');box.appendChild(body);fitNote(a.channel,body,box);
+      var r=el('div',{'class':'row',style:'margin-top:8px'});
+      if(!locked)r.appendChild(el('button',{type:'button','class':'small',text:'Save changes',on:{click:function(ev){busy(ev.target,api('assets.save',{id:a.id,title:a.title,body:body.value}).then(function(x){if(x.ok){toast('Saved.');draw()}}))}}}));
+      if(can(role,'producer')&&(a.status==='draft'||a.status==='changes'))r.appendChild(el('button',{type:'button','class':'small',text:'Send for review',on:{click:function(ev){busy(ev.target,api('assets.submit',{id:a.id}).then(function(x){if(x.ok){toast('Sent for review.');draw()}}))}}}));
+      if(can(role,'manager')&&a.status!=='approved'&&a.status!=='published'){r.appendChild(el('button',{type:'button','class':'small',text:'Approve',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'approve'}).then(function(x){if(x.ok){toast('Approved.');draw()}}))}}}));
+        r.appendChild(el('button',{type:'button','class':'ghost small',text:'Ask for changes',on:{click:function(ev){var n=prompt('What needs to change?');if(!n)return;busy(ev.target,api('assets.review',{id:a.id,decision:'changes',note:n}).then(function(x){if(x.ok){toast('Sent back.');draw()}}))}}}))}
+      if(can(role,'manager')&&a.status==='approved')r.appendChild(el('button',{type:'button','class':'small',text:'Mark published',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'publish'}).then(function(x){if(x.ok){toast('Marked published.');draw()}}))}}}));
+      r.appendChild(el('button',{type:'button','class':'ghost small',text:'Copy',on:{click:function(){copyText(body.value)}}}));
+      var hist=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'History',on:{click:function(ev){busy(ev.target,api('assets.history&id='+a.id).then(function(h){if(!h.ok)return;hist.textContent='';
+        h.reviews.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:when(v.at)+' · v'+v.version+' · '+v.decision+' by '+v.actor+(v.note?': '+v.note:'')}))});
+        h.versions.forEach(function(v){hist.appendChild(el('div',{'class':'meta',text:'Version '+v.version+' saved '+when(v.saved_at)+': '+String(v.body||'').slice(0,140)}))})}))}}}));
+      var cont=el('div');r.appendChild(el('button',{type:'button','class':'ghost small',text:'Continuity',on:{click:function(ev){continuity(a,role,cont,draw,ev.target)}}}));
+      if(a.file_id)showFile(a,box,body);
+      var hbox=el('div');
+      if(a.kind==='video_prompt')r.appendChild(el('button',{type:'button','class':'ghost small',text:'Make video (Video Express)',on:{click:function(){handoff('ve',a,body.value,hbox)}}}));
+      if(a.kind==='image_prompt')r.appendChild(el('button',{type:'button','class':'ghost small',text:'Make image (Artistly)',on:{click:function(){handoff('ar',a,body.value,hbox)}}}));
+      if(!locked)r.appendChild(attachBtn(a,draw));
+      if(a.kind==='image_prompt'&&can(role,'manager')&&a.status!=='approved'&&a.status!=='published'){var aq=el('select',{'aria-label':'Picture quality for '+a.title,style:'width:auto;min-height:36px;padding:4px 8px'},[['low','Low · about $0.01'],['medium','Medium · about $0.04'],['high','High · about $0.17']].map(function(x){return el('option',{value:x[0],text:x[1]})}));aq.value='medium';
+        r.appendChild(aq);r.appendChild(el('button',{type:'button','class':'small',text:'Make image (AI)',on:{click:function(ev){var price={low:'0.01',medium:'0.04',high:'0.17'}[aq.value];if(!confirm('This charges about $'+price+' to your OpenAI account. Make the picture?'))return;
+          toast('Making the picture. This can take up to a minute.');busy(ev.target,api('ai.image',{id:a.id,quality:aq.value}).then(function(x){if(x.ok){toast('Picture made (about $'+x.usd_est.toFixed(2)+'). Today: '+x.today+' of '+x.daily_limit+'.');draw()}}))}}}))}
+      var asl=el('div');slots.push([a,asl]);box.appendChild(asl);box.appendChild(r);box.appendChild(hbox);box.appendChild(hist);box.appendChild(cont);list.appendChild(box)});
+    api('work.list&campaign='+c.id,undefined,{quiet:true}).then(function(w){if(!w.ok)return;var asg={};w.assignments.forEach(function(x){asg[x.asset_id]=x});slots.forEach(function(sl){sl[1].appendChild(assignLine(sl[0],role,asg,draw))})})})}
+  draw();
+  if(can(role,'staff')){var kind=el('select',null,Object.keys(KIND_LABEL).map(function(k){return el('option',{value:k,text:KIND_LABEL[k]})})),t=inp('','Example: Hook A, Royalty angle'),ch=inp('','Facebook'),b=ta('');
+    var lib=el('button',{type:'button','class':'ghost small',text:'Insert from Prompt Library',on:{click:function(){go('library')}}});
+    var add=el('button',{type:'button',text:'Add piece'});add.addEventListener('click',function(){if(!t.value.trim())return toast('Give the piece a title.',true);busy(add,api('assets.save',{ws:c.workspace_id,campaign_id:c.id,kind:kind.value,title:t.value,channel:ch.value,body:b.value}).then(function(x){if(x.ok){toast('Added as a draft.');t.value='';b.value='';draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a creative piece',style:'font-size:20px'}),el('div',{'class':'two'},[field('na-k','Kind',kind),field('na-t','Title',t),field('na-c','Channel',ch)]),field('na-b','Text, script or prompt',b),el('div',{'class':'row',style:'margin-top:12px'},[add,lib])]))}
+  return p}
+
+function resultsPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Results'}),el('p',{'class':'muted',text:'Type in the numbers from your real reports (Ads Manager, Stripe, Shopify). Every entry names its source. Nothing is estimated.'})]);
+  var cards=el('div',{'class':'grid'}),tbl=el('div');p.appendChild(cards);p.appendChild(tbl);
+  function draw(){api('results.list&campaign='+c.id).then(function(j){if(!j.ok)return;var t=j.totals;cards.textContent='';tbl.textContent='';
+    [['Spend',usd(t.spend_cents)],['Revenue',usd(t.revenue_cents)],['ROAS',t.roas==null?'—':t.roas+'x'],['Orders',String(t.orders)],['Cost per order',t.cpa_cents==null?'—':usd(t.cpa_cents)],['Cost per click',t.cpc_cents==null?'—':usd(t.cpc_cents)],['Click rate',t.ctr_pct==null?'—':t.ctr_pct+'%']].forEach(function(x){cards.appendChild(el('div',{'class':'card'},[el('div',{'class':'meta',text:x[0]}),el('h3',{text:x[1]})]))});
+    if(!j.results.length){tbl.appendChild(el('p',{'class':'muted',text:'No results entered yet.'}));return}
+    var tb=el('tbody');tbl.appendChild(el('div',{style:'overflow-x:auto;margin-top:12px'},[el('table',null,[el('thead',null,[el('tr',null,['Date','Channel','Spend','Impr.','Clicks','Orders','Revenue','Source',''].map(function(h){return el('th',{text:h})}))]),tb])]));
+    j.results.forEach(function(r){var del=can(role,'manager')?el('button',{type:'button','class':'ghost small',text:'Remove',on:{click:function(ev){if(!confirm('Remove the '+r.day+' entry?'))return;busy(ev.target,api('results.delete',{id:r.id}).then(function(x){if(x.ok)draw()}))}}}):null;
+      tb.appendChild(el('tr',null,[el('td',{text:r.day}),el('td',{text:r.channel}),el('td',{text:usd(+r.spend_cents)}),el('td',{text:String(r.impressions)}),el('td',{text:String(r.clicks)}),el('td',{text:String(r.orders)}),el('td',{text:usd(+r.revenue_cents)}),el('td',{text:r.source}),el('td',null,[del])]))})})}
+  draw();
+  if(can(role,'manager')){var d=inp(new Date().toISOString().slice(0,10),'','date'),ch=inp('','Facebook'),sp=inp('','40','number'),im=inp('','8000','number'),cl=inp('','160','number'),or=inp('','4','number'),rv=inp('','116','number'),src=inp('','Meta Ads Manager');
+    var add=el('button',{type:'button',text:'Add results'});add.addEventListener('click',function(){busy(add,api('results.add',{campaign:c.id,day:d.value,channel:ch.value,spend:sp.value,impressions:im.value,clicks:cl.value,orders:or.value,revenue:rv.value,source:src.value}).then(function(x){if(x.ok){toast('Results added.');[sp,im,cl,or,rv].forEach(function(n){n.value=''});draw()}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a day of results',style:'font-size:20px'}),el('div',{'class':'two'},[field('r-d','Date',d),field('r-ch','Channel',ch),field('r-sp','Spend ($)',sp),field('r-im','Impressions',im),field('r-cl','Clicks',cl),field('r-or','Orders',or),field('r-rv','Revenue ($)',rv),field('r-src','Where these numbers came from',src)]),el('div',{style:'margin-top:12px'},[add])]))}
+  return p}
+
+
+/* ---------- Phase 5 (12/08/2026): Cinematic Website — hero films, poster frames, phone versions, motion-off still, embed code ---------- */
+var LVL={ok:['ok','✓'],warn:['warn','!'],fail:['bad','✗']};
+function mb(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'}
+function pl(n,w){return n+' '+w+(n===1?'':'s')}
+function dlNamed(fileId,name,btn){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;busy(btn,fetch(API+'files.download&id='+fileId,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b),a=el('a',{href:u,download:name.replace(/^.*\//,'')});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}).catch(function(){toast('Could not download that file.',true)}))}
+function websitePanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Cinematic Website'}),el('p',{'class':'muted',text:'Hero films for your pages, made from your real uploaded films and stills. Each hero gets a readiness check and copy-paste code: the film plays muted on computers, the phone film plays on phones, and visitors who turn motion off see the still poster.'})]);
+  var list=el('div');p.appendChild(list);
+  function sel(files,kind,cur){var s=el('select',null,[el('option',{value:'',text:'— none —'})].concat(files.filter(function(f){return f.mime.indexOf(kind+'/')===0}).map(function(f){return el('option',{value:String(f.id),text:f.name+' · '+mb(f.size)})})));s.value=cur?String(cur.id):'';return s}
+  function draw(){api('web.list&campaign='+c.id).then(function(j){list.textContent='';if(!j.ok)return;
+    if(!j.heroes.length)list.appendChild(el('p',{'class':'muted',text:'No hero yet. Upload your film and a still in Private files on the workspace page, then add a hero below.'}));
+    j.heroes.forEach(function(h){var k='h'+h.id+'-',edit=can(role,'staff');
+      var card=el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:h.name}),el('span',{'class':'pill '+(h.ready?'ok':'warn'),text:h.ready?'Ready to put on the page':'Not ready yet'})]);
+      var ul=el('ul',{style:'margin:10px 0 0;padding-left:0;list-style:none'});h.checks.forEach(function(x){ul.appendChild(el('li',{style:'margin:4px 0;color:'+(x.level==='fail'?'var(--bad)':x.level==='warn'?'var(--warn)':'var(--ok)')},[el('strong',{text:LVL[x.level][1]+' '}),x.text]))});card.appendChild(ul);
+      var F={name:inp(h.name),page:inp(h.page_url,'https://yoursite.com/holiday'),hl:inp(h.headline,'Walk Like Royalty'),sub:ta(h.subline),cl:inp(h.cta_label,'Shop the drop'),cu:inp(h.cta_url,'/shop or https://…'),alt:ta(h.alt_text),
+        dv:sel(j.files,'video',h.desktop_video),mv:sel(j.files,'video',h.mobile_video),po:sel(j.files,'image',h.poster),mp:sel(j.files,'image',h.mobile_poster)};
+      F.alt.setAttribute('placeholder','One sentence: what the film shows');
+      if(!edit)Object.keys(F).forEach(function(x){F[x].setAttribute(F[x].tagName==='SELECT'?'disabled':'readonly','')});
+      card.appendChild(el('div',{'class':'two'},[field(k+'n','Name',F.name),field(k+'pg','Page address (optional)',F.page),field(k+'hl','Headline',F.hl),field(k+'cl','Button words',F.cl),field(k+'cu','Button link',F.cu),field(k+'dv','Desktop film (16:9)',F.dv),field(k+'mv','Phone film (9:16)',F.mv),field(k+'po','Poster frame (first frame)',F.po),field(k+'mp','Phone poster',F.mp)]));
+      card.appendChild(field(k+'sb','Line under the headline',F.sub));card.appendChild(field(k+'al','Film description for screen readers',F.alt));
+      var r=el('div',{'class':'row',style:'margin-top:10px'}),out=el('div');
+      if(edit)r.appendChild(el('button',{type:'button','class':'small',text:'Save hero',on:{click:function(ev){busy(ev.target,api('web.save',{id:h.id,name:F.name.value,page_url:F.page.value,headline:F.hl.value,subline:F.sub.value,cta_label:F.cl.value,cta_url:F.cu.value,alt_text:F.alt.value,desktop_video_id:F.dv.value,mobile_video_id:F.mv.value,poster_id:F.po.value,mobile_poster_id:F.mp.value}).then(function(x){if(x.ok){toast(x.hero.ready?'Saved. Ready.':'Saved. Fix the red items.');draw()}}))}}}));
+      r.appendChild(el('button',{type:'button','class':'ghost small',text:'Get embed code',disabled:!h.ready,on:{click:function(ev){busy(ev.target,api('web.embed&id='+h.id).then(function(x){if(!x.ok)return;out.textContent='';
+        var cs=ta(x.css),hs=ta(x.html);[cs,hs].forEach(function(t){t.setAttribute('readonly','');t.style.minHeight='180px';t.style.fontFamily='ui-monospace,monospace';t.style.fontSize='13px'});
+        var fl=el('div');x.files.forEach(function(f){fl.appendChild(el('div',{'class':'row',style:'margin:6px 0'},[el('span',{text:f.label+': '+f.your_file+' → upload as '+f.upload_as}),el('button',{type:'button','class':'ghost small',text:'Download',on:{click:function(e2){dlNamed(f.file_id,f.upload_as,e2.target)}}})]))});
+        out.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Put it on your page',style:'font-size:20px'}),el('p',{'class':'muted',text:x.note}),el('h3',{text:'1. Files',style:'font-size:17px;margin-top:10px'}),fl,
+          el('label',{'for':k+'css',text:'2. CSS (in the page <style>)'}),field(k+'css','',cs).lastChild,el('div',{'class':'row',style:'margin-top:6px'},[el('button',{type:'button','class':'small',text:'Copy CSS',on:{click:function(){copyText(x.css)}}})]),
+          el('label',{'for':k+'html',text:'3. HTML (top of the page body)'}),field(k+'html','',hs).lastChild,el('div',{'class':'row',style:'margin-top:6px'},[el('button',{type:'button','class':'small',text:'Copy HTML',on:{click:function(){copyText(x.html)}}})])]))}))}}}));
+      if(can(role,'manager'))r.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive '+h.name+'? It is kept, not deleted.'))return;busy(ev.target,api('web.archive',{id:h.id}).then(function(x){if(x.ok){toast('Archived.');draw()}}))}}}));
+      card.appendChild(r);card.appendChild(out);list.appendChild(card)})})}
+  draw();
+  if(can(role,'staff')){var nn=inp('','Example: Holiday homepage hero'),ab=el('button',{type:'button',text:'Add hero'});
+    ab.addEventListener('click',function(){if(!nn.value.trim())return toast('Name the hero first.',true);busy(ab,api('web.save',{campaign:c.id,name:nn.value}).then(function(x){if(x.ok){nn.value='';toast('Added. Pick the films and fill in the words.');draw()}}))});
+    var rb=el('div',{role:'group','aria-label':'References for the website kit'});api('refs.list&ws='+c.workspace_id).then(function(j){if(j.ok)j.refs.forEach(function(x){rb.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id)}),REF_LABEL[x.kind]+' · '+x.name]))})});
+    var kb=el('button',{type:'button','class':'ghost',text:'Make website kit (4 drafts)'});kb.addEventListener('click',function(){busy(kb,api('web.make',{campaign:c.id,refs:[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value})}).then(function(x){if(x.ok){toast(x.made+' drafts made'+(x.skipped?', '+x.skipped+' already there':'')+'.');go('camp')}}))});
+    p.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:'Add a hero',style:'font-size:20px'}),field('wh-n','Hero name',nn),el('div',{style:'margin-top:10px'},[ab]),
+      el('h3',{text:'Website kit',style:'font-size:20px;margin-top:18px'}),el('p',{'class':'muted',text:'Writes landing page copy, desktop and phone hero film prompts and the poster frame prompt as drafts. Picked references are written into the film prompts and need a continuity check.'}),rb,el('div',{style:'margin-top:10px'},[kb])]))}
+  return p}
+
+/* ---------- Phase 3 board (12/08/2026): Hollywood production board. Bible rules are NOT loaded until the 4 documents are read. ---------- */
+var SIZE_LABEL={EWS:'Extreme wide',WS:'Wide',MWS:'Medium wide',MS:'Medium',MCU:'Medium close-up',CU:'Close-up',ECU:'Extreme close-up',OTS:'Over the shoulder',POV:'Point of view',INSERT:'Insert (detail)'};
+function boardPanel(c,role){
+  var p=el('div',{'class':'panel'},[el('h3',{text:'Hollywood production board'}),el('p',{'class':'muted',text:'Scenes and shots for this campaign\'s commercial, a shot list, and one video prompt per shot with its references kept the same.'}),
+    el('span',{'class':'pill warn',text:'Scene Director rules wait on your 4 Hollywood documents'})]);
+  var tot=el('div',{'class':'row'}),list=el('div'),out=el('div');p.appendChild(tot);p.appendChild(list);
+  var refs=[];var staff=can(role,'staff'),mgr=can(role,'manager');
+  function refBoxes(on){var g=el('div',{role:'group','aria-label':'References to keep'});var m={};(on||[]).forEach(function(i){m[i]=1});refs.forEach(function(x){g.appendChild(el('label',{'class':'chk'},[el('input',{type:'checkbox',value:String(x.id),checked:!!m[x.id]}),REF_LABEL[x.kind]+' · '+x.name]))});if(!refs.length)g.appendChild(el('p',{'class':'muted',text:'No references yet. Add them on the workspace page.'}));return g}
+  function shotForm(scene,shot,done){var k='sf'+scene.id+'-'+(shot?shot.id:'n')+'-';
+    var sz=el('select',null,Object.keys(SIZE_LABEL).map(function(s){return el('option',{value:s,text:SIZE_LABEL[s]})}));sz.value=shot?shot.size:'MS';
+    var F={dur:inp(shot?shot.duration_s:3,'3','number'),ang:inp(shot?shot.angle:'','Low angle'),mov:inp(shot?shot.movement:'','Slow push-in'),lens:inp(shot?shot.lens:'','35mm'),desc:ta(shot?shot.description:'')};F.desc.setAttribute('placeholder','What we see');
+    var rb=refBoxes(shot?shot.refs:[]);var sv=el('button',{type:'button','class':'small',text:shot?'Save shot':'Add shot'});
+    sv.addEventListener('click',function(){if(!F.desc.value.trim())return toast('Say what we see in the shot.',true);var b={size:sz.value,duration_s:F.dur.value,angle:F.ang.value,movement:F.mov.value,lens:F.lens.value,description:F.desc.value,refs:[].slice.call(rb.querySelectorAll('input:checked')).map(function(x){return x.value})};if(shot)b.id=shot.id;else b.scene=scene.id;
+      busy(sv,api('hw.shot.save',b).then(function(x){if(x.ok){toast(shot?'Shot saved.':'Shot added.');done()}}))});
+    return el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:shot?'Edit shot '+scene.num+'.'+shot.num:'Add a shot to scene '+scene.num,style:'font-size:18px'}),
+      el('div',{'class':'two'},[field(k+'sz','Shot size',sz),field(k+'du','Length (seconds)',F.dur),field(k+'an','Angle',F.ang),field(k+'mo','Movement',F.mov),field(k+'le','Lens',F.lens)]),field(k+'de','What we see',F.desc),el('label',{text:'Keep these the same'}),rb,el('div',{style:'margin-top:10px'},[sv])])}
+  function draw(){Promise.all([api('hw.board&campaign='+c.id),api('refs.list&ws='+c.workspace_id)]).then(function(r){var j=r[0];if(!j.ok)return;refs=r[1].ok?r[1].refs:[];var names={};refs.forEach(function(x){names[x.id]=x.name});
+    tot.textContent='';list.textContent='';[[pl(j.totals.scenes,'scene'),''],[pl(j.totals.shots,'shot'),''],[pl(j.totals.runtime_s,'second'),'ok']].forEach(function(t){tot.appendChild(el('span',{'class':'pill '+t[1],text:t[0]}))});
+    if(!j.scenes.length)list.appendChild(el('p',{'class':'muted',text:'No scenes yet. Add the first scene below.'}));
+    j.scenes.forEach(function(s){var card=el('div',{'class':'card',style:'margin:12px 0'},[el('h3',{text:'Scene '+s.num+' · '+s.title}),el('div',{'class':'meta',text:[s.location,s.time_of_day,pl(s.runtime_s,'second')].filter(Boolean).join(' · ')})]);
+      if(s.action)card.appendChild(el('p',{style:'margin:8px 0 0',text:'Action: '+s.action}));if(s.dialogue)card.appendChild(el('p',{style:'margin:4px 0 0',text:'Dialogue / voice-over: '+s.dialogue}));
+      var holder=el('div');
+      if(s.shots.length){var tb=el('tbody');card.appendChild(el('div',{style:'overflow-x:auto;margin-top:10px'},[el('table',null,[el('thead',null,[el('tr',null,['Shot','Size','Length','Camera','What we see','Keep','Prompt',''].map(function(h){return el('th',{text:h})}))]),tb])]));
+        s.shots.forEach(function(x){var act0=el('td'),act=el('div',{'class':'row',style:'gap:6px;flex-wrap:nowrap'});act0.appendChild(act);if(staff)act.appendChild(el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(){holder.textContent='';holder.appendChild(shotForm(s,x,draw))}}}));
+          if(mgr)act.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive shot '+s.num+'.'+x.num+'?'))return;busy(ev.target,api('hw.shot.archive',{id:x.id}).then(function(y){if(y.ok)draw()}))}}}));
+          tb.appendChild(el('tr',null,[el('td',{text:s.num+'.'+x.num}),el('td',{text:SIZE_LABEL[x.size]||x.size}),el('td',{text:x.duration_s+'s'}),el('td',{text:[x.angle,x.movement,x.lens].filter(Boolean).join(' · ')||'—'}),el('td',{text:x.description}),
+            el('td',{text:x.refs.map(function(i){return names[i]}).filter(Boolean).join(', ')||'—'}),el('td',null,[x.asset?el('span',{'class':'pill '+(AST_PILL[x.asset.status]||''),text:AST_LABEL[x.asset.status]||x.asset.status}):el('span',{'class':'muted',text:'not made'})]),act0]))})}
+      var r=el('div',{'class':'row',style:'margin-top:10px'});
+      if(staff){r.appendChild(el('button',{type:'button','class':'small',text:'Add shot',on:{click:function(){holder.textContent='';holder.appendChild(shotForm(s,null,draw))}}}));r.appendChild(el('button',{type:'button','class':'ghost small',text:'Edit scene',on:{click:function(){holder.textContent='';holder.appendChild(sceneForm(s))}}}))}
+      if(mgr)r.appendChild(el('button',{type:'button','class':'ghost small',text:'Archive scene',on:{click:function(ev){if(!confirm('Archive scene '+s.num+' and its shots? They are kept, not deleted.'))return;busy(ev.target,api('hw.scene.archive',{id:s.id}).then(function(y){if(y.ok)draw()}))}}}));
+      card.appendChild(r);card.appendChild(holder);list.appendChild(card)})})}
+  function sceneForm(s){var k='sc'+(s?s.id:'n')+'-';var F={num:inp(s?s.num:'','auto','number'),title:inp(s?s.title:'','Rooftop reveal'),loc:inp(s?s.location:'','City rooftop'),tod:inp(s?s.time_of_day:'','Dusk'),act:ta(s?s.action:''),dia:ta(s?s.dialogue:'')};
+    var sv=el('button',{type:'button','class':s?'small':'',text:s?'Save scene':'Add scene'});
+    sv.addEventListener('click',function(){if(!F.title.value.trim())return toast('Give the scene a title.',true);var b={num:F.num.value,title:F.title.value,location:F.loc.value,time_of_day:F.tod.value,action:F.act.value,dialogue:F.dia.value};if(s)b.id=s.id;else b.campaign=c.id;
+      busy(sv,api('hw.scene.save',b).then(function(x){if(x.ok){toast(s?'Scene saved.':'Scene added.');if(!s)Object.keys(F).forEach(function(n){F[n].value=''});draw()}}))});
+    return el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:s?'Edit scene '+s.num:'Add a scene',style:'font-size:20px'}),el('div',{'class':'two'},[field(k+'ti','Scene title',F.title),field(k+'nu','Scene number',F.num),field(k+'lo','Location',F.loc),field(k+'to','Time of day',F.tod)]),
+      field(k+'ac','Action',F.act),field(k+'di','Dialogue or voice-over',F.dia),el('div',{style:'margin-top:10px'},[sv])])}
+  draw();
+  var tools=el('div',{'class':'row',style:'margin-top:14px'});
+  tools.appendChild(el('button',{type:'button','class':'ghost',text:'Show shot list',on:{click:function(ev){busy(ev.target,api('hw.shotlist&campaign='+c.id).then(function(x){if(!x.ok)return;out.textContent='';var t=ta(x.text);t.setAttribute('readonly','');t.setAttribute('aria-label','Shot list');t.style.minHeight='280px';out.appendChild(el('div',{style:'margin-top:12px'},[t,el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy shot list',on:{click:function(){copyText(x.text)}}})])]))}))}}}));
+  if(staff){var asp=el('select',{'aria-label':'Aspect ratio for shot prompts'},['16:9','9:16','4:5','1:1','2:3'].map(function(x){return el('option',{value:x,text:x})}));
+    tools.appendChild(asp);tools.appendChild(el('button',{type:'button',text:'Make shot prompts',on:{click:function(ev){busy(ev.target,api('hw.prompts',{campaign:c.id,aspect:asp.value}).then(function(x){if(x.ok){toast(x.made?x.made+' shot prompts made as drafts.':'Every shot already has a prompt.');go('camp')}}))}}}))}
+  p.appendChild(tools);p.appendChild(out);
+  if(staff)p.appendChild(sceneForm(null));
+  return p}
+
+/* ---------- Phase 7 (12/08/2026): assignments + My work ---------- */
+function assignLine(a,role,asg,redraw){var box=el('div',{style:'margin-top:6px'});var x=asg[a.id];
+  if(x)box.appendChild(el('div',{'class':'meta'},[el('span',{text:'Assigned to '+x.who+(x.due_date?' · due '+x.due_date:'')+(x.note?' · '+x.note:'')}),x.overdue?el('span',{'class':'pill warn',text:'Overdue'}):null]));
+  if(can(role,'manager')){var b=el('button',{type:'button','class':'ghost small',text:x?'Change who':'Assign'});b.addEventListener('click',function(){busy(b,api('work.members&ws='+a.workspace_id).then(function(j){if(!j.ok)return;
+    var k='as'+a.id+'-',who=el('select',null,[el('option',{value:'',text:'— nobody —'})].concat(j.people.map(function(p){return el('option',{value:String(p.id),text:p.name+' ('+p.role+')'})})));who.value=x?String(x.user_id):'';
+    var due=inp(x?x.due_date:'','','date'),nt=inp(x?x.note:'','What to do'),sv=el('button',{type:'button','class':'small',text:'Save'});
+    sv.addEventListener('click',function(){busy(sv,api('work.assign',{id:a.id,user_id:who.value||null,due_date:due.value,note:nt.value}).then(function(r){if(r.ok){toast(r.assigned?'Assigned.':'Unassigned.');redraw()}}))});
+    box.appendChild(el('div',{'class':'two',style:'margin-top:8px'},[field(k+'w','Who',who),field(k+'d','Due date',due),field(k+'n','Note',nt)]));box.appendChild(el('div',{style:'margin-top:8px'},[sv]));b.remove()}))});box.appendChild(b)}
+  return box}
+function vMyWork(m){m.appendChild(el('h2',{text:'My work',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Creative pieces given to you, overdue first.'}));var h=el('div');m.appendChild(h);
+  api('work.mine').then(function(j){if(!j.ok)return;if(j.note){h.appendChild(el('div',{'class':'panel'},[el('p',{text:j.note})]));return}if(!j.items.length){h.appendChild(el('div',{'class':'panel'},[el('p',{text:'Nothing is assigned to you right now.'})]));return}
+    j.items.forEach(function(x){h.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:x.title}),el('div',{'class':'meta',text:x.ws_name+(x.camp_name?' · '+x.camp_name:'')+' · '+(KIND_LABEL[x.kind]||x.kind)+' · version '+x.version}),
+      el('div',{'class':'row'},[el('span',{'class':'pill '+(x.done?'ok':x.overdue?'warn':''),text:x.done?'Done':x.overdue?'Overdue · was due '+x.due_date:x.due_date?'Due '+x.due_date:'No due date'}),el('span',{'class':'pill '+(AST_PILL[x.status]||''),text:AST_LABEL[x.status]||x.status})]),
+      x.note?el('p',{style:'margin:8px 0 0',text:'Note from '+x.assigned_by+': '+x.note}):null,
+      x.campaign_id?el('div',{style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Open campaign',on:{click:function(){S.campId=x.campaign_id;go('camp')}}})]):null]))})})}
+
+/* ---------- Phase 10 (12/08/2026): report across every business you can see. Entered results only. ---------- */
+function vReport(m){m.appendChild(el('h2',{text:'Report: all businesses',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'Totals from the results typed in on each campaign, from real reports. Nothing is estimated.'}));
+  var f=inp('','','date'),t=inp('','','date'),b=el('button',{type:'button',text:'Show'}),h=el('div');
+  m.appendChild(el('div',{'class':'panel'},[el('div',{'class':'two'},[field('rp-f','From',f),field('rp-t','To',t)]),el('div',{style:'margin-top:10px'},[b])]));m.appendChild(h);
+  function tbl(head,rows){var tb=el('tbody');rows.forEach(function(r){tb.appendChild(el('tr',null,r.map(function(c){return el('td',{text:c})})))});return el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,head.map(function(x){return el('th',{text:x})}))]),tb])])}
+  function row(x){return [usd(x.spend_cents),usd(x.revenue_cents),x.roas==null?'—':x.roas+'x',String(x.orders),x.cpa_cents==null?'—':usd(x.cpa_cents)]}
+  function show(){busy(b,api('report.all&from='+encodeURIComponent(f.value)+'&to='+encodeURIComponent(t.value)).then(function(j){if(!j.ok)return;h.textContent='';var T=j.totals;
+    var g=el('div',{'class':'grid'});[['Spend',usd(T.spend_cents)],['Revenue',usd(T.revenue_cents)],['ROAS',T.roas==null?'—':T.roas+'x'],['Orders',String(T.orders)],['Cost per order',T.cpa_cents==null?'—':usd(T.cpa_cents)],['Entries',String(T.entries)]].forEach(function(x){g.appendChild(el('div',{'class':'card'},[el('div',{'class':'meta',text:x[0]}),el('h3',{text:x[1]})]))});h.appendChild(g);
+    if(!j.workspaces.length){h.appendChild(el('div',{'class':'panel'},[el('p',{text:'No results entered for this time yet. Open a campaign and add results from your real reports.'})]));return}
+    h.appendChild(el('div',{'class':'panel'},[el('h3',{text:'By business'}),tbl(['Business','Campaigns','Spend','Revenue','ROAS','Orders','Cost per order'],j.workspaces.map(function(x){return [x.name,String(x.campaigns)].concat(row(x))}))]));
+    h.appendChild(el('div',{'class':'panel'},[el('h3',{text:'By channel'}),tbl(['Channel','Spend','Revenue','ROAS','Orders','Cost per order'],j.channels.map(function(x){return [x.channel].concat(row(x))}))]))}))}
+  b.addEventListener('click',show);show()}
+
+/* ---------- Phase 9 (12/08/2026): AI Product Knowledge & Assessment ---------- */
+function vKB(m){m.appendChild(el('h2',{text:'AI Knowledge',style:'font-size:34px'}));m.appendChild(el('p',{'class':'muted',text:'The AI tools you use, with the version and price you checked and when. Anything not checked in 30 days says "check again". Quizzes keep your team sharp; answers are graded on the server.'}));
+  var h=el('div');m.appendChild(h);
+  api('kb.list').then(function(j){if(!j.ok)return;var own=j.can_edit;
+    var pp=el('div',{'class':'panel'},[el('h3',{text:'AI tools'})]);h.appendChild(pp);
+    if(!j.products.length)pp.appendChild(el('p',{'class':'muted',text:own?'Empty on purpose: nothing is guessed. Add each tool from its own pricing page.':'The owner has not added tools yet.'}));
+    else{var tb=el('tbody');pp.appendChild(el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,['Tool','Vendor','Type','Version','Price','Checked',''].map(function(x){return el('th',{text:x})}))]),tb])]));
+      j.products.forEach(function(p){tb.appendChild(el('tr',null,[el('td',{text:p.name}),el('td',{text:p.vendor||'—'}),el('td',{text:p.category||'—'}),el('td',{text:p.version||'—'}),el('td',{text:p.price_note||'—'}),
+        el('td',null,[el('span',{text:p.verified_on||'never'}),el('span',{'class':'pill '+(p.stale?'warn':'ok'),text:p.stale?'Check again':'Current'})]),
+        el('td',null,[p.source_url?el('a',{href:p.source_url,target:'_blank',rel:'noopener noreferrer',text:'Source'}):null,own?el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(){prodForm(p)}}}):null])]))})}
+    var pf=el('div');pp.appendChild(pf);
+    function prodForm(p){pf.textContent='';var F={name:inp(p?p.name:''),vendor:inp(p?p.vendor:''),cat:inp(p?p.category:'','Video, voice, image, writing'),ver:inp(p?p.version:''),price:inp(p?p.price_note:'','$29/month'),src:inp(p?p.source_url:'','https://…/pricing'),on:inp(p?p.verified_on:new Date().toISOString().slice(0,10),'','date'),notes:ta(p?p.notes:'')};
+      var sv=el('button',{type:'button',text:p?'Save tool':'Add tool'});sv.addEventListener('click',function(){busy(sv,api('kb.product.save',{id:p?p.id:null,name:F.name.value,vendor:F.vendor.value,category:F.cat.value,version:F.ver.value,price_note:F.price.value,source_url:F.src.value,verified_on:F.on.value,notes:F.notes.value}).then(function(x){if(x.ok){toast('Saved.');go('kb')}}))});
+      var ar=p?el('button',{type:'button','class':'ghost',text:'Archive',on:{click:function(ev){if(!confirm('Archive '+p.name+'?'))return;busy(ev.target,api('kb.product.archive',{id:p.id}).then(function(x){if(x.ok)go('kb')}))}}}):null;
+      pf.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:p?'Edit '+p.name:'Add a tool',style:'font-size:20px'}),el('div',{'class':'two'},[field('kp-n','Name',F.name),field('kp-v','Vendor',F.vendor),field('kp-c','Type',F.cat),field('kp-ve','Version',F.ver),field('kp-p','Price (as shown on their page)',F.price),field('kp-s','Page you checked',F.src),field('kp-o','Date you checked',F.on)]),field('kp-no','Notes',F.notes),el('div',{'class':'row',style:'margin-top:10px'},[sv,ar])]))}
+    if(own)prodForm(null);
+    var qp=el('div',{'class':'panel'},[el('h3',{text:'Quizzes'})]);h.appendChild(qp);var qa=el('div');
+    if(!j.quizzes.length)qp.appendChild(el('p',{'class':'muted',text:own?'No quizzes yet. Write one below.':'No quizzes yet.'}));
+    j.quizzes.forEach(function(q){qp.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:q.title}),el('div',{'class':'meta',text:(q.product?q.product+' · ':'')+pl(q.questions,'question')+' · pass mark '+q.pass_pct+'%'+(q.my_tries?' · your best '+q.my_best+'% in '+q.my_tries+' tries':'')}),
+      el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Take quiz',on:{click:function(ev){take(q,ev.target)}}}),own?el('button',{type:'button','class':'ghost small',text:'Edit',on:{click:function(ev){busy(ev.target,api('kb.quiz.get&edit=1&id='+q.id).then(function(x){if(x.ok)quizForm(x.quiz)}))}}}):null,
+        own?el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive this quiz? Scores are kept.'))return;busy(ev.target,api('kb.quiz.archive',{id:q.id}).then(function(x){if(x.ok)go('kb')}))}}}):null])]))});
+    qp.appendChild(qa);
+    function take(q,btn){busy(btn,api('kb.quiz.get&id='+q.id).then(function(x){if(!x.ok)return;qa.textContent='';var groups=[];var f=el('div',{'class':'panel',style:'background:rgba(8,20,30,.5)'},[el('h3',{text:x.quiz.title,style:'font-size:22px'})]);
+      x.quiz.questions.forEach(function(qq,i){var fs=el('fieldset',{style:'border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 14px'},[el('legend',{text:(i+1)+'. '+qq.q,style:'font-weight:700;padding:0 6px'})]);
+        qq.options.forEach(function(o,k){fs.appendChild(el('label',{'class':'chk',style:'display:flex'},[el('input',{type:'radio',name:'kq'+q.id+'-'+i,value:String(k)}),o]))});groups.push(fs);f.appendChild(fs)});
+      var sb=el('button',{type:'button',text:'Submit answers'});sb.addEventListener('click',function(){var ans=groups.map(function(g){var c=g.querySelector('input:checked');return c?parseInt(c.value,10):null});if(ans.indexOf(null)>=0)return toast('Answer every question.',true);
+        busy(sb,api('kb.quiz.take',{id:q.id,answers:ans}).then(function(r){if(!r.ok)return;r.results.forEach(function(res,i){groups[i].appendChild(el('p',{style:'margin:6px 0 0;color:'+(res.correct?'var(--ok)':'var(--bad)'),text:(res.correct?'✓ Right.':'✗ Right answer: '+x.quiz.questions[i].options[res.right_answer]+'.')+(res.why?' '+res.why:'')}))});
+          f.appendChild(el('div',{'class':'row',style:'margin-top:10px'},[el('span',{'class':'pill '+(r.passed?'ok':'warn'),text:r.score_pct+'% · '+r.right+' of '+r.total+' · '+(r.passed?'Passed':'Not yet (pass mark '+r.pass_pct+'%)')})]));sb.remove()}))});
+      f.appendChild(sb);qa.appendChild(f);sb.scrollIntoView({block:'nearest'})}))}
+    var qf=el('div');h.appendChild(qf);
+    function quizForm(q){qf.textContent='';var ti=inp(q?q.title:'','Example: Video tool basics'),pr=el('select',null,[el('option',{value:'',text:'— any —'})].concat(j.products.map(function(p){return el('option',{value:String(p.id),text:p.name})}))),ps=inp(q?q.pass_pct:80,'80','number');pr.value=q&&q.product_id?String(q.product_id):'';
+      var qs=el('div'),rows=[];function addQ(d){var n=rows.length+1,k='qq'+n+'-';var t=inp(d?d.q:'','The question'),o=ta(d?d.options.join('\n'):''),a=inp(d?d.answer+1:1,'1','number'),w=inp(d?d.why:'','Why (shown after)');o.setAttribute('placeholder','One choice per line (2 to 6)');rows.push([t,o,a,w]);
+        qs.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:'Question '+n,style:'font-size:18px'}),field(k+'q','Question',t),field(k+'o','Choices, one per line',o),el('div',{'class':'two'},[field(k+'a','Right choice number',a),field(k+'w','Why it is right',w)])]))}
+      (q?q.questions:[null]).forEach(addQ);
+      var more=el('button',{type:'button','class':'ghost',text:'Add question',on:{click:function(){addQ(null)}}}),sv=el('button',{type:'button',text:'Save quiz'});
+      sv.addEventListener('click',function(){busy(sv,api('kb.quiz.save',{id:q?q.id:null,title:ti.value,product_id:pr.value,pass_pct:ps.value,questions:rows.map(function(r){return {q:r[0].value,options:r[1].value.split('\n').map(function(s){return s.trim()}).filter(Boolean),answer:(parseInt(r[2].value,10)||1)-1,why:r[3].value}})}).then(function(x){if(x.ok){toast('Quiz saved.');go('kb')}}))});
+      qf.appendChild(el('div',{'class':'panel'},[el('h3',{text:q?'Edit quiz':'Write a quiz'}),el('div',{'class':'two'},[field('qz-t','Title',ti),field('qz-p','About which tool',pr),field('qz-s','Pass mark (%)',ps)]),qs,el('div',{'class':'row',style:'margin-top:10px'},[more,sv])]))}
+    if(own)quizForm(null);
+    var sp=el('div',{'class':'panel'},[el('h3',{text:own?'Scores (everyone)':'My scores'})]);h.appendChild(sp);
+    api('kb.scores').then(function(s){if(!s.ok)return;if(!s.scores.length){sp.appendChild(el('p',{'class':'muted',text:'No attempts yet.'}));return}var tb=el('tbody');sp.appendChild(el('div',{style:'overflow-x:auto'},[el('table',null,[el('thead',null,[el('tr',null,['When','Who','Quiz','Score',''].map(function(x){return el('th',{text:x})}))]),tb])]));
+      s.scores.forEach(function(r){tb.appendChild(el('tr',null,[el('td',{text:when(r.at)}),el('td',{text:r.who}),el('td',{text:r.title}),el('td',{text:r.score_pct+'%'}),el('td',null,[el('span',{'class':'pill '+(r.passed?'ok':'warn'),text:r.passed?'Passed':'Not yet'})])]))})})})}
+
+
+/* ---------- 12/08/2026: hand-off to Artistly and Video Express. Neither app has an API, so the Studio copies a prompt
+   written for that app, opens it in a new tab, and the finished file comes back with "Attach finished file". ---------- */
+function oneLine(t){var m=/ONE-LINE VERSION:\s*\n(.+)/.exec(t||'');return (m?m[1]:String(t||'').replace(/\s+/g,' ')).trim()}
+function aspectOf(a,t){var m=/(1:1|4:5|2:3|9:16|16:9)/.exec((a.channel||'')+' '+(t||''));return m?m[1]:null}
+function handoff(app,a,text,hbox){var p=oneLine(text),asp=aspectOf(a,text),out,url,name,steps;
+  if(app==='ar'){name='Artistly';url='https://app.artistly.ai/ai/image-designer-v6';
+    out=p+' Solid background, clean bold shapes, high contrast, print-ready. No watermark, no extra text, no blur, no licensed characters.';
+    steps=['Press Copy prompt.','Press Open Artistly. Sign in if it asks.','Pick T-Shirt Designs. Click the prompt box, select all, and paste.','Choose High Quality, Private, quantity 1, size '+(asp||'1:1')+'. Press Generate Image.','In about 40 seconds it shows in Personal Designs. Open the full-size view and check every letter. Then press the arrow to download.','Come back here and press Attach finished file.']}
+  else{name='Video Express';url='https://app.videoexpress.ai';out=p;var hz=asp==='16:9';
+    steps=['Press Copy prompt.','Press Open Video Express. Sign in if it asks.','Set the size to '+(hz?'Horizontal 16:9':'Vertical 9:16')+'. Click Create with AI, then Text To Video. (To start from a real product photo, use Create Video From Prompt and pick the photo.)','Paste the prompt. Set Image Type to Photorealistic.','UNCHECK "Share in the public gallery". It is checked by default.','Press Create Video. It takes 3 to 4 minutes. Find it in Media Library, My AI Videos.','Download the clip. Come back here and press Attach finished file.']}
+  hbox.textContent='';var t=ta(out);t.setAttribute('readonly','');t.setAttribute('aria-label','Prompt for '+name);t.style.minHeight='110px';
+  var ol=el('ol',{style:'margin:10px 0;padding-left:22px;font-size:17px;line-height:1.6'});steps.forEach(function(x){ol.appendChild(el('li',{text:x}))});
+  hbox.appendChild(el('div',{'class':'panel',style:'background:rgba(8,20,30,.5);margin-top:10px'},[el('h3',{text:'Make it in '+name,style:'font-size:22px'}),
+    el('p',{'class':'muted',text:name+' has no connection for other apps yet, so you run it in its own tab. These steps stay here while you work.'}),ol,t,
+    el('div',{'class':'row',style:'margin-top:10px'},[el('button',{type:'button',text:'Copy prompt',on:{click:function(){copyText(out)}}}),
+      el('a',{href:url,target:'_blank',rel:'noopener noreferrer','class':'btn',style:'text-decoration:none;display:inline-flex;align-items:center',text:'Open '+name+' ↗'}),
+      el('button',{type:'button','class':'ghost',text:'Close steps',on:{click:function(){hbox.textContent=''}}})])]));
+  hbox.scrollIntoView({block:'nearest'})}
+function attachBtn(a,redraw){var f=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,application/pdf','aria-label':'Finished file for '+a.title,style:'display:none'});
+  var b=el('button',{type:'button','class':'ghost small',text:'Attach finished file',on:{click:function(){f.click()}}});
+  f.addEventListener('change',function(){if(!f.files[0])return;var fd=new FormData();fd.append('ws',String(a.workspace_id));fd.append('file',f.files[0]);toast('Uploading…');
+    busy(b,api('files.upload',fd).then(function(j){if(!j.ok)return;return api('assets.save',{id:a.id,title:a.title,body:a.body,file_id:j.id}).then(function(x){if(x.ok){toast('Attached as a new version. It needs review again.');redraw()}})}))});
+  return el('span',null,[b,f])}
+function showFile(a,box,before){var h={'X-CS-Req':'1'};if(DESK)h['X-TT-Key']=DESK;
+  fetch(API+'files.download&id='+a.file_id,{headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var u=URL.createObjectURL(bl),n;
+    if(bl.type.indexOf('video/')===0)n=el('video',{src:u,controls:true,playsinline:true,preload:'metadata','class':'refimg','aria-label':'Video for '+a.title,style:'max-width:420px;aspect-ratio:auto'});
+    else if(bl.type.indexOf('image/')===0)n=el('img',{src:u,'class':'refimg',alt:'Picture for '+a.title,style:'max-width:420px;aspect-ratio:auto'});
+    else n=el('a',{href:u,download:'file',text:'Open the attached file'});box.insertBefore(n,before)}).catch(function(){})}
+
+function vReview(m){
+  m.appendChild(el('h2',{text:'Review queue',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Creative pieces waiting for your OK, oldest first, across every workspace you manage.'}));
+  var holder=el('div');m.appendChild(holder);
+  api('assets.queue').then(function(j){if(!j.ok)return;if(!j.queue.length){holder.appendChild(el('div',{'class':'panel'},[el('p',{text:'Nothing is waiting. Every piece is reviewed.'})]));return}
+    j.queue.forEach(function(a){var body=ta(a.body);body.setAttribute('readonly','');body.setAttribute('aria-label','Text of '+a.title);
+      var r=el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Approve',on:{click:function(ev){busy(ev.target,api('assets.review',{id:a.id,decision:'approve'}).then(function(x){if(x.ok){toast('Approved.');go('review')}}))}}}),
+        el('button',{type:'button','class':'ghost small',text:'Ask for changes',on:{click:function(ev){var n=prompt('What needs to change?');if(!n)return;busy(ev.target,api('assets.review',{id:a.id,decision:'changes',note:n}).then(function(x){if(x.ok){toast('Sent back.');go('review')}}))}}}),
+        a.campaign_id?el('button',{type:'button','class':'ghost small',text:'Open campaign',on:{click:function(){S.campId=a.campaign_id;go('camp')}}}):null]);
+      holder.appendChild(el('div',{'class':'card',style:'margin:10px 0'},[el('h3',{text:a.title}),el('div',{'class':'meta',text:a.ws_name+' · '+(KIND_LABEL[a.kind]||a.kind)+' · version '+a.version+' · sent '+when(a.updated_at)}),body,r]))})})}
+
+function vLibrary(m){
+  m.appendChild(el('h2',{text:'Prompt Library',style:'font-size:34px'}));
+  m.appendChild(el('p',{'class':'muted',text:'Your best prompts, hooks, ad angles, captions and scenes, saved once and reused everywhere. Shared items are yours; workspace items stay inside that workspace.'}));
+  var cat=el('select',{'aria-label':'Category'},[el('option',{value:'',text:'All categories'})].concat(Object.keys(CAT_LABEL).map(function(k){return el('option',{value:k,text:CAT_LABEL[k]})}))),q=el('input',{type:'search',placeholder:'Search','aria-label':'Search the library'});
+  var holder=el('div');m.appendChild(el('div',{'class':'filters'},[cat,q]));m.appendChild(holder);
+  var tmr;function draw(){api('library.list&cat='+encodeURIComponent(cat.value)+'&q='+encodeURIComponent(q.value)).then(function(j){holder.textContent='';if(!j.ok)return;if(!j.items.length){holder.appendChild(el('p',{'class':'muted',style:'margin-top:14px',text:'Nothing saved here yet.'}));return}
+    var g=el('div',{'class':'grid'});j.items.forEach(function(it){g.appendChild(el('div',{'class':'card'},[el('h3',{text:it.title}),el('div',{'class':'meta',text:(CAT_LABEL[it.category]||it.category)+' · '+(it.ws_name||'Shared')+' · used '+it.uses+' times'}),
+      el('p',{style:'white-space:pre-wrap;font-size:15px',text:String(it.body).slice(0,400)}),it.tags?el('div',{'class':'meta',text:'Tags: '+it.tags}):null,
+      el('div',{'class':'row',style:'margin-top:8px'},[el('button',{type:'button','class':'small',text:'Copy to use',on:{click:function(ev){busy(ev.target,api('library.use',{id:it.id}).then(function(x){if(x.ok)copyText(x.body)}))}}}),
+        el('button',{type:'button','class':'ghost small',text:'Archive',on:{click:function(ev){if(!confirm('Archive "'+it.title+'"? It is kept, just hidden.'))return;busy(ev.target,api('library.archive',{id:it.id}).then(function(x){if(x.ok)draw()}))}}})])]))});holder.appendChild(g)})}
+  cat.addEventListener('change',draw);q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(draw,250)});draw();
+  var where=el('select',null,(S.user.is_owner?[el('option',{value:'',text:'Shared (all workspaces)'})]:[]).concat(S.ws.filter(function(w){return can(w.my_role,'staff')}).map(function(w){return el('option',{value:String(w.id),text:w.name})})));
+  if(!where.options.length)return;
+  var c2=el('select',null,Object.keys(CAT_LABEL).map(function(k){return el('option',{value:k,text:CAT_LABEL[k]})})),t=inp('','Example: Golden-hour hero shirt shot'),tg=inp('','apparel, hero, faith'),b=ta('');
+  var add=el('button',{type:'button',text:'Save to library'});add.addEventListener('click',function(){busy(add,api('library.save',{ws:where.value||null,category:c2.value,title:t.value,body:b.value,tags:tg.value}).then(function(x){if(x.ok){toast('Saved.');t.value='';b.value='';tg.value='';draw()}}))});
+  m.appendChild(el('div',{'class':'panel'},[el('h3',{text:'Save something new'}),el('div',{'class':'two'},[field('l-w','Where',where),field('l-c','Category',c2),field('l-t','Title',t),field('l-g','Tags',tg)]),field('l-b','The prompt or text',b),el('div',{style:'margin-top:12px'},[add])]));
+}
+
+/* ---------- Sign-in and first-time setup ---------- */
+function vLogin(setup){
+  var app=$('app');app.textContent='';
+  var box=el('div',{'class':'center'});app.appendChild(box);
+  if(setup){
+    box.appendChild(el('div',{'class':'panel'},[el('h2',{text:'Set up your owner account',style:'font-size:30px'}),el('p',{'class':'muted',text:'One time only. This creates your private Creative Studio sign-in and loads your businesses as starter workspaces you can edit.'})]));
+    var p=box.firstChild;var u=el('input',{id:'s-u',value:'robert',autocomplete:'username'}),d=el('input',{id:'s-d',value:'Dr. Robert D Graham'}),pw=el('input',{id:'s-p',type:'password',autocomplete:'new-password'}),pw2=el('input',{id:'s-p2',type:'password',autocomplete:'new-password'});
+    var b=el('button',{type:'button',text:'Create my account',style:'margin-top:16px;width:100%'});
+    b.addEventListener('click',function(){if(pw.value!==pw2.value)return toast('The two passwords do not match.',true);busy(b,api('setup.owner',{username:u.value,display_name:d.value,password:pw.value,seed:true}).then(function(j){if(j.ok){S.user=j.user;load().then(render)}}))});
+    [el('label',{'for':'s-u',text:'Username'}),u,el('label',{'for':'s-d',text:'Your name'}),d,el('label',{'for':'s-p',text:'Password (12+ characters)'}),pw,el('label',{'for':'s-p2',text:'Type it again'}),pw2,b].forEach(function(x){p.appendChild(x)});
+    return}
+  var u2=el('input',{id:'l-u',autocomplete:'username'}),p2=el('input',{id:'l-p',type:'password',autocomplete:'current-password'});
+  var lb=el('button',{type:'submit',text:'Sign in',style:'margin-top:16px;width:100%'});
+  var form=el('form',{'class':'panel'},[el('h2',{text:'Sign in',style:'font-size:30px'}),el('p',{'class':'muted',text:'AI Creative Studio · private to your team'}),el('label',{'for':'l-u',text:'Username'}),u2,el('label',{'for':'l-p',text:'Password'}),p2,lb]);
+  form.addEventListener('submit',function(e){e.preventDefault();busy(lb,api('auth.login',{username:u2.value,password:p2.value}).then(function(j){if(j.ok){S.user=j.user;load().then(render)}}))});
+  box.appendChild(form);setTimeout(function(){u2.focus()},50);
+}
+
+function fromHash(){var h=(location.hash||'').slice(1);if(h){var parts=h.split('/');S.view=parts[0];if(parts[1]){if(S.view==='camp')S.campId=parseInt(parts[1],10);else S.wsId=parseInt(parts[1],10)}}}
+window.addEventListener('hashchange',function(){if(S.user&&S.ws){fromHash();render()}});
+function start(){
+  api('auth.me',undefined,{quiet:true}).then(function(j){
+    if(j.ok){S.user=j.user;
+      if(j.user.via==='desk_key'&&!j.user.id){return api('setup.status',undefined,{quiet:true}).then(function(s){if(s.ok&&s.needs_setup)return vLogin(true);load().then(render)})}
+      fromHash();
+      return load().then(render)}
+    if(j._status===503){$('app').textContent='';$('app').appendChild(el('div',{'class':'center'},[el('div',{'class':'panel'},[el('h2',{text:'Almost ready'}),el('p',{text:j.err||'The Creative Studio database is not connected yet.'})])]));return}
+    vLogin(false)})}
+start();
+})();
+</script>
+</body>
+</html>

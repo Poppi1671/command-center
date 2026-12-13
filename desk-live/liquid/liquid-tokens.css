@@ -1,0 +1,64 @@
+/* 3G's Liquid design tokens (12/1/2026). The one central token file for 3G's web creation.
+   Lives at /desk/liquid/liquid-tokens.css. Command Center colors + the Liquid structure.
+   Robert's rules: green ONLY for buy/submit actions, every other button brand gold. No shadows. */
+:root{
+  /* Command Center neutrals */
+  --lq-bg:#FBF6EE;--lq-card:#FFFFFF;--lq-ink:#1B1714;--lq-mute:#6B6158;--lq-line:#E7DDCF;
+  /* Brand + status (the only accent hues) */
+  --lq-gold:#C9A24E;--lq-gold-hi:#F3D27A;--lq-mark:#A8812F;--lq-buy:#15803D;--lq-red:#B91C1C;--lq-amber:#B45309;
+  /* Washes keyed to each accent (chips, status) */
+  --lq-w-gold:#FBF1DC;--lq-w-green:#E8F5EC;--lq-w-red:#FBEAEA;--lq-w-amber:#FDF0E3;
+  /* The liquid gradient: hero band or one section wash only. Never on buttons, cards or text. */
+  --lq-liquid:radial-gradient(60% 80% at 12% 20%,#F3D27A 0%,rgba(243,210,122,0) 60%),radial-gradient(55% 70% at 85% 15%,#E7C9A0 0%,rgba(231,201,160,0) 60%),radial-gradient(70% 90% at 70% 90%,#C9A24E 0%,rgba(201,162,78,0) 62%),radial-gradient(50% 60% at 25% 95%,#B45309 0%,rgba(180,83,9,0) 60%),linear-gradient(120deg,#FBF6EE,#F5EBDA 45%,#E9D3A6);
+  --lq-scrim:rgba(251,246,238,.86);
+  /* Type: Manrope UI/body, Noto Serif headlines. Scale 1.2 from 15px. */
+  --lq-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--lq-serif:"Noto Serif",Georgia,"Times New Roman",serif;
+  --lq-fs-label:11px;--lq-fs-sm:15px;--lq-fs-body:18px;--lq-fs-h4:21.6px;--lq-fs-h3:25.9px;--lq-fs-h2:37.3px;--lq-fs-h1:53.7px;--lq-fs-display:77px;
+  --lq-track-head:-.04em;--lq-track-eyebrow:.06em;
+  /* Spacing: 4px base */
+  --lq-1:4px;--lq-2:8px;--lq-3:14px;--lq-4:18px;--lq-pad:28px;--lq-section-s:46px;--lq-section:80px;--lq-max:1200px;
+  /* Shape: pill or 7px, nothing in between */
+  --lq-pill:75px;--lq-r:7px;--lq-hair:1px solid var(--lq-line);
+  /* Motion */
+  --lq-ease:cubic-bezier(0.19,1,0.22,1);--lq-t-move:.8s;--lq-t-color:.4s;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lq-bg:#14110D;--lq-card:#1E1A15;--lq-ink:#F5EBDA;--lq-mute:#B9AE9C;--lq-line:#3A3229;--lq-buy:#1B7F3B;--lq-mark:#F3D27A;
+  --lq-w-gold:#2A2318;--lq-w-green:#14291B;--lq-w-red:#2C1616;--lq-w-amber:#2C1E12;--lq-scrim:rgba(20,17,13,.78);
+  --lq-liquid:radial-gradient(60% 80% at 12% 20%,rgba(243,210,122,.55) 0%,rgba(243,210,122,0) 60%),radial-gradient(55% 70% at 85% 15%,rgba(201,162,78,.45) 0%,rgba(201,162,78,0) 60%),radial-gradient(70% 90% at 70% 90%,rgba(180,83,9,.5) 0%,rgba(180,83,9,0) 62%),radial-gradient(50% 60% at 25% 95%,rgba(168,129,47,.55) 0%,rgba(168,129,47,0) 60%),linear-gradient(120deg,#14110D,#1E1A15 45%,#2A2318);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --lq-bg:#14110D;--lq-card:#1E1A15;--lq-ink:#F5EBDA;--lq-mute:#B9AE9C;--lq-line:#3A3229;--lq-buy:#1B7F3B;--lq-mark:#F3D27A;
+  --lq-w-gold:#2A2318;--lq-w-green:#14291B;--lq-w-red:#2C1616;--lq-w-amber:#2C1E12;--lq-scrim:rgba(20,17,13,.78);
+  --lq-liquid:radial-gradient(60% 80% at 12% 20%,rgba(243,210,122,.55) 0%,rgba(243,210,122,0) 60%),radial-gradient(55% 70% at 85% 15%,rgba(201,162,78,.45) 0%,rgba(201,162,78,0) 60%),radial-gradient(70% 90% at 70% 90%,rgba(180,83,9,.5) 0%,rgba(180,83,9,0) 62%),radial-gradient(50% 60% at 25% 95%,rgba(168,129,47,.55) 0%,rgba(168,129,47,0) 60%),linear-gradient(120deg,#14110D,#1E1A15 45%,#2A2318);
+  color-scheme:dark}
+
+/* Components (lq-*). Use these classes in any 3G's build. */
+.lq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:var(--lq-pill);border:1px solid var(--lq-gold);background:var(--lq-gold);color:#1B1714;font:700 15px/1.2 var(--lq-sans);text-decoration:none;cursor:pointer;transition:transform var(--lq-t-move) var(--lq-ease),background-color var(--lq-t-color) var(--lq-ease)}
+.lq-btn:hover{transform:translateY(-1px)}
+.lq-btn--line{background:transparent;color:var(--lq-ink)}
+.lq-btn--buy{background:var(--lq-buy);border-color:var(--lq-buy);color:#fff}
+.lq-btn:focus-visible,.lq-input:focus-visible,.lq-tab:focus-visible{outline:3px solid var(--lq-gold);outline-offset:3px}
+.lq-card{background:var(--lq-card);border:var(--lq-hair);border-radius:var(--lq-r);padding:var(--lq-pad);color:var(--lq-ink)}
+.lq-input{width:100%;min-height:44px;padding:11px 14px;border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);color:var(--lq-ink);font:500 16px var(--lq-sans)}
+.lq-input:focus{border-color:var(--lq-gold);outline:none}
+.lq-eyebrow{font:700 var(--lq-fs-label)/1.4 var(--lq-sans);letter-spacing:var(--lq-track-eyebrow);text-transform:uppercase;color:var(--lq-mark)}
+.lq-h{font-family:var(--lq-serif);font-weight:400;letter-spacing:var(--lq-track-head);color:var(--lq-ink);text-wrap:balance}
+.lq-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--lq-pill);font:700 12px/1.4 var(--lq-sans);border:var(--lq-hair)}
+.lq-chip--gold{background:var(--lq-w-gold);color:var(--lq-mark)}
+.lq-chip--green{background:var(--lq-w-green);color:var(--lq-buy)}
+.lq-chip--red{background:var(--lq-w-red);color:var(--lq-red)}
+.lq-chip--amber{background:var(--lq-w-amber);color:var(--lq-amber)}
+.lq-nav{display:flex;align-items:center;gap:22px;padding:14px 0;border-bottom:var(--lq-hair);background:var(--lq-bg)}
+.lq-nav a{color:var(--lq-ink);text-decoration:none;font:600 15px var(--lq-sans)}
+.lq-table{width:100%;border-collapse:collapse;font:15px var(--lq-sans)}
+.lq-table th{text-align:left;font:700 var(--lq-fs-label) var(--lq-sans);letter-spacing:var(--lq-track-eyebrow);text-transform:uppercase;color:var(--lq-mute)}
+.lq-table th,.lq-table td{padding:10px 8px;border-bottom:var(--lq-hair)}
+.lq-tabs{display:flex;gap:6px;border-bottom:var(--lq-hair)}
+.lq-tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:700 15px var(--lq-sans);color:var(--lq-mute);cursor:pointer}
+.lq-tab[aria-selected="true"]{color:var(--lq-ink);border-bottom-color:var(--lq-gold)}
+.lq-modal{border:var(--lq-hair);border-radius:var(--lq-r);background:var(--lq-card);color:var(--lq-ink);padding:var(--lq-pad);max-width:440px}
+.lq-hero{background:var(--lq-liquid);background-size:160% 160%;animation:lqflow 18s var(--lq-ease) infinite alternate;padding:clamp(40px,8vw,96px) 0}
+.lq-hero .lq-scrim{background:var(--lq-scrim);border:var(--lq-hair);border-radius:var(--lq-r);padding:clamp(22px,4vw,40px);max-width:720px}
+@keyframes lqflow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){.lq-hero{animation:none}.lq-btn{transition:none}}

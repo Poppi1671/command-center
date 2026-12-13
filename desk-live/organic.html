@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1626">
+<title>Organic Engine · 3G Command</title>
+<!-- 11/29/2026: Organic Engine. Built from "Your organic marketing playbook" (Instinct, 29 Nov 2026) + the Start Here funnel.
+     Today's post, caption builder, hook bank, 30-day launch, Sunday scorecard with keep/fix/kill, safety rules. Nothing posts by itself. -->
+<style>
+:root{--bg:#0B1626;--card:#122238;--card2:#16294A;--line:#24395A;--ink:#F5EBDA;--mute:#AEB9CC;--gold:#D4AF37;--gold2:#F3D27A;--ok:#3BBF7A;--warn:#F0A44B;--bad:#E46B6B}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito Sans',system-ui,Arial,sans-serif}
+a{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+header h1{font:700 28px/1.1 Georgia,'EB Garamond',serif;margin:0}
+header h1 small{display:block;font:800 11px/1.4 'Nunito Sans',sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.back{margin-left:auto;text-decoration:none;font-weight:800;color:#13233F;background:var(--gold);border-radius:10px;padding:8px 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#13233F;border-color:var(--gold)}
+.p{display:none}.p.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font:700 22px/1.2 Georgia,serif;margin:0 0 8px}
+.card h3{margin:0 0 6px;font-size:17px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.kick{font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;background:var(--gold);color:#13233F}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,textarea{font:inherit;color:var(--ink);background:#0E1C31;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+textarea{min-height:170px;resize:vertical;white-space:pre-wrap}
+label{display:block;font-size:13px;font-weight:800;color:var(--mute);margin:0 0 4px}
+.today{border:2px solid var(--gold);background:linear-gradient(160deg,#1A2F55,#122238)}
+.big{font:700 26px/1.15 Georgia,serif;margin:4px 0 8px}
+.pill{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;background:#0E1C31;border:1px solid var(--line);margin:0 6px 6px 0}
+.pill.g{border-color:var(--gold);color:var(--gold2)}
+.week{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;background:#0E1C31;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.day.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.day b{font-size:15px}.day .t{font-size:13px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold);margin-top:1px}
+.chk.done span{color:var(--mute);text-decoration:line-through}
+.bar{height:12px;background:#0E1C31;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+.flow{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:#0E1C31;border:1px solid var(--line);border-radius:12px;padding:10px}
+.st .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#13233F;font-weight:900}
+.st .pr{font-weight:900;color:var(--gold2);white-space:nowrap}
+.tag{font-size:12px;font-weight:900;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tag.live{background:rgba(59,191,122,.15);color:var(--ok)}.tag.miss{background:rgba(240,164,75,.15);color:var(--warn)}
+.hk{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.hk:last-child{border:0}
+.hk button{flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.v{font-weight:900;border-radius:8px;padding:3px 8px}.v.keep{background:rgba(59,191,122,.15);color:var(--ok)}.v.fix{background:rgba(240,164,75,.15);color:var(--warn)}.v.kill{background:rgba(228,107,107,.15);color:var(--bad)}
+.kpi{background:#0E1C31;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:24px;color:var(--gold2)}.kpi span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.do li{margin-bottom:6px}.do{padding-left:20px;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#13233F;font-weight:900;border-radius:12px;padding:10px 16px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.streak{font-size:14px;font-weight:800;color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📣 Organic Engine<small>Free traffic · no ads · no bots · every post approved by you</small></h1>
+    <a class="back" href="index.html">← Command Center</a>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-p="today" class="on">Today</button>
+    <button data-p="build">Caption builder</button>
+    <button data-p="hooks">Hook bank</button>
+    <button data-p="funnels">Funnels</button>
+    <button data-p="launch">30-day launch</button>
+    <button data-p="score">Sunday score</button>
+    <button data-p="rules">Safety rules</button>
+  </nav>
+
+  <!-- TODAY -->
+  <section class="p on" id="p-today">
+    <div class="card today">
+      <div class="kick" id="tDay">Today</div>
+      <div class="big" id="tJob">…</div>
+      <div id="tPlat"></div>
+      <p class="mute small" id="tWhy"></p>
+      <label for="tAcct">Which account?</label>
+      <select id="tAcct"></select>
+      <div style="height:10px"></div>
+      <label for="tOut">Ready-to-post caption (edit it so it sounds like you)</label>
+      <textarea id="tOut"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="tCopy">📋 Copy caption</button>
+        <button class="btn ghost" id="tNew">🔄 New hook</button>
+        <button class="btn ghost" id="tDone">✅ Mark today done</button>
+        <span class="streak" id="tStreak"></span>
+      </div>
+      <p class="small mute" id="tFilm"></p>
+    </div>
+    <div class="card">
+      <h2>Your week (about 2 hours)</h2>
+      <p class="mute small">The 3-1-1 rhythm: 3 teach posts, 1 show post, 1 invite post. Change the first line and the first 3 seconds for each platform. Never post the exact same thing everywhere.</p>
+      <div class="week" id="week"></div>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="p" id="p-build">
+    <div class="card">
+      <h2>Caption builder</h2>
+      <p class="mute small">Pick the account, the post type and the platform. It writes the caption with the right link, the right call to action and 3-5 hashtags, using the playbook's 5-line formula.</p>
+      <div class="grid g4">
+        <div><label for="bAcct">Account</label><select id="bAcct"></select></div>
+        <div><label for="bPil">Post type</label><select id="bPil"><option value="teach">Teach (a quick tip)</option><option value="show">Show (screen or product)</option><option value="story">Story (why I built this)</option><option value="invite">Invite (free gift)</option></select></div>
+        <div><label for="bPlat">Platform</label><select id="bPlat"><option value="ig">Instagram Reel</option><option value="igc">Instagram carousel</option><option value="fb">Facebook Page</option><option value="tt">TikTok</option><option value="yt">YouTube Short</option><option value="ytl">YouTube long video</option></select></div>
+        <div><label for="bHook">Hook</label><select id="bHook"></select></div>
+      </div>
+      <div style="height:10px"></div>
+      <label for="bTip">Your one tip (lines 2-3, in plain words)</label>
+      <input id="bTip" placeholder="Example: Add your costs, add your time, then add 20% so the business can pay you.">
+      <div style="height:10px"></div>
+      <label for="bOut">Caption</label>
+      <textarea id="bOut"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="bCopy">📋 Copy</button><span class="small mute" id="bNote"></span></div>
+    </div>
+  </section>
+
+  <!-- HOOKS -->
+  <section class="p" id="p-hooks">
+    <div class="card"><h2>Hook bank</h2><p class="mute small">Opening lines for the first 2 seconds. Tap Copy, then make it sound like you. Short and plain wins.</p>
+      <div class="row" style="margin-bottom:8px"><select id="hSet" style="max-width:340px"></select></div>
+      <div id="hList"></div>
+    </div>
+  </section>
+
+  <!-- FUNNELS -->
+  <section class="p" id="p-funnels"><div class="grid g2" id="fun"></div>
+    <div class="card"><h3>The path (check every link before you post)</h3>
+      <ol class="do"><li>Someone sees a post and taps the link in your bio.</li><li>They land on the free gift page, give an email and tick the consent box.</li><li>They get the PDF right away. Email 1 goes out right away.</li><li>Over 9 days the emails offer the $6.99 book, then the bundle or the shirt, then the next step.</li><li>Buyers who want a website see the 3G's Web Solutions page in every file.</li></ol>
+    </div>
+  </section>
+
+  <!-- LAUNCH -->
+  <section class="p" id="p-launch">
+    <div class="card"><h2>First 30 days</h2><div class="row" style="justify-content:space-between"><span class="mute small" id="lPct">0 of 0 done</span></div><div class="bar" style="margin:8px 0 6px"><i id="lBar"></i></div></div>
+    <div id="launch"></div>
+  </section>
+
+  <!-- SCORE -->
+  <section class="p" id="p-score">
+    <div class="card">
+      <h2>Sunday score</h2>
+      <p class="mute small">Five minutes every Sunday. Type this week's numbers. It does the math and tells you to keep, fix or kill. Give each platform 60 to 90 days before judging it.</p>
+      <div class="grid g4">
+        <div><label for="sWeek">Week of</label><input id="sWeek" type="date"></div>
+        <div><label for="sAcct">Account</label><select id="sAcct"></select></div>
+        <div><label for="sReach">Reach / views</label><input id="sReach" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sVisits">Profile visits</label><input id="sVisits" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sClicks">Link clicks</label><input id="sClicks" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sSign">Free signups</label><input id="sSign" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sTrip">$6.99 sales</label><input id="sTrip" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sCore">Bundle / shirt sales</label><input id="sCore" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sUnsub">Unsubscribe rate %</label><input id="sUnsub" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="sTop">Best post this week</label><input id="sTop" placeholder="Hook of the top post"></div>
+      </div>
+      <div class="grid g4" style="margin-top:12px" id="sKpi"></div>
+      <p id="sVerdict" class="small"></p>
+      <div class="row"><button class="btn" id="sSave">💾 Save this week</button><button class="btn ghost" id="sCsv">⬇ Download CSV</button></div>
+    </div>
+    <div class="card"><h3>History</h3><div style="overflow-x:auto"><table id="sHist"></table></div></div>
+  </section>
+
+  <!-- RULES -->
+  <section class="p" id="p-rules">
+    <div class="grid g2">
+      <div class="card"><h2>✅ Do</h2><ul class="do">
+        <li>Post from your own accounts and approve every post before it goes out.</li>
+        <li>Stagger posts. One a day per platform to start.</li>
+        <li>Reply to every comment within a few hours, as yourself.</li>
+        <li>Say when something is an ad, and when you link to your own product.</li>
+        <li>Keep all claims modest. No income, results or client promises.</li>
+        <li>Email list: only people who tick the consent box on your own page. Every email has your business name, a mailing address and an unsubscribe link.</li>
+      </ul></div>
+      <div class="card"><h2>⛔ Do not</h2><ul class="do">
+        <li>No bots or auto-follow, auto-like or mass-comment tools.</li>
+        <li>Don't copy other creators' posts, audio or images.</li>
+        <li>Don't buy followers.</li>
+        <li>Etsy stays on Etsy: never move Etsy buyers off Etsy, and never add them to the email list.</li>
+        <li>Don't add people from comments, follows or DMs to the list.</li>
+        <li>Don't claim a trade or license you don't hold. The bundles are general tools, not legal, tax or financial advice.</li>
+      </ul></div>
+    </div>
+    <div class="card"><h3>Free tools</h3><p class="small">Phone camera · CapCut (captions) · Canva (carousels, covers) · Meta Business Suite (Instagram + Facebook scheduling) · YouTube Studio · TikTok scheduler · <a href="content-studio.html">Content Studio</a> · <a href="reach.html">3GS Reach</a> (email)</p></div>
+  </section>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem('oe_' + k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem('oe_' + k, JSON.stringify(v)); } catch (e) { } }
+  function toast(t) { var x = $('toast'); x.textContent = t || 'Copied'; x.classList.add('on'); setTimeout(function () { x.classList.remove('on'); }, 1400); }
+  function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Copied ✓'); }, function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Copied ✓'); } catch (e) { toast('Press and hold to copy'); } a.remove(); }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- accounts: who, which funnel, which link, which hashtags ---------- */
+  var START = 'urbancanvasapparelco.com/start/?from=';
+  var A = [
+    { id: 'quotomatic', name: 'quote_amatic (Quotomatic)', fun: 'faith', link: START + 'quotomatic', gift: 'free 7-Day Declaration Journal', tags: ['#BuiltByFaith', '#DailyDeclarations', '#FaithOverFear', '#CentralFlorida'] },
+    { id: 'threadedtruths', name: 'threadedtruthsapparelco (Urban Canvas)', fun: 'faith', link: START + 'threadedtruths', gift: 'free 7-Day Declaration Journal', tags: ['#WearTheTruth', '#FaithApparel', '#BuiltByFaith', '#ChristianTees'] },
+    { id: 'saywhatyouwant', name: 'saywhatyouwantcustomtees', fun: 'tees', link: START + 'saywhatyouwant', gift: 'free list of 101 shirt sayings', tags: ['#CustomTees', '#GroupShirts', '#FamilyReunion', '#SayWhatYouWant'] },
+    { id: 'teesr4us', name: 'teesr4us', fun: 'tees', link: START + 'teesr4us', gift: 'free list of 101 shirt sayings', tags: ['#CustomShirts', '#TeamShirts', '#ChurchShirts', '#GroupOrders'] },
+    { id: 'digivault', name: 'digivaultcreatives', fun: 'ai', link: START + 'digivault', gift: 'free AI Income Quick Start', tags: ['#AIIncome', '#SideHustle', '#BlueprintAcademy', '#WorkSmarter'] },
+    { id: 'how2catchafish', name: 'how2catchafish (reels)', fun: 'faith', link: START + 'how2catchafish', gift: 'free 7-Day Declaration Journal', tags: ['#FishingLife', '#FloridaFishing', '#Faith', '#Reels'] },
+    { id: 'service', name: 'DigiVault (programs + free start)', fun: 'service', link: 'urbancanvasapparelco.com/digivault/', gift: 'free AI Income Quick Start', tags: ['#SmallBusiness', '#ServiceBusiness', '#StartABusiness', '#Entrepreneur'] }
+  ];
+  var byId = {}; A.forEach(function (a) { byId[a.id] = a; });
+
+  /* ---------- hook banks ---------- */
+  var H = {
+    service: ['Before you open a barbershop, do this first.', 'Stop guessing your prices. Do this math instead.', "A groomer's first call, word for word.", 'What I would buy first to start a pressure washing business.', 'Hand this card to every customer after the job.', 'One page that tells you if your business can pay you.', 'Three things I wish someone told me before starting a service business.', 'A free starter kit for anyone working for themselves.', 'Your website should answer the phone while you work.', 'Do this every Friday for five minutes and you will know where your money goes.'],
+    faith: ['One word can change how you walk into a room.', "Kings don't quit. They start the day with a word.", 'Say this out loud before you leave the house.', 'Five minutes. One verse. A different day.', 'The declaration I say when I feel like quitting.', 'Discipline wins when motivation leaves.', 'Walk like royalty, even on a Monday.', 'What I read before every hard conversation.', 'Excellence is a habit. Here is the first one.', 'Your morning decides your day. Start here.'],
+    tees: ['Ever had someone stop you to read your shirt?', 'The reunion shirt everyone asks about.', 'Three sayings that get read from 10 feet away.', 'How to pick a group shirt everyone will actually wear.', 'Your words. Your shirt. Here is the formula.', 'The fill-in-the-blank line that makes any shirt yours.', 'Team shirts that do not look like every other team.', 'Stop scrolling for a saying. Use this list.', 'The funniest clean shirt we printed this month.', 'Church shirts people wear on Tuesday too.'],
+    ai: ['Three services you can sell by Friday, with no tech skills.', 'The prompt formula I use every day: R.C.G.F.', 'Copy this prompt and save an hour today.', 'AI will not replace you. Someone using it might.', 'One prompt that writes your week of posts.', 'Stop typing "make it better." Type this instead.', 'What I would learn first if I started with AI today.', 'A free AI starter guide for people who hate tech.', 'Use AI to answer your phone while you work.', 'The 10-minute AI habit that pays for itself.']
+  };
+  var HSET = { service: 'Service business (trade bundles)', faith: 'Faith & declarations', tees: 'Custom & group tees', ai: 'AI income (Academy / DigiVault)' };
+
+  /* ---------- the week (playbook rhythm, day 0 = Sunday) ---------- */
+  var W = [
+    { d: 'Sunday', job: 'Film next week’s videos in one sitting', pil: 'story', plat: ['ig', 'tt', 'yt'], min: 60, film: 'Film 6 clips: 4 teach, 1 show, 1 invite. Then check the Sunday score.' },
+    { d: 'Monday', job: 'Teach Reel + TikTok + Short', pil: 'teach', plat: ['ig', 'tt', 'yt'], min: 20, film: 'Hook in 2 seconds, one tip, close with the call to action. Captions on.' },
+    { d: 'Tuesday', job: 'Teach carousel + Facebook share', pil: 'teach', plat: ['igc', 'fb'], min: 25, film: 'Slide 1 is the promise, slides 2-8 one step each, last slide says grab the free gift in the bio.' },
+    { d: 'Wednesday', job: 'Show post: page flip or product in use', pil: 'show', plat: ['ig', 'tt'], min: 20, film: 'Screen-record the PDF pages, or film the shirt being worn.' },
+    { d: 'Thursday', job: 'Teach Reel + TikTok + Short', pil: 'teach', plat: ['ig', 'tt', 'yt'], min: 20, film: 'New tip, new first line. Do not repeat Monday word for word.' },
+    { d: 'Friday', job: 'Story post + check your numbers', pil: 'story', plat: ['ig', 'fb'], min: 20, film: 'Why you built this, one honest lesson. Then look at link clicks.' },
+    { d: 'Saturday', job: 'Invite post: the free gift', pil: 'invite', plat: ['ig', 'tt', 'fb'], min: 15, film: 'Short and plain: what is in the free gift, and where to get it.' }
+  ];
+  var PL = { ig: 'Instagram Reel', igc: 'Instagram carousel', fb: 'Facebook Page', tt: 'TikTok', yt: 'YouTube Short', ytl: 'YouTube long video' };
+
+  /* ---------- caption engine (5-line formula + platform rules) ---------- */
+  function tip(a, pil) {
+    var T = {
+      faith: { teach: 'Pick one word for the day. Read the verse that goes with it. Say it out loud before you leave the house.', show: 'Here is what day 1 of the journal looks like: the word, the verse and a 5-minute page.', story: 'I started over more than once. What changed it was one small habit every morning, not luck.', invite: 'Seven words, seven verses, seven declarations. It is free.' },
+      tees: { teach: 'Short beats clever. If it takes longer than 3 seconds to read, it is too long for a shirt.', show: 'Here is a saying going from a phone note to a finished shirt.', story: 'Every shirt we print starts with someone who wanted to say something. That is why we started.', invite: '101 ready-to-press sayings in 9 categories. It is free.' },
+      ai: { teach: 'Tell the AI its Role, give it Context, name the Goal, then the Format you want. That is R.C.G.F.', show: 'Watch me turn one prompt into a week of posts in under a minute.', story: 'I am not a tech person. I learned this one step at a time, and I wrote down every step.', invite: 'Lesson one of the Academy is free: the AI Income Quick Start.' },
+      service: { teach: 'Add your costs, add your time, then add a margin so the business can pay you. That is your price.', show: 'Here is the startup checklist page from the vault, filled in.', story: 'I built this because I saw good workers lose money on every job. The math was the problem, not the work.', invite: 'Checklists, price math and trackers for people who work for themselves. It is free.' }
+    };
+    return (T[a.fun] || T.faith)[pil];
+  }
+  function caption(a, pil, plat, hook, t) {
+    var cta = a.fun === 'service' ? 'Free vault in my bio.' : 'Free ' + a.gift.replace(/^free /, '') + ' in my bio.';
+    var tags = a.tags.slice(0, plat === 'tt' ? 4 : 5).join(' ');
+    t = (t || '').trim() || tip(a, pil);
+    if (plat === 'igc') {
+      return 'SLIDE 1 (the promise): ' + hook + '\nSLIDES 2-8: one step each\nLAST SLIDE: ' + cta + '\n\nCAPTION:\n' + hook + '\n' + t + '\n' + cta + '\n' + tags;
+    }
+    if (plat === 'yt') {
+      return 'TITLE: ' + hook.replace(/[.!?]$/, '') + ' #shorts\n\nDESCRIPTION:\n' + t + '\n' + cta + '\n🔗 ' + a.link + '\n' + tags;
+    }
+    if (plat === 'ytl') {
+      return 'TITLE (result + time frame, no income claim): ' + (a.fun === 'service' ? 'Start a Service Business in 30 Days: The Plan' : hook.replace(/[.!?]$/, '')) + '\n\nDESCRIPTION:\n' + t + ' ' + cta + '\n🔗 ' + a.link + '\n\nCHAPTERS:\n0:00 Intro\n1:00 Step 1\n3:00 Step 2\n5:00 Step 3\n8:00 Your free gift';
+    }
+    if (plat === 'tt') {
+      return 'SAY FIRST (and put on screen): ' + hook + '\n\nCAPTION:\n' + hook + '\n' + t + '\n' + cta + '\n' + tags + '\n\nPINNED COMMENT: ' + cta;
+    }
+    if (plat === 'fb') {
+      return hook + '\n\n' + t + '\n\n' + cta + '\n🔗 ' + a.link + '\n\n(Share the Instagram Reel to the Page. In groups: help first, and share the link only where the rules allow it.)';
+    }
+    return hook + '\n' + t + '\n' + cta + '\n' + tags + (pil === 'invite' ? '\n\n(Disclosure: this links to my own product.)' : '');
+  }
+  function fillAcct(sel, pick) { sel.innerHTML = A.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + '</option>'; }).join(''); sel.value = pick || A[0].id; }
+  var hookIx = load('hookIx', 0);
+
+  /* ---------- TODAY ---------- */
+  var now = new Date(), dow = now.getDay(), D = W[dow];
+  $('tDay').textContent = 'Today · ' + D.d + ' · about ' + D.min + ' minutes';
+  $('tJob').textContent = D.job;
+  $('tPlat').innerHTML = D.plat.map(function (p) { return '<span class="pill g">' + PL[p] + '</span>'; }).join('') + '<span class="pill">' + ({ teach: 'Teach', show: 'Show', story: 'Story', invite: 'Invite' })[D.pil] + ' post</span>';
+  $('tWhy').textContent = 'Every post ends with one plain call to action and the link in bio. Approve it yourself before it goes out.';
+  $('tFilm').textContent = '🎬 ' + D.film;
+  fillAcct($('tAcct'), load('acct', 'quotomatic'));
+  function today() { var a = byId[$('tAcct').value]; var hs = H[a.fun]; var h = hs[hookIx % hs.length]; $('tOut').value = caption(a, D.pil, D.plat[0], h); save('acct', a.id); }
+  $('tAcct').onchange = today; $('tNew').onclick = function () { hookIx++; save('hookIx', hookIx); today(); };
+  $('tCopy').onclick = function () { copy($('tOut').value); };
+  var key = now.toISOString().slice(0, 10), done = load('done', {});
+  function streak() { var n = 0, d = new Date(); for (; ;) { var k = d.toISOString().slice(0, 10); if (done[k]) { n++; d.setDate(d.getDate() - 1); } else break; } $('tStreak').textContent = n ? '🔥 ' + n + '-day streak' : ''; $('tDone').textContent = done[key] ? '✅ Done today' : '✅ Mark today done'; }
+  $('tDone').onclick = function () { if (done[key]) delete done[key]; else done[key] = 1; save('done', done); streak(); };
+  today(); streak();
+  $('week').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (i) { var w = W[i]; return '<div class="day' + (i === dow ? ' now' : '') + '"><b>' + w.d + '</b><div>' + esc(w.job) + '<div class="t">' + w.plat.map(function (p) { return PL[p]; }).join(' · ') + '</div></div><span class="pill">' + w.min + ' min</span></div>'; }).join('');
+
+  /* ---------- BUILDER ---------- */
+  fillAcct($('bAcct'), load('acct', 'quotomatic'));
+  function hooksFor() { var a = byId[$('bAcct').value]; $('bHook').innerHTML = H[a.fun].map(function (h, i) { return '<option value="' + i + '">' + esc(h) + '</option>'; }).join(''); }
+  function build() { var a = byId[$('bAcct').value]; var h = H[a.fun][+$('bHook').value || 0]; $('bOut').value = caption(a, $('bPil').value, $('bPlat').value, h, $('bTip').value); $('bNote').textContent = a.fun === 'service' ? 'Link: ' + a.link + ' (DigiVault: every program, free start)' : 'Link: ' + a.link; }
+  $('bAcct').onchange = function () { hooksFor(); build(); };
+  ['bPil', 'bPlat', 'bHook'].forEach(function (id) { $(id).onchange = build; }); $('bTip').oninput = build;
+  $('bCopy').onclick = function () { copy($('bOut').value); };
+  hooksFor(); build();
+
+  /* ---------- HOOKS ---------- */
+  $('hSet').innerHTML = Object.keys(HSET).map(function (k) { return '<option value="' + k + '">' + HSET[k] + '</option>'; }).join('');
+  function hooks() { $('hList').innerHTML = H[$('hSet').value].map(function (h, i) { return '<div class="hk"><span>' + (i + 1) + '. ' + esc(h) + '</span><button class="btn ghost" data-h="' + esc(h) + '">Copy</button></div>'; }).join(''); }
+  $('hSet').onchange = hooks; $('hList').onclick = function (e) { var b = e.target.closest('button'); if (b) copy(b.getAttribute('data-h')); }; hooks();
+
+  /* ---------- FUNNELS ---------- */
+  var F = [
+    { t: 'Start Here funnel (faith, tees, AI)', u: 'https://urbancanvasapparelco.com/start/', s: 'urbancanvasapparelco.com/start · built, waiting on your yes to go live', st: [
+      ['Free PDF: Declaration Journal, 101 Sayings or AI Quick Start', '$0', 1], ['Book: Kings Don’t Quit, Slogan Formula or 25 AI Prompts', '$6.99', 1], ['Faith tees, custom tees, group & bundle deals', 'store prices', 1], ['The Blueprint Academy', 'membership', 1]] },
+    { t: 'DigiVault funnel', u: 'https://urbancanvasapparelco.com/digivault/', s: 'urbancanvasapparelco.com/digivault · our store, our list', st: [
+      ['Free: The AI Income Quick Start', '$0', 1], ['One Blueprint program (7 live, Starting Over After 50 ready)', '$27-$37', 1], ['The After 50 Pair', '$57', 0], ['The Complete Vault: all 8 programs', '$97', 1], ['3G’s Web Solutions: free website preview', 'from $349', 1]] }
+  ];
+  $('fun').innerHTML = F.map(function (f) { return '<div class="card"><h2>' + esc(f.t) + '</h2><p class="mute small">' + esc(f.s) + '</p>' + (f.u ? '<p><a class="btn" href="' + f.u + '" target="_blank" rel="noopener">Open the page ↗</a></p>' : '') + '<div class="flow">' + f.st.map(function (x, i) { return '<div class="st"><div class="n">' + (i + 1) + '</div><div>' + esc(x[0]) + (x[2] ? '<span class="tag live">LIVE</span>' : '<span class="tag miss">NEEDS UPLOAD</span>') + '</div><div class="pr">' + esc(x[1]) + '</div></div>'; }).join('') + '</div></div>'; }).join('');
+
+  /* ---------- LAUNCH ---------- */
+  var L = [
+    ['Week 1 · Set up (days 1-7)', ['Pick one handle that is free on Instagram, TikTok, YouTube and Facebook', 'Write one bio line: who you help and how', 'Same profile photo on every account', 'Instagram: switch to a Professional account', 'Facebook: create a Page for the brand (not your profile)', 'TikTok: switch to a Business account', 'YouTube: create the channel, banner and About', 'Put the one link in every bio', 'Check the free-gift page: consent box, download, emails', 'Film 3 Reels and 3 TikToks from the hook bank']],
+    ['Week 2 · First posts (days 8-14)', ['Post every day (one per platform)', 'Share the free gift', 'Join 5 local small business or trade groups, read their rules', 'Just help in the groups for a week, no links', 'Reply to every comment within a few hours', 'Pin your 3 best posts: free gift, $6.99 book, one bundle or shirt']],
+    ['Week 3 · Add the $6.99 book (days 15-21)', ['First email goes to everyone who signed up (approve it in 3GS Reach)', 'Post one Story series about the $6.99 book', 'Film the first long YouTube video (6-10 minutes)', 'Make a YouTube playlist for each topic']],
+    ['Week 4 · Review and double down (days 22-30)', ['Do the Sunday score', 'Make 3 more posts like the best one', 'Drop what flopped', 'Plan month two']]
+  ];
+  var ck = load('launch', {});
+  function launch() {
+    var tot = 0, dn = 0;
+    $('launch').innerHTML = L.map(function (w, wi) { return '<div class="card"><h3>' + esc(w[0]) + '</h3>' + w[1].map(function (t, ti) { var k = wi + '.' + ti; tot++; if (ck[k]) dn++; return '<label class="chk' + (ck[k] ? ' done' : '') + '"><input type="checkbox" data-k="' + k + '"' + (ck[k] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') + '</div>'; }).join('');
+    $('lPct').textContent = dn + ' of ' + tot + ' done'; $('lBar').style.width = Math.round(dn / tot * 100) + '%';
+  }
+  $('launch').onchange = function (e) { var k = e.target.getAttribute('data-k'); if (!k) return; if (e.target.checked) ck[k] = 1; else delete ck[k]; save('launch', ck); launch(); };
+  launch();
+
+  /* ---------- SUNDAY SCORE ---------- */
+  fillAcct($('sAcct'), load('acct', 'quotomatic'));
+  var sun = new Date(); sun.setDate(sun.getDate() - sun.getDay()); $('sWeek').value = sun.toISOString().slice(0, 10);
+  var S = ['sReach', 'sVisits', 'sClicks', 'sSign', 'sTrip', 'sCore', 'sUnsub'];
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function pct(a, b) { return b > 0 ? (a / b * 100) : 0; }
+  function verdict(r) {
+    if (!r.clicks && !r.reach) return ['', 'Type your numbers to see the verdict.'];
+    var notes = [];
+    if (r.unsub > 2) notes.push('Unsubscribes are high: send fewer, softer emails.');
+    if (r.clicks >= 50 && r.sign === 0) return ['kill', 'KILL this hook for the free gift: 50+ clicks and no signups means the page or the gift is not matching the post. Change the gift headline. ' + notes.join(' ')];
+    var sr = pct(r.sign, r.clicks), br = pct(r.trip, r.sign);
+    if (r.clicks < 20) return ['fix', 'FIX the call to action: too few link clicks (' + r.clicks + '). Say the free gift out loud in the video, and pin the post. ' + notes.join(' ')];
+    if (sr < 15) return ['fix', 'FIX the free-gift page: ' + sr.toFixed(0) + '% of clickers sign up (aim for 25%+, estimate). Make the headline match the post. ' + notes.join(' ')];
+    if (r.sign >= 20 && br < 3) return ['fix', 'FIX the $6.99 offer: ' + br.toFixed(1) + '% of signups buy (aim for 5%+, estimate). Lead with the result, add one page preview. ' + notes.join(' ')];
+    return ['keep', 'KEEP it and double it: make 3 more posts like "' + ($('sTop').value || 'your best post') + '". ' + notes.join(' ')];
+  }
+  function kpis() {
+    var r = { reach: num('sReach'), visits: num('sVisits'), clicks: num('sClicks'), sign: num('sSign'), trip: num('sTrip'), core: num('sCore'), unsub: num('sUnsub') };
+    $('sKpi').innerHTML = [['Click rate', pct(r.clicks, r.visits).toFixed(1) + '%', 'link clicks ÷ visits'], ['Signup rate', pct(r.sign, r.clicks).toFixed(1) + '%', 'signups ÷ clicks'], ['$6.99 rate', pct(r.trip, r.sign).toFixed(1) + '%', 'buyers ÷ signups'], ['Revenue (est.)', '$' + (r.trip * 6.99).toFixed(2) + '+', '$6.99 books only']].map(function (k) { return '<div class="kpi"><b>' + k[1] + '</b><span>' + k[0] + '</span><div class="small mute">' + k[2] + '</div></div>'; }).join('');
+    var v = verdict(r); $('sVerdict').innerHTML = v[0] ? '<span class="v ' + v[0] + '">' + v[0].toUpperCase() + '</span> ' + esc(v[1].replace(/^(KEEP|FIX|KILL) /, '')) : esc(v[1]);
+    return [r, v];
+  }
+  S.concat(['sTop']).forEach(function (id) { $(id).oninput = kpis; });
+  var hist = load('score', []);
+  function histDraw() {
+    if (!hist.length) { $('sHist').innerHTML = '<tr><td class="mute">No weeks saved yet. Your first Sunday score shows up here.</td></tr>'; return; }
+    $('sHist').innerHTML = '<tr><th>Week</th><th>Account</th><th>Clicks</th><th>Signups</th><th>$6.99</th><th>Bundles</th><th>Verdict</th></tr>' + hist.slice().reverse().map(function (h) { return '<tr><td>' + h.week + '</td><td>' + esc(byId[h.acct] ? byId[h.acct].name.split(' ')[0] : h.acct) + '</td><td>' + h.clicks + '</td><td>' + h.sign + '</td><td>' + h.trip + '</td><td>' + h.core + '</td><td><span class="v ' + h.v + '">' + (h.v || '-').toUpperCase() + '</span></td></tr>'; }).join('');
+  }
+  $('sSave').onclick = function () { var x = kpis(), r = x[0]; if (!r.reach && !r.clicks && !r.sign) { toast('Type your numbers first'); return; } var row = Object.assign({ week: $('sWeek').value, acct: $('sAcct').value, top: $('sTop').value, v: x[1][0] }, r); hist = hist.filter(function (h) { return !(h.week === row.week && h.acct === row.acct); }); hist.push(row); save('score', hist); histDraw(); toast('Saved ✓'); };
+  $('sCsv').onclick = function () { var c = 'week,account,reach,visits,clicks,signups,tripwire,core,unsub,best_post,verdict\n' + hist.map(function (h) { return [h.week, h.acct, h.reach, h.visits, h.clicks, h.sign, h.trip, h.core, h.unsub, '"' + String(h.top || '').replace(/"/g, '""') + '"', h.v].join(','); }).join('\n'); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c], { type: 'text/csv' })); a.download = 'organic-score.csv'; a.click(); };
+  kpis(); histDraw();
+
+  /* ---------- tabs (remember the last one) ---------- */
+  function tab(p) { document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); }); document.querySelectorAll('.p').forEach(function (s) { s.classList.toggle('on', s.id === 'p-' + p); }); save('tab', p); }
+  $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) tab(b.getAttribute('data-p')); };
+  var want = (location.hash || '').slice(1) || load('tab', 'today'); tab(document.getElementById('p-' + want) ? want : 'today');
+})();
+</script>
+</body>
+</html>

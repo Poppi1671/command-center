@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="demo.js?v=2"></script><script src="/desk/cc-boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Blueprint Academy Desk</title>
+<style>
+:root{--ink:#111A2B;--navy:#111A2B;--gold:#C9A24E;--gold2:#F3D27A;--cream:#F7F3EC;--card:#fff;--line:#E3DCCD;--mut:#46505f;--ok:#2E7D5E;--bad:#B3261E} /* 11/22/2026: brand colors */
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+header h1{margin:0;font:800 22px Georgia,serif;flex:1;min-width:200px}header h1 b{color:var(--gold)}
+header a{color:var(--gold);font-weight:700}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1200px;margin:10px auto 0}
+nav button{background:transparent;color:#F7F3EC;border:2px solid var(--gold);border-radius:999px;padding:8px 14px;font:700 16px system-ui;cursor:pointer;min-height:44px}
+nav button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media(max-width:700px){header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}nav button{flex:0 0 auto}}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font:800 22px Georgia,serif;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 12px}.small{font-size:16px;color:var(--mut)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{background:var(--ink);color:#fff;border-radius:14px;padding:16px}.stat b{display:block;font:800 30px Georgia,serif;color:var(--gold)}
+.btn{background:var(--gold);color:var(--ink);border:2px solid var(--gold);border-radius:999px;padding:9px 18px;font:800 16px system-ui;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fff;border:2px solid var(--gold);color:var(--navy)}.btn:disabled{opacity:.6}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+input[type=checkbox]{min-width:22px;min-height:22px;vertical-align:middle}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #cdbf9f;border-radius:10px;font:inherit;background:#fff;margin:4px 0 10px}
+textarea{min-height:110px}label{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}.tw{overflow-x:auto;max-width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:16px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}.p-ok{background:#dff3ea;color:var(--ok)}.p-off{background:#eee;color:#666}.p-wait{background:#fff3cd;color:#7a5b00}
+.msg{display:none;border-radius:12px;padding:12px 14px;margin:10px 0}.msg.show{display:block}.msg.good{background:#dff3ea;color:#174d38}.msg.bad{background:#fde7e5;color:var(--bad)}.msg.show:not(.good):not(.bad){background:#eef3f8}
+.post{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fff}.post.pin{border-color:var(--gold);border-width:2px}
+.ptext{white-space:pre-wrap;margin:6px 0}.cm{border-top:1px solid var(--line);padding:8px 0 0 14px;margin-top:8px;font-size:16px}
+.vl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.vl input{margin:0}
+@media(max-width:700px){.vl{grid-template-columns:1fr}}
+/* 11/22/2026: school community tools */
+.pill{font-size:16px}.nrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+@media(max-width:700px){.nrow{grid-template-columns:1fr}table.stack tr{display:block;border-bottom:2px solid var(--line);padding:8px 0}table.stack th{display:none}table.stack td{display:block;border:0;padding:4px 0}}
+.prog{height:14px;border-radius:9px;background:#e8e1d2;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--gold);width:0}
+.ev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}.ev.past{opacity:.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.cl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* label for screen readers; shown on phones */
+@media(max-width:700px){.cl{position:static;width:auto;height:auto;clip:auto;display:block}}
+.catrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+ol li{margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="row"><h1>🎓 Blueprint <b>Academy</b></h1><a href="/academy/" target="_blank" rel="noopener">Open the Academy page ↗</a></div>
+<nav id="nav">
+  <button data-t="ov" class="on">📊 Overview</button>
+  <button data-t="courses">🎓 Courses</button>
+  <button data-t="members">👥 Members</button>
+  <button data-t="feed">💬 Community</button>
+  <button data-t="events">📅 Events</button>
+  <button data-t="settings">⚙️ Price & page</button>
+  <button data-t="howto">❓ How to</button>
+</nav></header>
+<main>
+<div id="locked" class="card" hidden><h2>Desk password</h2><p class="sub">Type your Command Center password.</p><input id="keyIn" type="password" autocomplete="current-password"><button class="btn" id="keyGo">Unlock</button></div>
+
+<section class="pane on" id="t-ov">
+  <div class="stats">
+    <div class="stat"><b id="sAct">0</b>Paying members</div>
+    <div class="stat"><b id="sMrr">$0</b>Monthly income</div>
+    <div class="stat"><b id="sComp">0</b>Free-access members</div>
+    <div class="stat"><b id="sCourses">0</b>Live courses</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Your Academy links</h2>
+    <p>Sales page (share this): <b>urbancanvasapparelco.com/academy/</b> <button class="btn ghost" id="cpLink" style="padding:6px 14px">📋 Copy</button></p>
+    <p>Members sign in from the same page. They get a one-time email link. No passwords to forget.</p>
+    <div id="ovMsg" class="msg"></div>
+  </div>
+</section>
+
+<section class="pane" id="t-courses">
+  <div class="card"><h2>Courses in the Academy</h2><p class="sub">Members see these. Add video links, change the order, or hide a course.</p><div id="liveList"><p class="small">Loading…</p></div><div id="cMsg" class="msg"></div></div>
+  <div class="card" id="vidCard" hidden><h2 id="vidTitle">Video links</h2><p class="sub">Paste a YouTube, Vimeo, Loom or Google Drive link for any lesson. Leave blank for text-only.</p><div id="vidList"></div><div class="row2"><button class="btn" id="vidSave">💾 Save video links</button><button class="btn ghost" id="vidClose">Close</button></div></div>
+  <!-- 11/22/2026: lesson narration (Dr. Graham teaches the lesson out loud) -->
+  <div class="card" id="narCard" hidden><h2 id="narTitle">🎙 Narration</h2><p class="sub">Make an audio version of each lesson from its written words. Members see a <b>🎙 Listen</b> player on the lesson.</p>
+    <div class="row2"><div style="flex:1;min-width:220px"><label for="narVoice">Voice</label><select id="narVoice"><option value="onyx">Onyx - deep, authoritative man</option></select></div>
+    <button class="btn" id="narAll">🎙 Narrate all lessons in this course</button><button class="btn ghost" id="narClose">Close</button></div>
+    <div id="narProg" hidden><div class="prog" aria-hidden="true"><i id="narBar"></i></div></div><div id="narMsg" class="msg" role="status" aria-live="polite"></div>
+    <div id="narList"></div></div>
+  <div class="card"><h2>Add a course from Crown Publish</h2><p class="sub">Courses you saved in 📚 Publish → My Library. Tap Add. Tap Update after you change a course there.</p><div id="libList"><p class="small">Loading…</p></div></div>
+</section>
+
+<section class="pane" id="t-members">
+  <div class="card"><h2>Give free access</h2><p class="sub">For your team, partners, scholarships or testers. No card needed.</p>
+    <div class="row2"><input id="mFirst" placeholder="First name" style="flex:1;min-width:160px"><input id="mEmail" type="email" placeholder="Email" style="flex:2;min-width:220px"><button class="btn" id="mAdd">Add member</button></div><div id="mMsg" class="msg"></div></div>
+  <div class="card"><h2>Members</h2><div id="mList"><p class="small">Loading…</p></div></div>
+</section>
+
+<section class="pane" id="t-feed">
+  <div class="card"><h2>Post to the community</h2><p class="sub">Posts from you show a gold HOST badge.</p><label for="fCat">Category</label><select id="fCat"></select><label for="fTxt">Your post</label><textarea id="fTxt" placeholder="Welcome message, weekly challenge, new lesson announcement…"></textarea><label style="font-weight:600"><input type="checkbox" id="fPin" style="width:auto"> Pin to the top</label><br><button class="btn" id="fPost" style="margin-top:8px">Post</button><div id="fMsg" class="msg"></div></div>
+  <div class="card"><h2>🏷 Categories</h2><p class="sub">Members pick one when they post. Rename any category. The first five always stay. <b>Host only</b> means only you can post there.</p><div id="catList"></div>
+    <div class="row2"><button class="btn ghost" id="catAdd">➕ Add a category</button><button class="btn" id="catSave">💾 Save categories</button></div><div id="catMsg" class="msg"></div></div>
+  <div class="card"><h2>Recent posts</h2><p class="sub">Hide anything off-mission. Hidden posts are kept in a private file, not erased.</p><div id="fList"></div></div>
+</section>
+
+<section class="pane" id="t-events"><!-- 11/22/2026: school calendar -->
+  <div class="card"><h2 id="evHead">📅 Add an event</h2><p class="sub">Live calls, workshops, Q&amp;A nights. Times are Eastern. Members get an "Add to my calendar" button.</p>
+    <input type="hidden" id="evId">
+    <label for="evTitle">Title</label><input id="evTitle" maxlength="120" placeholder="Monday Night Q&amp;A">
+    <div class="grid2"><div><label for="evDate">Date</label><input id="evDate" type="date"></div><div><label for="evTime">Start time (Eastern)</label><input id="evTime" type="time"></div></div>
+    <div class="grid2"><div><label for="evDur">Length (minutes)</label><input id="evDur" type="number" min="15" max="720" step="15" value="60"></div><div><label for="evLink">Join link (Zoom, Meet, YouTube…)</label><input id="evLink" type="url" placeholder="https://"></div></div>
+    <label for="evDesc">Description</label><textarea id="evDesc" maxlength="2000"></textarea>
+    <div class="row2"><button class="btn" id="evSave">💾 Save event</button><button class="btn ghost" id="evNew" hidden>Cancel edit</button></div><div id="evMsg" class="msg"></div></div>
+  <div class="card"><h2>Your events</h2><div id="evList"><p class="small">Loading…</p></div></div>
+</section>
+
+<section class="pane" id="t-settings">
+  <div class="card"><h2>Price & sales page</h2>
+    <label>Academy name</label><input id="sName">
+    <label>Tagline</label><input id="sTag">
+    <label>Monthly price ($)</label><input id="sPrice" type="number" min="1" max="999" step="1">
+    <p class="small">New members pay the new price. Current members keep the price they joined at.</p>
+    <label>What members get (one per line)</label><textarea id="sPerks"></textarea>
+    <label>Host name</label><input id="sBrand">
+    <label for="sBio">About the host (shows on the member About page)</label><textarea id="sBio" maxlength="3000"></textarea>
+    <label for="sInside">What's inside (one per line, for the About page; blank = use the list above)</label><textarea id="sInside" maxlength="1500"></textarea>
+    <label for="sImg">Host photo link (round picture next to lesson audio; blank = gold initials)</label><input id="sImg" placeholder="/desk/host-face-default.jpg">
+    <label style="font-weight:600"><input type="checkbox" id="sOpen" style="width:auto"> Enrollment open</label><br>
+    <button class="btn" id="sSave" style="margin-top:10px">💾 Save</button><div id="sMsg" class="msg"></div>
+  </div>
+</section>
+
+<section class="pane" id="t-howto">
+  <div class="card"><h2>How to run the Academy</h2>
+  <ol>
+    <li><b>Make a course</b> in 📚 Publish → Course. Write all lessons, then tap <b>Save to My Library</b>.</li>
+    <li>Come here → <b>🎓 Courses</b> → tap <b>Add</b> next to the course.</li>
+    <li>Optional: tap <b>🎬 Videos</b> and paste a YouTube or Loom link for each lesson.</li>
+    <li>Set your price in <b>⚙️ Price & page</b>.</li>
+    <li>Share <b>urbancanvasapparelco.com/academy/</b> on social, in emails and in your Outreach newsletter.</li>
+    <li>Members pay monthly with Stripe. They get a welcome email and go straight to their courses.</li>
+    <li>Lessons unlock in order. Each lesson has a worksheet that saves, a quick quiz and a Print button.</li>
+    <li>Post a welcome and a weekly challenge in <b>💬 Community</b>. Pin the welcome post.</li>
+    <li><b>Events:</b> tap <b>📅 Events</b>, fill in the title, date and time (Eastern) and the join link. Members see it in their Calendar.</li>
+    <li><b>Levels:</b> members earn points (post 5, comment 2, each like they get 1, each lesson done 10). In 🎓 Courses, pick <b>Unlocks at</b> to keep a course for higher levels.</li>
+    <li><b>Narration:</b> in 🎓 Courses tap <b>🎙 Narration</b>, then <b>Narrate this lesson</b> or <b>Narrate all lessons</b>. It uses your voice engine and its monthly limit.</li>
+    <li>To cancel a paid member, cancel in Stripe. Members can also cancel themselves from Account → Update card or cancel.</li>
+  </ol>
+  <p class="small">Tip: in Stripe → Settings → Billing → Customer portal, tap <b>Save</b> once so members can manage their own card.</p></div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var API = '/api/academy_admin.php';
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function key(){ try { return sessionStorage.getItem('ttDesk') || ''; } catch(e){ return ''; } }
+function api(a, body){ return fetch(API + '?a=' + a, {method: 'POST', headers: {'X-TT-Key': key(), 'Content-Type': 'application/json'}, body: JSON.stringify(body || {}), cache: 'no-store'}).then(function(r){ return r.json().catch(function(){ return {ok: false, err: 'Server error ' + r.status}; }); }).then(function(j){ if (j && j.err === 'locked') { $('#locked').hidden = false; throw new Error('locked'); } return j; }); }
+function msg(el, t, k){ el = $(el); el.className = 'msg show ' + (k || ''); el.innerHTML = t; }
+function money(c){ return '$' + (c / 100).toFixed(2).replace(/\.00$/, ''); }
+function when(t){ return t ? new Date(t * 1000).toLocaleDateString() : ''; }
+$('#keyGo').onclick = function(){ try { sessionStorage.setItem('ttDesk', $('#keyIn').value.trim()); } catch(e){} location.reload(); };
+$$('#nav button').forEach(function(b){ b.onclick = function(){ $$('#nav button').forEach(function(x){ x.classList.toggle('on', x === b); }); $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 't-' + b.dataset.t); }); var t = b.dataset.t; if (t === 'members') loadMembers(); if (t === 'feed') { loadFeed(); loadCats(); } if (t === 'events') loadEvents(); if (t === 'ov' || t === 'courses' || t === 'settings') load(); }; });
+$('#cpLink').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText('https://urbancanvasapparelco.com/academy/'); this.textContent = '✅ Copied'; };
+
+var OV = null, VC = null;
+function load(){
+  api('overview').then(function(j){ if (!j.ok) return; OV = j;
+    $('#sAct').textContent = j.active; $('#sMrr').textContent = money(j.mrr); $('#sComp').textContent = j.comp; $('#sCourses').textContent = j.courses.filter(function(c){ return c.active; }).length;
+    var S = j.settings; $('#sName').value = S.name; $('#sTag').value = S.tagline; $('#sPrice').value = (S.price / 100); $('#sPerks').value = S.perks; $('#sBrand').value = S.brand; $('#sOpen').checked = !!S.open; $('#sBio').value = S.bio || ''; $('#sInside').value = S.inside || ''; $('#sImg').value = S.host_img || ''; CATS = j.cats || CATS;
+    $('#liveList').innerHTML = j.courses.length ? '<table class="stack"><tr><th>Course</th><th>Lessons</th><th>Order</th><th>Unlocks at</th><th>Status</th><th></th></tr>' + j.courses.map(function(c){ return '<tr data-id="' + esc(c.id) + '"><td><b>' + esc(c.title) + '</b><div class="small">Updated ' + when(c.pub) + '</div></td><td>' + c.lessons + '<div class="small">' + c.videos + ' videos · ' + (c.narrated || 0) + ' narrated</div></td><td><label class="small cl" for="ord-' + esc(c.id) + '">Order</label> <input id="ord-' + esc(c.id) + '" type="number" min="1" max="99" value="' + c.order + '" data-ord style="width:80px"></td><td>' + levelSel(c) + '</td><td>' + (c.active ? '<span class="pill p-ok">Live</span>' : '<span class="pill p-off">Hidden</span>') + '</td><td class="row2"><button class="btn ghost" data-vid>🎬 Videos</button><button class="btn ghost" data-nar>🎙 Narration</button><button class="btn ghost" data-tog>' + (c.active ? 'Hide' : 'Show') + '</button><label class="small" style="font-weight:600"><input type="checkbox" data-free style="width:auto"' + (c.free_order ? ' checked' : '') + '> any order</label></td></tr>'; }).join('') + '</table>' : '<p class="small">No courses yet. Add one from Crown Publish below.</p>';
+    var have = {}; j.courses.forEach(function(c){ have[c.src] = c; });
+    $('#libList').innerHTML = j.library.length ? '<table><tr><th>In My Library</th><th>Written</th><th></th></tr>' + j.library.map(function(l){ var in_ = have[l.id]; return '<tr><td><b>' + esc(l.title) + '</b></td><td>' + l.written + ' of ' + l.lessons + (l.written < l.lessons ? ' <span class="pill p-wait">not all written</span>' : '') + '</td><td><button class="btn" data-add="' + esc(l.id) + '">' + (in_ ? '🔄 Update' : '➕ Add') + '</button></td></tr>'; }).join('') + '</table>' : '<p class="small">No saved courses yet. Make one in 📚 Publish → Course and tap Save.</p>';
+  }).catch(function(){});
+}
+$('#libList').addEventListener('click', function(e){ var b = e.target.closest('[data-add]'); if (!b) return; b.disabled = true; api('publish', {src: b.getAttribute('data-add')}).then(function(j){ msg('#cMsg', j.ok ? '✅ Course is in the Academy.' : esc(j.err), j.ok ? 'good' : 'bad'); load(); }); });
+$('#liveList').addEventListener('change', function(e){ var tr = e.target.closest('tr'); if (!tr) return; var id = tr.getAttribute('data-id');
+  if (e.target.hasAttribute('data-ord')) api('course_set', {id: id, order: +e.target.value}).then(load);
+  if (e.target.hasAttribute('data-free')) api('course_set', {id: id, free_order: e.target.checked}).then(load);
+  if (e.target.hasAttribute('data-lvl')) api('course_set', {id: id, level: +e.target.value}).then(function(j){ msg('#cMsg', j.ok ? '✅ Saved. ' + (+e.target.value > 1 ? 'Members below Level ' + (+e.target.value) + ' see this course locked.' : 'Everyone can open this course.') : esc(j.err), j.ok ? 'good' : 'bad'); load(); }); });
+$('#liveList').addEventListener('click', function(e){ var tr = e.target.closest('tr'); if (!tr) return; var id = tr.getAttribute('data-id'), c = OV.courses.find(function(x){ return x.id === id; });
+  if (e.target.closest('[data-tog]')) api('course_set', {id: id, active: !c.active}).then(load);
+  if (e.target.closest('[data-nar]')) openNarration(id);
+  if (e.target.closest('[data-vid]')) api('course_get', {id: id}).then(function(j){ if (!j.ok) return; VC = j.course; $('#vidTitle').textContent = '🎬 Videos: ' + VC.title;
+    $('#vidList').innerHTML = VC.modules.map(function(m, mi){ return '<h3 style="margin:14px 0 4px">Module ' + (mi + 1) + ': ' + esc(m.title) + '</h3>' + m.lessons.map(function(l, li){ return '<div class="vl"><div>' + (mi + 1) + '.' + (li + 1) + ' ' + esc(l.title) + '</div><input data-k="' + mi + '.' + li + '" placeholder="https://youtu.be/…" value="' + esc(l.video) + '"></div>'; }).join(''); }).join('');
+    $('#vidCard').hidden = false; $('#vidCard').scrollIntoView({behavior: 'smooth'}); }); });
+$('#vidSave').onclick = function(){ var v = {}; $$('#vidList input').forEach(function(i){ v[i.getAttribute('data-k')] = i.value.trim(); }); api('course_set', {id: VC.id, videos: v}).then(function(j){ msg('#cMsg', j.ok ? '✅ Video links saved.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) { $('#vidCard').hidden = true; load(); } }); };
+$('#vidClose').onclick = function(){ $('#vidCard').hidden = true; };
+
+$('#sSave').onclick = function(){ api('settings_save', {settings: {name: $('#sName').value, tagline: $('#sTag').value, price: $('#sPrice').value, perks: $('#sPerks').value, brand: $('#sBrand').value, open: $('#sOpen').checked, bio: $('#sBio').value, inside: $('#sInside').value, host_img: $('#sImg').value.trim()}}).then(function(j){ msg('#sMsg', j.ok ? '✅ Saved. The Academy page shows the new details now.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) load(); }); };
+
+function loadMembers(){ api('members').then(function(j){ var m = j.members || [];
+  $('#mList').innerHTML = m.length ? '<table class="stack"><tr><th>Member</th><th>Plan</th><th>Lessons done</th><th>Joined</th><th></th></tr>' + m.map(function(x){ var rm = x.status === 'removed'; return '<tr data-e="' + esc(x.email) + '"><td><b>' + esc(x.first || '—') + '</b><div class="small">' + esc(x.email) + '</div></td><td><span class="pill ' + (rm ? 'p-off' : /active|free|trialing/.test(x.status) ? 'p-ok' : 'p-wait') + '">' + esc(x.status) + '</span></td><td>' + x.done + '</td><td>' + when(x.joined) + '</td><td>' + (rm ? '<button class="btn ghost" data-res>Restore</button>' : '<button class="btn ghost" data-rm>Turn off access</button>') + '</td></tr>'; }).join('') + '</table>' : '<p class="small">No members yet. Share your Academy link.</p>'; }); }
+$('#mAdd').onclick = function(){ api('member_comp', {email: $('#mEmail').value, first: $('#mFirst').value}).then(function(j){ msg('#mMsg', j.ok ? '✅ Free access added. They sign in at urbancanvasapparelco.com/academy/ with that email.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) { $('#mEmail').value = ''; $('#mFirst').value = ''; loadMembers(); } }); };
+$('#mList').addEventListener('click', function(e){ var tr = e.target.closest('tr'); if (!tr) return; var em = tr.getAttribute('data-e');
+  if (e.target.closest('[data-rm]') && confirm('Turn off Academy access for ' + em + '?')) api('member_remove', {email: em}).then(function(j){ msg('#mMsg', j.note ? '⚠️ ' + esc(j.note) : '✅ Access turned off.', j.note ? '' : 'good'); loadMembers(); });
+  if (e.target.closest('[data-res]')) api('member_restore', {email: em}).then(loadMembers); });
+
+function loadFeed(){ api('feed').then(function(j){ var ps = j.posts || [];
+  $('#fList').innerHTML = ps.length ? ps.map(function(p){ return '<div class="post' + (p.pinned ? ' pin' : '') + '" data-p="' + esc(p.id) + '"><b>' + esc(p.name) + '</b>' + (p.admin ? ' <span class="pill p-ok">HOST</span>' : ' <span class="small">' + esc(p.email) + '</span>') + ' <span class="small">· ' + new Date(p.at * 1000).toLocaleString() + '</span> <span class="pill p-wait">' + esc(catName(p.cat)) + '</span><div class="ptext">' + esc(p.text) + '</div><div class="small">❤️ ' + (p.likes || []).length + '</div>' +
+    (p.comments || []).map(function(c){ return '<div class="cm"><b>' + esc(c.name) + '</b> <span class="small">' + (c.admin ? 'HOST' : esc(c.email)) + '</span><div class="ptext">' + esc(c.text) + '</div><button class="btn ghost" data-hc="' + esc(c.id) + '">Hide reply</button></div>'; }).join('') +
+    '<div class="row2" style="margin-top:8px"><input placeholder="Reply as host" data-rt style="flex:1;margin:0"><button class="btn" data-rep>Reply</button><button class="btn ghost" data-pin>' + (p.pinned ? 'Unpin' : '📌 Pin') + '</button><button class="btn ghost" data-hide>Hide post</button></div></div>'; }).join('') : '<p class="small">No posts yet. Post a welcome message above and pin it.</p>'; }); }
+$('#fPost').onclick = function(){ api('feed_post', {text: $('#fTxt').value, pin: $('#fPin').checked, cat: $('#fCat').value}).then(function(j){ msg('#fMsg', j.ok ? '✅ Posted.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) { $('#fTxt').value = ''; $('#fPin').checked = false; loadFeed(); } }); };
+$('#fList').addEventListener('click', function(e){ var p = e.target.closest('.post'); if (!p) return; var id = p.getAttribute('data-p');
+  if (e.target.closest('[data-rep]')) { var t = p.querySelector('[data-rt]').value.trim(); if (t) api('feed_reply', {post: id, text: t}).then(loadFeed); }
+  if (e.target.closest('[data-pin]')) api('feed_pin', {post: id, pin: !p.classList.contains('pin')}).then(loadFeed);
+  if (e.target.closest('[data-hide]') && confirm('Hide this post from members?')) api('feed_hide', {post: id}).then(loadFeed);
+  var hc = e.target.closest('[data-hc]'); if (hc && confirm('Hide this reply?')) api('feed_hide', {post: id, comment: hc.getAttribute('data-hc')}).then(loadFeed); });
+
+/* ---------- 11/22/2026: school community owner tools ---------- */
+var LEVELS = ['Seed', 'Builder', 'Doer', 'Achiever', 'Leader', 'Mentor', 'Champion', 'Royalty', 'Kingdom Builder'];
+var CATS = [];
+function levelSel(c){ var o = '<option value="0">Everyone</option>'; for (var n = 2; n <= 9; n++) o += '<option value="' + n + '"' + (c.level === n ? ' selected' : '') + '>Level ' + n + ' · ' + LEVELS[n - 1] + '</option>'; return '<label class="small cl" for="lvl-' + esc(c.id) + '">Unlocks at</label><select id="lvl-' + esc(c.id) + '" data-lvl style="min-width:170px">' + o + '</select>'; }
+function catName(id){ if (!id) return 'General'; var c = CATS.find(function(x){ return x.id === id; }); return c ? c.name : 'General'; }
+function catOpts(){ var cur = $('#fCat').value; $('#fCat').innerHTML = CATS.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.owner ? ' (host only)' : '') + '</option>'; }).join('') + '<option value="">General</option>'; $('#fCat').value = cur || 'news'; if (!$('#fCat').value) $('#fCat').value = 'news'; }
+function catRow(c, i){ var fid = 'cat-in-' + i; return '<div class="catrow" data-id="' + esc(c.id || '') + '"><div><label for="' + fid + '">' + (c.def ? 'Default category' : 'Extra category') + (c.def && c.owner ? ' · host only' : '') + '</label><input id="' + fid + '" maxlength="40" value="' + esc(c.name) + '" data-cn' + (c.id ? '' : ' placeholder="New category name"') + '></div>' +
+  (c.def ? '<span class="pill p-ok">Always on</span>' : '<div class="row2"><label class="small" style="font-weight:600"><input type="checkbox" data-co' + (c.owner ? ' checked' : '') + '> Host only</label><button class="btn ghost" data-cr>Remove</button></div>') + '</div>'; }
+function loadCats(){ api('overview').then(function(j){ if (!j.ok) return; CATS = j.cats || []; catOpts(); $('#catList').innerHTML = CATS.map(catRow).join(''); }).catch(function(){}); }
+$('#catAdd').onclick = function(){ var d = document.createElement('div'); d.innerHTML = catRow({id: '', name: '', def: false, owner: false}, 'new' + Date.now()); var r = d.firstChild; $('#catList').appendChild(r); r.querySelector('[data-cn]').focus(); };
+$('#catList').addEventListener('click', function(e){ var b = e.target.closest('[data-cr]'); if (b) b.closest('.catrow').remove(); });
+$('#catSave').onclick = function(){ var rows = $$('#catList .catrow').map(function(r){ return {id: r.getAttribute('data-id'), name: r.querySelector('[data-cn]').value.trim(), owner: !!(r.querySelector('[data-co]') || {}).checked}; });
+  api('cats_save', {cats: rows}).then(function(j){ msg('#catMsg', j.ok ? '✅ Categories saved. Members see them now.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) loadCats(); }); };
+
+var EVS = [];
+function evClear(){ $('#evId').value = ''; ['#evTitle', '#evDate', '#evTime', '#evLink', '#evDesc'].forEach(function(s){ $(s).value = ''; }); $('#evDur').value = 60; $('#evHead').textContent = '📅 Add an event'; $('#evNew').hidden = true; }
+function loadEvents(){ api('events').then(function(j){ EVS = j.events || [];
+  $('#evList').innerHTML = EVS.length ? EVS.map(function(x){ var d = new Date(x.date + 'T12:00:00'); return '<div class="ev' + (x.past ? ' past' : '') + '" data-id="' + esc(x.id) + '"><b>' + esc(x.title) + '</b> ' + (x.past ? '<span class="pill p-off">Past</span>' : '<span class="pill p-ok">Upcoming</span>') + '<div>' + esc(d.toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})) + ' · ' + esc(x.time) + ' Eastern · ' + (+x.dur || 60) + ' min</div>' + (x.link ? '<div class="small" style="overflow-wrap:anywhere">' + esc(x.link) + '</div>' : '') + (x.desc ? '<div class="ptext">' + esc(x.desc) + '</div>' : '') + '<div class="row2" style="margin-top:8px"><button class="btn ghost" data-ee>✏️ Edit</button><button class="btn ghost" data-er>Remove</button></div></div>'; }).join('') : '<p class="small">No events yet. Add your first live call above.</p>'; }); }
+$('#evSave').onclick = function(){ var b = this; b.disabled = true; api('event_save', {id: $('#evId').value, title: $('#evTitle').value, date: $('#evDate').value, time: $('#evTime').value, dur: +$('#evDur').value, link: $('#evLink').value.trim(), desc: $('#evDesc').value}).then(function(j){ b.disabled = false; msg('#evMsg', j.ok ? '✅ Event saved. Members see it in their Calendar.' : esc(j.err), j.ok ? 'good' : 'bad'); if (j.ok) { evClear(); loadEvents(); } }, function(){ b.disabled = false; }); };
+$('#evNew').onclick = evClear;
+$('#evList').addEventListener('click', function(e){ var row = e.target.closest('.ev'); if (!row) return; var id = row.getAttribute('data-id'), x = EVS.find(function(v){ return v.id === id; }); if (!x) return;
+  if (e.target.closest('[data-ee]')) { $('#evId').value = x.id; $('#evTitle').value = x.title; $('#evDate').value = x.date; $('#evTime').value = x.time; $('#evDur').value = x.dur || 60; $('#evLink').value = x.link || ''; $('#evDesc').value = x.desc || ''; $('#evHead').textContent = '✏️ Edit event'; $('#evNew').hidden = false; $('#evTitle').focus(); window.scrollTo(0, 0); }
+  if (e.target.closest('[data-er]') && confirm('Remove the event "' + x.title + '"?')) api('event_remove', {id: id}).then(loadEvents); });
+
+/* narration: academy_admin gives the lesson words, narrator.php records them, academy_admin saves the reference on the lesson */
+var NC = null, NBUSY = false;
+function nr(body){ return fetch('/api/narrator.php', {method: 'POST', headers: {'X-TT-Key': key(), 'Content-Type': 'application/json'}, body: JSON.stringify(body), cache: 'no-store'}).then(function(r){ return r.json().catch(function(){ return {error: 'Narrator error ' + r.status}; }); }); }
+fetch('/api/narrator.php?a=status', {headers: {'X-TT-Key': key()}, cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.voices) return; $('#narVoice').innerHTML = Object.keys(j.voices).map(function(v){ return '<option value="' + esc(v) + '"' + (v === 'onyx' ? ' selected' : '') + '>' + esc(j.voices[v]) + '</option>'; }).join(''); }).catch(function(){});
+function openNarration(id){ api('course_get', {id: id}).then(function(j){ if (!j.ok) return; NC = j.course; $('#narTitle').textContent = '🎙 Narration: ' + NC.title; $('#narMsg').className = 'msg'; $('#narProg').hidden = true; renderNar(); $('#narCard').hidden = false; $('#narCard').scrollIntoView({behavior: 'smooth'}); }); }
+function narState(l){ var n = l.narration; return n ? '✅ Narrated' + (n.parts ? ' · ' + n.parts + ' part' + (n.parts > 1 ? 's' : '') : '') + (n.voice ? ' · ' + n.voice : '') + (n.url ? ' · audio link' : '') : (l.chars > 20 ? 'Not narrated yet · about ' + Math.max(1, Math.round(l.chars / 900)) + ' min of audio' : 'No written words yet'); }
+function renderNar(){ $('#narList').innerHTML = NC.modules.map(function(m, mi){ return '<h3 style="margin:14px 0 4px">Module ' + (mi + 1) + ': ' + esc(m.title) + '</h3>' + m.lessons.map(function(l, li){
+  return '<div class="nrow" data-k="' + mi + '.' + li + '"><div><b>' + (mi + 1) + '.' + (li + 1) + ' ' + esc(l.title) + '</b><div class="small" data-st>' + esc(narState(l)) + '</div></div>' +
+    '<div class="row2"><button class="btn" data-nl' + (l.chars > 20 ? '' : ' disabled') + '>🎙 Narrate this lesson</button>' + (l.narration ? '<button class="btn ghost" data-nx>Remove audio</button>' : '') + '</div></div>'; }).join(''); }).join(''); }
+function narrateOne(mi, li, voice, say){
+  return api('lesson_text', {id: NC.id, m: mi, l: li}).then(function(t){ if (!t.ok) throw new Error(t.err || 'No words');
+    say('Saving the script…');
+    return nr({a: 'save', id: t.pid, title: t.title, sub: NC.title, voice: voice, model: 'gpt-4o-mini-tts', tone_key: 'teacher', speed: 1, live: true, items: t.items}).then(function(s){
+      if (!s.ok) throw new Error(s.error || 'The narrator did not save.');
+      var parts = ((s.project || {}).items || []).length, round = 0;
+      function make(){ round++; return nr({a: 'make', id: s.id, only: null}).then(function(r){ if (r.error) throw new Error(r.error); if (r.left > 0 && round < 30) { say('Recording… ' + (parts - r.left) + ' of ' + parts + ' parts'); return make(); } if (r.left > 0) throw new Error('Recording did not finish. Tap again to continue.');
+        return api('lesson_narration', {id: NC.id, m: mi, l: li, narration: {id: s.id, parts: parts, voice: voice}}).then(function(x){ if (!x.ok) throw new Error(x.err); NC.modules[mi].lessons[li].narration = x.narration; return x; }); }); }
+      say('Recording… 0 of ' + parts + ' parts'); return make(); }); });
+}
+function narBusy(on){ NBUSY = on; $$('#narCard button').forEach(function(b){ if (b.id !== 'narClose') b.disabled = on; }); }
+$('#narList').addEventListener('click', function(e){ var row = e.target.closest('.nrow'); if (!row || NBUSY) return; var k = row.getAttribute('data-k').split('.'), mi = +k[0], li = +k[1], st = row.querySelector('[data-st]');
+  if (e.target.closest('[data-nl]')) { narBusy(true); $('#narBar').style.width = '10%'; $('#narProg').hidden = false; msg('#narMsg', '🎙 Narrating ' + esc(NC.modules[mi].lessons[li].title) + '…');
+    narrateOne(mi, li, $('#narVoice').value, function(t){ st.textContent = t; msg('#narMsg', '🎙 ' + esc(t)); }).then(function(){ $('#narBar').style.width = '100%'; msg('#narMsg', '✅ Narration saved. Members can listen now.', 'good'); }, function(err){ msg('#narMsg', '⚠️ ' + esc(err.message), 'bad'); }).then(function(){ narBusy(false); renderNar(); load(); }); }
+  if (e.target.closest('[data-nx]') && confirm('Remove the audio from this lesson? (The recording stays in your Narrator.)')) api('lesson_narration', {id: NC.id, m: mi, l: li, narration: null}).then(function(x){ if (x.ok) { NC.modules[mi].lessons[li].narration = null; renderNar(); load(); } }); });
+$('#narAll').onclick = function(){ if (NBUSY) return; var list = []; NC.modules.forEach(function(m, mi){ m.lessons.forEach(function(l, li){ if (l.chars > 20) list.push([mi, li]); }); }); if (!list.length) { msg('#narMsg', 'No lessons have written words yet.', 'bad'); return; }
+  var voice = $('#narVoice').value, i = 0, ok = 0, fail = []; narBusy(true); $('#narProg').hidden = false; $('#narBar').style.width = '0';
+  (function next(){ if (i >= list.length) { $('#narBar').style.width = '100%'; msg('#narMsg', (fail.length ? '⚠️ ' : '✅ ') + ok + ' of ' + list.length + ' lessons narrated.' + (fail.length ? ' Not done: ' + esc(fail.join('; ')) : ''), fail.length ? 'bad' : 'good'); narBusy(false); renderNar(); load(); return; }
+    var p = list[i], l = NC.modules[p[0]].lessons[p[1]], head = 'Lesson ' + (i + 1) + ' of ' + list.length + ': ' + l.title;
+    $('#narBar').style.width = Math.round(i / list.length * 100) + '%'; msg('#narMsg', '🎙 ' + esc(head));
+    narrateOne(p[0], p[1], voice, function(t){ msg('#narMsg', '🎙 ' + esc(head) + ' · ' + esc(t)); }).then(function(){ ok++; }, function(err){ fail.push(l.title + ' (' + err.message + ')'); if (/limit|not switched on|password/i.test(err.message)) i = list.length; }).then(function(){ i++; next(); }); })(); };
+$('#narClose').onclick = function(){ $('#narCard').hidden = true; };
+
+load();
+loadCats();
+})();
+</script>
+<script src="theme-pack.js?v=3" defer></script></body>
+</html>
