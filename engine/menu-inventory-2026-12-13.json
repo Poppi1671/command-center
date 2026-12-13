@@ -1,0 +1,657 @@
+[
+ {
+  "id": "today",
+  "name": "🏠 Today",
+  "section": null,
+  "items": [
+   {
+    "t": "a:ccMsgBtn",
+    "label": "💬 3GS Messages",
+    "href": "messages.html",
+    "hidden": false
+   },
+   {
+    "t": "a:ccHeatBtn",
+    "label": "🔥 Airport Heat",
+    "href": "heat.html",
+    "hidden": false
+   },
+   {
+    "t": "start",
+    "label": "★ Start here",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "dash",
+    "label": "📊 Dashboard",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "a:ccTodayBtn",
+    "label": "📞 Today's Calls",
+    "href": "today.html",
+    "hidden": false
+   },
+   {
+    "t": "a:ccCallCalBtn",
+    "label": "🗓 Call Calendar",
+    "href": "callcal.html",
+    "hidden": false
+   },
+   {
+    "t": "a:ccHunt2Btn",
+    "label": "🎯 Lead Hunter (find new leads)",
+    "href": "leads.html",
+    "hidden": true
+   },
+   {
+    "t": "cal",
+    "label": "📅 Calendar",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "inbox",
+    "label": "📥 Inbox",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "q4",
+    "label": "🎯 Q4 Goal",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "cmdview",
+    "label": "📈 Command View",
+    "href": null,
+    "hidden": false
+   },
+   {
+    "t": "a:ccAppsBtn",
+    "label": "🧩 All apps (every tool)",
+    "href": "apps.html",
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "id": "sell",
+  "name": "🛍 Sell",
+  "section": {
+   "orders": "📦 Orders & Production",
+   "inv": "🤝 Customers",
+   "sites": "🏬 Stores & Products"
+  },
+  "items": [
+   {
+    "t": "a:ccCheckoutBtn",
+    "label": "💳 3GS Checkout",
+    "href": "checkout.html",
+    "hidden": true
+   },
+   {
+    "t": "orders",
+    "label": "🧾 Orders",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "prod",
+    "label": "🖨 Print queue",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "pf",
+    "label": "🗂 Print Files",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "gang",
+    "label": "🧩 Gang sheet",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "stock",
+    "label": "📦 Blank stock",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "ship",
+    "label": "🚚 Ship",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "inv",
+    "label": "💵 Invoices",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "grp",
+    "label": "👥 Group Orders",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "reviews",
+    "label": "⭐ Reviews",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "subs",
+    "label": "📧 Subscribers",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "sites",
+    "label": "🌐 All sites",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccShopifyBtn",
+    "label": "🛒 Shopify",
+    "href": "shopify.html",
+    "hidden": true
+   },
+   {
+    "t": "build",
+    "label": "🏗 Store Builder",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "lab",
+    "label": "🧪 The Product Lab",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "research",
+    "label": "🔎 Research",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccVitalsBtn",
+    "label": "❤️ Vitals",
+    "href": "vitals.html",
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "id": "make",
+  "name": "👑 Make",
+  "section": {
+   "studio": "🎨 Design",
+   "video": "🎬 Video & Voice",
+   "lib": "🗂 Files"
+  },
+  "items": [
+   {
+    "t": "a:ccCreativeBtn",
+    "label": "🎬 AI Creative Studio",
+    "href": "studio/",
+    "hidden": true
+   },
+   {
+    "t": "a:ccStudioBtn",
+    "label": "🎨 3GS Content Studio",
+    "href": "content-studio.html",
+    "hidden": true
+   },
+   {
+    "t": "studio",
+    "label": "👑 Crown Studio",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "art",
+    "label": "🖌 Art Studio",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccImagesBtn",
+    "label": "🖼 Images",
+    "href": "replicate.html",
+    "hidden": true
+   },
+   {
+    "t": "video",
+    "label": "🎬 Video Studio",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccVoicesBtn",
+    "label": "🎤 Voices",
+    "href": "voices.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccElevenBtn",
+    "label": "🎙 ElevenLabs Studio",
+    "href": "eleven.html",
+    "hidden": true
+   },
+   {
+    "t": "narr",
+    "label": "🎙 The Narrator",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccCompBtn",
+    "label": "🧑‍💼 Companion Studio",
+    "href": "companion.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccDailyBtn",
+    "label": "🌅 Daily Avatar",
+    "href": "daily-avatar.html",
+    "hidden": true
+   },
+   {
+    "t": "lib",
+    "label": "📁 Library",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "vault",
+    "label": "🗄 Art Vault",
+    "href": null,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "id": "grow",
+  "name": "📣 Grow",
+  "section": {
+   "social": "📣 Marketing",
+   "a:ccHuntBtn": "🎯 Sales Pipeline"
+  },
+  "items": [
+   {
+    "t": "a:ccReachBtn",
+    "label": "📨 3GS Reach",
+    "href": "reach.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccViralBtn",
+    "label": "🚀 Viral Studio",
+    "href": "viral.html",
+    "hidden": true
+   },
+   {
+    "t": "social",
+    "label": null,
+    "missing": true
+   },
+   {
+    "t": "a:ccSocialBtn",
+    "label": "📱 Social Hub",
+    "href": "social.html",
+    "hidden": true
+   },
+   {
+    "t": "posts",
+    "label": "📣 Posts",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccBankBtn",
+    "label": "Post Bank",
+    "href": "bank.html",
+    "hidden": true
+   },
+   {
+    "t": "mkt",
+    "label": "📈 Marketing",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "amb",
+    "label": "🤝 Ambassadors",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "wall",
+    "label": "🧱 The Wall",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccHuntBtn",
+    "label": "🎯 Lead Hunter",
+    "href": "leads.html",
+    "hidden": true
+   },
+   {
+    "t": "crm",
+    "label": "📇 CRM",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "clients",
+    "label": "🤝 Clients",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "orl",
+    "label": "🎯 The Outreach Machine",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "oe",
+    "label": "👑 Outreach Engine",
+    "href": null,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "id": "biz",
+  "name": "🏢 Businesses",
+  "section": {
+   "a:ccFactoryBtn": "💻 3G's Web Solutions",
+   "outreach": "🎉 GGFG Fundraising",
+   "a:xGrant": "🤲 GRBH Nonprofit",
+   "a:xRides": "🚗 GPTS & Rides",
+   "ac": "🎓 Blueprint Academy"
+  },
+  "items": [
+   {
+    "t": "a:ccFactoryBtn",
+    "label": "🏭 Site Factory",
+    "href": "factory.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccPagesBtn",
+    "label": "📄 Landing Pages",
+    "href": "pages.html",
+    "hidden": true
+   },
+   {
+    "t": "a:xMotion",
+    "label": "🎴 Motion Card Builder",
+    "href": "motioncard.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccCardsBtn",
+    "label": "🎴 Card Scans & Leads",
+    "href": "cards.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccGraceBtn",
+    "label": "💬 Grace · AI Receptionist",
+    "href": "grace.html",
+    "hidden": true
+   },
+   {
+    "t": "a:xCom",
+    "label": "🌐 Our website (.com) ↗",
+    "href": "https://3gswebsolutions.com/",
+    "hidden": true
+   },
+   {
+    "t": "a:xShop",
+    "label": "🌐 Our .shop site ↗",
+    "href": "https://3gswebsolutions.shop/",
+    "hidden": true
+   },
+   {
+    "t": "a:xPrice",
+    "label": "💲 Pricing page ↗",
+    "href": "https://3gswebsolutions.com/pricing/",
+    "hidden": true
+   },
+   {
+    "t": "a:xSig",
+    "label": "👑 Signature showcase ↗",
+    "href": "https://3gswebsolutions.com/signature/",
+    "hidden": true
+   },
+   {
+    "t": "a:xHalT",
+    "label": "🖥 Sample: IT Top tier ↗",
+    "href": "https://3gswebsolutions.com/preview/halcyon-grid/",
+    "hidden": true
+   },
+   {
+    "t": "a:xHalR",
+    "label": "🖥 Sample: IT Regular ↗",
+    "href": "https://3gswebsolutions.com/preview/halcyon-grid-regular/",
+    "hidden": true
+   },
+   {
+    "t": "a:xVelT",
+    "label": "🐾 Sample: Pets Top tier ↗",
+    "href": "https://3gswebsolutions.com/preview/velvet-paws/",
+    "hidden": true
+   },
+   {
+    "t": "a:xVelR",
+    "label": "🐾 Sample: Pets Regular ↗",
+    "href": "https://3gswebsolutions.com/preview/velvet-paws-regular/",
+    "hidden": true
+   },
+   {
+    "t": "a:xScripts",
+    "label": "📝 Call Scripts ↗",
+    "href": "https://claude.ai/artifact/Cwnh1UM9SCB6rStpSs9HCc",
+    "hidden": true
+   },
+   {
+    "t": "a:xBank",
+    "label": "🗂 Site Bank (samples) ↗",
+    "href": "https://3gswebsolutions.com/samples/",
+    "hidden": true
+   },
+   {
+    "t": "a:xAITeam",
+    "label": "🤖 AI Team",
+    "href": "ai-team.html",
+    "hidden": true
+   },
+   {
+    "t": "a:xGPT",
+    "label": "💬 ChatGPT · 3G's Command ↗",
+    "href": "https://chatgpt.com/g/g-p-6af9bdd529e481918255312b42f998b5/project",
+    "hidden": true
+   },
+   {
+    "t": "a:xManus",
+    "label": "🧠 Manus ↗",
+    "href": "https://manus.im/app",
+    "hidden": true
+   },
+   {
+    "t": "outreach",
+    "label": "📞 Outreach (GGFG)",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "fund",
+    "label": "🎉 Fundraisers",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "leads",
+    "label": "📋 Group leads",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:xGrant",
+    "label": "🎯 Grant Machine Pro",
+    "href": "grant-machine/index.html",
+    "hidden": true
+   },
+   {
+    "t": "a:xRides",
+    "label": "🚗 Ride requests",
+    "href": "rides.html",
+    "hidden": true
+   },
+   {
+    "t": "a:xPD",
+    "label": "🚗 Pristine Drive ↗",
+    "href": "https://pristinedrive.online/",
+    "hidden": true
+   },
+   {
+    "t": "a:xTS",
+    "label": "🚗 Transportation Services ↗",
+    "href": "https://transportationservices.online/",
+    "hidden": true
+   },
+   {
+    "t": "a:xATS",
+    "label": "✈️ Airport Transportation ↗",
+    "href": "https://airporttransportationservices.online/",
+    "hidden": true
+   },
+   {
+    "t": "a:xEATS",
+    "label": "✈️ Executive Airport ↗",
+    "href": "https://executiveairporttransportationservices.online/",
+    "hidden": true
+   },
+   {
+    "t": "ac",
+    "label": "🎓 Blueprint Academy",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "pub",
+    "label": "📚 Crown Publish",
+    "href": null,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "id": "money",
+  "name": "💰 Money & Settings",
+  "section": {
+   "home": "💰 Money",
+   "a:ccTeamBtn": "⚙️ Settings"
+  },
+  "items": [
+   {
+    "t": "home",
+    "label": "💰 Money Hub",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccLedgerBtn",
+    "label": "🧾 Tax & Ledger",
+    "href": "ledger.html",
+    "hidden": true
+   },
+   {
+    "t": "costs",
+    "label": "⚙️ Costs & settings",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "stats",
+    "label": "📉 Analytics",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "data",
+    "label": "📊 Data Center",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "a:ccTeamBtn",
+    "label": "👥 Team",
+    "href": "team.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccConnBtn",
+    "label": "🔌 Connections",
+    "href": "connections.html",
+    "hidden": true
+   },
+   {
+    "t": "a:ccLogBtn",
+    "label": "📜 Activity log",
+    "href": "activity.html",
+    "hidden": true
+   },
+   {
+    "t": "whats",
+    "label": "⚙️ What’s on",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "setup",
+    "label": "🏢 Setup",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "auto",
+    "label": "🤖 Automations",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "tools",
+    "label": "🧰 Tools",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "play",
+    "label": "📘 Playbook",
+    "href": null,
+    "hidden": true
+   },
+   {
+    "t": "tidy",
+    "label": "🧹 Housekeeping",
+    "href": null,
+    "hidden": true
+   }
+  ]
+ }
+]
