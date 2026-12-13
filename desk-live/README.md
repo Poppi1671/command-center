@@ -25,3 +25,16 @@ Old and new versions side by side (the newer one is in use unless noted):
 
 Note: these files are public on the live site. Anyone can download the prospect lists in orlando.js and machine.js
 without signing in. Moving that data behind the signed-in API is on the clean-up list.
+
+## Phase 2 clean-up done (12/13/2026)
+
+On the live server, by a one-time locked script that deleted itself after running:
+- 117 backup files (3.58 MB) zipped into `_backup_2026-12-13_desk-cleanup/desk-backup-files.zip` and removed from desk/.
+- 10 unused files moved to `_backup_2026-12-13_desk-cleanup/unused-desk-files/` (mirrored here in `_archived-2026-12-13/`).
+- orlando.js kept: the server file api/orlando.php still uses it.
+- The archive folder is blocked from the web (403). To undo, copy any file back into desk/.
+
+Tested before and after in demo mode, desktop and phone: no page errors, no missing files, 49 tabs both times.
+Also checked: print-files, apps, word-quote-files, studio, content-studio, dstore, companion, academy, outreach, grant-machine.
+
+Privacy note, corrected: orlando.js and machine.js hold church names with public phone numbers (public listings), not private data. Low risk.
