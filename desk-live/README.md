@@ -38,3 +38,14 @@ Tested before and after in demo mode, desktop and phone: no page errors, no miss
 Also checked: print-files, apps, word-quote-files, studio, content-studio, dstore, companion, academy, outreach, grant-machine.
 
 Privacy note, corrected: orlando.js and machine.js hold church names with public phone numbers (public listings), not private data. Low risk.
+
+## Phase 2 menu change live (12/19/2026)
+
+Uploaded by a one-time locked script that pulled commit 9d02d5c from GitHub, checked each file's SHA-256, then deleted itself:
+- navgroups.js and cc-config.js: 7 menus, 74 items (was 99). Backups on the server: navgroups.js.bak-20261213, cc-config.js.bak-20261213 (blocked from the web).
+- registry.html and registry-data.js: new Registry page, 231 items, in Settings.
+- The "📱 Social" link added by wall.js is hidden (a duplicate of Posts).
+
+To undo: copy the two .bak-20261213 files back over navgroups.js and cc-config.js.
+
+Live test, demo mode: all 74 items found, visible, and opening (tabs pressed, or link pages return 200). No page errors, no missing desk files. The Registry search works. The phone drawer opens.
