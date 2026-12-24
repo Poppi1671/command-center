@@ -9,7 +9,7 @@ const PHONE='352-931-3768',MAIL='bookings@pristinedrive.online';
 const SERVICES=['Airport Transfer','MCO Airport ⇄ Vacation Home Transfers','Corporate Travel','Wedding & Event','Hourly Charter','Point-to-Point'];
 const SOURCES=['Referral','Concierge or Hotel Partner','Social Media','Search','Other'],HOURS=['2 hrs','3 hrs','4 hrs','5 hrs','6+ hrs'];
 const blank=()=>({service:'',date:'',time:'',duration:'',customDuration:'',pickup:'',dropoff:'',stops:[],passengers:'2',bags:'0',flight:'',requests:'',name:'',phone:'',email:'',source:'',referral:'',terms:false});
-let d=blank(),step=1,errs=[],done='';
+let d=blank(),step=1,errs=[],done='',sent=0;
 const timed=()=>/Hourly|Wedding/.test(d.service),air=()=>/Airport/.test(d.service);
 const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const niceDate=v=>v?new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date(v+'T12:00')):'—';
@@ -30,19 +30,25 @@ if(n==2){t('pickup','Add the pickup address.');t('dropoff','Add the drop-off add
 if(n==3){t('name','Add your full name.');if(d.phone.replace(/\D/g,'').length<10)e.push('Add a complete phone number.');if(!/^\S+@\S+\.\S+$/.test(d.email))e.push('Add a valid email address.');t('source','Tell us how you heard about GPTS.');if(d.source=='Referral')t('referral','Add the referral name.');if(!d.terms)e.push('Please acknowledge the Booking Confirmation & Service Terms.')}
 errs=e;return !e.length};
 const P=$('#panel');
+/* 12/24/2026: sends the request to GPTS (Command Center + bookings@); text and email stay as the backup */
+const send=async()=>{const f=new FormData(),x=rows().filter(r=>!['Service','Date','Pickup Time','Duration','Pickup','Drop-off','Passengers','Name','Phone','Email','Special Requests'].includes(r[0])).map(r=>r.join(': '));
+if(d.requests.trim())x.unshift('Special requests: '+d.requests.trim());
+Object.entries({name:d.name,phone:d.phone,email:d.email.trim(),service:d.service,date:d.date,time:d.time,duration:timed()?(d.duration=='6+ hrs'?d.customDuration||'6+ hrs':d.duration):'',pickup:d.pickup,dropoff:d.dropoff,passengers:d.passengers,requests:x.join(' | '),source:'Kia site (kia.pristinedrive.online)'}).forEach(([k,v])=>f.append(k,v));
+const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+try{const r=await fetch('/api/quote.php',{method:'POST',body:f,signal:c.signal}),j=await r.json();return !!(j&&j.ok)}catch{return false}finally{clearTimeout(t)}};
 function draw(focus){
 const bar=`<div class="concierge-progress"><div class="progress-copy"><span>Step ${step} of 3</span><strong>${['Service Details','Trip Details','Contact & Confirmation'][step-1]}</strong></div><div class="progress-track"><span style="width:${step/3*100}%"></span></div><div class="progress-labels">${[1,2,3].map(n=>`<span class="${step>=n?'active':''}">0${n}</span>`).join('')}</div></div>`;
 if(done){const s=encodeURIComponent('GPTS Reservation Request — '+d.service),b=encodeURIComponent(done);
-P.innerHTML=bar+`<div class="concierge-success" role="status"><p class="eyebrow"><span></span> One Step Left</p><h3>Your Request<br><i>Is Prepared.</i></h3><p>Send it to GPTS now by text or email. Your ride is requested once you press Send, and confirmed when we reply.</p><div class="handoff-actions"><a class="button button-primary is-go" href="sms:+13529313768?&body=${b}">Text This Request</a><a class="button button-secondary" href="mailto:${MAIL}?subject=${s}&body=${b}">Email This Request</a><button class="button button-secondary" type="button" data-copy>Copy Request</button></div><div class="request-preview"><span>Reservation Summary</span><pre>${esc(done)}</pre></div><p>Prefer to talk? Call <a href="tel:+13529313768">${PHONE}</a>.</p><button class="text-link" type="button" data-again>Start Another Request <span>↘</span></button></div>`}
+P.innerHTML=bar+`<div class="concierge-success" role="status">${sent?`<p class="eyebrow"><span></span> Request Received</p><h3>Thank You.<br><i>We Have It.</i></h3><p>Your request is with GPTS. We will confirm your ride and price shortly by phone or email. Your ride is booked once we confirm.</p><p>Need it sooner? You can also text it to us.</p>`:`<p class="eyebrow"><span></span> One Step Left</p><h3>Your Request<br><i>Is Prepared.</i></h3><p>We could not send it automatically. Please send it to GPTS now by text or email. Your ride is requested once you press Send, and confirmed when we reply.</p>`}<div class="handoff-actions"><a class="button button-primary is-go" href="sms:+13529313768?&body=${b}">Text This Request</a><a class="button button-secondary" href="mailto:${MAIL}?subject=${s}&body=${b}">Email This Request</a><button class="button button-secondary" type="button" data-copy>Copy Request</button></div><div class="request-preview"><span>Reservation Summary</span><pre>${esc(done)}</pre></div><p>Prefer to talk? Call <a href="tel:+13529313768">${PHONE}</a>.</p><button class="text-link" type="button" data-again>Start Another Request <span>↘</span></button></div>`}
 else P.innerHTML=bar+`<form class="concierge-form" novalidate>${errs.length?`<div class="form-errors" role="alert"><strong>Please review the following:</strong>${errs.map(e=>`<span>${e}</span>`).join('')}</div>`:''}<div class="form-step">${STEPS[step-1]()}</div><div class="form-actions">${step>1?'<button class="button button-quiet" type="button" data-back>← Back</button>':'<span></span>'}<button class="button button-primary${step<3?'':' is-go'}" type="submit">${step<3?'Continue →':'Request Your Reservation →'}</button></div></form>`;
 if(focus)$('#'+focus)?.focus()}
 const top=()=>P.scrollIntoView({block:'start'});
 P.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(t.dataset.stop)d.stops[t.dataset.stop]=t.value;else if(k){if(k=='phone')t.value=fp(t.value);d[k]=t.type=='checkbox'?t.checked:t.value}
 if(['service','duration','source'].includes(k))draw(t.id);else if($('#sum'))$('#sum').innerHTML=summary()});
-P.addEventListener('submit',e=>{e.preventDefault();if(check(step)){if(step<3)step++;else done=`Grahams Pristine Transportation Service\nReservation request\n\n${rows().map(r=>r.join(': ')).join('\n')}\n\nTerms acknowledged: Yes\n\nPlease confirm availability and next steps.`}draw();top()});
+P.addEventListener('submit',async e=>{e.preventDefault();if(check(step)){if(step<3)step++;else{const w=e.target.querySelector('[type=submit]');if(w.disabled)return;w.disabled=true;w.textContent='Sending…';const txt=`Grahams Pristine Transportation Service\nReservation request\n\n${rows().map(r=>r.join(': ')).join('\n')}\n\nTerms acknowledged: Yes\n\nPlease confirm availability and next steps.`;sent=await send();done=txt}}draw();top()});
 P.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset;
 if('back' in x){errs=[];step--;draw();top()}else if('add' in x){d.stops.push('');draw('f-stop'+(d.stops.length-1))}else if('rm' in x){d.stops.splice(x.rm,1);draw()}
-else if('again' in x){d=blank();step=1;done='';errs=[];draw();top()}else if('copy' in x){try{await navigator.clipboard.writeText(done);t.textContent='Copied'}catch{t.textContent='Select the text below'}}});
-const boot=s=>{if(s?.d){d={...blank(),...s.d};step=s.step;done=s.done}draw()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({d,step,done}));hot?.ready?hot.ready(boot):boot(hot?.data);
+else if('again' in x){d=blank();step=1;done='';sent=0;errs=[];draw();top()}else if('copy' in x){try{await navigator.clipboard.writeText(done);t.textContent='Copied'}catch{t.textContent='Select the text below'}}});
+const boot=s=>{if(s?.d){d={...blank(),...s.d};step=s.step;done=s.done;sent=s.sent}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({d,step,done,sent}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
