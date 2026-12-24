@@ -122,4 +122,4 @@ body{background:var(--navy)}body:before{display:none}.site-shell{background:var(
 :root{--accent:#c3202f;--accent2:#7d1230}
 
 /* 12/24/2026: email button text readable on the booking screen */
-.concierge-success .handoff-actions a.button-secondary,.concierge-success .handoff-actions a.button-secondary:visited{color:#c1121f!important}
+.concierge-success .handoff-actions a.button-secondary,.concierge-success .handoff-actions a.button-secondary:visited{color:var(--accent)!important}
